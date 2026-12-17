@@ -20,7 +20,9 @@ func BindJSON[T any](c *gin.Context) (*T, bool) {
 	var body T
 	err := json.NewDecoder(c.Request.Body).Decode(&body)
 	if err == nil {
-		trimStrings(&body)
+		err = trimStrings(&body)
+	}
+	if err == nil {
 		err = binding.Validator.ValidateStruct(&body)
 	}
 	if err != nil {

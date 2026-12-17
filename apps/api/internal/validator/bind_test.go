@@ -92,6 +92,23 @@ func TestBindJSON(t *testing.T) {
 		}
 	})
 
+	t.Run("a NUL character in any text is a 400", func(t *testing.T) {
+		for _, body := range []string{
+			`{"email":"ada@example.com","name":"a\u0000b","password":"secret"}`,
+			`{"email":"ada@example.com","name":"Ada","password":"se\u0000cret"}`,
+		} {
+			req, w := bind(t, body)
+			assert.Nil(t, req, body)
+			require.Equal(t, http.StatusBadRequest, w.Code, body)
+			var res response.Body
+			require.NoError(t, json.Unmarshal(w.Body.Bytes(), &res))
+			assert.Equal(t, constants.ValidationFailed, res.Code)
+			if assert.Len(t, res.Errors, 1) {
+				assert.Equal(t, "INVALID_CHARACTERS", res.Errors[0].Code)
+			}
+		}
+	})
+
 	t.Run("a body over the limit is a 413", func(t *testing.T) {
 		gin.SetMode(gin.TestMode)
 		w := httptest.NewRecorder()
@@ -104,4 +121,20 @@ func TestBindJSON(t *testing.T) {
 		assert.Nil(t, req)
 		assert.Equal(t, http.StatusRequestEntityTooLarge, w.Code)
 	})
+}
+
+func TestBindQueryRejectsNUL(t *testing.T) {
+	type listQuery struct {
+		Q string `form:"q"`
+	}
+	gin.SetMode(gin.TestMode)
+	w := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(w)
+	c.Request = httptest.NewRequest(http.MethodGet, "/?q=a%00b", nil)
+
+	query, ok := BindQuery[listQuery](c)
+	assert.False(t, ok)
+	assert.Nil(t, query)
+	assert.Equal(t, http.StatusBadRequest, w.Code)
+	assert.Contains(t, w.Body.String(), constants.InvalidQueryParam)
 }

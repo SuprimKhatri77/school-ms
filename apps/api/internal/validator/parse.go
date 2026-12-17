@@ -19,6 +19,9 @@ func Parse(err error, obj any) []response.FieldError {
 	if errors.As(err, &typeErr) && typeErr.Field != "" {
 		return []response.FieldError{typeError(typeErr, obj)}
 	}
+	if errors.Is(err, errNULCharacter) {
+		return []response.FieldError{{Code: "INVALID_CHARACTERS", Message: "Text can't contain NUL characters"}}
+	}
 	if !errors.As(err, &ve) {
 		return []response.FieldError{
 			{

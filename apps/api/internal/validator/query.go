@@ -19,7 +19,9 @@ func BindQuery[T any](c *gin.Context) (*T, bool) {
 	var query T
 	err := binding.Query.Bind(c.Request, &query)
 	if err == nil {
-		trimStrings(&query)
+		err = trimStrings(&query)
+	}
+	if err == nil {
 		err = binding.Validator.ValidateStruct(&query)
 	}
 	if err != nil {
