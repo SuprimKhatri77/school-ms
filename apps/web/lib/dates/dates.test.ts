@@ -2,6 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { addBsDays, daysBetweenBs } from "bikram-sambat-ts";
 import {
   bsToIso,
+  dateLeaf,
+  daysBetween,
   DEFAULT_DATE_SETTINGS,
   formatDate,
   formatDateTime,
@@ -112,5 +114,34 @@ describe("formatDateTime", () => {
 
   test("gives back an unreadable timestamp unchanged", () => {
     expect(formatDateTime("not a time", nepal)).toBe("not a time");
+  });
+});
+
+describe("dateLeaf", () => {
+  test("splits a date in Bikram Sambat, with the AD date beside it", () => {
+    expect(dateLeaf("2026-12-17", "bs")).toEqual({
+      month: "Poush",
+      day: "2",
+      weekdayAndYear: "Thursday · 2083",
+      other: "17 Dec 2026",
+    });
+  });
+
+  test("splits a date in AD, with the BS date beside it", () => {
+    expect(dateLeaf("2026-12-17", "ad")).toEqual({
+      month: "December",
+      day: "17",
+      weekdayAndYear: "Thursday · 2026",
+      other: "2 Poush 2083 BS",
+    });
+  });
+});
+
+describe("daysBetween", () => {
+  test("counts whole days either way, across months and leap days", () => {
+    expect(daysBetween("2026-12-17", "2026-12-17")).toBe(0);
+    expect(daysBetween("2026-12-17", "2027-01-01")).toBe(15);
+    expect(daysBetween("2028-02-28", "2028-03-01")).toBe(2);
+    expect(daysBetween("2027-01-01", "2026-12-17")).toBe(-15);
   });
 });

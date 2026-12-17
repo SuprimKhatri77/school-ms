@@ -1,5 +1,6 @@
 import type { User } from "@repo/types";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import {
   type Impersonation,
   impersonationFromAccessToken,
@@ -16,9 +17,11 @@ import { createServerApiClient } from "@/lib/api/server-client";
  * Returns null when there's no valid session, and throws when the API fails, so
  * an outage shows an error page instead of logging the user out.
  *
+ * Read once per request: a layout and its page share the answer.
+ *
  * For cheap layout hydration from JWT claims, prefer getCurrentUser().
  */
-export async function fetchCurrentUser(): Promise<User | null> {
+export const fetchCurrentUser = cache(async (): Promise<User | null> => {
   const cookieStore = await cookies();
   if (!cookieStore.get(ACCESS_TOKEN_COOKIE)?.value) {
     return null;
@@ -37,7 +40,7 @@ export async function fetchCurrentUser(): Promise<User | null> {
     throw new Error(`Failed to load the current user (${response?.status})`);
   }
   return data.data as User;
-}
+});
 
 /**
  * Cheap current user from JWT claims (no API call).

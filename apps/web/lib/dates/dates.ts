@@ -194,3 +194,49 @@ export function formatDateTime(
   const parts = zonedParts(date, settings.timeZone);
   return `${formatDate(parts.date, settings.calendar, style)}, ${parts.time}`;
 }
+
+/** Today's date split up for the date leaf in the navigation. */
+export type DateLeaf = {
+  month: string;
+  day: string;
+  weekdayAndYear: string;
+  /** The same date in the other calendar. */
+  other: string;
+};
+
+/**
+ * A Gregorian ISO date as the parts of a calendar leaf, in the institution's
+ * calendar, with the other calendar's date for reference.
+ */
+export function dateLeaf(iso: string, calendar: Calendar): DateLeaf {
+  const ad = utcMidnight(iso);
+  const weekday = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    timeZone: "UTC",
+  }).format(ad);
+  if (calendar === "bs") {
+    const bs = isoToBs(iso);
+    return {
+      month: formatBsDate(bs, "MMMM"),
+      day: String(bs.day),
+      weekdayAndYear: `${weekday} · ${bs.year}`,
+      other: formatDate(iso, "ad", "medium"),
+    };
+  }
+  return {
+    month: new Intl.DateTimeFormat("en-GB", {
+      month: "long",
+      timeZone: "UTC",
+    }).format(ad),
+    day: String(ad.getUTCDate()),
+    weekdayAndYear: `${weekday} · ${ad.getUTCFullYear()}`,
+    other: `${formatDate(iso, "bs", "medium")} BS`,
+  };
+}
+
+/** Whole days from one Gregorian ISO date to another (negative if before). */
+export function daysBetween(from: string, to: string): number {
+  return Math.round(
+    (utcMidnight(to).getTime() - utcMidnight(from).getTime()) / DAY_MS,
+  );
+}
