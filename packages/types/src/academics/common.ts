@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createApiResponseSchema, PaginationMetaSchema } from "../api/response";
+import { labelled } from "../validation/messages";
 
 /** A calendar date, YYYY-MM-DD. */
 export const DateSchema = z.iso.date();
@@ -7,7 +8,9 @@ export const DateSchema = z.iso.date();
 /** A program or subject code: letters, digits and hyphens, stored upper-cased. */
 export const ShortCodeSchema = z
   .string()
-  .regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,19}$/);
+  .regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,19}$/, {
+    error: labelled("can only contain letters, numbers and hyphens (up to 20)"),
+  });
 
 /** The envelope of a successful response carrying data. */
 export const okResponse = <T extends z.ZodType>(data: T) =>

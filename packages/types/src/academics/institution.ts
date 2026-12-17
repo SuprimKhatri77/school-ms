@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { labelled } from "../validation/messages";
 import { okResponse } from "./common";
 
 export const InstitutionKindSchema = z.enum([
@@ -27,6 +28,10 @@ function hasNoUserInfo(value: string): boolean {
   const url = new URL(value);
   return url.username === "" && url.password === "";
 }
+
+const noUserInfo = {
+  error: labelled("must not contain a user name or password"),
+};
 
 export const InstitutionSchema = z.object({
   name: z.string(),
@@ -57,22 +62,35 @@ export const InstitutionBodySchema = z.object({
   address: z.string().max(500).optional(),
   /** An https link; http would be mixed content on the site. */
   website: z
-    .url({ protocol: /^https$/ })
+    .url({ protocol: /^https$/, error: labelled("must be an https:// link") })
     .max(500)
-    .refine(hasNoUserInfo, "Must not contain a user name or password")
+    .refine(hasNoUserInfo, noUserInfo)
     .optional(),
   /** An image on Cloudinary, the one image host the web app's CSP allows. */
   logo_url: z
-    .url({ protocol: /^https$/, hostname: /^res\.cloudinary\.com$/ })
+    .url({
+      protocol: /^https$/,
+      hostname: /^res\.cloudinary\.com$/,
+      error: labelled("must be an image uploaded to res.cloudinary.com"),
+    })
     .max(500)
-    .refine(hasNoUserInfo, "Must not contain a user name or password")
-    .refine((value) => new URL(value).port === "", "Must not name a port")
+    .refine(hasNoUserInfo, noUserInfo)
+    .refine((value) => new URL(value).port === "", {
+      error: labelled("must not name a port"),
+    })
     .optional(),
   /** An IANA time zone, such as Asia/Kathmandu; the API checks it exists. */
-  timezone: z.string().max(64).regex(IANA_ZONE_PATTERN),
+  timezone: z
+    .string()
+    .max(64)
+    .regex(IANA_ZONE_PATTERN, {
+      error: labelled("must be a time zone such as Asia/Kathmandu"),
+    }),
   calendar: CalendarSchema,
   /** An ISO 4217 code, such as NPR; the API checks it exists. */
-  currency: z.string().regex(/^[A-Z]{3}$/),
+  currency: z.string().regex(/^[A-Z]{3}$/, {
+    error: labelled("must be a currency code such as NPR"),
+  }),
 });
 
 export type InstitutionBody = z.infer<typeof InstitutionBodySchema>;
