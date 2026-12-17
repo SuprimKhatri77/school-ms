@@ -1,3 +1,4 @@
+import { registerApplicantAdmissionPaths } from "./applicant/admissions.ts";
 import { registerAcademicYearsPaths } from "./admin/academic-years.ts";
 import { registerAdmissionPaths } from "./admin/admissions.ts";
 import { registerImpersonationPaths } from "./admin/impersonations.ts";
@@ -24,4 +25,5 @@ export function registerPaths() {
   registerTeachingPaths();
   registerAdmissionPaths();
   registerPublicAdmissionPaths();
+  registerApplicantAdmissionPaths();
 }

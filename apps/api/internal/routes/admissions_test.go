@@ -22,7 +22,7 @@ func admissionsRouter() *gin.Engine {
 	// The handler has no database: a request that gets past the guards panics
 	// into a 500, which the "allowed" checks rely on.
 	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { c.AbortWithStatus(http.StatusInternalServerError) }))
-	setupAdmissionRoutes(r.Group(APIPrefix), admissions.NewHandler(nil),
+	setupAdmissionRoutes(r.Group(APIPrefix), admissions.NewHandler(nil, nil, nil, nil),
 		middleware.RequireAuth(&config.Config{JWTAccessSecret: testSecret}, noRevocations{}))
 	return r
 }
@@ -78,5 +78,41 @@ func TestPublicAdmissionRoutes(t *testing.T) {
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, httptest.NewRequest(http.MethodGet, path, nil))
 		require.Equal(t, http.StatusInternalServerError, w.Code, "%s reached the handler without a token", path)
+	}
+}
+
+// TestApplicantRoutes checks the applicant endpoints need a sign-in and nothing
+// else: a user with no role, and one with any other, gets past the guards.
+func TestApplicantRoutes(t *testing.T) {
+	r := admissionsRouter()
+	const id = "33333333-3333-4333-8333-333333333333"
+	routes := []struct{ method, path string }{
+		{http.MethodPost, "/admission-rounds/" + id + "/applications"},
+		{http.MethodGet, "/applications"},
+		{http.MethodGet, "/applications/" + id},
+		{http.MethodPut, "/applications/" + id},
+		{http.MethodDelete, "/applications/" + id},
+		{http.MethodPost, "/applications/" + id + "/submit"},
+		{http.MethodPost, "/applications/" + id + "/withdraw"},
+	}
+
+	send := func(method, path, token string) int {
+		req := httptest.NewRequest(method, APIPrefix+path, strings.NewReader("{}"))
+		req.Header.Set("Content-Type", "application/json")
+		if token != "" {
+			req.AddCookie(&http.Cookie{Name: session.AccessTokenCookie, Value: token})
+		}
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w.Code
+	}
+
+	for _, route := range routes {
+		name := route.method + " " + route.path
+		assert.Equal(t, http.StatusUnauthorized, send(route.method, route.path, ""), "%s without a token", name)
+		for _, roles := range [][]string{{}, {constants.RoleStudent}, {constants.RoleApplicant}, {constants.RoleAdmin}} {
+			status := send(route.method, route.path, accessToken(t, roles...))
+			assert.NotContains(t, []int{http.StatusUnauthorized, http.StatusForbidden, http.StatusNotFound}, status, "%s as %v", name, roles)
+		}
 	}
 }

@@ -23,6 +23,15 @@ type ruleError struct {
 
 func (e *ruleError) Error() string { return e.message }
 
+// fieldErrors is a request refused for the fields listed, found while a
+// transaction held its locks.
+type fieldErrors struct {
+	message string
+	errs    []response.FieldError
+}
+
+func (e *fieldErrors) Error() string { return e.message }
+
 func newRuleError(status int, code, message string) *ruleError {
 	return &ruleError{status: status, code: code, message: message}
 }
@@ -53,6 +62,16 @@ func writeError(c *gin.Context, err error, notFound string) {
 	if _, mapped := constraintErrors[database.ViolatedConstraint(err)]; !mapped && database.IsForeignKeyViolation(err) {
 		rlog.Warn(c, "reference to a missing record", "constraint", database.ViolatedConstraint(err))
 		response.Error(c, http.StatusBadRequest, constants.InvalidReference, "A record this refers to doesn't exist")
+		return
+	}
+	var invalid *fieldErrors
+	if errors.As(err, &invalid) {
+		c.JSON(http.StatusBadRequest, response.Body{
+			Success: false,
+			Message: invalid.message,
+			Code:    constants.ValidationFailed,
+			Errors:  invalid.errs,
+		})
 		return
 	}
 	var rule *ruleError

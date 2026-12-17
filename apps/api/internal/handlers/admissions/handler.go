@@ -8,17 +8,29 @@
 package admissions
 
 import (
+	"context"
+
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/suprimkhatri77/school-ms/api/internal/config"
+	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
 )
 
 type Handler struct {
-	Store *Store
+	Store  *Store
+	Mailer email.Mailer
+	Jobs   JobRunner
+	Config *config.Config
 }
 
-func NewHandler(store *Store) *Handler {
-	return &Handler{Store: store}
+// JobRunner runs work after the response has been sent.
+type JobRunner interface {
+	Go(name string, job func(ctx context.Context))
+}
+
+func NewHandler(store *Store, mailer email.Mailer, jobs JobRunner, cfg *config.Config) *Handler {
+	return &Handler{Store: store, Mailer: mailer, Jobs: jobs, Config: cfg}
 }
 
 // pathID reads the :id path parameter, answering 400 if it isn't a UUID.

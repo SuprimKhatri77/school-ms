@@ -41,6 +41,11 @@ var accountPendingHTML = template.Must(template.New("account_pending").Parse(`<p
 <p>This link works once and expires in {{.Minutes}} minutes. If it wasn't you, you can ignore this email.</p>
 `))
 
+var applicationSubmittedHTML = template.Must(template.New("application_submitted").Parse(`<p>Hi {{.Name}},</p>
+<p>We received the application for {{.Student}} to {{.Round}}.</p>
+<p>The school will review it and get in touch. You can follow it, and withdraw it before a decision, <a href="{{.URL}}">on your application page</a>.</p>
+`))
+
 type templateData struct {
 	AppName  string
 	Name     string
@@ -48,6 +53,8 @@ type templateData struct {
 	ResetURL string
 	Minutes  int
 	Hours    int
+	Student  string
+	Round    string
 }
 
 // PasswordResetEmail builds the email containing a reset link.
@@ -139,6 +146,27 @@ func AccountPendingEmail(to, setPasswordURL string, validFor time.Duration) (Mes
 		Text: fmt.Sprintf(
 			"Hello,\n\nSomeone tried to create a %s account with this email address. An account for it was started before but never verified.\n\nIf it was you, set your password to finish setting it up:\n\n%s\n\nThis link works once and expires in %d minutes. If it wasn't you, you can ignore this email.\n",
 			AppName, setPasswordURL, minutes,
+		),
+		HTML: html,
+	}, nil
+}
+
+// ApplicationSubmittedEmail confirms a submitted application. The subject is
+// fixed: the round title and student name are typed by people, and stay in the
+// body, where the HTML version escapes them.
+func ApplicationSubmittedEmail(to, name, roundTitle, studentName, applicationURL string) (Message, error) {
+	html, err := render(applicationSubmittedHTML, templateData{
+		AppName: AppName, Name: name, URL: applicationURL, Student: studentName, Round: roundTitle,
+	})
+	if err != nil {
+		return Message{}, err
+	}
+	return Message{
+		To:      to,
+		Subject: fmt.Sprintf("%s: we received your application", AppName),
+		Text: fmt.Sprintf(
+			"Hi %s,\n\nWe received the application for %s to %s.\n\nThe school will review it and get in touch. You can follow it, and withdraw it before a decision, here:\n\n%s\n",
+			name, studentName, roundTitle, applicationURL,
 		),
 		HTML: html,
 	}, nil

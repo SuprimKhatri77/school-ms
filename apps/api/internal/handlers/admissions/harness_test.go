@@ -17,8 +17,10 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
+	"github.com/suprimkhatri77/school-ms/api/internal/config"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
+	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/response"
 	"github.com/suprimkhatri77/school-ms/api/internal/utils"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
@@ -36,10 +38,30 @@ func TestMain(m *testing.M) {
 
 // testEnv is one test's database transaction, with the fixtures' queries.
 type testEnv struct {
-	t  *testing.T
-	tx pgx.Tx
-	q  *db.Queries
+	t      *testing.T
+	tx     pgx.Tx
+	q      *db.Queries
+	mailer *fakeMailer
+	jobs   *fakeJobs
 }
+
+// fakeMailer keeps the emails it is asked to send.
+type fakeMailer struct{ sent []email.Message }
+
+func (m *fakeMailer) Send(_ context.Context, msg email.Message) error {
+	m.sent = append(m.sent, msg)
+	return nil
+}
+
+// fakeJobs runs background jobs at once and keeps their names.
+type fakeJobs struct{ names []string }
+
+func (j *fakeJobs) Go(name string, job func(ctx context.Context)) {
+	j.names = append(j.names, name)
+	job(context.Background())
+}
+
+const testFrontendURL = "https://app.example.test"
 
 func newTestEnv(t *testing.T) *testEnv {
 	t.Helper()
@@ -55,12 +77,12 @@ func newTestEnv(t *testing.T) *testEnv {
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = tx.Rollback(ctx) })
 
-	return &testEnv{t: t, tx: tx, q: db.New(tx)}
+	return &testEnv{t: t, tx: tx, q: db.New(tx), mailer: &fakeMailer{}, jobs: &fakeJobs{}}
 }
 
 // router serves the package's routes on conn.
-func router(conn Conn) *gin.Engine {
-	h := NewHandler(NewStore(conn))
+func (e *testEnv) router(conn Conn) *gin.Engine {
+	h := NewHandler(NewStore(conn), e.mailer, e.jobs, &config.Config{FrontendURL: testFrontendURL + "/"})
 	r := gin.New()
 	// Stands in for RequireAuth: the caller comes from test headers. Role
 	// checks on whole route groups are tested in the routes package.
@@ -71,6 +93,7 @@ func router(conn Conn) *gin.Engine {
 		}
 	})
 	h.PublicRoutes(r)
+	h.ApplicantRoutes(r)
 	h.AdminRoutes(r.Group("/admin"))
 	return r
 }
@@ -117,7 +140,7 @@ func (e *testEnv) call(method, path string, body any, as ...db.User) result {
 		req.Header.Set(testRolesHeader, strings.Join(as[0].Roles, ","))
 	}
 	w := httptest.NewRecorder()
-	router(savepoint).ServeHTTP(w, req)
+	e.router(savepoint).ServeHTTP(w, req)
 	if w.Code >= http.StatusBadRequest {
 		require.NoError(e.t, savepoint.Rollback(ctx))
 	} else {
