@@ -128,3 +128,36 @@
     @apply font-mono;
   }
 }
+/*
+ * The Bikram Sambat picker (bikram-sambat-react) themed with the app's tokens,
+ * which already switch in dark mode. The selectors outrank the package's own
+ * light and dark defaults whatever order the stylesheets load in.
+ */
+:root .nc-calendar,
+:root .nc-date-picker,
+:root.dark .nc-calendar,
+:root.dark .nc-date-picker {
+  --nc-background: var(--popover);
+  --nc-foreground: var(--popover-foreground);
+  --nc-muted: var(--muted);
+  --nc-muted-foreground: var(--muted-foreground);
+  --nc-border: var(--input);
+  --nc-primary: var(--primary);
+  --nc-primary-foreground: var(--primary-foreground);
+  --nc-hover: var(--accent);
+  --nc-focus: var(--ring);
+  --nc-disabled: var(--muted-foreground);
+  --nc-radius: 0;
+  --nc-font: inherit;
+}
+
+/* Invalid: an error from the form (nc-invalid on the field) or text the
+   picker can't read as a date (its own aria-invalid). */
+.nc-date-picker-field.nc-invalid,
+.nc-date-picker-field:has(.nc-date-picker-input[aria-invalid="true"]) {
+  border-color: var(--destructive);
+}
+
+.nc-date-picker-input[aria-invalid="true"] {
+  text-decoration-color: var(--destructive);
+}

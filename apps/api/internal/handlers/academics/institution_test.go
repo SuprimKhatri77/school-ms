@@ -19,7 +19,7 @@ func TestInstitution(t *testing.T) {
 	body := func(overrides map[string]any) map[string]any {
 		b := map[string]any{
 			"name": "Everest School", "kind": "school",
-			"timezone": "Asia/Kathmandu", "currency": "NPR",
+			"timezone": "Asia/Kathmandu", "calendar": "bs", "currency": "NPR",
 		}
 		for k, v := range overrides {
 			b[k] = v
@@ -54,16 +54,18 @@ func TestInstitution(t *testing.T) {
 			got := decodeData[institution](t, res)
 			assert.Equal(t, "Everest School", got.Name)
 			assert.Equal(t, "NPR", got.Currency)
+			assert.Equal(t, "bs", got.Calendar)
 		}
 	})
 
 	t.Run("put again updates the one row", func(t *testing.T) {
 		res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
-			"name": "Everest College", "kind": "college", "currency": "USD",
+			"name": "Everest College", "kind": "college", "currency": "USD", "calendar": "ad",
 		}))
 		requireStatus(t, res, http.StatusOK)
 		got := decodeData[institution](t, res)
 		assert.Equal(t, "Everest College", got.Name)
+		assert.Equal(t, "ad", got.Calendar)
 		assert.Nil(t, got.Email, "fields left out are cleared")
 
 		var n int
@@ -74,9 +76,22 @@ func TestInstitution(t *testing.T) {
 	t.Run("invalid values are a 400", func(t *testing.T) {
 		for field, value := range map[string]any{
 			"timezone": "Mars/Olympus", "currency": "npr", "kind": "academy", "email": "nope",
+			"calendar": "lunar",
 		} {
 			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{field: value}))
 			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		}
+	})
+
+	t.Run("zones Go knows but browsers don't are a 400", func(t *testing.T) {
+		// A stored one breaks every page that shows a date (Intl throws on it).
+		for _, zone := range []string{"Factory", "posixrules", "EST5EDT", "posix/Asia/Kathmandu", "Local", "../etc"} {
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"timezone": zone}))
+			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		}
+		for _, zone := range []string{"UTC", "Asia/Kathmandu", "America/Argentina/Buenos_Aires", "Etc/GMT+5"} {
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"timezone": zone}))
+			requireStatus(t, res, http.StatusOK)
 		}
 	})
 }

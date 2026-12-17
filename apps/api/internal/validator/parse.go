@@ -108,7 +108,7 @@ func mapTagToCode(tag string) string {
 		return "INVALID_FORMAT"
 	case "alphanum", "short_code":
 		return "INVALID_FORMAT"
-	case "timezone", "iso4217":
+	case "timezone", "iana_timezone", "iso4217":
 		return "INVALID_VALUE"
 	case "gt", "gte", "lt", "lte":
 		return "OUT_OF_RANGE"
@@ -182,7 +182,7 @@ func buildMessage(fe validator.FieldError, label string) string {
 		return fmt.Sprintf("%s must be a valid date", label)
 	case "short_code":
 		return fmt.Sprintf("%s can only contain letters, numbers and hyphens (up to 20)", label)
-	case "timezone":
+	case "timezone", "iana_timezone":
 		return fmt.Sprintf("%s must be a time zone such as Asia/Kathmandu", label)
 	case "iso4217":
 		return fmt.Sprintf("%s must be a currency code such as NPR", label)

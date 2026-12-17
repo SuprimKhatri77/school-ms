@@ -284,6 +284,7 @@ export type InstitutionResponse = {
         website?: string;
         logo_url?: string;
         timezone: string;
+        calendar: 'bs' | 'ad';
         currency: string;
         updated_at: string;
     };
@@ -299,6 +300,7 @@ export type InstitutionBody = {
     website?: string;
     logo_url?: string;
     timezone: string;
+    calendar: 'bs' | 'ad';
     currency: string;
 };
 

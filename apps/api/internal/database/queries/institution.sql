@@ -3,9 +3,9 @@ SELECT * FROM institution;
 
 -- name: UpsertInstitution :one
 INSERT INTO institution (
-  id, name, short_name, kind, email, phone, address, website, logo_url, timezone, currency
+  id, name, short_name, kind, email, phone, address, website, logo_url, timezone, calendar, currency
 ) VALUES (
-  TRUE, @name, @short_name, @kind, @email, @phone, @address, @website, @logo_url, @timezone, @currency
+  TRUE, @name, @short_name, @kind, @email, @phone, @address, @website, @logo_url, @timezone, @calendar, @currency
 )
 ON CONFLICT (id) DO UPDATE SET
   name       = EXCLUDED.name,
@@ -17,5 +17,6 @@ ON CONFLICT (id) DO UPDATE SET
   website    = EXCLUDED.website,
   logo_url   = EXCLUDED.logo_url,
   timezone   = EXCLUDED.timezone,
+  calendar   = EXCLUDED.calendar,
   currency   = EXCLUDED.currency
 RETURNING *;

@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-
-const inputClassName =
-  "h-9 w-full border border-input bg-background px-3 text-sm outline-none transition focus:border-ring focus:ring-1 focus:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20";
+import { inputClassName } from "./input-class";
 
 type TextFieldProps = {
   /** Also used as the input's name. */

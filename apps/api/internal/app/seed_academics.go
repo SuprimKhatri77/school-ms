@@ -10,6 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
+	bs "github.com/suprimkhatri77/go-bs"
 	"github.com/suprimkhatri77/school-ms/api/internal/database"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
 )
@@ -63,6 +64,7 @@ func seedSampleAcademics(ctx context.Context, conn database.TxStarter, people sa
 			Kind:      "college",
 			Email:     text("office@example.com"),
 			Timezone:  "Asia/Kathmandu",
+			Calendar:  "bs",
 			Currency:  "NPR",
 		}); err != nil {
 			return fmt.Errorf("institution: %w", err)
@@ -204,19 +206,35 @@ func academicDataExists(ctx context.Context, q *db.Queries) (bool, error) {
 	return len(years) > 0 || len(programs) > 0 || subjects > 0, nil
 }
 
-// seedCurrentYear creates the academic year around now, starting in mid-April
-// as Nepali school years do, with two terms, and makes it current.
+// nepalTime is Nepal Standard Time, UTC+05:45 with no daylight saving, so the
+// seed picks the year by the date in Nepal whatever the server's zone.
+var nepalTime = time.FixedZone("NPT", (5*60+45)*60)
+
+// seedCurrentYear creates the academic year around now and makes it current.
+// Nepali school years follow the Bikram Sambat year, Baisakh 1 to the end of
+// Chaitra, and are named by it; the two terms split at Kartik 1.
 func seedCurrentYear(ctx context.Context, q *db.Queries, now time.Time) (db.AcademicYear, []db.AcademicTerm, error) {
-	startYear := now.Year()
-	if now.Month() < time.April || (now.Month() == time.April && now.Day() < 14) {
-		startYear--
+	today, err := bs.ADToBS(now.In(nepalTime))
+	if err != nil {
+		return db.AcademicYear{}, nil, fmt.Errorf("today in BS: %w", err)
 	}
-	start := time.Date(startYear, time.April, 14, 0, 0, 0, 0, time.UTC)
-	end := start.AddDate(1, 0, -1)
-	midpoint := start.AddDate(0, 6, 0)
+	var start, midpoint, next time.Time
+	for _, d := range []struct {
+		out       *time.Time
+		year, mon int
+	}{
+		{&start, today.Year, 1},    // Baisakh 1
+		{&midpoint, today.Year, 7}, // Kartik 1
+		{&next, today.Year + 1, 1}, // next Baisakh 1
+	} {
+		if *d.out, err = bs.BSToAD(bs.Date{Year: d.year, Month: d.mon, Day: 1}); err != nil {
+			return db.AcademicYear{}, nil, fmt.Errorf("BS %d-%02d-01: %w", d.year, d.mon, err)
+		}
+	}
+	end := next.AddDate(0, 0, -1)
 
 	year, err := q.CreateAcademicYear(ctx, db.CreateAcademicYearParams{
-		Name:     fmt.Sprintf("%d/%02d", startYear, (startYear+1)%100),
+		Name:     strconv.Itoa(today.Year),
 		StartsOn: date(start),
 		EndsOn:   date(end),
 	})

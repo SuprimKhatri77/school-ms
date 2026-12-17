@@ -26,6 +26,7 @@ type institution struct {
 	Website   *string   `json:"website,omitempty"`
 	LogoURL   *string   `json:"logo_url,omitempty"`
 	Timezone  string    `json:"timezone"`
+	Calendar  string    `json:"calendar"`
 	Currency  string    `json:"currency"`
 	UpdatedAt time.Time `json:"updated_at"`
 }
@@ -41,6 +42,7 @@ func newInstitution(i db.Institution) institution {
 		Website:   utils.TextPtr(i.Website),
 		LogoURL:   utils.TextPtr(i.LogoUrl),
 		Timezone:  i.Timezone,
+		Calendar:  i.Calendar,
 		Currency:  i.Currency,
 		UpdatedAt: i.UpdatedAt.Time,
 	}
@@ -70,7 +72,8 @@ type institutionRequest struct {
 	Address   *string `json:"address" binding:"omitempty,max=500"`
 	Website   *string `json:"website" binding:"omitempty,http_url,max=500"`
 	LogoURL   *string `json:"logo_url" label:"Logo URL" binding:"omitempty,http_url,max=500"`
-	Timezone  string  `json:"timezone" binding:"required,timezone"`
+	Timezone  string  `json:"timezone" binding:"required,max=64,iana_timezone"`
+	Calendar  string  `json:"calendar" binding:"required,oneof=bs ad"`
 	Currency  string  `json:"currency" binding:"required,iso4217"`
 }
 
@@ -96,6 +99,7 @@ func (h *Handler) UpdateInstitution(c *gin.Context) {
 		Website:   utils.OptionalText(req.Website),
 		LogoUrl:   utils.OptionalText(req.LogoURL),
 		Timezone:  req.Timezone,
+		Calendar:  req.Calendar,
 		Currency:  req.Currency,
 	})
 	if err != nil {
