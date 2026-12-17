@@ -133,7 +133,7 @@ func upsertSeedUser(ctx context.Context, queries *db.Queries, u seedUser) error 
 		return fmt.Errorf("lookup %s: %w", u.Email, err)
 	}
 
-	hash, err := bcrypt.GenerateFromPassword([]byte(u.Password), bcrypt.DefaultCost)
+	hash, err := bcrypt.GenerateFromPassword([]byte(u.Password), constants.PasswordHashCost)
 	if err != nil {
 		return fmt.Errorf("hash password for %s: %w", u.Email, err)
 	}

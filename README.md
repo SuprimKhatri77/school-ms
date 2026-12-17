@@ -59,8 +59,8 @@ The defaults work as they are. Key variables:
 | `REDIS_URL` | Redis connection URL |
 | `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` | JWT signing secrets. Release mode requires at least 32 bytes, and they must differ |
 | `FRONTEND_URL` | Allowed CORS origin |
-| `COOKIE_DOMAIN` | Cookie domain, used in release mode |
-| `TRUSTED_PROXIES` | Comma-separated CIDRs of proxies allowed to set `X-Forwarded-For`. Leave empty without a proxy |
+| `COOKIE_DOMAIN` | Cookie domain, used in release mode. Use the web app's own host or a parent used only by this app, never the school's main domain: the auth cookies go to every host under it |
+| `TRUSTED_PROXIES` | Comma-separated CIDRs of proxies allowed to set `X-Forwarded-For`. Required in release mode; `none` when nothing is in front of the API |
 | `NEXT_PUBLIC_API_URL` | API URL for the browser, built into the web app |
 | `INTERNAL_API_URL` | API URL for server-side web requests |
 | `SMTP_*` / `EMAIL_FROM` | How email is sent. Locally this is Mailpit, and production requires it |
@@ -127,7 +127,7 @@ Base path: `/api/v1`
 | --- | --- | --- |
 | `GET` | `/health` | Liveness: the process is up. Use this for load balancers |
 | `GET` | `/ready` | Readiness: the database and Redis are reachable. Use this for monitoring |
-| `POST` | `/auth/register` | Create account and email a verification link. Doesn't log in |
+| `POST` | `/auth/register` | Create account and email a verification link. Doesn't log in. Responds the same whether or not the address has an account; its owner gets an email instead |
 | `POST` | `/auth/verify-email` | Verify the email with an emailed token. Doesn't log in |
 | `POST` | `/auth/resend-verification` | Email a new verification link. Responds the same whether or not the account exists |
 | `POST` | `/auth/login` | Sign in, set cookies. Unverified accounts get a 403 `EMAIL_NOT_VERIFIED` |
@@ -274,6 +274,21 @@ Logging out ends that device's session straight away, including its access token
 `/auth/logout-all` ends every session at once, the way a password reset does: it revokes them all in the database, then sets the user's cutoff. The dashboard has a button for it, which asks for confirmation first. If the sessions can't be revoked it returns 500 and changes nothing.
 
 To read verification and reset emails locally, open Mailpit at <http://localhost:8025>.
+
+### Abuse limits
+
+- **Login:**
+  - 20 attempts a minute per IP;
+  - 10 per 15 minutes per IP and account;
+  - 50 an hour per account from any number of IPs, so a botnet can't keep guessing one password.
+  - A browser that has logged in to the account before skips the last limit (an `HttpOnly` `known_device` cookie, signed by the API), so an attacker spending it can't lock the owner out of their own devices. On a new device the owner can reset the password, which clears it.
+- **Registration, forgot password, resend verification:** limited per IP and per email address. None of their answers reveal whether an account exists. Registering with a taken address emails its owner instead, at most 3 times an hour. If that account was never verified, the email links to setting a new password rather than verifying, so whoever registered the address first can't keep a password its owner didn't choose.
+  - What's left: someone who registers an address can log in with the password they chose, and a new account answers "verify your email" where an existing one says "invalid credentials". The probe emails the address's owner either way.
+- **When Redis is down:** limits count in each API instance's memory instead of switching off.
+- **Sessions:** a refresh extends a session by 30 days, but never past 90 days after login.
+- **Passwords:** hashed with bcrypt at cost 12. A password stored at a lower cost is re-hashed when its owner logs in.
+- **Request bodies:** must be `application/json`, or the API answers 415. Cross-site forms can't send JSON, so forged posts never reach a handler. Bodies are capped at 1 MB.
+- **List pages:** stop at page 1000.
 
 ### API docs
 

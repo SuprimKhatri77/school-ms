@@ -15,8 +15,17 @@ import (
 // BindJSON decodes the request body into T, trims its string fields (see
 // trimStrings) and validates it. Trimming comes first so " ada@example.com "
 // passes the email rule instead of being rejected for its spaces.
-// On failure it writes a 400 response and returns (nil, false).
+// On failure it writes a 400 response and returns (nil, false). A body that
+// isn't declared as JSON is a 415: a cross-site form can only send text/plain,
+// form or multipart bodies, so this keeps such posts away from every handler
+// whatever the CORS and cookie settings.
 func BindJSON[T any](c *gin.Context) (*T, bool) {
+	if c.ContentType() != binding.MIMEJSON {
+		rlog.Warn(c, "request body is not JSON", "content_type", c.ContentType())
+		response.Error(c, http.StatusUnsupportedMediaType, constants.UnsupportedMediaType, "Send the request body as application/json")
+		return nil, false
+	}
+
 	var body T
 	err := json.NewDecoder(c.Request.Body).Decode(&body)
 	if err == nil {

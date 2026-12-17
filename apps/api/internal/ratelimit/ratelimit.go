@@ -36,10 +36,18 @@ type Rule struct {
 var (
 	// LoginPerIP slows guessing across many accounts from one address.
 	LoginPerIP = Rule{Name: "login:ip", Limit: 20, Window: time.Minute}
-	// LoginPerAccount slows guessing one account's password.
+	// LoginPerAccount slows guessing one account's password from one address.
 	LoginPerAccount = Rule{Name: "login:account", Limit: 10, Window: 15 * time.Minute}
+	// LoginPerAccountAnyIP caps guesses at one account from any number of
+	// addresses (a botnet gets LoginPerAccount once per IP). Browsers that have
+	// logged in to the account before skip it, so spending it doesn't lock the
+	// owner out; on a new device, resetting the password clears it.
+	LoginPerAccountAnyIP = Rule{Name: "login:account-any-ip", Limit: 50, Window: time.Hour}
 	// RegisterPerIP slows bulk account creation.
 	RegisterPerIP = Rule{Name: "register:ip", Limit: 10, Window: time.Hour}
+	// RegisterPerEmail stops anyone flooding an account holder's inbox by
+	// registering with their address, from any number of IPs.
+	RegisterPerEmail = Rule{Name: "register:email", Limit: 3, Window: time.Hour}
 	// ForgotPasswordPerIP slows probing and bulk sending from one address.
 	ForgotPasswordPerIP = Rule{Name: "forgot-password:ip", Limit: 10, Window: time.Hour}
 	// ForgotPasswordPerEmail stops anyone flooding one inbox, from any number of IPs.
@@ -82,40 +90,50 @@ func fullKey(rule Rule, key string) string {
 }
 
 // Allowed applies rule to key without writing a response, for work that happens
-// outside a request. Like Check, it allows the request if the limiter fails.
+// outside a request. Like Check, it counts in memory if the limiter fails.
 func Allowed(ctx context.Context, limiter Limiter, rule Rule, key string) bool {
 	ctx, cancel := context.WithTimeout(ctx, checkTimeout)
 	defer cancel()
 
-	allowed, _, err := limiter.Allow(ctx, fullKey(rule, key), rule.Limit, rule.Window)
+	full := fullKey(rule, key)
+	allowed, _, err := limiter.Allow(ctx, full, rule.Limit, rule.Window)
 	if err != nil {
-		slog.Error("rate limit check failed, allowing request", "rule", rule.Name, "error", err)
-		return true
+		slog.Error("rate limit check failed, counting in memory", "rule", rule.Name, "error", err)
+		allowed, _ = fallback.Allow(full, rule.Limit, rule.Window)
 	}
 	return allowed
 }
 
-// ClearAccount resets this client's login limit for email.
+// ClearAccount resets the login limits for email: this client's, and the one
+// across all addresses, so the owner can sign in again after a reset.
 func ClearAccount(c *gin.Context, limiter Limiter, email string) {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), checkTimeout)
 	defer cancel()
 
-	if err := limiter.Clear(ctx, fullKey(LoginPerAccount, AccountKey(c, email))); err != nil {
-		rlog.Error(c, "failed to clear login rate limit", err)
+	for _, key := range []string{
+		fullKey(LoginPerAccount, AccountKey(c, email)),
+		fullKey(LoginPerAccountAnyIP, HashEmail(email)),
+	} {
+		fallback.Clear(key)
+		if err := limiter.Clear(ctx, key); err != nil {
+			rlog.Error(c, "failed to clear login rate limit", err)
+		}
 	}
 }
 
 // Check applies rule to key. If the budget is spent it writes a 429 and returns
-// false. If the limiter fails it logs the error and allows the request, so a
-// Redis outage doesn't lock everyone out of logging in.
+// false. If the limiter fails it logs the error and counts in this process's
+// memory instead: a Redis outage neither locks everyone out of logging in nor
+// switches the limits off.
 func Check(c *gin.Context, limiter Limiter, rule Rule, key string) bool {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), checkTimeout)
 	defer cancel()
 
-	allowed, retryAfter, err := limiter.Allow(ctx, fullKey(rule, key), rule.Limit, rule.Window)
+	full := fullKey(rule, key)
+	allowed, retryAfter, err := limiter.Allow(ctx, full, rule.Limit, rule.Window)
 	if err != nil {
-		rlog.Error(c, "rate limit check failed, allowing request", err, "rule", rule.Name)
-		return true
+		rlog.Error(c, "rate limit check failed, counting in memory", err, "rule", rule.Name)
+		allowed, retryAfter = fallback.Allow(full, rule.Limit, rule.Window)
 	}
 	if allowed {
 		return true

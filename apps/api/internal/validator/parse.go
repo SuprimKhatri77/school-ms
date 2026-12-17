@@ -102,7 +102,7 @@ func mapTagToCode(tag string) string {
 		return "INVALID_EMAIL"
 	case "uuid":
 		return "INVALID_UUID"
-	case "url":
+	case "url", "http_url", "https_url", "image_url":
 		return "INVALID_URL"
 	case "person_name":
 		return "INVALID_FORMAT"
@@ -182,6 +182,10 @@ func buildMessage(fe validator.FieldError, label string) string {
 		return fmt.Sprintf("%s must be a valid date", label)
 	case "short_code":
 		return fmt.Sprintf("%s can only contain letters, numbers and hyphens (up to 20)", label)
+	case "https_url":
+		return fmt.Sprintf("%s must be an https:// link", label)
+	case "image_url":
+		return fmt.Sprintf("%s must be an image uploaded to %s", label, ImageHost)
 	case "timezone", "iana_timezone":
 		return fmt.Sprintf("%s must be a time zone such as Asia/Kathmandu", label)
 	case "iso4217":

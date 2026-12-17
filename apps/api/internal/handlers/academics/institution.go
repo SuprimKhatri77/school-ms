@@ -70,8 +70,8 @@ type institutionRequest struct {
 	Email     *string `json:"email" binding:"omitempty,email,max=254"`
 	Phone     *string `json:"phone" binding:"omitempty,max=30"`
 	Address   *string `json:"address" binding:"omitempty,max=500"`
-	Website   *string `json:"website" binding:"omitempty,http_url,max=500"`
-	LogoURL   *string `json:"logo_url" label:"Logo URL" binding:"omitempty,http_url,max=500"`
+	Website   *string `json:"website" binding:"omitempty,max=500,https_url"`
+	LogoURL   *string `json:"logo_url" label:"Logo URL" binding:"omitempty,max=500,image_url"`
 	Timezone  string  `json:"timezone" binding:"required,max=64,iana_timezone"`
 	Calendar  string  `json:"calendar" binding:"required,oneof=bs ad"`
 	Currency  string  `json:"currency" binding:"required,iso4217"`

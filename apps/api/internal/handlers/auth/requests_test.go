@@ -32,6 +32,7 @@ func checkValidation[T any](t *testing.T, cases []validationCase) {
 			w := httptest.NewRecorder()
 			c, _ := gin.CreateTestContext(w)
 			c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(tc.body))
+			c.Request.Header.Set("Content-Type", "application/json")
 
 			_, ok := validator.BindJSON[T](c)
 			require.False(t, ok, "body should be rejected")

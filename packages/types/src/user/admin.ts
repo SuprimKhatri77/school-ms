@@ -58,7 +58,7 @@ export type AdminUserDetail = z.infer<typeof AdminUserDetailSchema>;
 export const ListUsersQuerySchema = z.object({
   q: z.string().max(100).optional(),
   role: UserRoleSchema.optional(),
-  page: z.number().int().min(1).optional(),
+  page: z.number().int().min(1).max(1000).optional(),
   limit: z.number().int().min(1).max(100).optional(),
 });
 

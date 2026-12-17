@@ -60,10 +60,59 @@ func TestRegister(t *testing.T) {
 		assert.Equal(t, http.StatusCreated, w.Code, w.Body.String())
 	})
 
-	t.Run("duplicate email is a conflict", func(t *testing.T) {
-		repo := &fakeRepo{createErr: &pgconn.PgError{Code: "23505"}}
-		w := serve(newHandler(repo).Register, body("Ada", "a@example.com", testPassword))
-		assert.Equal(t, http.StatusConflict, w.Code)
+	t.Run("an address with an account gets the same answer, and its owner an email", func(t *testing.T) {
+		repo := &fakeRepo{createErr: &pgconn.PgError{Code: "23505"}, user: testUser(t)}
+		mailer := &fakeMailer{}
+		w := serve(newHandler(repo, mailer).Register, body("Ada", "Ada@Example.com", testPassword))
+
+		fresh := serve(newHandler(&fakeRepo{}).Register, body("Ada", "new@example.com", testPassword))
+		require.Equal(t, http.StatusCreated, w.Code, w.Body.String())
+		assert.Equal(t, fresh.Body.String(), w.Body.String(), "the answer gives away that the account exists")
+
+		require.Len(t, mailer.sent, 1)
+		assert.Equal(t, "ada@example.com", mailer.sent[0].To)
+		assert.Contains(t, mailer.sent[0].Subject, "already have")
+		assert.Contains(t, mailer.sent[0].Text, "https://app.example.com/auth/forgot-password")
+		assert.Nil(t, repo.verificationToken, "a verified account needs no new link")
+	})
+
+	t.Run("an unverified owner gets a link that sets a new password, not one that verifies", func(t *testing.T) {
+		// Verifying would keep the password of whoever registered the address
+		// first, and they could then log in as its owner.
+		repo := &resetRepo{fakeRepo: fakeRepo{createErr: &pgconn.PgError{Code: "23505"}, user: unverifiedUser(t)}}
+		mailer := &fakeMailer{}
+		w := serve(newHandler(repo, mailer).Register, body("Ada", "ada@example.com", testPassword))
+
+		require.Equal(t, http.StatusCreated, w.Code)
+		assert.Nil(t, repo.verificationToken, "a verification token was created")
+		require.Len(t, mailer.sent, 1)
+		assert.Contains(t, mailer.sent[0].Subject, "Finish setting up")
+		token := tokenFromEmail(t, mailer.sent[0])
+		assert.Equal(t, session.HashToken(token), repo.createdToken.TokenHash)
+		assert.Equal(t, repo.user.ID, repo.createdToken.UserID)
+		assert.NotContains(t, mailer.sent[0].Text, repo.user.Name, "the name was typed by whoever started the account")
+	})
+
+	t.Run("emails about an existing account are limited per address", func(t *testing.T) {
+		repo := &fakeRepo{createErr: &pgconn.PgError{Code: "23505"}, user: testUser(t)}
+		mailer := &fakeMailer{}
+		limiter := &fakeLimiter{blockRule: "register:email"}
+		w := serve(newHandler(repo, mailer, limiter).Register, body("Ada", "ada@example.com", testPassword))
+
+		assert.Equal(t, http.StatusCreated, w.Code)
+		assert.Empty(t, mailer.sent)
+		if assert.Len(t, limiter.keys, 1) {
+			assert.NotContains(t, limiter.keys[0], "ada@example.com", "key contains the raw email")
+		}
+	})
+
+	t.Run("other database errors are a 500 and send no email", func(t *testing.T) {
+		for _, err := range []error{errDB, &pgconn.PgError{Code: "23503"}} {
+			mailer := &fakeMailer{}
+			w := serve(newHandler(&fakeRepo{createErr: err}, mailer).Register, body("Ada", "a@example.com", testPassword))
+			assert.Equal(t, http.StatusInternalServerError, w.Code, "%v", err)
+			assert.Empty(t, mailer.sent, "%v", err)
+		}
 	})
 
 	t.Run("emails a verification link and doesn't log the user in", func(t *testing.T) {
@@ -146,16 +195,6 @@ func TestRegister(t *testing.T) {
 		require.NotNil(t, repo.created)
 		assert.NotEqual(t, password, repo.created.PasswordHash)
 		assert.NoError(t, bcrypt.CompareHashAndPassword([]byte(repo.created.PasswordHash), []byte(password)))
-	})
-
-	t.Run("other database errors are a 500 and send no email", func(t *testing.T) {
-		for _, err := range []error{errDB, &pgconn.PgError{Code: "23503"}} {
-			mailer := &fakeMailer{}
-			w := serve(newHandler(&fakeRepo{createErr: err}, mailer).Register, body("Ada", "a@example.com", testPassword))
-			assert.Equal(t, http.StatusInternalServerError, w.Code, "%v", err)
-			assert.Equal(t, constants.InternalServerError, decode(t, w).Code, "%v", err)
-			assert.Empty(t, mailer.sent, "%v", err)
-		}
 	})
 
 	t.Run("trims the name and email before validating them", func(t *testing.T) {

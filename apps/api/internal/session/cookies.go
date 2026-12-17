@@ -15,6 +15,10 @@ const (
 	// LoggedInCookie is the only one scripts can read. It holds no secret and
 	// lets the web app tell whether a session exists.
 	LoggedInCookie = "is_logged_in"
+	// KnownDeviceCookie marks a browser that has logged in before, so it skips
+	// the per-account login cap. It isn't part of the session: logging out
+	// keeps it.
+	KnownDeviceCookie = "known_device"
 )
 
 // SetCookies sets the cookies for a new or rotated session.
@@ -27,6 +31,11 @@ func SetCookies(c *gin.Context, cfg *config.Config, accessToken, refreshToken st
 // SetAccessCookie replaces only the access token, leaving the refresh token as is.
 func SetAccessCookie(c *gin.Context, cfg *config.Config, accessToken string) {
 	setCookie(c, cfg, AccessTokenCookie, accessToken, cfg.AccessCookieMaxAge(), true)
+}
+
+// SetKnownDeviceCookie sets the known-device cookie.
+func SetKnownDeviceCookie(c *gin.Context, cfg *config.Config, value string, maxAge int) {
+	setCookie(c, cfg, KnownDeviceCookie, value, maxAge, true)
 }
 
 // ImpersonationTTL is how long an impersonation lasts. There is no refresh;

@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -34,6 +35,8 @@ type fakeRepo struct {
 	endedImpersonations []pgtype.UUID
 	endedOfUser         []db.EndImpersonationsOfUserParams
 
+	upgradedHash *db.UpgradePasswordHashParams
+
 	verificationToken *db.CreateEmailVerificationTokenParams
 	verificationErr   error
 	verifiedHash      string
@@ -53,6 +56,11 @@ func (r *fakeRepo) VerifyEmailWithToken(_ context.Context, tokenHash string) (db
 func (r *fakeRepo) GetUserByEmail(_ context.Context, email string) (db.User, error) {
 	r.lookedUp = email
 	return r.user, r.getUserErr
+}
+
+func (r *fakeRepo) UpgradePasswordHash(_ context.Context, params db.UpgradePasswordHashParams) error {
+	r.upgradedHash = &params
+	return nil
 }
 
 func (r *fakeRepo) GetUserByID(context.Context, pgtype.UUID) (db.User, error) {
@@ -131,8 +139,10 @@ func (r *resetRepo) ResetPasswordWithToken(_ context.Context, params db.ResetPas
 
 type fakeLimiter struct {
 	blocked bool
-	keys    []string
-	cleared []string
+	// blockRule blocks only keys of this rule, such as "login:account-any-ip".
+	blockRule string
+	keys      []string
+	cleared   []string
 }
 
 func (l *fakeLimiter) Clear(_ context.Context, key string) error {
@@ -142,6 +152,9 @@ func (l *fakeLimiter) Clear(_ context.Context, key string) error {
 
 func (l *fakeLimiter) Allow(_ context.Context, key string, _ int, _ time.Duration) (bool, time.Duration, error) {
 	l.keys = append(l.keys, key)
+	if l.blockRule != "" {
+		return !strings.HasPrefix(key, "ratelimit:"+l.blockRule+":"), time.Minute, nil
+	}
 	return !l.blocked, time.Minute, nil
 }
 

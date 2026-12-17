@@ -219,6 +219,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -312,6 +313,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -454,6 +456,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -596,6 +599,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -796,6 +800,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -997,6 +1002,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -1263,6 +1269,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -1497,6 +1504,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -1746,6 +1754,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -1989,6 +1998,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -2143,6 +2153,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -2379,6 +2390,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -2472,6 +2484,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -2644,6 +2657,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -2804,6 +2818,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -3216,6 +3231,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -3396,6 +3412,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -3574,6 +3591,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -3854,6 +3872,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -4298,6 +4317,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -4460,6 +4480,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -4671,6 +4692,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -4908,6 +4930,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -5037,6 +5060,7 @@
               "RATE_LIMITED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
               "INVALID_CREDENTIALS",
               "INVALID_EMAIL",
               "INVALID_PASSWORD",
@@ -5378,7 +5402,7 @@
     "/api/v1/auth/register": {
       "post": {
         "summary": "Register a new user",
-        "description": "Creates a new member account and emails a link to verify the address. It doesn't log the user in: login is refused until the email is verified.",
+        "description": "Creates a new member account and emails a link to verify the address. It doesn't log the user in: login is refused until the email is verified. The answer is the same when the address already has an account, so this can't be used to find out who has one; the owner gets an email instead (a new verification link if they never verified).",
         "requestBody": {
           "content": {
             "application/json": {
@@ -5390,7 +5414,7 @@
         },
         "responses": {
           "201": {
-            "description": "Account created and verification email queued",
+            "description": "Registration accepted; an email is on its way to the address",
             "content": {
               "application/json": {
                 "schema": {
@@ -5409,8 +5433,8 @@
               }
             }
           },
-          "409": {
-            "description": "User already exists",
+          "413": {
+            "description": "Request body is too large",
             "content": {
               "application/json": {
                 "schema": {
@@ -5419,8 +5443,8 @@
               }
             }
           },
-          "413": {
-            "description": "Request body is too large",
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5508,6 +5532,16 @@
           },
           "413": {
             "description": "Request body is too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5795,6 +5829,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -5844,6 +5888,16 @@
           },
           "413": {
             "description": "Request body is too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5919,6 +5973,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -5986,6 +6050,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -6037,7 +6111,8 @@
           {
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 1000
             },
             "required": false,
             "name": "page",
@@ -6286,6 +6361,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -6381,6 +6466,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -6463,6 +6558,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -6505,7 +6610,8 @@
           {
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 1000
             },
             "required": false,
             "name": "page",
@@ -6787,6 +6893,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -6912,6 +7028,16 @@
           },
           "409": {
             "description": "ALREADY_EXISTS: the name is taken; DATES_OVERLAP: the dates overlap another year",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7101,6 +7227,16 @@
           },
           "409": {
             "description": "ALREADY_EXISTS: the name is taken; DATES_OVERLAP: the dates overlap another year",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7404,6 +7540,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -7500,6 +7646,16 @@
           },
           "409": {
             "description": "ALREADY_EXISTS: the year has a term with this name; DATES_OVERLAP: the dates overlap another term",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7735,6 +7891,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -7916,6 +8082,16 @@
           },
           "409": {
             "description": "ALREADY_EXISTS: the code is taken. ADVANCES_BY_LOCKED: the program has sections",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8123,6 +8299,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -8218,6 +8404,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -8265,7 +8461,8 @@
           {
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 1000
             },
             "required": false,
             "name": "page",
@@ -8395,6 +8592,16 @@
           },
           "409": {
             "description": "ALREADY_EXISTS: the code is taken",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8591,6 +8798,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -8747,7 +8964,8 @@
           {
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 1000
             },
             "required": false,
             "name": "page",
@@ -8877,6 +9095,16 @@
           },
           "409": {
             "description": "ALREADY_EXISTS: the level has a section with this name for the period",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9066,6 +9294,16 @@
           },
           "409": {
             "description": "ALREADY_EXISTS: name taken; SECTION_FULL: more students are enrolled than the new capacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9273,6 +9511,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -9456,6 +9704,16 @@
           },
           "404": {
             "description": "NOT_FOUND: no such course",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9667,6 +9925,16 @@
               }
             }
           },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -9764,6 +10032,16 @@
           },
           "409": {
             "description": "SECTION_FULL; ALREADY_ENROLLED: active elsewhere in the program for the period; ALREADY_EXISTS: roll number taken",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
             "content": {
               "application/json": {
                 "schema": {

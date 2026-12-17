@@ -22,6 +22,12 @@ export type Calendar = z.infer<typeof CalendarSchema>;
 export const IANA_ZONE_PATTERN =
   /^(?:UTC|(?:Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific|Etc)\/[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)*)$/;
 
+/** The API refuses links with credentials in them ("https://user:pass@…"). */
+function hasNoUserInfo(value: string): boolean {
+  const url = new URL(value);
+  return url.username === "" && url.password === "";
+}
+
 export const InstitutionSchema = z.object({
   name: z.string(),
   short_name: z.string().optional(),
@@ -49,13 +55,18 @@ export const InstitutionBodySchema = z.object({
   email: z.email().max(254).optional(),
   phone: z.string().max(30).optional(),
   address: z.string().max(500).optional(),
+  /** An https link; http would be mixed content on the site. */
   website: z
-    .url({ protocol: /^https?$/ })
+    .url({ protocol: /^https$/ })
     .max(500)
+    .refine(hasNoUserInfo, "Must not contain a user name or password")
     .optional(),
+  /** An image on Cloudinary, the one image host the web app's CSP allows. */
   logo_url: z
-    .url({ protocol: /^https?$/ })
+    .url({ protocol: /^https$/, hostname: /^res\.cloudinary\.com$/ })
     .max(500)
+    .refine(hasNoUserInfo, "Must not contain a user name or password")
+    .refine((value) => new URL(value).port === "", "Must not name a port")
     .optional(),
   /** An IANA time zone, such as Asia/Kathmandu; the API checks it exists. */
   timezone: z.string().max(64).regex(IANA_ZONE_PATTERN),

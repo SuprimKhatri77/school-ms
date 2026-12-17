@@ -32,7 +32,7 @@ func (h *Handler) ResetPassword(c *gin.Context) {
 		return
 	}
 
-	passwordHash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
+	passwordHash, err := bcrypt.GenerateFromPassword([]byte(req.Password), constants.PasswordHashCost)
 	if err != nil {
 		rlog.Error(c, "failed to hash password", err)
 		response.Internal(c)

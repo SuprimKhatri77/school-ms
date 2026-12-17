@@ -14,13 +14,15 @@ const (
 
 func releaseConfig() Config {
 	return Config{
-		GinMode:          "release",
-		JWTAccessSecret:  strongAccess,
-		JWTRefreshSecret: strongRefresh,
-		FrontendURL:      "https://app.example.com",
-		CookieDomain:     ".example.com",
-		SMTPHost:         "email-smtp.us-east-1.amazonaws.com",
-		EmailFrom:        "no-reply@example.com",
+		GinMode:           "release",
+		JWTAccessSecret:   strongAccess,
+		JWTRefreshSecret:  strongRefresh,
+		FrontendURL:       "https://app.example.com",
+		CookieDomain:      "app.example.com",
+		TrustedProxies:    []string{"10.0.0.0/16"},
+		TrustedProxiesSet: true,
+		SMTPHost:          "email-smtp.us-east-1.amazonaws.com",
+		EmailFrom:         "no-reply@example.com",
 	}
 }
 
@@ -38,6 +40,11 @@ func TestValidate(t *testing.T) {
 		{name: "same secrets", modify: func(c *Config) { c.JWTRefreshSecret = strongAccess }, wantErr: "must be different"},
 		{name: "no frontend url", modify: func(c *Config) { c.FrontendURL = "" }, wantErr: "FRONTEND_URL"},
 		{name: "no cookie domain", modify: func(c *Config) { c.CookieDomain = "" }, wantErr: "COOKIE_DOMAIN"},
+		{name: "cookie domain is a parent", modify: func(c *Config) { c.CookieDomain = ".example.com" }},
+		{name: "cookie domain misses the web app", modify: func(c *Config) { c.CookieDomain = "other.com" }, wantErr: "must be FRONTEND_URL's host"},
+		{name: "cookie domain only shares a suffix", modify: func(c *Config) { c.CookieDomain = "pp.example.com" }, wantErr: "must be FRONTEND_URL's host"},
+		{name: "no trusted proxies", modify: func(c *Config) { c.TrustedProxies, c.TrustedProxiesSet = nil, false }, wantErr: "TRUSTED_PROXIES is required"},
+		{name: "explicitly no proxy", modify: func(c *Config) { c.TrustedProxies = nil }},
 		{name: "no smtp host", modify: func(c *Config) { c.SMTPHost = "" }, wantErr: "SMTP_HOST is required"},
 		{
 			name:    "plaintext with a real mail server",
@@ -137,4 +144,18 @@ func TestSMTPAllowPlaintext(t *testing.T) {
 func TestSMTPPort(t *testing.T) {
 	assert.Equal(t, 1025, smtpPort("1025"))
 	assert.Equal(t, defaultSMTPPort, smtpPort(""), "empty value")
+}
+
+func TestParseTrustedProxies(t *testing.T) {
+	list, set := parseTrustedProxies("")
+	assert.Empty(t, list)
+	assert.False(t, set)
+
+	list, set = parseTrustedProxies(" None ")
+	assert.Empty(t, list)
+	assert.True(t, set, `"none" is an explicit choice`)
+
+	list, set = parseTrustedProxies("10.0.0.0/16, 192.168.1.1")
+	assert.Equal(t, []string{"10.0.0.0/16", "192.168.1.1"}, list)
+	assert.True(t, set)
 }

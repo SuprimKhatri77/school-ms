@@ -13,6 +13,7 @@ type Store interface {
 	GetUserByEmail(ctx context.Context, email string) (db.User, error)
 	CreateUser(ctx context.Context, params db.CreateUserParams) (db.User, error)
 	GetUserByID(ctx context.Context, id pgtype.UUID) (db.User, error)
+	UpgradePasswordHash(ctx context.Context, params db.UpgradePasswordHashParams) error
 
 	CreateSession(ctx context.Context, params db.CreateSessionParams) (db.Session, error)
 	GetActiveSessionByID(ctx context.Context, id pgtype.UUID) (db.Session, error)

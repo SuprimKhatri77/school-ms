@@ -517,3 +517,22 @@ func (q *Queries) UpdateUserPassword(ctx context.Context, arg UpdateUserPassword
 	err := row.Scan(&id)
 	return id, err
 }
+
+const upgradePasswordHash = `-- name: UpgradePasswordHash :exec
+UPDATE users SET
+  password_hash = $1
+WHERE id = $2 AND password_hash = $3
+`
+
+type UpgradePasswordHashParams struct {
+	NewHash string      `json:"-"`
+	ID      pgtype.UUID `json:"id"`
+	OldHash string      `json:"-"`
+}
+
+// Only while the hash is still the one the password was checked against, so a
+// reset that lands meanwhile isn't undone.
+func (q *Queries) UpgradePasswordHash(ctx context.Context, arg UpgradePasswordHashParams) error {
+	_, err := q.db.Exec(ctx, upgradePasswordHash, arg.NewHash, arg.ID, arg.OldHash)
+	return err
+}

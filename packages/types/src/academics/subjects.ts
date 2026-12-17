@@ -18,7 +18,7 @@ export type Subject = z.infer<typeof SubjectSchema>;
 export const ListSubjectsQuerySchema = z.object({
   q: z.string().max(100).optional(),
   is_active: z.boolean().optional(),
-  page: z.number().int().min(1).optional(),
+  page: z.number().int().min(1).max(1000).optional(),
   limit: z.number().int().min(1).max(100).optional(),
 });
 

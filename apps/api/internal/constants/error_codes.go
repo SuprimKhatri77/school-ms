@@ -6,16 +6,17 @@ package constants
 // (pagination, ID params), so the codes exist when those features do.
 const (
 	// general
-	InternalServerError = "INTERNAL_SERVER_ERROR"
-	ValidationFailed    = "VALIDATION_FAILED"
-	Unauthorized        = "UNAUTHORIZED"
-	InvalidPageParam    = "INVALID_PAGE_PARAMETER" // starter
-	InvalidIDFormat     = "INVALID_ID_FORMAT"
-	InvalidQueryParam   = "INVALID_QUERY_PARAM"
-	PageNotFound        = "PAGE_NOT_FOUND" // starter
-	RateLimited         = "RATE_LIMITED"
-	ServiceUnavailable  = "SERVICE_UNAVAILABLE"
-	PayloadTooLarge     = "PAYLOAD_TOO_LARGE"
+	InternalServerError  = "INTERNAL_SERVER_ERROR"
+	ValidationFailed     = "VALIDATION_FAILED"
+	Unauthorized         = "UNAUTHORIZED"
+	InvalidPageParam     = "INVALID_PAGE_PARAMETER" // starter
+	InvalidIDFormat      = "INVALID_ID_FORMAT"
+	InvalidQueryParam    = "INVALID_QUERY_PARAM"
+	PageNotFound         = "PAGE_NOT_FOUND" // starter
+	RateLimited          = "RATE_LIMITED"
+	ServiceUnavailable   = "SERVICE_UNAVAILABLE"
+	PayloadTooLarge      = "PAYLOAD_TOO_LARGE"
+	UnsupportedMediaType = "UNSUPPORTED_MEDIA_TYPE"
 
 	// auth
 	InvalidCredentials = "INVALID_CREDENTIALS"

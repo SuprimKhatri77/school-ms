@@ -35,7 +35,7 @@ export const getApiV1Ready = <ThrowOnError extends boolean = false>(options?: Op
 /**
  * Register a new user
  *
- * Creates a new member account and emails a link to verify the address. It doesn't log the user in: login is refused until the email is verified.
+ * Creates a new member account and emails a link to verify the address. It doesn't log the user in: login is refused until the email is verified. The answer is the same when the address already has an account, so this can't be used to find out who has one; the owner gets an email instead (a new verification link if they never verified).
  */
 export const postApiV1AuthRegister = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1AuthRegisterData, ThrowOnError>): RequestResult<PostApiV1AuthRegisterResponses, PostApiV1AuthRegisterErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1AuthRegisterResponses, PostApiV1AuthRegisterErrors, ThrowOnError>({
     url: '/api/v1/auth/register',

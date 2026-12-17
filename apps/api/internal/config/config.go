@@ -3,6 +3,7 @@ package config
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -18,20 +19,23 @@ const (
 
 // Config holds application configuration from environment.
 type Config struct {
-	Port                 int
-	GinMode              string
-	DatabaseURL          string
-	MigrateDatabaseURL   string
-	RedisURL             string
-	JWTRefreshSecret     string
-	JWTAccessSecret      string
-	CloudinaryCloudName  string
-	CloudinaryAPIKey     string
-	CloudinaryAPISecret  string
-	FrontendURL          string
-	CookieDomain         string
-	OpenAPIPath          string
-	TrustedProxies       []string
+	Port                int
+	GinMode             string
+	DatabaseURL         string
+	MigrateDatabaseURL  string
+	RedisURL            string
+	JWTRefreshSecret    string
+	JWTAccessSecret     string
+	CloudinaryCloudName string
+	CloudinaryAPIKey    string
+	CloudinaryAPISecret string
+	FrontendURL         string
+	CookieDomain        string
+	OpenAPIPath         string
+	TrustedProxies      []string
+	// TrustedProxiesSet is whether TRUSTED_PROXIES was given at all ("none"
+	// counts: no proxy in front, on purpose).
+	TrustedProxiesSet    bool
 	DocsEnabled          bool
 	SMTPHost             string
 	SMTPPort             int
@@ -44,6 +48,9 @@ type Config struct {
 	AccessTokenTTL       time.Duration
 	RefreshTokenTTL      time.Duration
 	RefreshReuseWindow   time.Duration
+	// SessionMaxLifetime ends a session this long after login, however often
+	// it is refreshed, so a stolen refresh token in steady use dies anyway.
+	SessionMaxLifetime time.Duration
 }
 
 // Load reads configuration from environment variables. For local runs it first
@@ -75,6 +82,7 @@ func Load() (*Config, error) {
 	frontendURL := os.Getenv("FRONTEND_URL")
 	cookieDomain := os.Getenv("COOKIE_DOMAIN")
 	openapiPath := os.Getenv("OPENAPI_PATH")
+	trustedProxies, trustedProxiesSet := parseTrustedProxies(os.Getenv("TRUSTED_PROXIES"))
 
 	return &Config{
 		Port:                 port,
@@ -90,7 +98,8 @@ func Load() (*Config, error) {
 		FrontendURL:          frontendURL,
 		CookieDomain:         cookieDomain,
 		OpenAPIPath:          openapiPath,
-		TrustedProxies:       splitList(os.Getenv("TRUSTED_PROXIES")),
+		TrustedProxies:       trustedProxies,
+		TrustedProxiesSet:    trustedProxiesSet,
 		DocsEnabled:          docsEnabled(os.Getenv("DOCS_ENABLED"), ginMode),
 		SMTPHost:             os.Getenv("SMTP_HOST"),
 		SMTPPort:             smtpPort(os.Getenv("SMTP_PORT")),
@@ -103,6 +112,7 @@ func Load() (*Config, error) {
 		AccessTokenTTL:       15 * time.Minute,
 		RefreshTokenTTL:      30 * 24 * time.Hour,
 		RefreshReuseWindow:   5 * time.Minute,
+		SessionMaxLifetime:   90 * 24 * time.Hour,
 	}, nil
 }
 
@@ -137,6 +147,16 @@ func smtpAllowPlaintext(value, ginMode string) bool {
 		return allowed
 	}
 	return ginMode != "release"
+}
+
+// parseTrustedProxies reads TRUSTED_PROXIES: CIDRs or addresses, or "none"
+// for no proxy in front of the API. It also reports whether it was set.
+func parseTrustedProxies(value string) ([]string, bool) {
+	if strings.EqualFold(strings.TrimSpace(value), "none") {
+		return nil, true
+	}
+	items := splitList(value)
+	return items, len(items) > 0
 }
 
 // splitList parses a comma-separated env value, dropping blanks.
@@ -183,6 +203,13 @@ func (c *Config) Validate() error {
 		}
 		if c.CookieDomain == "" {
 			errs = append(errs, errors.New("COOKIE_DOMAIN is required in release mode"))
+		} else if c.FrontendURL != "" && !cookieDomainCovers(c.CookieDomain, c.FrontendURL) {
+			errs = append(errs, fmt.Errorf("COOKIE_DOMAIN %q must be FRONTEND_URL's host or a parent of it", c.CookieDomain))
+		}
+		// Behind a load balancer without this, every request seems to come
+		// from it, and all users share one rate limit.
+		if !c.TrustedProxiesSet {
+			errs = append(errs, errors.New(`TRUSTED_PROXIES is required in release mode: your proxy's CIDRs, or "none" when nothing is in front of the API`))
 		}
 		if c.SMTPAllowPlaintext && !isLocalMailServer(c.SMTPHost) {
 			errs = append(errs, errors.New("SMTP_ALLOW_PLAINTEXT is only allowed with a local mail server in release mode"))
@@ -194,6 +221,18 @@ func (c *Config) Validate() error {
 	}
 
 	return errors.Join(errs...)
+}
+
+// cookieDomainCovers reports whether cookies set for domain reach the web app
+// at frontendURL.
+func cookieDomainCovers(domain, frontendURL string) bool {
+	u, err := url.Parse(frontendURL)
+	if err != nil || u.Hostname() == "" {
+		return false
+	}
+	host := strings.ToLower(u.Hostname())
+	domain = strings.ToLower(strings.TrimPrefix(domain, "."))
+	return host == domain || strings.HasSuffix(host, "."+domain)
 }
 
 // isLocalMailServer matches the hosts used to test production images locally, where
