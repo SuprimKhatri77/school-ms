@@ -1,14 +1,22 @@
 import type { User } from "@repo/types";
-import type { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { getApiUrl } from "@/lib/api/url";
 import { userFromAccessToken } from "@/lib/auth/claims";
 import {
   ACCESS_TOKEN_COOKIE,
   LOGGED_IN_COOKIE,
   REFRESH_TOKEN_COOKIE,
+  SESSION_REFRESHED_COOKIE,
+  SESSION_REFRESHED_MAX_AGE,
 } from "@/lib/auth/cookies";
-import { LOGIN_PATH } from "@/lib/auth/routes";
-import { continueRequest, redirectForRole, redirectTo } from "./redirects";
+import {
+  isAllowed,
+  LOGIN_PATH,
+  type RouteRule,
+  safeNextPath,
+  SESSION_EXPIRED_PATH,
+} from "@/lib/auth/routes";
+import { continueRequest, redirectHome, redirectTo } from "./redirects";
 
 export function clearAuthCookies(response: NextResponse) {
   const cookieOptions = {
@@ -89,7 +97,7 @@ export async function refreshForProtectedRoute(
   refreshToken: string,
   req: NextRequest,
   requestHeaders: Headers,
-  requiredRoles: string[],
+  rule: RouteRule,
 ): Promise<NextResponse> {
   const result = await refreshSession(refreshToken);
 
@@ -101,7 +109,7 @@ export async function refreshForProtectedRoute(
     return redirect;
   }
 
-  if (!requiredRoles.includes(result.user.role)) {
+  if (!isAllowed(result.user.roles, rule)) {
     const redirect = redirectTo(req, "/");
     forwardSetCookies(redirect, result.setCookies);
     return redirect;
@@ -133,7 +141,7 @@ export async function refreshForAuthRoute(
   const result = await refreshSession(refreshToken);
 
   if (result.status === "refreshed") {
-    const redirect = redirectForRole(req, result.user.role);
+    const redirect = redirectHome(req, result.user.roles);
     forwardSetCookies(redirect, result.setCookies);
     return redirect;
   }
@@ -143,6 +151,51 @@ export async function refreshForAuthRoute(
     clearAuthCookies(response);
   }
   return response;
+}
+
+/**
+ * Serves SESSION_REFRESH_PATH: refreshes the session and goes back to the page
+ * in `next` with the new tokens. A rejected session goes to log in again. An
+ * unreachable API answers 503 rather than redirecting, since going back to the
+ * page would only send the user here again.
+ */
+export async function handleSessionRefresh(
+  req: NextRequest,
+): Promise<NextResponse> {
+  const next = safeNextPath(req.nextUrl.searchParams.get("next"));
+  const refreshToken = req.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
+  if (!refreshToken) {
+    return redirectTo(req, SESSION_EXPIRED_PATH);
+  }
+
+  const result = await refreshSession(refreshToken);
+  switch (result.status) {
+    case "refreshed": {
+      const redirect = redirectTo(req, next);
+      forwardSetCookies(redirect, result.setCookies);
+      // Appended raw: setting it through redirect.cookies would rewrite the
+      // Set-Cookie headers and drop the session cookies forwarded above.
+      redirect.headers.append(
+        "set-cookie",
+        [
+          `${SESSION_REFRESHED_COOKIE}=1`,
+          "Path=/",
+          `Max-Age=${SESSION_REFRESHED_MAX_AGE}`,
+          "HttpOnly",
+          "SameSite=Lax",
+          ...(process.env.NODE_ENV === "production" ? ["Secure"] : []),
+        ].join("; "),
+      );
+      return redirect;
+    }
+    case "failed":
+      return new NextResponse(
+        "The service is temporarily unavailable. Try again in a moment.",
+        { status: 503, headers: { "content-type": "text/plain" } },
+      );
+    default:
+      return redirectTo(req, SESSION_EXPIRED_PATH);
+  }
 }
 
 /** The request's cookie header with the session tokens replaced, so the page sees the new ones. */

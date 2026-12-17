@@ -22,7 +22,7 @@ type seedUser struct {
 	Name     string
 	Email    string
 	Password string
-	Role     string
+	Roles    []string
 }
 
 // Seed inserts demo users (idempotent). Used by cmd/seed.
@@ -57,13 +57,15 @@ func Seed(ctx context.Context) error {
 			Name:     envOr("SEED_ADMIN_NAME", "Admin User"),
 			Email:    envOr("SEED_ADMIN_EMAIL", "admin@example.com"),
 			Password: adminPassword,
-			Role:     constants.RoleAdmin,
+			// The installation's owner: the only role that can make more admins.
+			Roles: []string{constants.RoleAdmin, constants.RoleSuperAdmin},
 		},
 		{
 			Name:     envOr("SEED_MEMBER_NAME", "Member User"),
 			Email:    envOr("SEED_MEMBER_EMAIL", "member@example.com"),
 			Password: memberPassword,
-			Role:     constants.RoleMember,
+			// A signed-up account with no access yet, like a new registration.
+			Roles: []string{},
 		},
 	}
 
@@ -89,7 +91,7 @@ func upsertSeedUser(ctx context.Context, queries *db.Queries, u seedUser) error 
 
 	existing, err := queries.GetUserByEmail(ctx, u.Email)
 	if err == nil {
-		slog.Info("seed user already exists, skipping", "email", existing.Email, "role", existing.Role)
+		slog.Info("seed user already exists, skipping", "email", existing.Email, "roles", existing.Roles)
 		return nil
 	}
 	if !errors.Is(err, pgx.ErrNoRows) {
@@ -105,7 +107,7 @@ func upsertSeedUser(ctx context.Context, queries *db.Queries, u seedUser) error 
 		Name:         u.Name,
 		Email:        u.Email,
 		PasswordHash: string(hash),
-		Role:         u.Role,
+		Roles:        constants.NormalizeRoles(u.Roles),
 		ImageUrl:     pgtype.Text{Valid: false},
 	})
 	if err != nil {
@@ -121,7 +123,7 @@ func upsertSeedUser(ctx context.Context, queries *db.Queries, u seedUser) error 
 		return fmt.Errorf("verify %s: %w", u.Email, err)
 	}
 
-	slog.Info("seeded user", "email", created.Email, "role", created.Role, "id", created.ID)
+	slog.Info("seeded user", "email", created.Email, "roles", created.Roles, "id", created.ID)
 	return nil
 }
 

@@ -1,13 +1,30 @@
 import type { UserRole } from "@repo/types";
 
 /**
- * The only place to protect a page: add its path here with the roles allowed.
- * proxy.ts runs on every page, so nothing else needs changing.
+ * Who may open a page: users holding any one of the roles, or every signed-in
+ * user, including one with no roles yet.
  */
-export const ROLE_RULES: Record<string, UserRole[]> = {
+export type RouteRule = readonly UserRole[] | "signed-in";
+
+/**
+ * The only place to protect a page: add its path here with its rule. proxy.ts
+ * runs on every page, so nothing else needs changing. The API checks every
+ * request again, so this only decides what to show.
+ */
+export const ROLE_RULES: Record<string, RouteRule> = {
   "/admin": ["admin", "superadmin"],
-  "/dashboard": ["member", "admin", "superadmin"],
+  "/teacher": ["teacher"],
+  "/student": ["student"],
+  "/dashboard": "signed-in",
 };
+
+/** Whether a user holding roles may open a page with rule. */
+export function isAllowed(
+  roles: readonly UserRole[],
+  rule: RouteRule,
+): boolean {
+  return rule === "signed-in" || rule.some((role) => roles.includes(role));
+}
 
 export const UNAUTHENTICATED_ONLY_ROUTES = ["/auth"];
 
@@ -23,9 +40,45 @@ export const LOGIN_PATH = "/auth/login";
 /** Sends the user to log in again, clearing a session the API has rejected. */
 export const SESSION_EXPIRED_PATH = `${LOGIN_PATH}?expired=1`;
 
-/** Where a user lands after logging in. */
-export function homePathForRole(role: UserRole): string {
-  return role === "admin" || role === "superadmin" ? "/admin" : "/dashboard";
+/**
+ * Refreshes the session in the proxy, then returns to `next`. A page goes here
+ * when the API rejects an access token the proxy thought was fine, such as one
+ * revoked because the user's roles changed. A truly ended session fails the
+ * refresh and lands on SESSION_EXPIRED_PATH instead.
+ */
+export const SESSION_REFRESH_PATH = "/session/refresh";
+
+/** The request header the proxy sets to the page's path and query. */
+export const PATHNAME_HEADER = "x-pathname";
+
+/**
+ * A same-site path to return to, or "/". The path is resolved the way the
+ * browser would, against a placeholder origin, and kept only if it stays on that
+ * origin. Plain prefix checks miss tricks like "/\t/evil.test", which browsers
+ * and `new URL` read as "//evil.test".
+ */
+export function safeNextPath(next: string | null | undefined): string {
+  if (!next || !next.startsWith("/")) return "/";
+  const base = "http://same-site.invalid";
+  let url: URL;
+  try {
+    url = new URL(next, base);
+  } catch {
+    return "/";
+  }
+  if (url.origin !== base) return "/";
+  return url.pathname + url.search + url.hash;
+}
+
+/**
+ * Where a user lands after logging in: the most powerful area they can use.
+ * Someone with several roles can switch areas from there.
+ */
+export function homePathForRoles(roles: readonly UserRole[]): string {
+  if (roles.includes("admin") || roles.includes("superadmin")) return "/admin";
+  if (roles.includes("teacher")) return "/teacher";
+  if (roles.includes("student")) return "/student";
+  return "/dashboard";
 }
 
 /** Matches a route and its children, but not /admin against /administrator. */
@@ -42,7 +95,7 @@ export function isUnauthenticatedOnlyRoute(pathname: string): boolean {
   );
 }
 
-export function getRequiredRoles(pathname: string): UserRole[] | undefined {
+export function getRouteRule(pathname: string): RouteRule | undefined {
   return Object.entries(ROLE_RULES).find(([route]) =>
     matchesRoute(pathname, route),
   )?.[1];

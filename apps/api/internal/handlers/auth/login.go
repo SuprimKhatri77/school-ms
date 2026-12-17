@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"sync"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
@@ -48,6 +49,8 @@ func (h *Handler) Login(c *gin.Context) {
 
 	rlog.Info(c, "login attempt")
 
+	// Before the read, so a role change committed meanwhile revokes these tokens.
+	loadedAt := time.Now()
 	user, err := h.Store.GetUserByEmail(ctx, req.Email)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -86,7 +89,7 @@ func (h *Handler) Login(c *gin.Context) {
 		return
 	}
 
-	if err := session.Issue(c, h.Store, h.Config, user); err != nil {
+	if err := session.Issue(c, h.Store, h.Config, user, loadedAt); err != nil {
 		rlog.Error(c, "failed to issue session", err, "user_id", user.ID)
 
 		response.Internal(c)

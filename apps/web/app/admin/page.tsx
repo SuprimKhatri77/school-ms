@@ -13,7 +13,7 @@ export default async function AdminPage() {
   return (
     <AppShell user={user} title="Admin">
       <p className="text-sm text-muted-foreground">
-        Signed in as {user.name} with the {user.role} role. Only admins can see
+        Signed in as {user.name} ({user.roles.join(", ")}). Only admins can see
         this page.
       </p>
     </AppShell>

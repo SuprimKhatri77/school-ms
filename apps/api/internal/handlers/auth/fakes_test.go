@@ -61,7 +61,7 @@ func (r *fakeRepo) CreateUser(_ context.Context, params db.CreateUserParams) (db
 	if r.createErr != nil {
 		return db.User{}, r.createErr
 	}
-	return db.User{ID: testUUID(1), Name: params.Name, Email: params.Email, Role: params.Role}, nil
+	return db.User{ID: testUUID(1), Name: params.Name, Email: params.Email, Roles: params.Roles}, nil
 }
 
 func (r *fakeRepo) CreateSession(context.Context, db.CreateSessionParams) (db.Session, error) {

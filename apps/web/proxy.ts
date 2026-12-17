@@ -1,10 +1,13 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { contentSecurityPolicy, createNonce } from "@/lib/proxy/csp";
+import { handleSessionRefresh } from "@/lib/proxy/auth";
 import { handleAuthRoute, handleProtectedRoute } from "@/lib/proxy/handlers";
 import { continueRequest } from "@/lib/proxy/redirects";
 import {
-  getRequiredRoles,
+  getRouteRule,
   isUnauthenticatedOnlyRoute,
+  PATHNAME_HEADER,
+  SESSION_REFRESH_PATH,
 } from "@/lib/auth/routes";
 
 export async function proxy(req: NextRequest) {
@@ -15,6 +18,12 @@ export async function proxy(req: NextRequest) {
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
+  // Lets a page send the user back here after a session refresh. Set here, so a
+  // client can't supply its own.
+  requestHeaders.set(
+    PATHNAME_HEADER,
+    req.nextUrl.pathname + req.nextUrl.search,
+  );
 
   const response = await route(req, requestHeaders);
   response.headers.set("Content-Security-Policy", csp);
@@ -27,16 +36,20 @@ function route(
 ): NextResponse | Promise<NextResponse> {
   const { pathname } = req.nextUrl;
 
+  if (pathname === SESSION_REFRESH_PATH) {
+    return handleSessionRefresh(req);
+  }
+
   if (isUnauthenticatedOnlyRoute(pathname)) {
     return handleAuthRoute(req, requestHeaders);
   }
 
-  const requiredRoles = getRequiredRoles(pathname);
-  if (!requiredRoles) {
+  const rule = getRouteRule(pathname);
+  if (!rule) {
     return continueRequest(requestHeaders);
   }
 
-  return handleProtectedRoute(req, requestHeaders, requiredRoles);
+  return handleProtectedRoute(req, requestHeaders, rule);
 }
 
 export const config = {

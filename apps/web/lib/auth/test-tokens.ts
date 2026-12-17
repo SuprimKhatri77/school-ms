@@ -6,7 +6,7 @@ import type { UserRole } from "@repo/types";
  */
 export function testAccessToken(
   claims: {
-    role?: UserRole;
+    roles?: UserRole[];
     sid?: string;
     expiresIn?: number;
   } = {},
@@ -15,7 +15,7 @@ export function testAccessToken(
     user_id: "01010101-0101-0101-0101-010101010101",
     name: "Ada Lovelace",
     email: "ada@example.com",
-    role: claims.role ?? "member",
+    roles: "roles" in claims ? claims.roles : [],
     sid: "sid" in claims ? claims.sid : "session-1",
     exp: Math.floor(Date.now() / 1000) + (claims.expiresIn ?? 900),
   };

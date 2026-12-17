@@ -1,13 +1,17 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { userFromAccessToken } from "@/lib/auth/claims";
-import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from "@/lib/auth/cookies";
-import { LOGIN_PATH } from "@/lib/auth/routes";
+import {
+  ACCESS_TOKEN_COOKIE,
+  REFRESH_TOKEN_COOKIE,
+  SESSION_REFRESHED_COOKIE,
+} from "@/lib/auth/cookies";
+import { isAllowed, LOGIN_PATH, type RouteRule } from "@/lib/auth/routes";
 import {
   clearAuthCookies,
   refreshForAuthRoute,
   refreshForProtectedRoute,
 } from "./auth";
-import { continueRequest, redirectForRole, redirectTo } from "./redirects";
+import { continueRequest, redirectHome, redirectTo } from "./redirects";
 
 export async function handleAuthRoute(
   req: NextRequest,
@@ -30,7 +34,7 @@ export async function handleAuthRoute(
   if (accessToken) {
     const user = userFromAccessToken(accessToken);
     if (user) {
-      return redirectForRole(req, user.role);
+      return redirectHome(req, user.roles);
     }
   }
 
@@ -40,7 +44,7 @@ export async function handleAuthRoute(
 export async function handleProtectedRoute(
   req: NextRequest,
   requestHeaders: Headers,
-  requiredRoles: string[],
+  rule: RouteRule,
 ): Promise<NextResponse> {
   const accessToken = req.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
   const refreshToken = req.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
@@ -51,18 +55,17 @@ export async function handleProtectedRoute(
 
   if (accessToken) {
     const user = userFromAccessToken(accessToken);
-    if (user) {
-      if (!requiredRoles.includes(user.role)) {
-        return redirectTo(req, "/");
-      }
+    if (user && isAllowed(user.roles, rule)) {
       return continueRequest(requestHeaders);
+    }
+    // Just refreshed, so the roles are current: the user lacks this one.
+    if (user && req.cookies.has(SESSION_REFRESHED_COOKIE)) {
+      return redirectTo(req, "/");
     }
   }
 
-  return refreshForProtectedRoute(
-    refreshToken,
-    req,
-    requestHeaders,
-    requiredRoles,
-  );
+  // Missing, expired, or without the page's role. The token's roles can be out
+  // of date, such as when an admin has just granted one, so refresh before
+  // deciding; refreshForProtectedRoute sends the user home if it still lacks it.
+  return refreshForProtectedRoute(refreshToken, req, requestHeaders, rule);
 }

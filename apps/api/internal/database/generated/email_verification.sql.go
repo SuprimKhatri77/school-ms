@@ -71,7 +71,7 @@ WITH consumed AS (
 )
 UPDATE users SET email_verified_at = COALESCE(email_verified_at, now())
 WHERE users.id IN (SELECT consumed.user_id FROM consumed)
-RETURNING id, name, email, password_hash, role, image_url, created_at, updated_at, email_verified_at
+RETURNING id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles
 `
 
 // One statement, so a token can't be used without the address being verified.
@@ -84,11 +84,11 @@ func (q *Queries) VerifyEmailWithToken(ctx context.Context, tokenHash string) (U
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
-		&i.Role,
 		&i.ImageUrl,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.EmailVerifiedAt,
+		&i.Roles,
 	)
 	return i, err
 }

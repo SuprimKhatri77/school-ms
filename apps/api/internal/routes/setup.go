@@ -35,6 +35,7 @@ func Setup(r *gin.Engine, deps Deps) {
 	router.GET("/ready", ready(deps.Pool, deps.Redis))
 
 	setupAuthRoutes(router, deps)
+	setupUserRoutes(router, deps)
 	if deps.Config.DocsEnabled {
 		setupDocsRoutes(router, deps)
 	}

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
@@ -27,7 +28,7 @@ func TestLogout(t *testing.T) {
 	})
 
 	t.Run("falls back to the access token without a refresh token", func(t *testing.T) {
-		tokens, err := session.NewTokens(testConfig(), testUser(t), testUUID(2))
+		tokens, err := session.NewTokens(testConfig(), testUser(t), testUUID(2), time.Now())
 		require.NoError(t, err)
 		access := &http.Cookie{Name: "access_token", Value: tokens.AccessToken}
 		for _, cookies := range [][]*http.Cookie{{access}, {access, refreshCookie("not-a-jwt")}} {

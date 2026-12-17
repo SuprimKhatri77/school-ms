@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import {
-  getRequiredRoles,
-  homePathForRole,
+  getRouteRule,
+  homePathForRoles,
+  isAllowed,
   isUnauthenticatedOnlyRoute,
   matchesRoute,
+  safeNextPath,
 } from "./routes";
 
 describe("matchesRoute", () => {
@@ -34,24 +36,64 @@ describe("isUnauthenticatedOnlyRoute", () => {
   });
 });
 
-describe("getRequiredRoles", () => {
-  test("returns the roles for a protected page and its children", () => {
-    expect(getRequiredRoles("/admin")).toEqual(["admin", "superadmin"]);
-    expect(getRequiredRoles("/dashboard/settings")).toEqual([
-      "member",
-      "admin",
-      "superadmin",
-    ]);
+describe("getRouteRule", () => {
+  test("returns the rule for a protected page and its children", () => {
+    expect(getRouteRule("/admin")).toEqual(["admin", "superadmin"]);
+    expect(getRouteRule("/teacher/courses")).toEqual(["teacher"]);
+    expect(getRouteRule("/dashboard/settings")).toBe("signed-in");
   });
 
-  test("public pages need no role", () => {
-    expect(getRequiredRoles("/")).toBeUndefined();
-    expect(getRequiredRoles("/auth/login")).toBeUndefined();
+  test("public pages have no rule", () => {
+    expect(getRouteRule("/")).toBeUndefined();
+    expect(getRouteRule("/auth/login")).toBeUndefined();
   });
 });
 
-test("homePathForRole sends admins to /admin and members to /dashboard", () => {
-  expect(homePathForRole("admin")).toBe("/admin");
-  expect(homePathForRole("superadmin")).toBe("/admin");
-  expect(homePathForRole("member")).toBe("/dashboard");
+describe("isAllowed", () => {
+  test("any one matching role is enough", () => {
+    expect(isAllowed(["student", "teacher"], ["teacher"])).toBe(true);
+    expect(isAllowed(["superadmin"], ["admin", "superadmin"])).toBe(true);
+  });
+
+  test("no matching role is refused", () => {
+    expect(isAllowed(["teacher"], ["admin", "superadmin"])).toBe(false);
+    expect(isAllowed([], ["student"])).toBe(false);
+  });
+
+  test("signed-in pages allow users with no roles", () => {
+    expect(isAllowed([], "signed-in")).toBe(true);
+  });
+});
+
+describe("homePathForRoles", () => {
+  test("goes to the most powerful area the user has", () => {
+    expect(homePathForRoles(["teacher", "admin"])).toBe("/admin");
+    expect(homePathForRoles(["superadmin"])).toBe("/admin");
+    expect(homePathForRoles(["student", "teacher"])).toBe("/teacher");
+    expect(homePathForRoles(["student"])).toBe("/student");
+  });
+
+  test("users without an area go to the dashboard", () => {
+    expect(homePathForRoles([])).toBe("/dashboard");
+    expect(homePathForRoles(["applicant", "guardian"])).toBe("/dashboard");
+  });
+});
+
+describe("safeNextPath", () => {
+  test("keeps same-site paths with their query", () => {
+    expect(safeNextPath("/teacher")).toBe("/teacher");
+    expect(safeNextPath("/admin/users?page=2")).toBe("/admin/users?page=2");
+  });
+
+  test("refuses anything that leaves the site", () => {
+    expect(safeNextPath("//evil.test")).toBe("/");
+    expect(safeNextPath("https://evil.test")).toBe("/");
+    expect(safeNextPath("/\\evil.test")).toBe("/");
+    expect(safeNextPath("/\t/evil.test")).toBe("/");
+    expect(safeNextPath("/\n/evil.test")).toBe("/");
+    expect(safeNextPath("/\r/evil.test")).toBe("/");
+    expect(safeNextPath("/%2F%2Fevil.test")).toBe("/%2F%2Fevil.test");
+    expect(safeNextPath("")).toBe("/");
+    expect(safeNextPath(null)).toBe("/");
+  });
 });

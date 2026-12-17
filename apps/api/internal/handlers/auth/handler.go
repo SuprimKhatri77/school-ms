@@ -7,14 +7,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/suprimkhatri77/school-ms/api/internal/authz"
 	"github.com/suprimkhatri77/school-ms/api/internal/config"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
-	"github.com/suprimkhatri77/school-ms/api/internal/response"
-	"github.com/suprimkhatri77/school-ms/api/internal/rlog"
 	"github.com/suprimkhatri77/school-ms/api/internal/session"
-	"github.com/suprimkhatri77/school-ms/api/internal/utils"
 )
 
 // Handler serves the /auth routes. Build one in routes and register its
@@ -56,12 +54,6 @@ func frontendLink(cfg *config.Config, path, token string) string {
 // text and as a UUID. A missing or malformed ID is a server bug rather than a bad
 // request, so it writes a 500 and returns false.
 func currentUserID(c *gin.Context) (string, pgtype.UUID, bool) {
-	text := c.GetString(constants.UserIDKey)
-	id, err := utils.ConvertToUUID(text)
-	if err != nil {
-		rlog.Error(c, "invalid user_id in context", err, "user_id", text)
-		response.Internal(c)
-		return "", pgtype.UUID{}, false
-	}
-	return text, id, true
+	actor, ok := authz.FromContext(c)
+	return actor.IDStr, actor.ID, ok
 }

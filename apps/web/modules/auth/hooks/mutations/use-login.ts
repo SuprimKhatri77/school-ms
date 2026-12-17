@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { postApiV1AuthLogin } from "@repo/api-client";
 import type { LoginBody } from "@repo/types";
 import { apiClient } from "@/lib/api/client";
-import { homePathForRole } from "@/lib/auth/routes";
+import { homePathForRoles } from "@/lib/auth/routes";
 import { useAuthStore } from "@/store/auth";
 import { getApiError } from "@/lib/api/errors";
 
@@ -24,7 +24,7 @@ export function useLogin() {
     onSuccess: (response) => {
       setUser(response.data.data);
       toast.success(response.data.message);
-      router.replace(homePathForRole(response.data.data.role));
+      router.replace(homePathForRoles(response.data.data.roles));
       router.refresh();
     },
     onError: (error, body) => {

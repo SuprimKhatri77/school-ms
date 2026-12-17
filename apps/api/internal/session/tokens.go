@@ -12,9 +12,20 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/suprimkhatri77/school-ms/api/internal/config"
+	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
 	"github.com/suprimkhatri77/school-ms/api/internal/utils"
 )
+
+// Token times carry fractions of a second, which RFC 7519 allows. Revocation
+// compares a token's issue time to a cutoff in milliseconds; at whole seconds, a
+// token issued just after a revocation, in the same second, would be revoked
+// with the old ones. The library reads times back as float seconds, which can
+// land a hair under the written value, so tokens are written in whole
+// milliseconds at microsecond precision and rounded when compared.
+func init() {
+	jwt.TimePrecision = time.Microsecond
+}
 
 type Tokens struct {
 	AccessToken  string
@@ -40,10 +51,12 @@ func NewEmailToken() (token, hash string, err error) {
 	return token, HashToken(token), nil
 }
 
-func NewTokens(cfg *config.Config, user db.User, familyID pgtype.UUID) (*Tokens, error) {
+// NewTokens signs an access and refresh token pair. issuedAt is when user was
+// read from the database (see SignAccess).
+func NewTokens(cfg *config.Config, user db.User, familyID pgtype.UUID, issuedAt time.Time) (*Tokens, error) {
 	jti := uuid.New()
 
-	accessToken, err := SignAccess(cfg, user, jti, familyID)
+	accessToken, err := SignAccess(cfg, user, jti, familyID, issuedAt)
 	if err != nil {
 		return nil, err
 	}
@@ -59,13 +72,18 @@ func NewTokens(cfg *config.Config, user db.User, familyID pgtype.UUID) (*Tokens,
 	}, nil
 }
 
-func NewAccessToken(cfg *config.Config, user db.User, sessionID pgtype.UUID) (string, error) {
-	return SignAccess(cfg, user, uuid.New(), sessionID)
+func NewAccessToken(cfg *config.Config, user db.User, sessionID pgtype.UUID, issuedAt time.Time) (string, error) {
+	return SignAccess(cfg, user, uuid.New(), sessionID, issuedAt)
 }
 
 // SignAccess signs an access token for one session. The session ID lets logout
 // revoke this device's tokens without touching the user's other sessions.
-func SignAccess(cfg *config.Config, user db.User, jti uuid.UUID, sessionID pgtype.UUID) (string, error) {
+//
+// issuedAt is the time just before user was read from the database, not the
+// time of signing. A role change revokes tokens issued before it, so a token
+// carrying roles read before the change must count as older, even when it is
+// signed a moment after.
+func SignAccess(cfg *config.Config, user db.User, jti uuid.UUID, sessionID pgtype.UUID, issuedAt time.Time) (string, error) {
 	userID, err := utils.UUIDString(user.ID)
 	if err != nil {
 		return "", err
@@ -79,14 +97,14 @@ func SignAccess(cfg *config.Config, user db.User, jti uuid.UUID, sessionID pgtyp
 	claims := AccessClaims{
 		UserID:    userID,
 		SessionID: sessionIDStr,
-		Role:      user.Role,
+		Roles:     constants.NormalizeRoles(user.Roles),
 		Email:     user.Email,
 		Name:      user.Name,
 		ImageURL:  textValue(user.ImageUrl),
 		RegisteredClaims: jwt.RegisteredClaims{
 			ID:        jti.String(),
-			IssuedAt:  jwt.NewNumericDate(time.Now()),
-			ExpiresAt: jwt.NewNumericDate(time.Now().Add(cfg.AccessTokenTTL)),
+			IssuedAt:  jwt.NewNumericDate(issuedAt.Truncate(time.Millisecond)),
+			ExpiresAt: jwt.NewNumericDate(issuedAt.Truncate(time.Millisecond).Add(cfg.AccessTokenTTL)),
 		},
 	}
 

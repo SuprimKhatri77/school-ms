@@ -39,7 +39,7 @@ func createUser(ctx context.Context, q *db.Queries, email string) error {
 		Name:         "Ada Lovelace",
 		Email:        email,
 		PasswordHash: "not-a-real-hash",
-		Role:         "member",
+		Roles:        []string{},
 	})
 	return err
 }

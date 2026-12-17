@@ -90,11 +90,12 @@ func TestRegister(t *testing.T) {
 		assert.Equal(t, http.StatusCreated, w.Code)
 	})
 
-	t.Run("new users are always members", func(t *testing.T) {
+	t.Run("new users get no roles, whatever they send", func(t *testing.T) {
 		repo := &fakeRepo{}
-		serve(newHandler(repo).Register, `{"name":"Ada","email":"a@example.com","password":"`+testPassword+`","role":"admin"}`)
+		serve(newHandler(repo).Register, `{"name":"Ada","email":"a@example.com","password":"`+testPassword+`","role":"admin","roles":["superadmin"]}`)
 		if assert.NotNil(t, repo.created) {
-			assert.Equal(t, constants.RoleMember, repo.created.Role)
+			assert.NotNil(t, repo.created.Roles, "an empty set, not NULL")
+			assert.Empty(t, repo.created.Roles)
 		}
 	})
 

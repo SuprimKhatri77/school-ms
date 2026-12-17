@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { User } from "@repo/types";
-import { homePathForRole } from "@/lib/auth/routes";
+import { homePathForRoles } from "@/lib/auth/routes";
 import { useAuthStore } from "@/store/auth";
 import { LogoutButton } from "./logout-button";
 
@@ -22,7 +22,7 @@ export function LandingActions({ user: serverUser }: { user: User | null }) {
   if (user) {
     return (
       <>
-        <Link className={primaryLink} href={homePathForRole(user.role)}>
+        <Link className={primaryLink} href={homePathForRoles(user.roles)}>
           Go to dashboard
         </Link>
         <LogoutButton />

@@ -34,7 +34,7 @@ func (h *Handler) Me(c *gin.Context) {
 		return
 	}
 
-	rlog.Info(c, "fetched current user", "user_id", userID, "role", user.Role)
+	rlog.Info(c, "fetched current user", "user_id", userID, "roles", user.Roles)
 
 	response.OK(c, http.StatusOK, "Valid session", newUserResponse(user))
 }

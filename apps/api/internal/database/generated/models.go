@@ -46,9 +46,18 @@ type User struct {
 	Name            string             `json:"name"`
 	Email           string             `json:"email"`
 	PasswordHash    string             `json:"-"`
-	Role            string             `json:"role"`
 	ImageUrl        pgtype.Text        `json:"image_url"`
 	CreatedAt       pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt       pgtype.Timestamptz `json:"updated_at"`
 	EmailVerifiedAt pgtype.Timestamptz `json:"email_verified_at"`
+	Roles           []string           `json:"roles"`
+}
+
+type UserRoleEvent struct {
+	ID        pgtype.UUID        `json:"id"`
+	UserID    pgtype.UUID        `json:"user_id"`
+	Role      string             `json:"role"`
+	Action    string             `json:"action"`
+	ActorID   pgtype.UUID        `json:"actor_id"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
 }

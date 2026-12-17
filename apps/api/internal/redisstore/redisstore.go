@@ -114,7 +114,7 @@ func revokedSessionKey(sessionID string) string {
 
 // RevokeTokensBefore implements session.TokenRevoker.
 func (c *Client) RevokeTokensBefore(ctx context.Context, userID string, cutoff time.Time, ttl time.Duration) error {
-	return c.rdb.Set(ctx, tokenCutoffKey(userID), cutoff.Unix(), ttl).Err()
+	return c.rdb.Set(ctx, tokenCutoffKey(userID), cutoff.UnixMilli(), ttl).Err()
 }
 
 // RevokeSession implements session.TokenRevoker.
@@ -135,13 +135,25 @@ func (c *Client) Revocations(ctx context.Context, userID, sessionID string) (ses
 
 	var revocations session.Revocations
 	if raw, ok := values[0].(string); ok {
-		seconds, err := strconv.ParseInt(raw, 10, 64)
+		millis, err := strconv.ParseInt(raw, 10, 64)
 		if err != nil {
 			return session.Revocations{}, fmt.Errorf("parse token cutoff: %w", err)
 		}
-		revocations.Cutoff = time.Unix(seconds, 0)
+		revocations.Cutoff = cutoffFromStored(millis)
 		revocations.HasCutoff = true
 	}
 	revocations.SessionRevoked = values[1] != nil
 	return revocations, nil
+}
+
+// cutoffFromStored reads a stored cutoff. It's written in milliseconds; values
+// from before that change are in seconds and stay in Redis for up to one access
+// token lifetime, so a value too small to be milliseconds since 2001 is read as
+// seconds.
+func cutoffFromStored(value int64) time.Time {
+	const secondsUntilYear5138 = 100_000_000_000
+	if value < secondsUntilYear5138 {
+		return time.Unix(value, 0)
+	}
+	return time.UnixMilli(value)
 }

@@ -1,7 +1,7 @@
 import type { UserRole } from "@repo/types";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { homePathForRole } from "@/lib/auth/routes";
+import { homePathForRoles } from "@/lib/auth/routes";
 
 /**
  * Lets the request through with the given headers, which carry the CSP nonce
@@ -16,9 +16,9 @@ export function redirectTo(req: NextRequest, path: string) {
 }
 
 /** Where a logged-in user lands when they visit a logged-out-only page. */
-export function redirectForRole(
+export function redirectHome(
   req: NextRequest,
-  role: UserRole,
+  roles: readonly UserRole[],
 ): NextResponse {
-  return redirectTo(req, homePathForRole(role));
+  return redirectTo(req, homePathForRoles(roles));
 }
