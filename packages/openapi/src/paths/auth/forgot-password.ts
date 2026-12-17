@@ -6,6 +6,7 @@ export function registerForgotPasswordPath() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/auth/forgot-password",
+    tags: ["Authentication"],
     summary: "Request a password reset",
     description:
       "Emails a reset link if the address has an account. The response is the same whether or not it does, so it can't be used to discover accounts.",

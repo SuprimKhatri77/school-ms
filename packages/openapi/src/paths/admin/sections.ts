@@ -31,6 +31,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/sections",
+    tags: ["Sections and enrollment"],
     summary: "List sections",
     description:
       "A page of sections, newest academic year first, then by program, level, term and name. Every filter is optional. Admins only.",
@@ -55,6 +56,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/sections",
+    tags: ["Sections and enrollment"],
     summary: "Create a section",
     description:
       "Creates a section with a course for every subject in its level's curriculum. Term-based programs need academic_term_id, a term of the same year; yearly programs must leave it out. The class teacher must hold the teacher role. Admins only.",
@@ -75,6 +77,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/sections/{id}",
+    tags: ["Sections and enrollment"],
     summary: "Get a section",
     description:
       "The section with its courses and their teachers. Admins only.",
@@ -91,6 +94,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/sections/{id}",
+    tags: ["Sections and enrollment"],
     summary: "Update a section",
     description:
       "Replaces the name, class teacher and capacity; fields left out are cleared. The level, year and term never change. Admins only.",
@@ -110,6 +114,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "delete",
     path: "/api/v1/admin/sections/{id}",
+    tags: ["Sections and enrollment"],
     summary: "Delete a section",
     description:
       "Deletes a section and its courses. A section with any enrollment, past or present, can't be deleted. Admins only.",
@@ -127,6 +132,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/sections/{id}/courses",
+    tags: ["Sections and enrollment"],
     summary: "Add a course to a section",
     description:
       "Adds a subject beyond the curriculum, such as an elective only this section offers. Admins only.",
@@ -148,6 +154,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "delete",
     path: "/api/v1/admin/courses/{id}",
+    tags: ["Sections and enrollment"],
     summary: "Delete a course",
     description: "Removes a course and its teacher assignments. Admins only.",
     security,
@@ -164,6 +171,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/courses/{id}/teachers",
+    tags: ["Sections and enrollment"],
     summary: "Set a course's teachers",
     description:
       "Replaces who teaches the course. Each must hold the teacher role; an empty list removes them all. Answers with the course's section. Admins only.",
@@ -182,6 +190,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/sections/{id}/enrollments",
+    tags: ["Sections and enrollment"],
     summary: "List a section's enrollments",
     description:
       "Every enrollment in the section, active ones first, then by roll number and name. Admins only.",
@@ -201,6 +210,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/sections/{id}/enrollments",
+    tags: ["Sections and enrollment"],
     summary: "Enroll a student",
     description:
       "Puts a student (a user with the student role) in the section. A student has one active enrollment per program and period. enrolled_on defaults to today where the institution is. Admins only.",
@@ -222,6 +232,7 @@ export function registerSectionsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/enrollments/{id}",
+    tags: ["Sections and enrollment"],
     summary: "Update an enrollment",
     description:
       "Changes the status and roll number. Ending an enrollment records ended_on (today by default, or the date it already ended); making it active again clears it, if the section has room. Admins only.",

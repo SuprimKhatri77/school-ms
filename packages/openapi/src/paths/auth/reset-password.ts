@@ -6,6 +6,7 @@ export function registerResetPasswordPath() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/auth/reset-password",
+    tags: ["Authentication"],
     summary: "Set a new password",
     description:
       "Sets a new password using the token from a reset email, marks the email as verified, logs the user out on all devices and clears cookies. Tokens work once and expire after 1 hour.",

@@ -6,6 +6,7 @@ export function registerLogoutAllPath() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/auth/logout-all",
+    tags: ["Authentication"],
     summary: "Log out on all devices",
     description:
       "Ends every one of the user's sessions, including this one, so their access tokens stop working straight away and none can be refreshed. Clears auth cookies",

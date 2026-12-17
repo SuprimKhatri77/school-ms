@@ -6,6 +6,7 @@ export function registerRefreshPath() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/auth/refresh",
+    tags: ["Authentication"],
     summary: "Refresh access token",
     description:
       "Issues a new access token and rotates the refresh token. The previous refresh token keeps working for 5 minutes so concurrent requests don't fail, but it only gets a new access token.",

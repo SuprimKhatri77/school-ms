@@ -6,6 +6,7 @@ export function registerLoginPath() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/auth/login",
+    tags: ["Authentication"],
     summary: "Log in",
     description:
       "Authenticates a user and sets access, refresh, and session cookies. Users who haven't verified their email get a 403 instead, but only once the password is correct.",

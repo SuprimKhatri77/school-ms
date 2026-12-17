@@ -26,6 +26,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/academic-years",
+    tags: ["Academic calendar"],
     summary: "List academic years",
     description:
       "Every academic year, newest first, with how many terms each has. Not paged. Admins only.",
@@ -39,6 +40,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/academic-years",
+    tags: ["Academic calendar"],
     summary: "Create an academic year",
     description:
       "Years can't overlap, and names are unique ignoring case. Admins only.",
@@ -57,6 +59,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/academic-years/{id}",
+    tags: ["Academic calendar"],
     summary: "Get an academic year",
     description: "The year with its terms, ordered by start date. Admins only.",
     security,
@@ -72,6 +75,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/academic-years/{id}",
+    tags: ["Academic calendar"],
     summary: "Replace an academic year",
     description:
       "The new dates must still contain every term of the year. Admins only.",
@@ -93,6 +97,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "delete",
     path: "/api/v1/admin/academic-years/{id}",
+    tags: ["Academic calendar"],
     summary: "Delete an academic year",
     description:
       "Deletes the year and its terms. A year that has sections can't be deleted. Admins only.",
@@ -110,6 +115,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/academic-years/{id}/make-current",
+    tags: ["Academic calendar"],
     summary: "Make an academic year current",
     description:
       "Marks the year as the one the app shows by default and clears the flag on the previous one. Admins only.",
@@ -132,6 +138,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/academic-years/{id}/terms",
+    tags: ["Academic calendar"],
     summary: "Add a term to an academic year",
     description:
       "The term must lie within the year and not overlap its other terms. Admins only.",
@@ -153,6 +160,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/academic-terms/{id}",
+    tags: ["Academic calendar"],
     summary: "Replace a term",
     security,
     request: { params: termParams, body: jsonBody(AcademicTermBody) },
@@ -172,6 +180,7 @@ export function registerAcademicYearsPaths() {
   registry.registerPath({
     method: "delete",
     path: "/api/v1/admin/academic-terms/{id}",
+    tags: ["Academic calendar"],
     summary: "Delete a term",
     description: "A term that has sections can't be deleted. Admins only.",
     security,
