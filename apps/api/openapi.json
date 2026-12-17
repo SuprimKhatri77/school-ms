@@ -1839,6 +1839,13 @@
               "timezone": {
                 "type": "string"
               },
+              "calendar": {
+                "type": "string",
+                "enum": [
+                  "bs",
+                  "ad"
+                ]
+              },
               "currency": {
                 "type": "string"
               },
@@ -1851,6 +1858,7 @@
               "name",
               "kind",
               "timezone",
+              "calendar",
               "currency",
               "updated_at"
             ]
@@ -1873,6 +1881,7 @@
             "address": "Lalitpur, Nepal",
             "website": "https://everest.edu.np",
             "timezone": "Asia/Kathmandu",
+            "calendar": "bs",
             "currency": "NPR",
             "updated_at": "2026-09-01T08:00:00Z"
           }
@@ -1923,7 +1932,15 @@
           },
           "timezone": {
             "type": "string",
-            "minLength": 1
+            "maxLength": 64,
+            "pattern": "^(?:UTC|(?:Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific|Etc)\\/[A-Za-z0-9_+-]+(?:\\/[A-Za-z0-9_+-]+)*)$"
+          },
+          "calendar": {
+            "type": "string",
+            "enum": [
+              "bs",
+              "ad"
+            ]
           },
           "currency": {
             "type": "string",
@@ -1934,6 +1951,7 @@
           "name",
           "kind",
           "timezone",
+          "calendar",
           "currency"
         ],
         "example": {
@@ -1942,6 +1960,7 @@
           "kind": "school",
           "email": "office@everest.edu.np",
           "timezone": "Asia/Kathmandu",
+          "calendar": "bs",
           "currency": "NPR"
         }
       },

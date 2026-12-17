@@ -12,6 +12,7 @@ export const exampleInstitution = {
   address: "Lalitpur, Nepal",
   website: "https://everest.edu.np",
   timezone: "Asia/Kathmandu",
+  calendar: "bs" as const,
   currency: "NPR",
   updated_at: "2026-09-01T08:00:00Z",
 };
@@ -25,6 +26,7 @@ export const InstitutionBody = InstitutionBodySchemaBase.openapi(
       kind: "school",
       email: "office@everest.edu.np",
       timezone: "Asia/Kathmandu",
+      calendar: "bs",
       currency: "NPR",
     },
   },

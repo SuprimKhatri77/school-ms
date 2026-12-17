@@ -102,6 +102,7 @@ type Institution struct {
 	Currency  string             `json:"currency"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	Calendar  string             `json:"calendar"`
 }
 
 type PasswordResetToken struct {

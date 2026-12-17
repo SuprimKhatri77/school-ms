@@ -15,6 +15,7 @@ require (
 	github.com/redis/go-redis/v9 v9.23.0
 	github.com/robfig/cron/v3 v3.0.1
 	github.com/stretchr/testify v1.12.1
+	github.com/suprimkhatri77/go-bs v0.7.0
 	github.com/wneessen/go-mail v0.8.2
 	golang.org/x/crypto v0.60.0
 )

@@ -22,6 +22,12 @@ var personNamePattern = regexp.MustCompile(`^[\p{L}\p{M}]+(?:[ '’.\-]+[\p{L}\p
 // with a hyphen. Either case passes; handlers store it upper-cased.
 var shortCodePattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9-]{0,19}$`)
 
+// ianaZonePattern is an Area/Location zone name. Go's own timezone check
+// (time.LoadLocation) also takes names browsers reject, such as "Factory",
+// "posixrules", "EST5EDT" and "posix/...", and a stored one of those breaks
+// every page that shows a date, since Intl.DateTimeFormat throws on it.
+var ianaZonePattern = regexp.MustCompile(`^(?:Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific|Etc)/[A-Za-z0-9_+-]+(?:/[A-Za-z0-9_+-]+)*$`)
+
 func Init() {
 	once.Do(func() {
 		v, ok := binding.Validator.Engine().(*validator.Validate)
@@ -50,6 +56,15 @@ func Init() {
 
 		_ = v.RegisterValidation("short_code", func(fl validator.FieldLevel) bool {
 			return shortCodePattern.MatchString(fl.Field().String())
+		})
+
+		_ = v.RegisterValidation("iana_timezone", func(fl validator.FieldLevel) bool {
+			name := fl.Field().String()
+			if name != "UTC" && !ianaZonePattern.MatchString(name) {
+				return false
+			}
+			_, err := time.LoadLocation(name)
+			return err == nil
 		})
 
 		_ = v.RegisterValidation("not_blank", func(fl validator.FieldLevel) bool {
