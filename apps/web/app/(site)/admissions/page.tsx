@@ -40,30 +40,47 @@ export default async function AdmissionsPage() {
             ) : (
               <ul className="divide-y divide-border border-y border-border">
                 {rounds.map((round) => (
-                  <li key={round.id} className="space-y-1 py-3">
-                    <h3 className="text-sm font-semibold">{round.title}</h3>
-                    <p className="text-sm">
-                      {round.program.name} · {round.level.name} ·{" "}
-                      {round.year.name}
-                      {round.term ? ` · ${round.term.name}` : ""}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {round.state === "open" ? (
-                        <>
-                          Open now · closes{" "}
-                          <DateText iso={round.closes_on} plain />
-                        </>
-                      ) : (
-                        <>
-                          Opens <DateText iso={round.opens_on} plain />
-                        </>
-                      )}
-                      {round.seats !== null ? ` · ${round.seats} seats` : ""}
-                    </p>
-                    {round.description ? (
-                      <p className="line-clamp-3 max-w-prose text-sm whitespace-pre-line text-muted-foreground">
-                        {round.description}
+                  <li
+                    key={round.id}
+                    className="flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <h3 className="text-sm font-semibold">{round.title}</h3>
+                      <p className="text-sm">
+                        {round.program.name} · {round.level.name} ·{" "}
+                        {round.year.name}
+                        {round.term ? ` · ${round.term.name}` : ""}
                       </p>
+                      <p className="text-sm text-muted-foreground">
+                        {round.state === "open" ? (
+                          <>
+                            Open now · closes{" "}
+                            <DateText iso={round.closes_on} plain />
+                          </>
+                        ) : (
+                          <>
+                            Opens <DateText iso={round.opens_on} plain />
+                          </>
+                        )}
+                        {round.seats !== null ? ` · ${round.seats} seats` : ""}
+                      </p>
+                      {round.description ? (
+                        <p className="line-clamp-3 max-w-prose text-sm whitespace-pre-line text-muted-foreground">
+                          {round.description}
+                        </p>
+                      ) : null}
+                    </div>
+                    {round.state === "open" ? (
+                      <Link
+                        href="/apply"
+                        className={buttonVariants({
+                          variant: "outline",
+                          size: "sm",
+                        })}
+                      >
+                        Apply
+                        <span className="sr-only"> to {round.title}</span>
+                      </Link>
                     ) : null}
                   </li>
                 ))}

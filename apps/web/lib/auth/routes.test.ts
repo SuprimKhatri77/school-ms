@@ -41,6 +41,7 @@ describe("getRouteRule", () => {
     expect(getRouteRule("/admin")).toEqual(["admin", "superadmin"]);
     expect(getRouteRule("/teacher/courses")).toEqual(["teacher"]);
     expect(getRouteRule("/dashboard/settings")).toBe("signed-in");
+    expect(getRouteRule("/apply/123")).toBe("signed-in");
   });
 
   test("public pages have no rule", () => {
@@ -73,9 +74,20 @@ describe("homePathForRoles", () => {
     expect(homePathForRoles(["student"])).toBe("/student");
   });
 
+  test("applicants go to their applications", () => {
+    expect(homePathForRoles(["applicant"])).toBe("/apply");
+    expect(homePathForRoles(["applicant", "guardian"])).toBe("/apply");
+  });
+
+  test("admin, teacher and student win over applicant", () => {
+    expect(homePathForRoles(["applicant", "student"])).toBe("/student");
+    expect(homePathForRoles(["applicant", "teacher"])).toBe("/teacher");
+    expect(homePathForRoles(["applicant", "admin"])).toBe("/admin");
+  });
+
   test("users without an area go to the dashboard", () => {
     expect(homePathForRoles([])).toBe("/dashboard");
-    expect(homePathForRoles(["applicant", "guardian"])).toBe("/dashboard");
+    expect(homePathForRoles(["guardian"])).toBe("/dashboard");
   });
 });
 

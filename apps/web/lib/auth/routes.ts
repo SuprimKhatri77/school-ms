@@ -16,6 +16,9 @@ export const ROLE_RULES: Record<string, RouteRule> = {
   "/teacher": ["teacher"],
   "/student": ["student"],
   "/dashboard": "signed-in",
+  // Not ["applicant"]: starting an application grants that role, but the
+  // access token in hand doesn't carry it yet, and a new user has no role.
+  "/apply": "signed-in",
 };
 
 /** Whether a user holding roles may open a page with rule. */
@@ -78,6 +81,7 @@ export function homePathForRoles(roles: readonly UserRole[]): string {
   if (roles.includes("admin") || roles.includes("superadmin")) return "/admin";
   if (roles.includes("teacher")) return "/teacher";
   if (roles.includes("student")) return "/student";
+  if (roles.includes("applicant")) return "/apply";
   return "/dashboard";
 }
 
