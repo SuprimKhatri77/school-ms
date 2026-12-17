@@ -6,9 +6,13 @@ import (
 )
 
 // memoryMaxKeys bounds the fallback's memory. Past it, expired windows are
-// dropped, and if that isn't enough, all of them: briefly forgetting counts
-// beats running out of memory under a flood of distinct keys.
+// dropped, and if that frees less than a tenth of the room, all of them:
+// briefly forgetting counts beats running out of memory under a flood of
+// distinct keys, or sweeping the whole map again on every new key.
 const memoryMaxKeys = 100_000
+
+// memoryLowWater is the most keys a sweep may leave behind.
+const memoryLowWater = memoryMaxKeys * 9 / 10
 
 // fallback counts while Redis can't be reached. Each API instance counts on
 // its own, so during an outage the limits apply per instance.
@@ -65,7 +69,7 @@ func (m *memoryLimiter) sweep(now time.Time) {
 			delete(m.windows, key)
 		}
 	}
-	if len(m.windows) >= memoryMaxKeys {
+	if len(m.windows) > memoryLowWater {
 		clear(m.windows)
 	}
 }

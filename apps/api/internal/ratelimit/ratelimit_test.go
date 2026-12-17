@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strconv"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -121,4 +123,75 @@ func TestMemoryLimiterStaysBounded(t *testing.T) {
 		m.Allow(strconv.Itoa(i), 1, time.Hour)
 	}
 	assert.LessOrEqual(t, len(m.windows), memoryMaxKeys)
+	assert.Less(t, len(m.windows), memoryLowWater)
+}
+
+// When a full map has only a few expired windows, dropping them would leave it
+// full again, and every new key would sweep all 100k: it starts over instead.
+func TestMemoryLimiterDoesNotSweepOnEveryKey(t *testing.T) {
+	now := time.Date(2026, 12, 17, 10, 0, 0, 0, time.UTC)
+	m := newMemoryLimiter(func() time.Time { return now })
+	for i := range 5 {
+		m.Allow("short"+strconv.Itoa(i), 1, time.Minute)
+	}
+	for i := range memoryMaxKeys - 5 {
+		m.Allow(strconv.Itoa(i), 1, time.Hour)
+	}
+	now = now.Add(2 * time.Minute)
+
+	m.Allow("new", 1, time.Hour)
+	assert.Less(t, len(m.windows), memoryLowWater)
+}
+
+func TestMemoryLimiterKeepsLiveCountsWhenASweepFreesEnough(t *testing.T) {
+	now := time.Date(2026, 12, 17, 10, 0, 0, 0, time.UTC)
+	m := newMemoryLimiter(func() time.Time { return now })
+	for i := range memoryMaxKeys / 2 {
+		m.Allow("short"+strconv.Itoa(i), 1, time.Minute)
+	}
+	for i := range memoryMaxKeys / 2 {
+		m.Allow("long"+strconv.Itoa(i), 1, time.Hour)
+	}
+	now = now.Add(2 * time.Minute)
+
+	m.Allow("new", 1, time.Hour)
+	assert.Equal(t, memoryMaxKeys/2+1, len(m.windows), "only the expired windows were dropped")
+	ok, _ := m.Allow("long0", 1, time.Hour)
+	assert.False(t, ok, "a live count survived the sweep")
+}
+
+func TestMemoryLimiterConcurrentUse(t *testing.T) {
+	m := newMemoryLimiter(time.Now)
+	const workers, hits, limit = 8, 50, 100
+	var allowed atomic.Int64
+	var wg sync.WaitGroup
+	for range workers {
+		wg.Go(func() {
+			for range hits {
+				if ok, _ := m.Allow("shared", limit, time.Hour); ok {
+					allowed.Add(1)
+				}
+			}
+		})
+	}
+	wg.Wait()
+	assert.EqualValues(t, limit, allowed.Load(), "exactly the limit got through")
+}
+
+func TestClearAccountClearsTheFallbackToo(t *testing.T) {
+	resetFallback(t)
+	gin.SetMode(gin.TestMode)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/", nil)
+	c.Request.RemoteAddr = "203.0.113.7:1234"
+	const email = "ada@example.com"
+
+	down := &fakeLimiter{err: errors.New("redis down")}
+	for range LoginPerAccountAnyIP.Limit + 1 {
+		Allowed(context.Background(), down, LoginPerAccountAnyIP, HashEmail(email))
+	}
+	require.False(t, Allowed(context.Background(), down, LoginPerAccountAnyIP, HashEmail(email)))
+
+	ClearAccount(c, down, email)
+	assert.True(t, Allowed(context.Background(), down, LoginPerAccountAnyIP, HashEmail(email)))
 }
