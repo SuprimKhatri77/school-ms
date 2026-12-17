@@ -10,6 +10,7 @@ export function registerInstitutionPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/institution",
+    tags: ["Institution"],
     summary: "Get the institution (public)",
     description:
       "The institution's name, contact details, time zone and currency, for the website header. No sign-in needed.",
@@ -25,6 +26,7 @@ export function registerInstitutionPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/institution",
+    tags: ["Institution"],
     summary: "Get the institution",
     description: "The same settings as the public route. Admins only.",
     security,
@@ -40,6 +42,7 @@ export function registerInstitutionPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/institution",
+    tags: ["Institution"],
     summary: "Save the institution",
     description:
       "Creates the settings the first time and replaces them after; optional fields left out are cleared. The email is stored lower-cased. Admins only.",

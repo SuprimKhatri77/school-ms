@@ -6,6 +6,7 @@ export function registerMePath() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/auth/me",
+    tags: ["Authentication"],
     summary: "Get current user",
     description: "Returns the authenticated user's profile",
     security: [{ accessTokenCookie: [] }],

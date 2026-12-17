@@ -6,6 +6,7 @@ export function registerHealthPath() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/health",
+    tags: ["Health"],
     summary: "Health check",
     description: "Returns whether the API server is running",
     responses: {
@@ -21,6 +22,7 @@ export function registerHealthPath() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/ready",
+    tags: ["Health"],
     summary: "Readiness check",
     description: "Returns whether the API can reach its database and Redis",
     responses: {

@@ -21,6 +21,7 @@ export function registerSubjectPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/subjects",
+    tags: ["Programs and subjects"],
     summary: "List subjects",
     description:
       "A page of subjects ordered by code. Search matches code or name. Admins only.",
@@ -43,6 +44,7 @@ export function registerSubjectPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/subjects",
+    tags: ["Programs and subjects"],
     summary: "Create a subject",
     description:
       "The code is stored upper-cased and must be unique. Leaving out is_active means active. Admins only.",
@@ -59,6 +61,7 @@ export function registerSubjectPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/subjects/{id}",
+    tags: ["Programs and subjects"],
     summary: "Get a subject",
     security,
     request: { params },
@@ -73,6 +76,7 @@ export function registerSubjectPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/subjects/{id}",
+    tags: ["Programs and subjects"],
     summary: "Replace a subject",
     description:
       "Replaces every field; optional ones left out are cleared. Admins only.",
@@ -90,6 +94,7 @@ export function registerSubjectPaths() {
   registry.registerPath({
     method: "delete",
     path: "/api/v1/admin/subjects/{id}",
+    tags: ["Programs and subjects"],
     summary: "Delete a subject",
     description:
       "Only a subject no curriculum or course uses can be deleted; mark a used one inactive instead. Admins only.",

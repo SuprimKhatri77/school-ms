@@ -6,6 +6,7 @@ export function registerVerifyEmailPath() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/auth/verify-email",
+    tags: ["Authentication"],
     summary: "Verify an email address",
     description:
       "Marks the email as verified using the token from a verification email. It doesn't log the user in. Tokens work once, expire after 24 hours, and only the newest one for an account works.",

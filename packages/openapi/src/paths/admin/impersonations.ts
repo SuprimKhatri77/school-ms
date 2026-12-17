@@ -13,6 +13,7 @@ export function registerImpersonationPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/impersonations",
+    tags: ["Impersonation"],
     summary: "Start viewing the app as another user",
     description:
       "For support: reproduce what a user sees. Superadmins can always impersonate; admins need the impersonate permission. Nobody can impersonate a superadmin, and only a superadmin can impersonate an admin. Sets a 15-minute impersonation token as the access cookie and keeps the caller's refresh token, so the caller's own access returns when it ends. While it lasts every write is refused with 403 IMPERSONATION_READ_ONLY, except stopping it. Starting another ends the caller's previous one. Every start is recorded with its reason.",
@@ -35,6 +36,7 @@ export function registerImpersonationPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/impersonations",
+    tags: ["Impersonation"],
     summary: "List impersonations",
     description:
       "The audit of impersonations, newest first. Superadmins see everyone's; admins with the impersonate permission see only their own.",
@@ -59,6 +61,7 @@ export function registerImpersonationPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/impersonation/stop",
+    tags: ["Impersonation"],
     summary: "Stop the current impersonation",
     description:
       "Ends the impersonation the access token belongs to and removes that token, so the next request refreshes into the impersonator's own access. The only write an impersonation token may make. Stopping one that already ended is harmless.",

@@ -6,6 +6,7 @@ export function registerLogoutPath() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/auth/logout",
+    tags: ["Authentication"],
     summary: "Log out",
     description:
       "Ends this device's session, found from the refresh token or else the access token, so its access token stops working straight away. Other devices stay logged in. Always clears auth cookies",

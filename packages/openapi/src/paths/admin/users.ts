@@ -18,6 +18,7 @@ export function registerAdminUserPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/users",
+    tags: ["Users and access"],
     summary: "List users",
     description:
       "A page of users, newest first. Search matches name or email; role filters to users holding that role. Admins only.",
@@ -45,6 +46,7 @@ export function registerAdminUserPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/users/{id}",
+    tags: ["Users and access"],
     summary: "Get a user",
     description:
       "One user with their 50 most recent role changes. Admins only.",
@@ -66,6 +68,7 @@ export function registerAdminUserPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/users/{id}/roles",
+    tags: ["Users and access"],
     summary: "Set a user's roles",
     description:
       "Replaces the user's roles with the given set. Admins can change every role except admin and superadmin, which only a superadmin can grant or remove. There is always at least one superadmin. The user's access tokens are revoked so the change applies on their next request.",
@@ -99,6 +102,7 @@ export function registerAdminUserPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/users/{id}/permissions",
+    tags: ["Users and access"],
     summary: "Set a user's permissions",
     description:
       "Replaces the user's permissions with the given set. Superadmins only. impersonate can only be given to admins (superadmins have it anyway). Removing it ends the impersonations the user has running.",

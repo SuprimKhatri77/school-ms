@@ -24,6 +24,7 @@ export function registerProgramsPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/programs",
+    tags: ["Programs and subjects"],
     summary: "List programs",
     description:
       "Every program, active ones first, with its number of levels. Not paged. Admins only.",
@@ -37,6 +38,7 @@ export function registerProgramsPaths() {
   registry.registerPath({
     method: "post",
     path: "/api/v1/admin/programs",
+    tags: ["Programs and subjects"],
     summary: "Create a program",
     description:
       "The code is stored upper-cased and must be unique. Levels, if given, are numbered from 1 in the order listed and must have different names. Leaving out is_active means active. Admins only.",
@@ -53,6 +55,7 @@ export function registerProgramsPaths() {
   registry.registerPath({
     method: "get",
     path: "/api/v1/admin/programs/{id}",
+    tags: ["Programs and subjects"],
     summary: "Get a program",
     description:
       "The program with its levels in order, each with its curriculum.",
@@ -69,6 +72,7 @@ export function registerProgramsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/programs/{id}",
+    tags: ["Programs and subjects"],
     summary: "Replace a program's details",
     description:
       "Replaces every field except the levels, which have their own endpoint. Once a program has sections it can no longer switch between yearly and term-based. Admins only.",
@@ -88,6 +92,7 @@ export function registerProgramsPaths() {
   registry.registerPath({
     method: "delete",
     path: "/api/v1/admin/programs/{id}",
+    tags: ["Programs and subjects"],
     summary: "Delete a program",
     description:
       "Deletes the program with its levels and curricula. A program whose levels have sections can't be deleted. Admins only.",
@@ -105,6 +110,7 @@ export function registerProgramsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/programs/{id}/levels",
+    tags: ["Programs and subjects"],
     summary: "Replace a program's levels",
     description:
       "Sets the ordered list of levels. A level with an id keeps its curriculum and sections and may be renamed or moved; one without an id is created; one left out is deleted with its curriculum. Names must differ ignoring case. Admins only.",
@@ -124,6 +130,7 @@ export function registerProgramsPaths() {
   registry.registerPath({
     method: "put",
     path: "/api/v1/admin/program-levels/{id}/subjects",
+    tags: ["Programs and subjects"],
     summary: "Replace a level's curriculum",
     description:
       "Sets the subjects taught at the level, each core or elective. An empty list clears the curriculum. Returns the level's program. Admins only.",
