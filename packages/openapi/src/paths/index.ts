@@ -1,4 +1,5 @@
 import { registerAcademicYearsPaths } from "./admin/academic-years.ts";
+import { registerAdmissionPaths } from "./admin/admissions.ts";
 import { registerImpersonationPaths } from "./admin/impersonations.ts";
 import { registerInstitutionPaths } from "./admin/institution.ts";
 import { registerProgramsPaths } from "./admin/programs.ts";
@@ -8,6 +9,7 @@ import { registerTeachingPaths } from "./admin/teaching.ts";
 import { registerAdminUserPaths } from "./admin/users.ts";
 import { registerAuthPaths } from "./auth/index.ts";
 import { registerHealthPath } from "./health.ts";
+import { registerPublicAdmissionPaths } from "./public/admissions.ts";
 
 export function registerPaths() {
   registerHealthPath();
@@ -20,4 +22,6 @@ export function registerPaths() {
   registerSubjectPaths();
   registerSectionsPaths();
   registerTeachingPaths();
+  registerAdmissionPaths();
+  registerPublicAdmissionPaths();
 }

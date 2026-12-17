@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { siteContent } from "@/content/site";
 import { todayIso } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
+import { getPublicRounds } from "@/modules/site/data";
 import { DateText } from "@/modules/site/components/date-text";
 import { PageHeader } from "@/modules/site/components/page-header";
 
@@ -12,7 +13,10 @@ export const metadata: Metadata = { title: "Admissions" };
 /** How to apply: the steps, the documents, the dates and the fee note. */
 export default async function AdmissionsPage() {
   const { intro, steps, documents, keyDates, feeNote } = siteContent.admissions;
-  const settings = await getDateSettings();
+  const [settings, rounds] = await Promise.all([
+    getDateSettings(),
+    getPublicRounds(),
+  ]);
   const today = todayIso(settings.timeZone);
   // The first date that is still ahead (today counts) is the one to watch.
   const next = [...keyDates]
@@ -25,6 +29,48 @@ export default async function AdmissionsPage() {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
         <div className="space-y-10">
+          <section aria-labelledby="rounds" className="space-y-3">
+            <h2 id="rounds" className="text-[15px] font-semibold">
+              Open admissions
+            </h2>
+            {rounds.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                No admission rounds are open right now.
+              </p>
+            ) : (
+              <ul className="divide-y divide-border border-y border-border">
+                {rounds.map((round) => (
+                  <li key={round.id} className="space-y-1 py-3">
+                    <h3 className="text-sm font-semibold">{round.title}</h3>
+                    <p className="text-sm">
+                      {round.program.name} · {round.level.name} ·{" "}
+                      {round.year.name}
+                      {round.term ? ` · ${round.term.name}` : ""}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {round.state === "open" ? (
+                        <>
+                          Open now · closes{" "}
+                          <DateText iso={round.closes_on} plain />
+                        </>
+                      ) : (
+                        <>
+                          Opens <DateText iso={round.opens_on} plain />
+                        </>
+                      )}
+                      {round.seats !== null ? ` · ${round.seats} seats` : ""}
+                    </p>
+                    {round.description ? (
+                      <p className="line-clamp-3 max-w-prose text-sm whitespace-pre-line text-muted-foreground">
+                        {round.description}
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
           <section aria-labelledby="steps" className="space-y-3">
             <h2 id="steps" className="text-[15px] font-semibold">
               How to apply

@@ -59,6 +59,10 @@ const (
 	SectionFull              = "SECTION_FULL"
 	AlreadyEnrolled          = "ALREADY_ENROLLED"
 
+	// admissions
+	RoundPeriodLocked = "ROUND_PERIOD_LOCKED"
+	FormLocked        = "FORM_LOCKED"
+
 	// password reset
 	InvalidResetToken = "INVALID_RESET_TOKEN"
 

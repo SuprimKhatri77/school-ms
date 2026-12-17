@@ -1,0 +1,82 @@
+package routes
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"github.com/gin-gonic/gin"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"github.com/suprimkhatri77/school-ms/api/internal/config"
+	"github.com/suprimkhatri77/school-ms/api/internal/constants"
+	"github.com/suprimkhatri77/school-ms/api/internal/handlers/admissions"
+	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
+	"github.com/suprimkhatri77/school-ms/api/internal/session"
+)
+
+func admissionsRouter() *gin.Engine {
+	gin.SetMode(gin.TestMode)
+	r := gin.New()
+	// The handler has no database: a request that gets past the guards panics
+	// into a 500, which the "allowed" checks rely on.
+	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { c.AbortWithStatus(http.StatusInternalServerError) }))
+	setupAdmissionRoutes(r.Group(APIPrefix), admissions.NewHandler(nil),
+		middleware.RequireAuth(&config.Config{JWTAccessSecret: testSecret}, noRevocations{}))
+	return r
+}
+
+// TestAdmissionAdminRoutesDenyOtherRoles sends every admin admission route as
+// each role that may not use it, and expects a 403 before any handler runs,
+// and a 401 without a token.
+func TestAdmissionAdminRoutesDenyOtherRoles(t *testing.T) {
+	r := admissionsRouter()
+	denied := [][]string{{}, {constants.RoleTeacher}, {constants.RoleStudent}, {constants.RoleGuardian},
+		{constants.RoleApplicant}, {constants.RoleTeacher, constants.RoleStudent, constants.RoleGuardian, constants.RoleApplicant}}
+	allowed := [][]string{{constants.RoleAdmin}, {constants.RoleSuperAdmin}}
+
+	send := func(method, path, token string) int {
+		req := httptest.NewRequest(method, path, strings.NewReader("{}"))
+		req.Header.Set("Content-Type", "application/json")
+		if token != "" {
+			req.AddCookie(&http.Cookie{Name: session.AccessTokenCookie, Value: token})
+		}
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w.Code
+	}
+
+	counted := 0
+	for _, route := range r.Routes() {
+		if !strings.HasPrefix(route.Path, APIPrefix+"/admin/") {
+			continue
+		}
+		counted++
+		path := strings.ReplaceAll(route.Path, ":id", "33333333-3333-4333-8333-333333333333")
+		name := route.Method + " " + route.Path
+
+		assert.Equal(t, http.StatusUnauthorized, send(route.Method, path, ""), "%s without a token", name)
+		for _, roles := range denied {
+			assert.Equal(t, http.StatusForbidden, send(route.Method, path, accessToken(t, roles...)), "%s as %v", name, roles)
+		}
+		for _, roles := range allowed {
+			status := send(route.Method, path, accessToken(t, roles...))
+			assert.NotContains(t, []int{http.StatusUnauthorized, http.StatusForbidden}, status, "%s as %v", name, roles)
+		}
+	}
+	assert.Equal(t, 8, counted)
+}
+
+// TestPublicAdmissionRoutes checks the public list and detail need no sign-in.
+func TestPublicAdmissionRoutes(t *testing.T) {
+	r := admissionsRouter()
+	for _, path := range []string{
+		APIPrefix + "/admission-rounds",
+		APIPrefix + "/admission-rounds/33333333-3333-4333-8333-333333333333",
+	} {
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, httptest.NewRequest(http.MethodGet, path, nil))
+		require.Equal(t, http.StatusInternalServerError, w.Code, "%s reached the handler without a token", path)
+	}
+}

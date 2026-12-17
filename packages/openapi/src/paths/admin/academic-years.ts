@@ -100,14 +100,14 @@ export function registerAcademicYearsPaths() {
     tags: ["Academic calendar"],
     summary: "Delete an academic year",
     description:
-      "Deletes the year and its terms. A year that has sections can't be deleted. Admins only.",
+      "Deletes the year and its terms. A year that has sections or admission rounds can't be deleted. Admins only.",
     security,
     request: { params: yearParams },
     responses: {
       200: jsonResponse(DeletedResponse, "Academic year deleted"),
       400: errorResponse("Invalid academic year ID"),
       404: errorResponse("NOT_FOUND"),
-      409: errorResponse("IN_USE: the year has sections"),
+      409: errorResponse("IN_USE: the year has sections or admission rounds"),
       ...adminErrors,
     },
   });
@@ -182,14 +182,15 @@ export function registerAcademicYearsPaths() {
     path: "/api/v1/admin/academic-terms/{id}",
     tags: ["Academic calendar"],
     summary: "Delete a term",
-    description: "A term that has sections can't be deleted. Admins only.",
+    description:
+      "A term that has sections or admission rounds can't be deleted. Admins only.",
     security,
     request: { params: termParams },
     responses: {
       200: jsonResponse(DeletedResponse, "Term deleted"),
       400: errorResponse("Invalid term ID"),
       404: errorResponse("NOT_FOUND"),
-      409: errorResponse("IN_USE: the term has sections"),
+      409: errorResponse("IN_USE: the term has sections or admission rounds"),
       ...adminErrors,
     },
   });

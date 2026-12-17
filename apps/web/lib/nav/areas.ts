@@ -14,6 +14,7 @@ export type NavIcon =
   | "programs"
   | "subjects"
   | "sections"
+  | "admissions"
   | "users"
   | "courses"
   | "account";
@@ -79,6 +80,12 @@ export const AREAS: readonly Area[] = [
         href: "/admin/sections",
         icon: "sections",
         group: "Classes",
+      },
+      {
+        label: "Admissions",
+        href: "/admin/admissions",
+        icon: "admissions",
+        group: "People",
       },
       { label: "Users", href: "/admin/users", icon: "users", group: "People" },
     ],

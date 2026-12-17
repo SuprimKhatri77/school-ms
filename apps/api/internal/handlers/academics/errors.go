@@ -43,7 +43,7 @@ var constraintErrors = map[string]*ruleError{
 
 	// programs, levels and subjects
 	"idx_programs_code":          newRuleError(http.StatusConflict, constants.AlreadyExists, "A program with this code already exists"),
-	"programs_advances_by_fixed": newRuleError(http.StatusConflict, constants.AdvancesByLocked, "This program has sections, so it can't switch between yearly and term-based"),
+	"programs_advances_by_fixed": newRuleError(http.StatusConflict, constants.AdvancesByLocked, "This program has sections or admission rounds, so it can't switch between yearly and term-based"),
 	"program_levels_position":    newRuleError(http.StatusConflict, constants.AlreadyExists, "The levels were changed at the same time by someone else; reload and try again"),
 	"idx_program_levels_name":    newRuleError(http.StatusConflict, constants.AlreadyExists, "Two levels of a program can't share a name"),
 	"idx_subjects_code":          newRuleError(http.StatusConflict, constants.AlreadyExists, "A subject with this code already exists"),

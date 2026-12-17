@@ -28,6 +28,84 @@ type AcademicYear struct {
 	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
 }
 
+type AdmissionRound struct {
+	ID             pgtype.UUID        `json:"id"`
+	ProgramLevelID pgtype.UUID        `json:"program_level_id"`
+	AcademicYearID pgtype.UUID        `json:"academic_year_id"`
+	AcademicTermID pgtype.UUID        `json:"academic_term_id"`
+	Title          string             `json:"title"`
+	Description    pgtype.Text        `json:"description"`
+	OpensOn        pgtype.Date        `json:"opens_on"`
+	ClosesOn       pgtype.Date        `json:"closes_on"`
+	Seats          pgtype.Int4        `json:"seats"`
+	PublishedAt    pgtype.Timestamptz `json:"published_at"`
+	CreatedBy      pgtype.UUID        `json:"created_by"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
+}
+
+type AdmissionRoundDocument struct {
+	ID        pgtype.UUID        `json:"id"`
+	RoundID   pgtype.UUID        `json:"round_id"`
+	Position  int16              `json:"position"`
+	Name      string             `json:"name"`
+	Help      pgtype.Text        `json:"help"`
+	Required  bool               `json:"required"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+}
+
+type AdmissionRoundField struct {
+	ID        pgtype.UUID        `json:"id"`
+	RoundID   pgtype.UUID        `json:"round_id"`
+	Position  int16              `json:"position"`
+	Label     string             `json:"label"`
+	Help      pgtype.Text        `json:"help"`
+	Kind      string             `json:"kind"`
+	Options   []string           `json:"options"`
+	Required  bool               `json:"required"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+}
+
+type Application struct {
+	ID            pgtype.UUID        `json:"id"`
+	RoundID       pgtype.UUID        `json:"round_id"`
+	ApplicantID   pgtype.UUID        `json:"applicant_id"`
+	Status        string             `json:"status"`
+	StudentName   pgtype.Text        `json:"student_name"`
+	DateOfBirth   pgtype.Date        `json:"date_of_birth"`
+	GuardianName  pgtype.Text        `json:"guardian_name"`
+	GuardianPhone pgtype.Text        `json:"guardian_phone"`
+	Address       pgtype.Text        `json:"address"`
+	Answers       []byte             `json:"answers"`
+	SubmittedAt   pgtype.Timestamptz `json:"submitted_at"`
+	DecidedAt     pgtype.Timestamptz `json:"decided_at"`
+	EnrollmentID  pgtype.UUID        `json:"enrollment_id"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt     pgtype.Timestamptz `json:"updated_at"`
+}
+
+type ApplicationDocument struct {
+	ID              pgtype.UUID        `json:"id"`
+	ApplicationID   pgtype.UUID        `json:"application_id"`
+	RoundDocumentID pgtype.UUID        `json:"round_document_id"`
+	StorageKey      string             `json:"storage_key"`
+	FileName        string             `json:"file_name"`
+	ContentType     string             `json:"content_type"`
+	SizeBytes       int32              `json:"size_bytes"`
+	UploadedAt      pgtype.Timestamptz `json:"uploaded_at"`
+}
+
+type ApplicationEvent struct {
+	ID            pgtype.UUID        `json:"id"`
+	ApplicationID pgtype.UUID        `json:"application_id"`
+	ActorID       pgtype.UUID        `json:"actor_id"`
+	Action        string             `json:"action"`
+	Note          pgtype.Text        `json:"note"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+}
+
 type Course struct {
 	ID        pgtype.UUID        `json:"id"`
 	SectionID pgtype.UUID        `json:"section_id"`

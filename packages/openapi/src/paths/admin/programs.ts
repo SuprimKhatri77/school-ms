@@ -75,7 +75,7 @@ export function registerProgramsPaths() {
     tags: ["Programs and subjects"],
     summary: "Replace a program's details",
     description:
-      "Replaces every field except the levels, which have their own endpoint. Once a program has sections it can no longer switch between yearly and term-based. Admins only.",
+      "Replaces every field except the levels, which have their own endpoint. Once a program has sections or admission rounds it can no longer switch between yearly and term-based. Admins only.",
     security,
     request: { params, body: jsonBody(UpdateProgramBody) },
     responses: {
@@ -83,7 +83,7 @@ export function registerProgramsPaths() {
       400: errorResponse("Invalid program ID or body"),
       404: errorResponse("NOT_FOUND"),
       409: errorResponse(
-        "ALREADY_EXISTS: the code is taken. ADVANCES_BY_LOCKED: the program has sections",
+        "ALREADY_EXISTS: the code is taken. ADVANCES_BY_LOCKED: the program has sections or admission rounds",
       ),
       ...adminErrors,
     },
@@ -95,14 +95,14 @@ export function registerProgramsPaths() {
     tags: ["Programs and subjects"],
     summary: "Delete a program",
     description:
-      "Deletes the program with its levels and curricula. A program whose levels have sections can't be deleted. Admins only.",
+      "Deletes the program with its levels and curricula. A program whose levels have sections or admission rounds can't be deleted. Admins only.",
     security,
     request: { params },
     responses: {
       200: jsonResponse(DeletedResponse, "Program deleted"),
       400: errorResponse("Invalid program ID"),
       404: errorResponse("NOT_FOUND"),
-      409: errorResponse("IN_USE: a level has sections"),
+      409: errorResponse("IN_USE: a level has sections or admission rounds"),
       ...adminErrors,
     },
   });
@@ -122,7 +122,9 @@ export function registerProgramsPaths() {
         "Invalid body, a repeated id or name, or INVALID_REFERENCE: a level isn't this program's",
       ),
       404: errorResponse("NOT_FOUND"),
-      409: errorResponse("IN_USE: a level you left out has sections"),
+      409: errorResponse(
+        "IN_USE: a level you left out has sections or admission rounds",
+      ),
       ...adminErrors,
     },
   });
