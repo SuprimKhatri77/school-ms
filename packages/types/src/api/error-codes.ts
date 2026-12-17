@@ -14,6 +14,7 @@ export const ErrorCodeSchema = z.enum([
   "RATE_LIMITED",
   "SERVICE_UNAVAILABLE",
   "PAYLOAD_TOO_LARGE",
+  "UNSUPPORTED_MEDIA_TYPE",
   "INVALID_CREDENTIALS",
   "INVALID_EMAIL", // starter
   "INVALID_PASSWORD", // starter

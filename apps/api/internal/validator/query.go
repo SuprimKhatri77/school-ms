@@ -51,9 +51,12 @@ func ParamUUID(c *gin.Context, name string) (pgtype.UUID, bool) {
 }
 
 // PageQuery is the page and page size of a list endpoint. Embed it in a query
-// struct; the defaults apply when the client leaves them out or sends 0.
+// struct; the defaults apply when the client leaves them out or sends 0. Pages
+// stop at 1000 (100,000 rows at the largest size): OFFSET reads and drops every
+// row before the page, so deeper pages cost more and help nobody. Narrow the
+// search instead.
 type PageQuery struct {
-	Page  int `form:"page" binding:"omitempty,gte=1,lte=100000"`
+	Page  int `form:"page" binding:"omitempty,gte=1,lte=1000"`
 	Limit int `form:"limit" binding:"omitempty,gte=1,lte=100"`
 }
 

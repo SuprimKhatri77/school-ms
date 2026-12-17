@@ -29,6 +29,7 @@ func bind(t *testing.T, body string) (*bindRequest, *httptest.ResponseRecorder) 
 	w := httptest.NewRecorder()
 	c, _ := gin.CreateTestContext(w)
 	c.Request = httptest.NewRequest(http.MethodPost, "/", bytes.NewBufferString(body))
+	c.Request.Header.Set("Content-Type", "application/json")
 	req, ok := BindJSON[bindRequest](c)
 	assert.Equal(t, ok, req != nil)
 	return req, w
@@ -61,6 +62,7 @@ func TestBindJSON(t *testing.T) {
 		c, _ := gin.CreateTestContext(w)
 		c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(
 			`{"note":" hi ","items":[{"name":" Grade 1 ","secret":" s "}],"tags":[" a "]}`))
+		c.Request.Header.Set("Content-Type", "application/json")
 
 		req, ok := BindJSON[nestedRequest](c)
 		require.True(t, ok, w.Body.String())
@@ -114,6 +116,7 @@ func TestBindJSON(t *testing.T) {
 		w := httptest.NewRecorder()
 		c, _ := gin.CreateTestContext(w)
 		c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(`{"email":"`+strings.Repeat("a", 64)+`"}`))
+		c.Request.Header.Set("Content-Type", "application/json")
 		c.Request.Body = http.MaxBytesReader(w, c.Request.Body, 16)
 
 		req, ok := BindJSON[bindRequest](c)
@@ -137,4 +140,30 @@ func TestBindQueryRejectsNUL(t *testing.T) {
 	assert.Nil(t, query)
 	assert.Equal(t, http.StatusBadRequest, w.Code)
 	assert.Contains(t, w.Body.String(), constants.InvalidQueryParam)
+}
+
+func TestBindJSONRefusesBodiesThatAreNotJSON(t *testing.T) {
+	type body struct {
+		Email string `json:"email" binding:"required,email"`
+	}
+	for _, contentType := range []string{"", "text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x"} {
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(`{"email":"ada@example.com"}`))
+		if contentType != "" {
+			c.Request.Header.Set("Content-Type", contentType)
+		}
+
+		_, ok := BindJSON[body](c)
+		assert.False(t, ok, "%q", contentType)
+		assert.Equal(t, http.StatusUnsupportedMediaType, w.Code, "%q", contentType)
+		assert.Contains(t, w.Body.String(), constants.UnsupportedMediaType, "%q", contentType)
+	}
+
+	w := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(w)
+	c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(`{"email":"ada@example.com"}`))
+	c.Request.Header.Set("Content-Type", "application/json; charset=utf-8")
+	_, ok := BindJSON[body](c)
+	assert.True(t, ok, "JSON with a charset is fine")
 }

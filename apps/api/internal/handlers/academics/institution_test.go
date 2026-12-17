@@ -83,6 +83,23 @@ func TestInstitution(t *testing.T) {
 		}
 	})
 
+	t.Run("links must be https, and the logo on the image host", func(t *testing.T) {
+		for field, value := range map[string]string{
+			"website": "http://everest.test", "logo_url": "https://example.com/logo.png",
+		} {
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{field: value}))
+			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		}
+		for _, website := range []string{"javascript:alert(1)", "https://user:pass@everest.test", "https://"} {
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"website": website}))
+			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		}
+		res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
+			"website": "https://everest.test", "logo_url": "https://res.cloudinary.com/demo/image/upload/logo.png",
+		}))
+		requireStatus(t, res, http.StatusOK)
+	})
+
 	t.Run("zones Go knows but browsers don't are a 400", func(t *testing.T) {
 		// A stored one breaks every page that shows a date (Intl throws on it).
 		for _, zone := range []string{"Factory", "posixrules", "EST5EDT", "posix/Asia/Kathmandu", "Local", "../etc"} {

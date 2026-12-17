@@ -61,6 +61,7 @@ func TestParseMessages(t *testing.T) {
 			w := httptest.NewRecorder()
 			c, _ := gin.CreateTestContext(w)
 			c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(tt.body))
+			c.Request.Header.Set("Content-Type", "application/json")
 
 			_, ok := BindJSON[messageRequest](c)
 			require.False(t, ok)

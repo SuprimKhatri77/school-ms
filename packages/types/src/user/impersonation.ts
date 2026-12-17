@@ -53,7 +53,7 @@ export type ImpersonationSession = z.infer<typeof ImpersonationSessionSchema>;
 export const ListImpersonationsQuerySchema = z.object({
   actor_id: z.uuid().optional(),
   target_id: z.uuid().optional(),
-  page: z.number().int().min(1).optional(),
+  page: z.number().int().min(1).max(1000).optional(),
   limit: z.number().int().min(1).max(100).optional(),
 });
 

@@ -49,12 +49,14 @@ export const InstitutionBodySchema = z.object({
   email: z.email().max(254).optional(),
   phone: z.string().max(30).optional(),
   address: z.string().max(500).optional(),
+  /** An https link; http would be mixed content on the site. */
   website: z
-    .url({ protocol: /^https?$/ })
+    .url({ protocol: /^https$/ })
     .max(500)
     .optional(),
+  /** An image on Cloudinary, the one image host the web app's CSP allows. */
   logo_url: z
-    .url({ protocol: /^https?$/ })
+    .url({ protocol: /^https$/, hostname: /^res\.cloudinary\.com$/ })
     .max(500)
     .optional(),
   /** An IANA time zone, such as Asia/Kathmandu; the API checks it exists. */

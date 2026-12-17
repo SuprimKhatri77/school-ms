@@ -177,6 +177,7 @@ func TestList(t *testing.T) {
 		"limit too high": "limit=500",
 		"negative page":  "page=-1",
 		"page not a num": "page=abc",
+		"page too deep":  "page=1001",
 	} {
 		t.Run("rejects "+name, func(t *testing.T) {
 			w := serve(newTestHandler(&fakeStore{}, &fakeRevoker{}).List, http.MethodGet, "/admin/users?"+query, "")
