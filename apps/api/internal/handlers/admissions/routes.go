@@ -21,3 +21,16 @@ func (h *Handler) PublicRoutes(r gin.IRoutes) {
 	r.GET("/admission-rounds", h.ListPublicRounds)
 	r.GET("/admission-rounds/:id", h.GetPublicRound)
 }
+
+// ApplicantRoutes mounts the endpoints of a signed-in user's own applications.
+// The caller has already put them behind RequireAuth; no role is needed, since
+// starting an application is what makes someone an applicant.
+func (h *Handler) ApplicantRoutes(r gin.IRoutes) {
+	r.POST("/admission-rounds/:id/applications", h.StartApplication)
+	r.GET("/applications", h.ListApplications)
+	r.GET("/applications/:id", h.GetApplication)
+	r.PUT("/applications/:id", h.SaveApplication)
+	r.DELETE("/applications/:id", h.DeleteApplication)
+	r.POST("/applications/:id/submit", h.SubmitApplication)
+	r.POST("/applications/:id/withdraw", h.WithdrawApplication)
+}

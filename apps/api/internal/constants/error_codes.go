@@ -62,6 +62,8 @@ const (
 	// admissions
 	RoundPeriodLocked = "ROUND_PERIOD_LOCKED"
 	FormLocked        = "FORM_LOCKED"
+	RoundNotOpen      = "ROUND_NOT_OPEN"
+	ApplicationLocked = "APPLICATION_LOCKED"
 
 	// password reset
 	InvalidResetToken = "INVALID_RESET_TOKEN"

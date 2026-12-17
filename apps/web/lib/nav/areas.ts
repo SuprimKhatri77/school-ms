@@ -109,7 +109,10 @@ export const AREAS: readonly Area[] = [
     label: "Account",
     href: "/dashboard",
     rule: "signed-in",
-    items: [{ label: "Account", href: "/dashboard", icon: "account" }],
+    items: [
+      { label: "Account", href: "/dashboard", icon: "account" },
+      { label: "Applications", href: "/apply", icon: "admissions" },
+    ],
   },
 ];
 

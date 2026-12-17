@@ -228,3 +228,126 @@ JOIN programs p ON p.id = l.program_id
 JOIN academic_years y ON y.id = r.academic_year_id
 LEFT JOIN academic_terms t ON t.id = r.academic_term_id
 WHERE r.id = @id AND r.published_at IS NOT NULL AND r.closes_on >= @today::DATE;
+
+-- Applications, from the applicant's side. Every query takes the applicant, so
+-- someone else's application is simply not found.
+
+-- A shared lock: applying and saving can run side by side, but not alongside
+-- the admin form editor, which takes the round FOR UPDATE.
+-- name: GetAdmissionRoundForShare :one
+SELECT * FROM admission_rounds
+WHERE id = $1
+FOR SHARE;
+
+-- name: GetApplicantRoundApplication :one
+SELECT * FROM applications
+WHERE round_id = @round_id AND applicant_id = @applicant_id;
+
+-- name: InsertApplication :one
+INSERT INTO applications (round_id, applicant_id)
+VALUES (@round_id, @applicant_id)
+ON CONFLICT ON CONSTRAINT applications_once_per_round DO NOTHING
+RETURNING *;
+
+-- name: GetApplicantApplicationRoundID :one
+SELECT round_id FROM applications
+WHERE id = @id AND applicant_id = @applicant_id;
+
+-- name: LockApplicantApplication :one
+SELECT * FROM applications
+WHERE id = @id AND applicant_id = @applicant_id
+FOR UPDATE;
+
+-- The applicant's applications, newest first, at most 50: nobody applies to
+-- that many rounds.
+-- name: ListApplicantApplications :many
+SELECT
+  a.id,
+  a.status,
+  a.student_name,
+  a.submitted_at,
+  a.decided_at,
+  a.updated_at,
+  r.id AS round_id,
+  r.title AS round_title,
+  r.published_at AS round_published_at,
+  r.opens_on,
+  r.closes_on,
+  p.name AS program_name,
+  l.name AS level_name,
+  y.name AS academic_year_name,
+  t.name AS academic_term_name
+FROM applications a
+JOIN admission_rounds r ON r.id = a.round_id
+JOIN program_levels l ON l.id = r.program_level_id
+JOIN programs p ON p.id = l.program_id
+JOIN academic_years y ON y.id = r.academic_year_id
+LEFT JOIN academic_terms t ON t.id = r.academic_term_id
+WHERE a.applicant_id = @applicant_id
+ORDER BY a.created_at DESC, a.id
+LIMIT 50;
+
+-- name: GetApplicantApplicationView :one
+SELECT
+  a.id,
+  a.status,
+  a.student_name,
+  a.submitted_at,
+  a.decided_at,
+  a.updated_at,
+  r.id AS round_id,
+  r.title AS round_title,
+  r.published_at AS round_published_at,
+  r.opens_on,
+  r.closes_on,
+  p.name AS program_name,
+  l.name AS level_name,
+  y.name AS academic_year_name,
+  t.name AS academic_term_name,
+  a.date_of_birth,
+  a.guardian_name,
+  a.guardian_phone,
+  a.address,
+  a.answers
+FROM applications a
+JOIN admission_rounds r ON r.id = a.round_id
+JOIN program_levels l ON l.id = r.program_level_id
+JOIN programs p ON p.id = l.program_id
+JOIN academic_years y ON y.id = r.academic_year_id
+LEFT JOIN academic_terms t ON t.id = r.academic_term_id
+WHERE a.id = @id AND a.applicant_id = @applicant_id;
+
+-- Notes are for staff, so the applicant never gets them.
+-- name: ListApplicantApplicationEvents :many
+SELECT action, created_at
+FROM application_events
+WHERE application_id = $1 AND action <> 'note'
+ORDER BY created_at, id;
+
+-- name: SaveApplicationDraft :exec
+UPDATE applications SET
+  student_name   = @student_name,
+  date_of_birth  = @date_of_birth,
+  guardian_name  = @guardian_name,
+  guardian_phone = @guardian_phone,
+  address        = @address,
+  answers        = @answers
+WHERE id = @id;
+
+-- name: SubmitApplication :exec
+UPDATE applications SET
+  status       = 'submitted',
+  submitted_at = NOW(),
+  answers      = @answers
+WHERE id = @id;
+
+-- name: WithdrawApplication :exec
+UPDATE applications SET status = 'withdrawn'
+WHERE id = $1;
+
+-- name: DeleteApplication :exec
+DELETE FROM applications WHERE id = $1;
+
+-- name: InsertApplicationEvent :exec
+INSERT INTO application_events (application_id, actor_id, action)
+VALUES (@application_id, @actor_id, @action);

@@ -96,6 +96,15 @@ func (q *Queries) DeleteAdmissionRound(ctx context.Context, id pgtype.UUID) (int
 	return result.RowsAffected(), nil
 }
 
+const deleteApplication = `-- name: DeleteApplication :exec
+DELETE FROM applications WHERE id = $1
+`
+
+func (q *Queries) DeleteApplication(ctx context.Context, id pgtype.UUID) error {
+	_, err := q.db.Exec(ctx, deleteApplication, id)
+	return err
+}
+
 const deleteRoundDocumentsExcept = `-- name: DeleteRoundDocumentsExcept :exec
 DELETE FROM admission_round_documents
 WHERE round_id = $1 AND id <> ALL($2::UUID[])
@@ -124,6 +133,38 @@ type DeleteRoundFieldsExceptParams struct {
 func (q *Queries) DeleteRoundFieldsExcept(ctx context.Context, arg DeleteRoundFieldsExceptParams) error {
 	_, err := q.db.Exec(ctx, deleteRoundFieldsExcept, arg.RoundID, arg.KeepIds)
 	return err
+}
+
+const getAdmissionRoundForShare = `-- name: GetAdmissionRoundForShare :one
+
+SELECT id, program_level_id, academic_year_id, academic_term_id, title, description, opens_on, closes_on, seats, published_at, created_by, created_at, updated_at FROM admission_rounds
+WHERE id = $1
+FOR SHARE
+`
+
+// Applications, from the applicant's side. Every query takes the applicant, so
+// someone else's application is simply not found.
+// A shared lock: applying and saving can run side by side, but not alongside
+// the admin form editor, which takes the round FOR UPDATE.
+func (q *Queries) GetAdmissionRoundForShare(ctx context.Context, id pgtype.UUID) (AdmissionRound, error) {
+	row := q.db.QueryRow(ctx, getAdmissionRoundForShare, id)
+	var i AdmissionRound
+	err := row.Scan(
+		&i.ID,
+		&i.ProgramLevelID,
+		&i.AcademicYearID,
+		&i.AcademicTermID,
+		&i.Title,
+		&i.Description,
+		&i.OpensOn,
+		&i.ClosesOn,
+		&i.Seats,
+		&i.PublishedAt,
+		&i.CreatedBy,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
 }
 
 const getAdmissionRoundForUpdate = `-- name: GetAdmissionRoundForUpdate :one
@@ -255,6 +296,143 @@ func (q *Queries) GetAdmissionRoundView(ctx context.Context, id pgtype.UUID) (Ge
 	return i, err
 }
 
+const getApplicantApplicationRoundID = `-- name: GetApplicantApplicationRoundID :one
+SELECT round_id FROM applications
+WHERE id = $1 AND applicant_id = $2
+`
+
+type GetApplicantApplicationRoundIDParams struct {
+	ID          pgtype.UUID `json:"id"`
+	ApplicantID pgtype.UUID `json:"applicant_id"`
+}
+
+func (q *Queries) GetApplicantApplicationRoundID(ctx context.Context, arg GetApplicantApplicationRoundIDParams) (pgtype.UUID, error) {
+	row := q.db.QueryRow(ctx, getApplicantApplicationRoundID, arg.ID, arg.ApplicantID)
+	var round_id pgtype.UUID
+	err := row.Scan(&round_id)
+	return round_id, err
+}
+
+const getApplicantApplicationView = `-- name: GetApplicantApplicationView :one
+SELECT
+  a.id,
+  a.status,
+  a.student_name,
+  a.submitted_at,
+  a.decided_at,
+  a.updated_at,
+  r.id AS round_id,
+  r.title AS round_title,
+  r.published_at AS round_published_at,
+  r.opens_on,
+  r.closes_on,
+  p.name AS program_name,
+  l.name AS level_name,
+  y.name AS academic_year_name,
+  t.name AS academic_term_name,
+  a.date_of_birth,
+  a.guardian_name,
+  a.guardian_phone,
+  a.address,
+  a.answers
+FROM applications a
+JOIN admission_rounds r ON r.id = a.round_id
+JOIN program_levels l ON l.id = r.program_level_id
+JOIN programs p ON p.id = l.program_id
+JOIN academic_years y ON y.id = r.academic_year_id
+LEFT JOIN academic_terms t ON t.id = r.academic_term_id
+WHERE a.id = $1 AND a.applicant_id = $2
+`
+
+type GetApplicantApplicationViewParams struct {
+	ID          pgtype.UUID `json:"id"`
+	ApplicantID pgtype.UUID `json:"applicant_id"`
+}
+
+type GetApplicantApplicationViewRow struct {
+	ID               pgtype.UUID        `json:"id"`
+	Status           string             `json:"status"`
+	StudentName      pgtype.Text        `json:"student_name"`
+	SubmittedAt      pgtype.Timestamptz `json:"submitted_at"`
+	DecidedAt        pgtype.Timestamptz `json:"decided_at"`
+	UpdatedAt        pgtype.Timestamptz `json:"updated_at"`
+	RoundID          pgtype.UUID        `json:"round_id"`
+	RoundTitle       string             `json:"round_title"`
+	RoundPublishedAt pgtype.Timestamptz `json:"round_published_at"`
+	OpensOn          pgtype.Date        `json:"opens_on"`
+	ClosesOn         pgtype.Date        `json:"closes_on"`
+	ProgramName      string             `json:"program_name"`
+	LevelName        string             `json:"level_name"`
+	AcademicYearName string             `json:"academic_year_name"`
+	AcademicTermName pgtype.Text        `json:"academic_term_name"`
+	DateOfBirth      pgtype.Date        `json:"date_of_birth"`
+	GuardianName     pgtype.Text        `json:"guardian_name"`
+	GuardianPhone    pgtype.Text        `json:"guardian_phone"`
+	Address          pgtype.Text        `json:"address"`
+	Answers          []byte             `json:"answers"`
+}
+
+func (q *Queries) GetApplicantApplicationView(ctx context.Context, arg GetApplicantApplicationViewParams) (GetApplicantApplicationViewRow, error) {
+	row := q.db.QueryRow(ctx, getApplicantApplicationView, arg.ID, arg.ApplicantID)
+	var i GetApplicantApplicationViewRow
+	err := row.Scan(
+		&i.ID,
+		&i.Status,
+		&i.StudentName,
+		&i.SubmittedAt,
+		&i.DecidedAt,
+		&i.UpdatedAt,
+		&i.RoundID,
+		&i.RoundTitle,
+		&i.RoundPublishedAt,
+		&i.OpensOn,
+		&i.ClosesOn,
+		&i.ProgramName,
+		&i.LevelName,
+		&i.AcademicYearName,
+		&i.AcademicTermName,
+		&i.DateOfBirth,
+		&i.GuardianName,
+		&i.GuardianPhone,
+		&i.Address,
+		&i.Answers,
+	)
+	return i, err
+}
+
+const getApplicantRoundApplication = `-- name: GetApplicantRoundApplication :one
+SELECT id, round_id, applicant_id, status, student_name, date_of_birth, guardian_name, guardian_phone, address, answers, submitted_at, decided_at, enrollment_id, created_at, updated_at FROM applications
+WHERE round_id = $1 AND applicant_id = $2
+`
+
+type GetApplicantRoundApplicationParams struct {
+	RoundID     pgtype.UUID `json:"round_id"`
+	ApplicantID pgtype.UUID `json:"applicant_id"`
+}
+
+func (q *Queries) GetApplicantRoundApplication(ctx context.Context, arg GetApplicantRoundApplicationParams) (Application, error) {
+	row := q.db.QueryRow(ctx, getApplicantRoundApplication, arg.RoundID, arg.ApplicantID)
+	var i Application
+	err := row.Scan(
+		&i.ID,
+		&i.RoundID,
+		&i.ApplicantID,
+		&i.Status,
+		&i.StudentName,
+		&i.DateOfBirth,
+		&i.GuardianName,
+		&i.GuardianPhone,
+		&i.Address,
+		&i.Answers,
+		&i.SubmittedAt,
+		&i.DecidedAt,
+		&i.EnrollmentID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const getPublicAdmissionRound = `-- name: GetPublicAdmissionRound :one
 SELECT
   r.id,
@@ -309,6 +487,57 @@ func (q *Queries) GetPublicAdmissionRound(ctx context.Context, arg GetPublicAdmi
 		&i.AcademicTermName,
 	)
 	return i, err
+}
+
+const insertApplication = `-- name: InsertApplication :one
+INSERT INTO applications (round_id, applicant_id)
+VALUES ($1, $2)
+ON CONFLICT ON CONSTRAINT applications_once_per_round DO NOTHING
+RETURNING id, round_id, applicant_id, status, student_name, date_of_birth, guardian_name, guardian_phone, address, answers, submitted_at, decided_at, enrollment_id, created_at, updated_at
+`
+
+type InsertApplicationParams struct {
+	RoundID     pgtype.UUID `json:"round_id"`
+	ApplicantID pgtype.UUID `json:"applicant_id"`
+}
+
+func (q *Queries) InsertApplication(ctx context.Context, arg InsertApplicationParams) (Application, error) {
+	row := q.db.QueryRow(ctx, insertApplication, arg.RoundID, arg.ApplicantID)
+	var i Application
+	err := row.Scan(
+		&i.ID,
+		&i.RoundID,
+		&i.ApplicantID,
+		&i.Status,
+		&i.StudentName,
+		&i.DateOfBirth,
+		&i.GuardianName,
+		&i.GuardianPhone,
+		&i.Address,
+		&i.Answers,
+		&i.SubmittedAt,
+		&i.DecidedAt,
+		&i.EnrollmentID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const insertApplicationEvent = `-- name: InsertApplicationEvent :exec
+INSERT INTO application_events (application_id, actor_id, action)
+VALUES ($1, $2, $3)
+`
+
+type InsertApplicationEventParams struct {
+	ApplicationID pgtype.UUID `json:"application_id"`
+	ActorID       pgtype.UUID `json:"actor_id"`
+	Action        string      `json:"action"`
+}
+
+func (q *Queries) InsertApplicationEvent(ctx context.Context, arg InsertApplicationEventParams) error {
+	_, err := q.db.Exec(ctx, insertApplicationEvent, arg.ApplicationID, arg.ActorID, arg.Action)
+	return err
 }
 
 const insertRoundDocument = `-- name: InsertRoundDocument :exec
@@ -490,6 +719,123 @@ func (q *Queries) ListAdmissionRounds(ctx context.Context, arg ListAdmissionRoun
 	return items, nil
 }
 
+const listApplicantApplicationEvents = `-- name: ListApplicantApplicationEvents :many
+SELECT action, created_at
+FROM application_events
+WHERE application_id = $1 AND action <> 'note'
+ORDER BY created_at, id
+`
+
+type ListApplicantApplicationEventsRow struct {
+	Action    string             `json:"action"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+}
+
+// Notes are for staff, so the applicant never gets them.
+func (q *Queries) ListApplicantApplicationEvents(ctx context.Context, applicationID pgtype.UUID) ([]ListApplicantApplicationEventsRow, error) {
+	rows, err := q.db.Query(ctx, listApplicantApplicationEvents, applicationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListApplicantApplicationEventsRow
+	for rows.Next() {
+		var i ListApplicantApplicationEventsRow
+		if err := rows.Scan(&i.Action, &i.CreatedAt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listApplicantApplications = `-- name: ListApplicantApplications :many
+SELECT
+  a.id,
+  a.status,
+  a.student_name,
+  a.submitted_at,
+  a.decided_at,
+  a.updated_at,
+  r.id AS round_id,
+  r.title AS round_title,
+  r.published_at AS round_published_at,
+  r.opens_on,
+  r.closes_on,
+  p.name AS program_name,
+  l.name AS level_name,
+  y.name AS academic_year_name,
+  t.name AS academic_term_name
+FROM applications a
+JOIN admission_rounds r ON r.id = a.round_id
+JOIN program_levels l ON l.id = r.program_level_id
+JOIN programs p ON p.id = l.program_id
+JOIN academic_years y ON y.id = r.academic_year_id
+LEFT JOIN academic_terms t ON t.id = r.academic_term_id
+WHERE a.applicant_id = $1
+ORDER BY a.created_at DESC, a.id
+LIMIT 50
+`
+
+type ListApplicantApplicationsRow struct {
+	ID               pgtype.UUID        `json:"id"`
+	Status           string             `json:"status"`
+	StudentName      pgtype.Text        `json:"student_name"`
+	SubmittedAt      pgtype.Timestamptz `json:"submitted_at"`
+	DecidedAt        pgtype.Timestamptz `json:"decided_at"`
+	UpdatedAt        pgtype.Timestamptz `json:"updated_at"`
+	RoundID          pgtype.UUID        `json:"round_id"`
+	RoundTitle       string             `json:"round_title"`
+	RoundPublishedAt pgtype.Timestamptz `json:"round_published_at"`
+	OpensOn          pgtype.Date        `json:"opens_on"`
+	ClosesOn         pgtype.Date        `json:"closes_on"`
+	ProgramName      string             `json:"program_name"`
+	LevelName        string             `json:"level_name"`
+	AcademicYearName string             `json:"academic_year_name"`
+	AcademicTermName pgtype.Text        `json:"academic_term_name"`
+}
+
+// The applicant's applications, newest first, at most 50: nobody applies to
+// that many rounds.
+func (q *Queries) ListApplicantApplications(ctx context.Context, applicantID pgtype.UUID) ([]ListApplicantApplicationsRow, error) {
+	rows, err := q.db.Query(ctx, listApplicantApplications, applicantID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListApplicantApplicationsRow
+	for rows.Next() {
+		var i ListApplicantApplicationsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Status,
+			&i.StudentName,
+			&i.SubmittedAt,
+			&i.DecidedAt,
+			&i.UpdatedAt,
+			&i.RoundID,
+			&i.RoundTitle,
+			&i.RoundPublishedAt,
+			&i.OpensOn,
+			&i.ClosesOn,
+			&i.ProgramName,
+			&i.LevelName,
+			&i.AcademicYearName,
+			&i.AcademicTermName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listPublicAdmissionRounds = `-- name: ListPublicAdmissionRounds :many
 SELECT
   r.id,
@@ -647,6 +993,40 @@ func (q *Queries) ListRoundFields(ctx context.Context, roundID pgtype.UUID) ([]L
 	return items, nil
 }
 
+const lockApplicantApplication = `-- name: LockApplicantApplication :one
+SELECT id, round_id, applicant_id, status, student_name, date_of_birth, guardian_name, guardian_phone, address, answers, submitted_at, decided_at, enrollment_id, created_at, updated_at FROM applications
+WHERE id = $1 AND applicant_id = $2
+FOR UPDATE
+`
+
+type LockApplicantApplicationParams struct {
+	ID          pgtype.UUID `json:"id"`
+	ApplicantID pgtype.UUID `json:"applicant_id"`
+}
+
+func (q *Queries) LockApplicantApplication(ctx context.Context, arg LockApplicantApplicationParams) (Application, error) {
+	row := q.db.QueryRow(ctx, lockApplicantApplication, arg.ID, arg.ApplicantID)
+	var i Application
+	err := row.Scan(
+		&i.ID,
+		&i.RoundID,
+		&i.ApplicantID,
+		&i.Status,
+		&i.StudentName,
+		&i.DateOfBirth,
+		&i.GuardianName,
+		&i.GuardianPhone,
+		&i.Address,
+		&i.Answers,
+		&i.SubmittedAt,
+		&i.DecidedAt,
+		&i.EnrollmentID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const publishAdmissionRound = `-- name: PublishAdmissionRound :exec
 UPDATE admission_rounds SET published_at = COALESCE(published_at, NOW())
 WHERE id = $1
@@ -654,6 +1034,58 @@ WHERE id = $1
 
 func (q *Queries) PublishAdmissionRound(ctx context.Context, id pgtype.UUID) error {
 	_, err := q.db.Exec(ctx, publishAdmissionRound, id)
+	return err
+}
+
+const saveApplicationDraft = `-- name: SaveApplicationDraft :exec
+UPDATE applications SET
+  student_name   = $1,
+  date_of_birth  = $2,
+  guardian_name  = $3,
+  guardian_phone = $4,
+  address        = $5,
+  answers        = $6
+WHERE id = $7
+`
+
+type SaveApplicationDraftParams struct {
+	StudentName   pgtype.Text `json:"student_name"`
+	DateOfBirth   pgtype.Date `json:"date_of_birth"`
+	GuardianName  pgtype.Text `json:"guardian_name"`
+	GuardianPhone pgtype.Text `json:"guardian_phone"`
+	Address       pgtype.Text `json:"address"`
+	Answers       []byte      `json:"answers"`
+	ID            pgtype.UUID `json:"id"`
+}
+
+func (q *Queries) SaveApplicationDraft(ctx context.Context, arg SaveApplicationDraftParams) error {
+	_, err := q.db.Exec(ctx, saveApplicationDraft,
+		arg.StudentName,
+		arg.DateOfBirth,
+		arg.GuardianName,
+		arg.GuardianPhone,
+		arg.Address,
+		arg.Answers,
+		arg.ID,
+	)
+	return err
+}
+
+const submitApplication = `-- name: SubmitApplication :exec
+UPDATE applications SET
+  status       = 'submitted',
+  submitted_at = NOW(),
+  answers      = $1
+WHERE id = $2
+`
+
+type SubmitApplicationParams struct {
+	Answers []byte      `json:"answers"`
+	ID      pgtype.UUID `json:"id"`
+}
+
+func (q *Queries) SubmitApplication(ctx context.Context, arg SubmitApplicationParams) error {
+	_, err := q.db.Exec(ctx, submitApplication, arg.Answers, arg.ID)
 	return err
 }
 
@@ -777,4 +1209,14 @@ func (q *Queries) UpdateRoundField(ctx context.Context, arg UpdateRoundFieldPara
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const withdrawApplication = `-- name: WithdrawApplication :exec
+UPDATE applications SET status = 'withdrawn'
+WHERE id = $1
+`
+
+func (q *Queries) WithdrawApplication(ctx context.Context, id pgtype.UUID) error {
+	_, err := q.db.Exec(ctx, withdrawApplication, id)
+	return err
 }

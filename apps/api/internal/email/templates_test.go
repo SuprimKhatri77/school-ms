@@ -82,3 +82,23 @@ func TestAccountPendingEmail(t *testing.T) {
 		assert.Contains(t, body, "60 minutes")
 	}
 }
+
+func TestApplicationSubmittedEmail(t *testing.T) {
+	link := "https://app.example.com/apply/3b1f"
+	msg, err := ApplicationSubmittedEmail("ada@example.com", "Ada", "Grade 1 intake", "Sam Lovelace", link)
+	require.NoError(t, err)
+
+	assert.Equal(t, "ada@example.com", msg.To)
+	assert.Contains(t, msg.Subject, "received")
+	for _, body := range []string{msg.Text, msg.HTML} {
+		assert.Contains(t, body, link, "body is missing the link")
+		assert.Contains(t, body, "Grade 1 intake")
+		assert.Contains(t, body, "Sam Lovelace")
+	}
+
+	hostile, err := ApplicationSubmittedEmail("a@example.com", "Ada", "<b>Round</b>", `<script>alert(1)</script>`, link)
+	require.NoError(t, err)
+	assert.NotContains(t, hostile.HTML, "<script>")
+	assert.NotContains(t, hostile.HTML, "<b>Round</b>")
+	assert.NotContains(t, hostile.Subject, "Round")
+}

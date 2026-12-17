@@ -8,9 +8,11 @@ import (
 )
 
 // setupAdmissionRoutes mounts admission rounds: the public list and form, and
-// the admin endpoints that manage them. requireAuth is middleware.RequireAuth;
+// the admin endpoints that manage them, and the signed-in user's own
+// applications. requireAuth is middleware.RequireAuth;
 // tests pass one with a fake token revoker.
 func setupAdmissionRoutes(router *gin.RouterGroup, h *admissions.Handler, requireAuth gin.HandlerFunc) {
 	h.PublicRoutes(router)
+	h.ApplicantRoutes(router.Group("", requireAuth))
 	h.AdminRoutes(router.Group("/admin", requireAuth, middleware.RequireRole(constants.AdminRoles...)))
 }
