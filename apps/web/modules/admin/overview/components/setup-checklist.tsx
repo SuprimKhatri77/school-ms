@@ -33,11 +33,13 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
       label: "Programs and levels",
       detail: "What the school teaches, such as Grade 1 to 10.",
       done: overview.programsWithLevels > 0,
+      href: "/admin/programs",
     },
     {
       label: "Subjects",
       detail: "The catalogue that curricula and courses draw from.",
       done: overview.subjectCount > 0,
+      href: "/admin/subjects",
     },
     {
       label: "Teachers",
