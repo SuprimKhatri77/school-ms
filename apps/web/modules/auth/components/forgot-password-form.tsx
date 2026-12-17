@@ -5,7 +5,7 @@ import { ForgotPasswordBodySchema } from "@repo/types";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { TextField } from "@/components/form/text-field";
-import { toFieldErrors } from "@/modules/auth/lib/form-errors";
+import { toFieldErrors } from "@/lib/forms/form-errors";
 import { AuthCard, AuthCardForm, AuthCardLink } from "./auth-card";
 import { useForgotPassword } from "../hooks/mutations/use-forgot-password";
 

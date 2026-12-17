@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { TextField } from "@/components/form/text-field";
 import { getApiError } from "@/lib/api/errors";
-import { mapFieldErrors, toFieldErrors } from "@/modules/auth/lib/form-errors";
+import { mapFieldErrors, toFieldErrors } from "@/lib/forms/form-errors";
 import { AuthCard, AuthCardForm, AuthCardLink } from "./auth-card";
 import { useResetPassword } from "../hooks/mutations/use-reset-password";
 import { useFragmentToken } from "../hooks/use-fragment-token";

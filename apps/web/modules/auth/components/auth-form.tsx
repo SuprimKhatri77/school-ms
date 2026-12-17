@@ -10,7 +10,7 @@ import {
 } from "@repo/types";
 
 import { getApiError } from "@/lib/api/errors";
-import { mapFieldErrors, toFieldErrors } from "@/modules/auth/lib/form-errors";
+import { mapFieldErrors, toFieldErrors } from "@/lib/forms/form-errors";
 import { TextField } from "@/components/form/text-field";
 import { AuthCardForm } from "./auth-card";
 import { Button } from "@/components/ui/button";
