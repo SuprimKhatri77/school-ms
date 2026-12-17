@@ -18,7 +18,7 @@ import {
   UpdateProgramBodySchema,
   VerifyEmailBodySchema,
 } from "@repo/types";
-import { toFieldErrors } from "../modules/auth/lib/form-errors";
+import { toFieldErrors } from "./forms/form-errors";
 
 /** The message a form would show for field, through the same toFieldErrors. */
 function messageFor(schema: z.ZodType, body: unknown, field: string) {
@@ -342,5 +342,14 @@ describe("a field's own message", () => {
         "logo_url",
       ),
     ).toBe("Logo URL must not name a port");
+  });
+
+  test("text that isn't a link gets the link's message", () => {
+    expect(
+      messageFor(InstitutionBodySchema, { website: "nope" }, "website"),
+    ).toBe("Website must be an https:// link");
+    expect(
+      messageFor(InstitutionBodySchema, { logo_url: "nope" }, "logo_url"),
+    ).toBe("Logo URL must be an image uploaded to res.cloudinary.com");
   });
 });

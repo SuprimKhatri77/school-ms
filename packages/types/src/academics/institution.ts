@@ -23,10 +23,22 @@ export type Calendar = z.infer<typeof CalendarSchema>;
 export const IANA_ZONE_PATTERN =
   /^(?:UTC|(?:Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific|Etc)\/[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)*)$/;
 
+/*
+ * A failed URL check doesn't stop the parse, so the refinements below still
+ * run on text that isn't a URL. They pass it: the URL check has already
+ * reported it.
+ */
+
 /** The API refuses links with credentials in them ("https://user:pass@…"). */
 function hasNoUserInfo(value: string): boolean {
+  if (!URL.canParse(value)) return true;
   const url = new URL(value);
   return url.username === "" && url.password === "";
+}
+
+/** Whether a link leaves the port to its scheme. */
+function hasNoPort(value: string): boolean {
+  return !URL.canParse(value) || new URL(value).port === "";
 }
 
 const noUserInfo = {
@@ -75,7 +87,7 @@ export const InstitutionBodySchema = z.object({
     })
     .max(500)
     .refine(hasNoUserInfo, noUserInfo)
-    .refine((value) => new URL(value).port === "", {
+    .refine(hasNoPort, {
       error: labelled("must not name a port"),
     })
     .optional(),
