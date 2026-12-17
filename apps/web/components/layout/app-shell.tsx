@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { User } from "@repo/types";
 import { getImpersonation } from "@/lib/auth/current-user";
+import { formatDate, todayIso } from "@/lib/dates/dates";
+import { getDateSettings } from "@/lib/dates/settings";
 import { LogoutButton } from "@/modules/auth/components/logout-button";
 import { ImpersonationBanner } from "@/modules/impersonation/components/impersonation-banner";
 
@@ -13,7 +15,11 @@ export async function AppShell({
   title: string;
   children: React.ReactNode;
 }) {
-  const impersonation = await getImpersonation();
+  const [impersonation, dates] = await Promise.all([
+    getImpersonation(),
+    getDateSettings(),
+  ]);
+  const today = todayIso(dates.timeZone);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -30,6 +36,12 @@ export async function AppShell({
             School MS
           </Link>
           <div className="flex items-center gap-3">
+            <time
+              className="hidden text-xs text-muted-foreground sm:inline"
+              dateTime={today}
+            >
+              {formatDate(today, dates.calendar, "long")}
+            </time>
             <span className="text-xs text-muted-foreground">{user.email}</span>
             <LogoutButton />
           </div>

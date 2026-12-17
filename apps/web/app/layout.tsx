@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import "bikram-sambat-react/styles.css";
 import "./globals.css";
 import { ReactQueryProvider } from "@/providers/react-query-provider";
 import { cn } from "@/lib/utils";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { AuthStoreSync } from "@/providers/auth-store-sync";
 import { Toaster } from "@/components/ui/sonner";
+import { getDateSettings } from "@/lib/dates/settings";
+import { DateSettingsProvider } from "@/providers/date-settings-provider";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -28,7 +31,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const user = await getCurrentUser();
+  const [user, dateSettings] = await Promise.all([
+    getCurrentUser(),
+    getDateSettings(),
+  ]);
   return (
     <html
       lang="en"
@@ -42,9 +48,11 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <ReactQueryProvider>
-          <AuthStoreSync user={user} />
-          {children}
-          <Toaster richColors />
+          <DateSettingsProvider settings={dateSettings}>
+            <AuthStoreSync user={user} />
+            {children}
+            <Toaster richColors />
+          </DateSettingsProvider>
         </ReactQueryProvider>
       </body>
     </html>
