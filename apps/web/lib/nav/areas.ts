@@ -74,6 +74,12 @@ export const AREAS: readonly Area[] = [
         icon: "subjects",
         group: "Setup",
       },
+      {
+        label: "Sections",
+        href: "/admin/sections",
+        icon: "sections",
+        group: "Classes",
+      },
     ],
   },
   {

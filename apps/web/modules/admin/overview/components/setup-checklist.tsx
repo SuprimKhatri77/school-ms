@@ -49,6 +49,7 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
     {
       label: "Sections",
       detail: "Classes for the current year, such as Grade 5 A.",
+      href: "/admin/sections",
       done: overview.sectionCount > 0,
     },
   ];
