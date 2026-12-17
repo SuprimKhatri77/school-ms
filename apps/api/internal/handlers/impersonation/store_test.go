@@ -38,7 +38,12 @@ func TestStartConcurrentBySameActor(t *testing.T) {
 		require.NoError(t, err)
 		return u
 	}
-	actor := newUser(constants.RoleSuperAdmin)
+	// An admin allowed to impersonate, not a superadmin: this test commits its
+	// users, and a committed superadmin would throw off the users package's
+	// last-superadmin test when the packages run at the same time.
+	actor := newUser(constants.RoleAdmin)
+	actor, err = q.SetUserPermissions(ctx, db.SetUserPermissionsParams{ID: actor.ID, Permissions: []string{constants.PermissionImpersonate}})
+	require.NoError(t, err)
 	first, second := newUser(constants.RoleStudent), newUser(constants.RoleTeacher)
 	ids := []pgtype.UUID{actor.ID, first.ID, second.ID}
 	t.Cleanup(func() {
