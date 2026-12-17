@@ -1,21 +1,40 @@
 import type { Metadata } from "next";
-import { AppShell } from "@/components/layout/app-shell";
+import { Suspense } from "react";
+import { PageHeader } from "@/components/layout/page-header";
+import { SectionBoundary } from "@/components/states/section-boundary";
 import { requireUser } from "@/lib/auth/require-user";
 import { ROLE_RULES } from "@/lib/auth/routes";
+import { getPublicInstitution } from "@/lib/institution";
+import {
+  AdminOverviewSections,
+  AdminOverviewSkeleton,
+} from "@/modules/admin/overview/components/admin-overview";
 
 export const metadata: Metadata = {
-  title: "Admin",
+  title: "Overview",
 };
 
 export default async function AdminPage() {
-  const user = await requireUser(ROLE_RULES["/admin"]);
+  const [, institution] = await Promise.all([
+    requireUser(ROLE_RULES["/admin"]),
+    getPublicInstitution(),
+  ]);
 
   return (
-    <AppShell user={user} title="Admin">
-      <p className="text-sm text-muted-foreground">
-        Signed in as {user.name} ({user.roles.join(", ")}). Only admins can see
-        this page.
-      </p>
-    </AppShell>
+    <>
+      <PageHeader
+        title="Overview"
+        description={
+          institution
+            ? `${institution.name}: this year, and what's left to set up.`
+            : "Set up the school to start using the app."
+        }
+      />
+      <SectionBoundary what="the overview">
+        <Suspense fallback={<AdminOverviewSkeleton />}>
+          <AdminOverviewSections />
+        </Suspense>
+      </SectionBoundary>
+    </>
   );
 }
