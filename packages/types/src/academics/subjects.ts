@@ -29,7 +29,8 @@ export const SubjectBodySchema = z.object({
   code: ShortCodeSchema,
   name: z.string().trim().min(1).max(120),
   description: z.string().max(2000).optional(),
-  credit_hours: z.number().positive().max(999).optional(),
+  // Stored with one decimal place, so 0.1 is the smallest value.
+  credit_hours: z.number().min(0.1).max(999).optional(),
   is_active: z.boolean().optional(),
 });
 

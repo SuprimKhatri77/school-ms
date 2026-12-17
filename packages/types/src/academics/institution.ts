@@ -34,9 +34,17 @@ export const InstitutionBodySchema = z.object({
   email: z.email().max(254).optional(),
   phone: z.string().max(30).optional(),
   address: z.string().max(500).optional(),
-  website: z.url().max(500).optional(),
-  logo_url: z.url().max(500).optional(),
+  website: z
+    .url({ protocol: /^https?$/ })
+    .max(500)
+    .optional(),
+  logo_url: z
+    .url({ protocol: /^https?$/ })
+    .max(500)
+    .optional(),
+  /** An IANA time zone, such as Asia/Kathmandu; the API checks it exists. */
   timezone: z.string().min(1),
+  /** An ISO 4217 code, such as NPR; the API checks it exists. */
   currency: z.string().regex(/^[A-Z]{3}$/),
 });
 

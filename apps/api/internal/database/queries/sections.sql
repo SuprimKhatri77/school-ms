@@ -101,6 +101,11 @@ WHERE cs.program_level_id = @program_level_id;
 SELECT * FROM courses
 WHERE id = $1;
 
+-- name: GetCourseForUpdate :one
+SELECT * FROM courses
+WHERE id = $1
+FOR UPDATE;
+
 -- name: CreateCourse :one
 INSERT INTO courses (section_id, subject_id)
 VALUES (@section_id, @subject_id)

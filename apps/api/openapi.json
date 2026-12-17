@@ -2881,8 +2881,7 @@
           },
           "credit_hours": {
             "type": "number",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 0.1,
             "maximum": 999
           },
           "is_active": {
@@ -6273,6 +6272,16 @@
           },
           "404": {
             "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ALREADY_EXISTS: another year was made current at the same moment; retry",
             "content": {
               "application/json": {
                 "schema": {

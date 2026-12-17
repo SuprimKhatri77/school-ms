@@ -468,7 +468,9 @@ func (s *Store) SetCourseTeachers(ctx context.Context, courseID pgtype.UUID, ite
 
 	var sectionID pgtype.UUID
 	err := database.InTx(ctx, s.conn, func(q *db.Queries) error {
-		course, err := q.GetCourse(ctx, courseID)
+		// Locked so two replacements run one after the other: otherwise each
+		// deletes only the rows it can see, and the lists merge.
+		course, err := q.GetCourseForUpdate(ctx, courseID)
 		if err != nil {
 			return err
 		}
@@ -501,8 +503,10 @@ func (h *Handler) respondSection(c *gin.Context, id pgtype.UUID, status int, mes
 	response.OK(c, status, message, detail)
 }
 
-// requireRole checks that every user exists and holds role, locking them so a
-// concurrent role change waits until the caller's transaction ends.
+// requireRole checks that every user exists and holds role. The rows are locked
+// so a role change in flight waits for the caller's transaction, but a later
+// revoke doesn't undo the assignment: removing a role doesn't yet check where
+// the user teaches or studies.
 func requireRole(ctx context.Context, q *db.Queries, role string, ids ...pgtype.UUID) error {
 	if len(ids) == 0 {
 		return nil

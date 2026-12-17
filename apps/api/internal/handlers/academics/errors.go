@@ -52,7 +52,7 @@ var constraintErrors = map[string]*ruleError{
 	// sections, courses and enrollments
 	"idx_sections_name":               newRuleError(http.StatusConflict, constants.AlreadyExists, "This level already has a section with this name for the period"),
 	"sections_term_matches_program":   newRuleError(http.StatusBadRequest, constants.TermMismatch, "Sections of a term-based program need a term; sections of a yearly program have none"),
-	"sections_term_in_year":           newRuleError(http.StatusBadRequest, constants.TermMismatch, "The term belongs to a different academic year"),
+	"sections_term_in_year":           newRuleError(http.StatusBadRequest, constants.TermMismatch, "The term doesn't exist or belongs to a different academic year"),
 	"sections_period_fixed":           newRuleError(http.StatusBadRequest, constants.ValidationFailed, "A section's level, year and term can't change"),
 	"courses_subject_once":            newRuleError(http.StatusConflict, constants.AlreadyExists, "The section already has a course for this subject"),
 	"course_teachers_pkey":            newRuleError(http.StatusBadRequest, constants.ValidationFailed, "A teacher is listed twice"),

@@ -201,6 +201,17 @@ func (h *Handler) UpdateEnrollment(c *gin.Context) {
 // checks capacity when an ended enrollment becomes active again.
 func (s *Store) UpdateEnrollmentChecked(ctx context.Context, params db.UpdateEnrollmentParams) error {
 	return database.InTx(ctx, s.conn, func(q *db.Queries) error {
+		// The section is locked before the enrollment, the order deleting a
+		// section takes them in; the other order can deadlock with it. An
+		// enrollment's section never changes, so reading it unlocked is safe.
+		unlocked, err := q.GetEnrollment(ctx, params.ID)
+		if err != nil {
+			return err
+		}
+		section, err := q.GetSectionForUpdate(ctx, unlocked.SectionID)
+		if err != nil {
+			return err
+		}
 		current, err := q.GetEnrollmentForUpdate(ctx, params.ID)
 		if err != nil {
 			return err
@@ -210,10 +221,6 @@ func (s *Store) UpdateEnrollmentChecked(ctx context.Context, params db.UpdateEnr
 		case params.Status == enrollmentActive:
 			params.EndedOn = pgtype.Date{}
 			if current.Status != enrollmentActive {
-				section, err := q.GetSectionForUpdate(ctx, current.SectionID)
-				if err != nil {
-					return err
-				}
 				if err := checkCapacity(ctx, q, section); err != nil {
 					return err
 				}

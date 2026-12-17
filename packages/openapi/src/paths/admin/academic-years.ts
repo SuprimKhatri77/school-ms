@@ -122,6 +122,9 @@ export function registerAcademicYearsPaths() {
       ),
       400: errorResponse("Invalid academic year ID"),
       404: errorResponse("NOT_FOUND"),
+      409: errorResponse(
+        "ALREADY_EXISTS: another year was made current at the same moment; retry",
+      ),
       ...adminErrors,
     },
   });

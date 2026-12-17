@@ -175,6 +175,25 @@ func (q *Queries) GetCourse(ctx context.Context, id pgtype.UUID) (Course, error)
 	return i, err
 }
 
+const getCourseForUpdate = `-- name: GetCourseForUpdate :one
+SELECT id, section_id, subject_id, created_at, updated_at FROM courses
+WHERE id = $1
+FOR UPDATE
+`
+
+func (q *Queries) GetCourseForUpdate(ctx context.Context, id pgtype.UUID) (Course, error) {
+	row := q.db.QueryRow(ctx, getCourseForUpdate, id)
+	var i Course
+	err := row.Scan(
+		&i.ID,
+		&i.SectionID,
+		&i.SubjectID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const getSectionForUpdate = `-- name: GetSectionForUpdate :one
 SELECT id, program_level_id, academic_year_id, academic_term_id, name, class_teacher_id, capacity, created_at, updated_at FROM sections
 WHERE id = $1

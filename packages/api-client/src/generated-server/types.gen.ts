@@ -1644,6 +1644,10 @@ export type PostApiV1AdminAcademicYearsByIdMakeCurrentErrors = {
      */
     404: ApiErrorResponse;
     /**
+     * ALREADY_EXISTS: another year was made current at the same moment; retry
+     */
+    409: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;

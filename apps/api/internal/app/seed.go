@@ -110,6 +110,12 @@ func seedDemoAcademics(ctx context.Context, conn *database.DB, queries *db.Queri
 		if err != nil {
 			return fmt.Errorf("lookup %s: %w", u.Email, err)
 		}
+		// An existing account is left as it is, so it may lack the role the
+		// sample sections need it to have.
+		if !constants.HasAnyRole(user.Roles, u.Roles...) {
+			slog.Warn("demo user lacks its role, skipping the sample academic structure", "email", user.Email, "role", u.Roles[0])
+			return nil
+		}
 		ids = append(ids, user.ID)
 	}
 	return seedSampleAcademics(ctx, conn.Pool, sampleAcademics{teacherID: ids[0], studentID: ids[1]}, time.Now())

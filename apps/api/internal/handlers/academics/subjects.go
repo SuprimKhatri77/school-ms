@@ -105,7 +105,7 @@ type subjectRequest struct {
 	Code        string   `json:"code" binding:"required,short_code"`
 	Name        string   `json:"name" binding:"required,max=120"`
 	Description *string  `json:"description" binding:"omitempty,max=2000"`
-	CreditHours *float64 `json:"credit_hours" label:"Credit hours" binding:"omitempty,gt=0,lte=999"`
+	CreditHours *float64 `json:"credit_hours" label:"Credit hours" binding:"omitempty,gte=0.1,lte=999"`
 	IsActive    *bool    `json:"is_active" label:"Active"`
 }
 

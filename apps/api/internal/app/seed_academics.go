@@ -2,11 +2,13 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"strconv"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/suprimkhatri77/school-ms/api/internal/database"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
@@ -44,17 +46,15 @@ type sampleAcademics struct {
 	studentID pgtype.UUID
 }
 
-// seedSampleAcademics adds the sample structure unless the database already
-// has programs, so running the seed again changes nothing.
+// seedSampleAcademics adds the sample structure to an empty database. If any
+// of it was already set up, by an earlier seed or by hand, it changes nothing.
 func seedSampleAcademics(ctx context.Context, conn database.TxStarter, people sampleAcademics, now time.Time) error {
 	return database.InTx(ctx, conn, func(q *db.Queries) error {
-		existing, err := q.ListPrograms(ctx)
-		if err != nil {
-			return fmt.Errorf("list programs: %w", err)
-		}
-		if len(existing) > 0 {
-			slog.Info("programs already exist, skipping the sample academic structure")
-			return nil
+		if exists, err := academicDataExists(ctx, q); err != nil || exists {
+			if exists {
+				slog.Info("academic data already exists, skipping the sample academic structure")
+			}
+			return err
 		}
 
 		if _, err := q.UpsertInstitution(ctx, db.UpsertInstitutionParams{
@@ -179,6 +179,29 @@ func seedSampleAcademics(ctx context.Context, conn database.TxStarter, people sa
 		slog.Info("seeded sample academic structure", "academic_year", year.Name, "programs", 2)
 		return nil
 	})
+}
+
+// academicDataExists reports whether the institution, any academic year,
+// program or subject is already set up.
+func academicDataExists(ctx context.Context, q *db.Queries) (bool, error) {
+	if _, err := q.GetInstitution(ctx); err == nil {
+		return true, nil
+	} else if !errors.Is(err, pgx.ErrNoRows) {
+		return false, fmt.Errorf("institution: %w", err)
+	}
+	years, err := q.ListAcademicYears(ctx)
+	if err != nil {
+		return false, fmt.Errorf("list academic years: %w", err)
+	}
+	programs, err := q.ListPrograms(ctx)
+	if err != nil {
+		return false, fmt.Errorf("list programs: %w", err)
+	}
+	subjects, err := q.CountSubjects(ctx, db.CountSubjectsParams{})
+	if err != nil {
+		return false, fmt.Errorf("count subjects: %w", err)
+	}
+	return len(years) > 0 || len(programs) > 0 || subjects > 0, nil
 }
 
 // seedCurrentYear creates the academic year around now, starting in mid-April

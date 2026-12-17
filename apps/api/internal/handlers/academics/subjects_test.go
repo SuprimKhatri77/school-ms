@@ -44,6 +44,19 @@ func TestSubjects(t *testing.T) {
 		assert.True(t, fields["code"] && fields["name"], res.Raw)
 	})
 
+	t.Run("credit hours below one decimal place are a 400, not a database error", func(t *testing.T) {
+		res := e.call(http.MethodPost, "/admin/subjects", map[string]any{"code": unique("S"), "name": "Tiny", "credit_hours": 0.04})
+		requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		require.Len(t, res.Body.Errors, 1, res.Raw)
+		assert.Equal(t, "credit_hours", res.Body.Errors[0].Field)
+	})
+
+	t.Run("a NUL character in text is a 400, not a database error", func(t *testing.T) {
+		res := e.call(http.MethodPost, "/admin/subjects", map[string]any{"code": unique("S"), "name": "a\x00b"})
+		requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		requireStatus(t, e.call(http.MethodGet, "/admin/subjects?q=%00", nil), http.StatusBadRequest, constants.InvalidQueryParam)
+	})
+
 	existing := e.subject()
 	path := "/admin/subjects/" + utils.UUIDText(existing.ID)
 
