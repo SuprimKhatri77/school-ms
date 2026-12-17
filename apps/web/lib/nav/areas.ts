@@ -42,7 +42,15 @@ export const AREAS: readonly Area[] = [
     label: "Administration",
     href: "/admin",
     rule: ROLE_RULES["/admin"]!,
-    items: [{ label: "Overview", href: "/admin", icon: "overview" }],
+    items: [
+      { label: "Overview", href: "/admin", icon: "overview" },
+      { label: "School", href: "/admin/school", icon: "institution" },
+      {
+        label: "Academic calendar",
+        href: "/admin/calendar",
+        icon: "calendar",
+      },
+    ],
   },
   {
     key: "teacher",

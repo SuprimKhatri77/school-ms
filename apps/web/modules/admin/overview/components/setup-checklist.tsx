@@ -21,11 +21,13 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
       label: "School details",
       detail: "Name, calendar, time zone and currency.",
       done: overview.institution !== null,
+      href: "/admin/school",
     },
     {
       label: "Current academic year",
       detail: "The year with its terms, marked as current.",
       done: overview.currentYear !== null,
+      href: "/admin/calendar",
     },
     {
       label: "Programs and levels",

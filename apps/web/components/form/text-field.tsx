@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { inputClassName } from "./input-class";
 
 type TextFieldProps = {
@@ -9,10 +14,17 @@ type TextFieldProps = {
   value: string;
   onChange: (value: string) => void;
   error?: string;
-  type?: "email" | "password";
+  type?: "text" | "email" | "password" | "tel" | "url";
   autoComplete?: string;
   /** Shown at the end of the label row, like a "Forgot password?" link. */
   labelAside?: ReactNode;
+  /** A line under the input on what to enter. */
+  description?: ReactNode;
+  placeholder?: string;
+  maxLength?: number;
+  required?: boolean;
+  disabled?: boolean;
+  className?: string;
 };
 
 /** A labelled text input with its validation message. */
@@ -25,11 +37,21 @@ export function TextField({
   type,
   autoComplete,
   labelAside,
+  description,
+  placeholder,
+  maxLength,
+  required,
+  disabled,
+  className,
 }: TextFieldProps) {
   const fieldLabel = <FieldLabel htmlFor={id}>{label}</FieldLabel>;
+  const descriptionId = description ? `${id}-description` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy =
+    [errorId, descriptionId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <Field data-invalid={Boolean(error)}>
+    <Field data-invalid={Boolean(error)} className={className}>
       {labelAside ? (
         <div className="flex items-center justify-between gap-2">
           {fieldLabel}
@@ -46,9 +68,17 @@ export function TextField({
         className={inputClassName}
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        required={required}
+        disabled={disabled}
         aria-invalid={Boolean(error)}
+        aria-describedby={describedBy}
       />
-      <FieldError>{error}</FieldError>
+      {description ? (
+        <FieldDescription id={descriptionId}>{description}</FieldDescription>
+      ) : null}
+      <FieldError id={errorId}>{error}</FieldError>
     </Field>
   );
 }
