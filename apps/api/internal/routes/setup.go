@@ -1,0 +1,65 @@
+package routes
+
+import (
+	"context"
+	"net/http"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	"github.com/suprimkhatri77/school-ms/api/internal/constants"
+	"github.com/suprimkhatri77/school-ms/api/internal/response"
+	"github.com/suprimkhatri77/school-ms/api/internal/rlog"
+)
+
+const readyTimeout = 2 * time.Second
+
+// APIPrefix is where every route is mounted.
+const APIPrefix = "/api/v1"
+
+// HealthPath is the liveness endpoint load balancers poll.
+const HealthPath = APIPrefix + "/health"
+
+func Setup(r *gin.Engine, deps Deps) {
+	router := r.Group(APIPrefix)
+
+	router.GET("/", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"message": "Welcome to the API"})
+	})
+
+	// Liveness: the process is up. Load balancers should use this one, so a brief
+	// database problem doesn't make them replace every container.
+	router.GET("/health", func(c *gin.Context) {
+		response.OK(c, http.StatusOK, "Server is up and running", nil)
+	})
+
+	router.GET("/ready", ready(deps.Pool, deps.Redis))
+
+	setupAuthRoutes(router, deps)
+	if deps.Config.DocsEnabled {
+		setupDocsRoutes(router, deps)
+	}
+}
+
+// Pinger is a dependency that /ready checks.
+type Pinger interface {
+	Ping(ctx context.Context) error
+}
+
+// ready reports whether the API can reach its dependencies. Failures are logged
+// rather than returned, since this endpoint is public.
+func ready(dependencies ...Pinger) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		ctx, cancel := context.WithTimeout(c.Request.Context(), readyTimeout)
+		defer cancel()
+
+		for _, dependency := range dependencies {
+			if err := dependency.Ping(ctx); err != nil {
+				rlog.Error(c, "readiness check failed", err)
+				response.Error(c, http.StatusServiceUnavailable, constants.ServiceUnavailable, "Service is not ready")
+				return
+			}
+		}
+
+		response.OK(c, http.StatusOK, "Service is ready", nil)
+	}
+}

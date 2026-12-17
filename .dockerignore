@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+**/.turbo
+**/tmp
+.git
+.gitignore
+**/*.env*
+!**/.env.example
+**/*.md

@@ -1,0 +1,8 @@
+tmp/
+*.exe
+*.test
+server
+.git
+.gitignore
+**/*.env*
+**/*.md
