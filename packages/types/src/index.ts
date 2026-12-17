@@ -7,4 +7,5 @@ export * from "./user/impersonation";
 export * from "./auth/requests";
 export * from "./auth/responses";
 export * from "./academics";
+export * from "./admissions";
 export * from "./validation/messages";

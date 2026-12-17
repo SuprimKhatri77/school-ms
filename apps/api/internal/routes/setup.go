@@ -8,6 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/academics"
+	"github.com/suprimkhatri77/school-ms/api/internal/handlers/admissions"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/impersonation"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/users"
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
@@ -45,6 +46,10 @@ func Setup(r *gin.Engine, deps Deps) {
 	)
 	setupAcademicRoutes(router,
 		academics.NewHandler(academics.NewStore(deps.Pool)),
+		middleware.RequireAuth(deps.Config, deps.Redis),
+	)
+	setupAdmissionRoutes(router,
+		admissions.NewHandler(admissions.NewStore(deps.Pool)),
 		middleware.RequireAuth(deps.Config, deps.Redis),
 	)
 	setupImpersonationRoutes(router,

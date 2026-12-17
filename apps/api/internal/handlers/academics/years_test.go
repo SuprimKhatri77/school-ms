@@ -161,6 +161,24 @@ func TestAcademicYearDeletes(t *testing.T) {
 		requireStatus(t, res, http.StatusConflict, constants.InUse)
 	})
 
+	t.Run("a year with an admission round is IN_USE", func(t *testing.T) {
+		year := e.year(3250)
+		_, levels := e.program("year", 1)
+		e.round(levels[0], year, db.AcademicTerm{})
+		res := e.call(http.MethodDelete, "/admin/academic-years/"+utils.UUIDText(year.ID), nil)
+		requireStatus(t, res, http.StatusConflict, constants.InUse)
+		assert.Contains(t, res.Body.Message, "admission rounds")
+	})
+
+	t.Run("a term with an admission round is IN_USE", func(t *testing.T) {
+		year := e.year(3350)
+		term := e.term(year, 1)
+		_, levels := e.program("term", 1)
+		e.round(levels[0], year, term)
+		res := e.call(http.MethodDelete, "/admin/academic-terms/"+utils.UUIDText(term.ID), nil)
+		requireStatus(t, res, http.StatusConflict, constants.InUse)
+	})
+
 	t.Run("a term with a section is IN_USE", func(t *testing.T) {
 		year := e.year(3300)
 		term := e.term(year, 1)

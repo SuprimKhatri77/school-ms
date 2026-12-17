@@ -40,6 +40,11 @@ const tags = [
       "Sections, their courses and teachers, and student enrollments.",
   },
   {
+    name: "Admissions",
+    description:
+      "Admission rounds, their application forms, and the public list of open rounds.",
+  },
+  {
     name: "Users and access",
     description: "Look up users and manage their roles and permissions.",
   },
@@ -66,6 +71,7 @@ const tagGroups: { name: string; tags: string[] }[] = [
       "Sections and enrollment",
     ],
   },
+  { name: "Admissions", tags: ["Admissions"] },
   { name: "People", tags: ["Users and access"] },
   { name: "Classroom", tags: ["Teaching", "Student"] },
   { name: "System", tags: ["Health"] },

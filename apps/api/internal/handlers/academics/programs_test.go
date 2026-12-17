@@ -144,6 +144,16 @@ func TestProgramUpdate(t *testing.T) {
 		assert.Len(t, got.Levels, 1)
 	})
 
+	t.Run("advances_by is locked once an admission round exists", func(t *testing.T) {
+		p, levels := e.program("year", 1)
+		e.round(levels[0], e.year(3201), db.AcademicTerm{})
+		res := e.call(http.MethodPut, programPath(p), map[string]any{
+			"code": p.Code, "name": p.Name, "advances_by": "term",
+		})
+		requireStatus(t, res, http.StatusConflict, constants.AdvancesByLocked)
+		assert.Equal(t, "This program has sections or admission rounds, so it can't switch between yearly and term-based", res.Body.Message)
+	})
+
 	t.Run("advances_by is locked once a section exists", func(t *testing.T) {
 		p, levels := e.program("year", 1)
 		e.section(levels[0], e.year(3200), db.AcademicTerm{})
@@ -216,6 +226,18 @@ func TestProgramSetLevels(t *testing.T) {
 			"levels": []map[string]any{levelBody(utils.UUIDText(levels[0].ID), "Renamed")},
 		})
 		requireStatus(t, res, http.StatusConflict, constants.InUse)
+		assert.Equal(t, before, e.programDetail(p))
+	})
+
+	t.Run("a level with an admission round can't be removed", func(t *testing.T) {
+		p, levels := e.program("year", 2)
+		e.round(levels[1], e.year(3211), db.AcademicTerm{})
+		before := e.programDetail(p)
+		res := e.call(http.MethodPut, programPath(p)+"/levels", map[string]any{
+			"levels": []map[string]any{levelBody(utils.UUIDText(levels[0].ID), "Renamed")},
+		})
+		requireStatus(t, res, http.StatusConflict, constants.InUse)
+		assert.Contains(t, res.Body.Message, "admission rounds")
 		assert.Equal(t, before, e.programDetail(p))
 	})
 
@@ -296,6 +318,11 @@ func TestProgramCurriculum(t *testing.T) {
 		e.section(secLevels[0], e.year(3220), db.AcademicTerm{})
 		requireStatus(t, e.call(http.MethodDelete, programPath(withSections), nil), http.StatusConflict, constants.InUse)
 		requireStatus(t, e.call(http.MethodGet, programPath(withSections), nil), http.StatusOK)
+
+		withRound, roundLevels := e.program("year", 1)
+		e.round(roundLevels[0], e.year(3221), db.AcademicTerm{})
+		requireStatus(t, e.call(http.MethodDelete, programPath(withRound), nil), http.StatusConflict, constants.InUse)
+		requireStatus(t, e.call(http.MethodGet, programPath(withRound), nil), http.StatusOK)
 
 		requireStatus(t, e.call(http.MethodDelete, programPath(p), nil), http.StatusOK)
 		requireStatus(t, e.call(http.MethodGet, programPath(p), nil), http.StatusNotFound, constants.NotFound)

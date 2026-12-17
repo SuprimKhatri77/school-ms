@@ -244,6 +244,22 @@ func (e *testEnv) section(level db.ProgramLevel, year db.AcademicYear, term db.A
 	return section
 }
 
+// round makes an admission round for level in year (and term, for term-based
+// programs; pass a zero term for yearly ones), as a draft.
+func (e *testEnv) round(level db.ProgramLevel, year db.AcademicYear, term db.AcademicTerm) pgtype.UUID {
+	e.t.Helper()
+	id, err := e.q.CreateAdmissionRound(context.Background(), db.CreateAdmissionRoundParams{
+		ProgramLevelID: level.ID,
+		AcademicYearID: year.ID,
+		AcademicTermID: term.ID,
+		Title:          unique("Round"),
+		OpensOn:        year.StartsOn,
+		ClosesOn:       year.EndsOn,
+	})
+	require.NoError(e.t, err)
+	return id
+}
+
 // missingID is a well-formed ID no row has.
 const missingID = "00000000-0000-4000-8000-000000000000"
 

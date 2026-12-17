@@ -169,7 +169,7 @@ func (s *Store) createProgramWithLevels(ctx context.Context, params db.CreatePro
 
 // setProgramLevels makes items the program's levels, in order. A level with an
 // ID keeps its curriculum and sections; one without is created; one left out is
-// deleted, unless it has sections.
+// deleted, unless it has sections or admission rounds.
 func (s *Store) setProgramLevels(ctx context.Context, programID pgtype.UUID, items []levelInput) (programDetail, error) {
 	var detail programDetail
 	err := database.InTx(ctx, s.conn, func(q *db.Queries) error {
@@ -212,7 +212,7 @@ func (s *Store) setProgramLevels(ctx context.Context, programID pgtype.UUID, ite
 			KeepIds:   keep,
 		}); err != nil {
 			if database.IsForeignKeyViolation(err) {
-				return newRuleError(http.StatusConflict, constants.InUse, "A level you removed has sections; keep it or move its sections first")
+				return newRuleError(http.StatusConflict, constants.InUse, "A level you removed has sections or admission rounds; keep it or move them first")
 			}
 			return err
 		}
@@ -406,7 +406,7 @@ func (h *Handler) UpdateProgram(c *gin.Context) {
 }
 
 // DeleteProgram removes a program with its levels and curricula, unless a
-// level has sections.
+// level has sections or admission rounds.
 func (h *Handler) DeleteProgram(c *gin.Context) {
 	id, ok := pathID(c)
 	if !ok {
@@ -414,7 +414,7 @@ func (h *Handler) DeleteProgram(c *gin.Context) {
 	}
 	n, err := h.Store.DeleteProgram(c.Request.Context(), id)
 	if err != nil {
-		writeDeleteError(c, err, "This program has sections; it can't be deleted")
+		writeDeleteError(c, err, "This program has sections or admission rounds; it can't be deleted")
 		return
 	}
 	if n == 0 {

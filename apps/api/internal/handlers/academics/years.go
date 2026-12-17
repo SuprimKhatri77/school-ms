@@ -221,7 +221,7 @@ func (h *Handler) DeleteAcademicYear(c *gin.Context) {
 	}
 	n, err := h.Store.DeleteAcademicYear(c.Request.Context(), id)
 	if err != nil {
-		writeDeleteError(c, err, "This academic year has sections; it can't be deleted")
+		writeDeleteError(c, err, "This academic year has sections or admission rounds; it can't be deleted")
 		return
 	}
 	if n == 0 {
@@ -311,7 +311,7 @@ func (h *Handler) DeleteAcademicTerm(c *gin.Context) {
 	}
 	n, err := h.Store.DeleteAcademicTerm(c.Request.Context(), id)
 	if err != nil {
-		writeDeleteError(c, err, "This term has sections; it can't be deleted")
+		writeDeleteError(c, err, "This term has sections or admission rounds; it can't be deleted")
 		return
 	}
 	if n == 0 {
