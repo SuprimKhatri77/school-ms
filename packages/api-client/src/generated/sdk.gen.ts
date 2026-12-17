@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteApiV1AdminAcademicTermsByIdData, DeleteApiV1AdminAcademicTermsByIdErrors, DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicYearsByIdData, DeleteApiV1AdminAcademicYearsByIdErrors, DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminCoursesByIdData, DeleteApiV1AdminCoursesByIdErrors, DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminProgramsByIdData, DeleteApiV1AdminProgramsByIdErrors, DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminSectionsByIdData, DeleteApiV1AdminSectionsByIdErrors, DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, GetApiV1AdminAcademicYearsByIdData, GetApiV1AdminAcademicYearsByIdErrors, GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsData, GetApiV1AdminAcademicYearsErrors, GetApiV1AdminAcademicYearsResponses, GetApiV1AdminInstitutionData, GetApiV1AdminInstitutionErrors, GetApiV1AdminInstitutionResponses, GetApiV1AdminProgramsByIdData, GetApiV1AdminProgramsByIdErrors, GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsData, GetApiV1AdminProgramsErrors, GetApiV1AdminProgramsResponses, GetApiV1AdminSectionsByIdData, GetApiV1AdminSectionsByIdEnrollmentsData, GetApiV1AdminSectionsByIdEnrollmentsErrors, GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdErrors, GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsData, GetApiV1AdminSectionsErrors, GetApiV1AdminSectionsResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1InstitutionData, GetApiV1InstitutionErrors, GetApiV1InstitutionResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, GetApiV1StudentEnrollmentsData, GetApiV1StudentEnrollmentsErrors, GetApiV1StudentEnrollmentsResponses, GetApiV1TeacherCoursesByIdStudentsData, GetApiV1TeacherCoursesByIdStudentsErrors, GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesData, GetApiV1TeacherCoursesErrors, GetApiV1TeacherCoursesResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentData, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdTermsData, PostApiV1AdminAcademicYearsByIdTermsErrors, PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsData, PostApiV1AdminAcademicYearsErrors, PostApiV1AdminAcademicYearsResponses, PostApiV1AdminProgramsData, PostApiV1AdminProgramsErrors, PostApiV1AdminProgramsResponses, PostApiV1AdminSectionsByIdCoursesData, PostApiV1AdminSectionsByIdCoursesErrors, PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdEnrollmentsData, PostApiV1AdminSectionsByIdEnrollmentsErrors, PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsData, PostApiV1AdminSectionsErrors, PostApiV1AdminSectionsResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PutApiV1AdminAcademicTermsByIdData, PutApiV1AdminAcademicTermsByIdErrors, PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicYearsByIdData, PutApiV1AdminAcademicYearsByIdErrors, PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminCoursesByIdTeachersData, PutApiV1AdminCoursesByIdTeachersErrors, PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminEnrollmentsByIdData, PutApiV1AdminEnrollmentsByIdErrors, PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminInstitutionData, PutApiV1AdminInstitutionErrors, PutApiV1AdminInstitutionResponses, PutApiV1AdminProgramLevelsByIdSubjectsData, PutApiV1AdminProgramLevelsByIdSubjectsErrors, PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramsByIdData, PutApiV1AdminProgramsByIdErrors, PutApiV1AdminProgramsByIdLevelsData, PutApiV1AdminProgramsByIdLevelsErrors, PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdResponses, PutApiV1AdminSectionsByIdData, PutApiV1AdminSectionsByIdErrors, PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses } from './types.gen';
+import type { DeleteApiV1AdminAcademicTermsByIdData, DeleteApiV1AdminAcademicTermsByIdErrors, DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicYearsByIdData, DeleteApiV1AdminAcademicYearsByIdErrors, DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminCoursesByIdData, DeleteApiV1AdminCoursesByIdErrors, DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminProgramsByIdData, DeleteApiV1AdminProgramsByIdErrors, DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminSectionsByIdData, DeleteApiV1AdminSectionsByIdErrors, DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, GetApiV1AdminAcademicYearsByIdData, GetApiV1AdminAcademicYearsByIdErrors, GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsData, GetApiV1AdminAcademicYearsErrors, GetApiV1AdminAcademicYearsResponses, GetApiV1AdminImpersonationsData, GetApiV1AdminImpersonationsErrors, GetApiV1AdminImpersonationsResponses, GetApiV1AdminInstitutionData, GetApiV1AdminInstitutionErrors, GetApiV1AdminInstitutionResponses, GetApiV1AdminProgramsByIdData, GetApiV1AdminProgramsByIdErrors, GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsData, GetApiV1AdminProgramsErrors, GetApiV1AdminProgramsResponses, GetApiV1AdminSectionsByIdData, GetApiV1AdminSectionsByIdEnrollmentsData, GetApiV1AdminSectionsByIdEnrollmentsErrors, GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdErrors, GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsData, GetApiV1AdminSectionsErrors, GetApiV1AdminSectionsResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1InstitutionData, GetApiV1InstitutionErrors, GetApiV1InstitutionResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, GetApiV1StudentEnrollmentsData, GetApiV1StudentEnrollmentsErrors, GetApiV1StudentEnrollmentsResponses, GetApiV1TeacherCoursesByIdStudentsData, GetApiV1TeacherCoursesByIdStudentsErrors, GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesData, GetApiV1TeacherCoursesErrors, GetApiV1TeacherCoursesResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentData, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdTermsData, PostApiV1AdminAcademicYearsByIdTermsErrors, PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsData, PostApiV1AdminAcademicYearsErrors, PostApiV1AdminAcademicYearsResponses, PostApiV1AdminImpersonationsData, PostApiV1AdminImpersonationsErrors, PostApiV1AdminImpersonationsResponses, PostApiV1AdminProgramsData, PostApiV1AdminProgramsErrors, PostApiV1AdminProgramsResponses, PostApiV1AdminSectionsByIdCoursesData, PostApiV1AdminSectionsByIdCoursesErrors, PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdEnrollmentsData, PostApiV1AdminSectionsByIdEnrollmentsErrors, PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsData, PostApiV1AdminSectionsErrors, PostApiV1AdminSectionsResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PostApiV1ImpersonationStopData, PostApiV1ImpersonationStopErrors, PostApiV1ImpersonationStopResponses, PutApiV1AdminAcademicTermsByIdData, PutApiV1AdminAcademicTermsByIdErrors, PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicYearsByIdData, PutApiV1AdminAcademicYearsByIdErrors, PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminCoursesByIdTeachersData, PutApiV1AdminCoursesByIdTeachersErrors, PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminEnrollmentsByIdData, PutApiV1AdminEnrollmentsByIdErrors, PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminInstitutionData, PutApiV1AdminInstitutionErrors, PutApiV1AdminInstitutionResponses, PutApiV1AdminProgramLevelsByIdSubjectsData, PutApiV1AdminProgramLevelsByIdSubjectsErrors, PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramsByIdData, PutApiV1AdminProgramsByIdErrors, PutApiV1AdminProgramsByIdLevelsData, PutApiV1AdminProgramsByIdLevelsErrors, PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdResponses, PutApiV1AdminSectionsByIdData, PutApiV1AdminSectionsByIdErrors, PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdPermissionsData, PutApiV1AdminUsersByIdPermissionsErrors, PutApiV1AdminUsersByIdPermissionsResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -244,6 +244,78 @@ export const putApiV1AdminUsersByIdRoles = <ThrowOnError extends boolean = false
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * Set a user's permissions
+ *
+ * Replaces the user's permissions with the given set. Superadmins only. impersonate can only be given to admins (superadmins have it anyway). Removing it ends the impersonations the user has running.
+ */
+export const putApiV1AdminUsersByIdPermissions = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminUsersByIdPermissionsData, ThrowOnError>): RequestResult<PutApiV1AdminUsersByIdPermissionsResponses, PutApiV1AdminUsersByIdPermissionsErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminUsersByIdPermissionsResponses, PutApiV1AdminUsersByIdPermissionsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/users/{id}/permissions',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List impersonations
+ *
+ * The audit of impersonations, newest first. Superadmins see everyone's; admins with the impersonate permission see only their own.
+ */
+export const getApiV1AdminImpersonations = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminImpersonationsData, ThrowOnError>): RequestResult<GetApiV1AdminImpersonationsResponses, GetApiV1AdminImpersonationsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminImpersonationsResponses, GetApiV1AdminImpersonationsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/impersonations',
+    ...options
+});
+
+/**
+ * Start viewing the app as another user
+ *
+ * For support: reproduce what a user sees. Superadmins can always impersonate; admins need the impersonate permission. Nobody can impersonate a superadmin, and only a superadmin can impersonate an admin. Sets a 15-minute impersonation token as the access cookie and keeps the caller's refresh token, so the caller's own access returns when it ends. While it lasts every write is refused with 403 IMPERSONATION_READ_ONLY, except stopping it. Starting another ends the caller's previous one. Every start is recorded with its reason.
+ */
+export const postApiV1AdminImpersonations = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1AdminImpersonationsData, ThrowOnError>): RequestResult<PostApiV1AdminImpersonationsResponses, PostApiV1AdminImpersonationsErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1AdminImpersonationsResponses, PostApiV1AdminImpersonationsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/impersonations',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Stop the current impersonation
+ *
+ * Ends the impersonation the access token belongs to and removes that token, so the next request refreshes into the impersonator's own access. The only write an impersonation token may make. Stopping one that already ended is harmless.
+ */
+export const postApiV1ImpersonationStop = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1ImpersonationStopData, ThrowOnError>): RequestResult<PostApiV1ImpersonationStopResponses, PostApiV1ImpersonationStopErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1ImpersonationStopResponses, PostApiV1ImpersonationStopErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/impersonation/stop',
+    ...options
 });
 
 /**

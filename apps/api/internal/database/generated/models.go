@@ -75,6 +75,19 @@ type Enrollment struct {
 	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
 }
 
+type ImpersonationSession struct {
+	ID        pgtype.UUID        `json:"id"`
+	ActorID   pgtype.UUID        `json:"actor_id"`
+	TargetID  pgtype.UUID        `json:"target_id"`
+	Reason    string             `json:"reason"`
+	StartedAt pgtype.Timestamptz `json:"started_at"`
+	ExpiresAt pgtype.Timestamptz `json:"expires_at"`
+	EndedAt   pgtype.Timestamptz `json:"ended_at"`
+	EndReason pgtype.Text        `json:"end_reason"`
+	Ip        pgtype.Text        `json:"ip"`
+	UserAgent pgtype.Text        `json:"user_agent"`
+}
+
 type Institution struct {
 	ID        bool               `json:"id"`
 	Name      string             `json:"name"`
@@ -167,6 +180,16 @@ type User struct {
 	UpdatedAt       pgtype.Timestamptz `json:"updated_at"`
 	EmailVerifiedAt pgtype.Timestamptz `json:"email_verified_at"`
 	Roles           []string           `json:"roles"`
+	Permissions     []string           `json:"permissions"`
+}
+
+type UserPermissionEvent struct {
+	ID         pgtype.UUID        `json:"id"`
+	UserID     pgtype.UUID        `json:"user_id"`
+	Permission string             `json:"permission"`
+	Action     string             `json:"action"`
+	ActorID    pgtype.UUID        `json:"actor_id"`
+	CreatedAt  pgtype.Timestamptz `json:"created_at"`
 }
 
 type UserRoleEvent struct {

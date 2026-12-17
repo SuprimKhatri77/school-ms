@@ -1,5 +1,5 @@
 // Package users serves the admin area's user management: listing people,
-// viewing one, and changing their roles.
+// viewing one, and changing their roles and permissions.
 package users
 
 import (
@@ -103,14 +103,14 @@ func (h *Handler) Get(c *gin.Context) {
 		return
 	}
 
-	events, err := h.Store.ListUserRoleEvents(ctx, id)
+	roleEvents, permissionEvents, err := h.history(ctx, id)
 	if err != nil {
-		rlog.Error(c, "failed to list role events", err, "user_id", id)
+		rlog.Error(c, "failed to list user history", err, "user_id", id)
 		response.Internal(c)
 		return
 	}
 
-	response.OK(c, http.StatusOK, "User", newUserDetail(user, events))
+	response.OK(c, http.StatusOK, "User", newUserDetail(user, roleEvents, permissionEvents))
 }
 
 type setRolesRequest struct {
@@ -119,7 +119,8 @@ type setRolesRequest struct {
 
 // SetRoles replaces a user's roles. Admins can grant and revoke every role but
 // admin and superadmin, which only a superadmin can change. The user's access
-// tokens are revoked, so the change applies on their next request.
+// tokens are revoked, so the change applies on their next request, and so are
+// those of any impersonation they were in.
 func (h *Handler) SetRoles(c *gin.Context) {
 	ctx := c.Request.Context()
 
@@ -136,7 +137,7 @@ func (h *Handler) SetRoles(c *gin.Context) {
 		return
 	}
 
-	user, changed, err := h.Store.SetRoles(ctx, actor.ID, id, req.Roles)
+	result, err := h.Store.SetRoles(ctx, actor.ID, id, req.Roles)
 	if err != nil {
 		switch {
 		case errors.Is(err, pgx.ErrNoRows):
@@ -156,18 +157,99 @@ func (h *Handler) SetRoles(c *gin.Context) {
 		return
 	}
 
-	if changed {
-		rlog.Info(c, "roles changed", "target_id", id, "roles", user.Roles)
-		h.revokeTokens(c, user.ID)
+	if result.Changed {
+		rlog.Info(c, "roles changed", "target_id", id, "roles", result.User.Roles)
+		h.revokeTokens(c, result.User.ID)
 	}
+	h.revokeImpersonations(c, result.EndedImpersonations)
 
-	// The change is committed, so a failure here only costs the history.
-	events, err := h.Store.ListUserRoleEvents(ctx, id)
+	h.respondChanged(c, result.User, "Roles updated")
+}
+
+// history returns the user's recent role and permission changes.
+func (h *Handler) history(ctx context.Context, id pgtype.UUID) ([]db.ListUserRoleEventsRow, []db.ListUserPermissionEventsRow, error) {
+	roleEvents, err := h.Store.ListUserRoleEvents(ctx, id)
 	if err != nil {
-		rlog.Error(c, "failed to list role events after change", err, "user_id", id)
+		return nil, nil, err
+	}
+	permissionEvents, err := h.Store.ListUserPermissionEvents(ctx, id)
+	if err != nil {
+		return nil, nil, err
+	}
+	return roleEvents, permissionEvents, nil
+}
+
+// respondChanged answers a committed change with the user and their history. A
+// failure to read the history only costs the history.
+func (h *Handler) respondChanged(c *gin.Context, user db.User, message string) {
+	roleEvents, permissionEvents, err := h.history(c.Request.Context(), user.ID)
+	if err != nil {
+		rlog.Error(c, "failed to list user history after change", err, "user_id", user.ID)
+	}
+	response.OK(c, http.StatusOK, message, newUserDetail(user, roleEvents, permissionEvents))
+}
+
+type setPermissionsRequest struct {
+	Permissions []string `json:"permissions" label:"Permission" binding:"required,max=1,dive,oneof=impersonate"`
+}
+
+// SetPermissions replaces a user's permissions. Only a superadmin can, and
+// only admins can be given impersonate. Taking it away ends the impersonations
+// the user has running.
+func (h *Handler) SetPermissions(c *gin.Context) {
+	ctx := c.Request.Context()
+
+	actor, ok := authz.FromContext(c)
+	if !ok {
+		return
+	}
+	id, ok := validator.ParamUUID(c, "id")
+	if !ok {
+		return
+	}
+	req, ok := validator.BindJSON[setPermissionsRequest](c)
+	if !ok {
+		return
 	}
 
-	response.OK(c, http.StatusOK, "Roles updated", newUserDetail(user, events))
+	result, err := h.Store.SetPermissions(ctx, actor.ID, id, req.Permissions)
+	if err != nil {
+		switch {
+		case errors.Is(err, pgx.ErrNoRows):
+			response.Error(c, http.StatusNotFound, constants.UserNotFound, "User not found")
+		case errors.Is(err, ErrNotSuperadmin):
+			rlog.Warn(c, "permission change refused: not a superadmin", "target_id", id)
+			response.Error(c, http.StatusForbidden, constants.Forbidden, "Only a superadmin can change permissions")
+		case errors.Is(err, ErrPermissionRequiresAdmin):
+			response.Error(c, http.StatusBadRequest, constants.PermissionRequiresAdmin, "Only admins can be allowed to impersonate")
+		default:
+			rlog.Error(c, "failed to set permissions", err, "target_id", id)
+			response.Internal(c)
+		}
+		return
+	}
+
+	if result.Changed {
+		rlog.Info(c, "permissions changed", "target_id", id, "permissions", result.User.Permissions)
+	}
+	h.revokeImpersonations(c, result.EndedImpersonations)
+	h.respondChanged(c, result.User, "Permissions updated")
+}
+
+// revokeImpersonations makes the tokens of ended impersonations invalid. A
+// failure is only logged: they expire within ImpersonationTTL anyway.
+func (h *Handler) revokeImpersonations(c *gin.Context, ids []pgtype.UUID) {
+	if len(ids) == 0 {
+		return
+	}
+	ctx, cancel := context.WithTimeout(c.Request.Context(), revokeTimeout)
+	defer cancel()
+	for _, id := range ids {
+		if err := h.Revoker.RevokeSession(ctx, utils.UUIDText(id), session.ImpersonationTTL); err != nil {
+			rlog.Error(c, "failed to revoke an ended impersonation", err, "impersonation_id", utils.UUIDText(id))
+		}
+	}
+	rlog.Info(c, "impersonations ended", "count", len(ids))
 }
 
 // revokeTokens makes the user's existing access tokens invalid, so their next
@@ -181,7 +263,7 @@ func (h *Handler) revokeTokens(c *gin.Context, userID pgtype.UUID) {
 	}
 	ctx, cancel := context.WithTimeout(c.Request.Context(), revokeTimeout)
 	defer cancel()
-	if err := h.Revoker.RevokeTokensBefore(ctx, id, time.Now(), h.Config.AccessTokenTTL); err != nil {
+	if err := h.Revoker.RevokeTokensBefore(ctx, id, time.Now(), session.RevocationTTL(h.Config.AccessTokenTTL)); err != nil {
 		rlog.Error(c, "failed to revoke tokens after role change", err, "user_id", id)
 	}
 }

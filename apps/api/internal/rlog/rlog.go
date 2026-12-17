@@ -23,6 +23,11 @@ func attrs(c *gin.Context, extra ...any) []any {
 			a = append(a, "actor_id", s)
 		}
 	}
+	// During an impersonation actor_id is the user being viewed; this is who
+	// is actually behind the request.
+	if s := c.GetString(constants.ImpersonatorIDKey); s != "" {
+		a = append(a, "impersonator_id", s)
+	}
 	return append(a, extra...)
 }
 

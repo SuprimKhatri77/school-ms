@@ -28,6 +28,17 @@ func TestRefresh(t *testing.T) {
 		assert.NotEmpty(t, cookies["refresh_token"], "refresh token not set")
 	})
 
+	t.Run("an impersonation the access cookie carries ends, since the cookie is replaced", func(t *testing.T) {
+		user, token, sess := refreshFixture(t)
+		repo := &fakeRepo{user: user, sessions: []db.Session{sess}}
+		revoker := &fakeRevoker{}
+		w := serve(newHandler(repo, revoker).Refresh, "", refreshCookie(token), impersonationCookie(t, testUUID(9)))
+
+		require.Equal(t, http.StatusOK, w.Code)
+		assert.Equal(t, []pgtype.UUID{testUUID(9)}, repo.endedImpersonations)
+		assert.Contains(t, revoker.sessions, "09090909-0909-0909-0909-090909090909")
+	})
+
 	t.Run("previous token in the grace window only gets an access token", func(t *testing.T) {
 		user, token, sess := refreshFixture(t)
 		sess.PreviousTokenHash = pgtype.Text{String: sess.CurrentTokenHash, Valid: true}

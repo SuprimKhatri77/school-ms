@@ -57,6 +57,7 @@ func (h *Handler) ResetPassword(c *gin.Context) {
 	rlog.Info(c, "password reset", "user_id", user.ID)
 
 	h.revokeAccessTokens(c, user)
+	h.endImpersonationsOfUser(c, user.ID, "sessions_revoked")
 
 	// Someone locked out by wrong passwords should be able to log in straight away.
 	ratelimit.ClearAccount(c, h.Limiter, user.Email)

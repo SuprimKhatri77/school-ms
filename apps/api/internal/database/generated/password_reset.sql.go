@@ -63,7 +63,7 @@ UPDATE users SET
   password_hash = $1,
   email_verified_at = COALESCE(users.email_verified_at, now())
 WHERE users.id IN (SELECT consumed.user_id FROM consumed)
-RETURNING id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles
+RETURNING id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles, permissions
 `
 
 type ResetPasswordWithTokenParams struct {
@@ -87,6 +87,7 @@ func (q *Queries) ResetPasswordWithToken(ctx context.Context, arg ResetPasswordW
 		&i.UpdatedAt,
 		&i.EmailVerifiedAt,
 		&i.Roles,
+		&i.Permissions,
 	)
 	return i, err
 }

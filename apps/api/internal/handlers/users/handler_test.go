@@ -47,7 +47,23 @@ type fakeStore struct {
 	setActor  pgtype.UUID
 	setResult db.User
 	changed   bool
-	setErr    error
+	// rolesEnded are the impersonations SetRoles reports ending.
+	rolesEnded []pgtype.UUID
+	setErr     error
+
+	setPermissions []string
+	permResult     PermissionsResult
+	permErr        error
+}
+
+func (f *fakeStore) ListUserPermissionEvents(context.Context, pgtype.UUID) ([]db.ListUserPermissionEventsRow, error) {
+	return nil, nil
+}
+
+func (f *fakeStore) SetPermissions(_ context.Context, actor, _ pgtype.UUID, permissions []string) (PermissionsResult, error) {
+	f.setActor = actor
+	f.setPermissions = permissions
+	return f.permResult, f.permErr
 }
 
 func (f *fakeStore) ListUsers(_ context.Context, params db.ListUsersParams) ([]db.ListUsersRow, error) {
@@ -67,15 +83,21 @@ func (f *fakeStore) ListUserRoleEvents(context.Context, pgtype.UUID) ([]db.ListU
 	return nil, nil
 }
 
-func (f *fakeStore) SetRoles(_ context.Context, actor, _ pgtype.UUID, roles []string) (db.User, bool, error) {
+func (f *fakeStore) SetRoles(_ context.Context, actor, _ pgtype.UUID, roles []string) (RolesResult, error) {
 	f.setActor = actor
 	f.setRoles = roles
-	return f.setResult, f.changed, f.setErr
+	return RolesResult{User: f.setResult, Changed: f.changed, EndedImpersonations: f.rolesEnded}, f.setErr
 }
 
 type fakeRevoker struct {
 	session.TokenRevoker
-	revokedUsers []string
+	revokedUsers    []string
+	revokedSessions []string
+}
+
+func (r *fakeRevoker) RevokeSession(_ context.Context, sessionID string, _ time.Duration) error {
+	r.revokedSessions = append(r.revokedSessions, sessionID)
+	return nil
 }
 
 func (r *fakeRevoker) RevokeTokensBefore(_ context.Context, userID string, _ time.Time, _ time.Duration) error {
@@ -97,6 +119,7 @@ func serve(handler gin.HandlerFunc, method, target, body string) *httptest.Respo
 	r.GET("/admin/users", handler)
 	r.GET("/admin/users/:id", handler)
 	r.PUT("/admin/users/:id/roles", handler)
+	r.PUT("/admin/users/:id/permissions", handler)
 
 	w := httptest.NewRecorder()
 	req := httptest.NewRequest(method, target, strings.NewReader(body))
@@ -201,6 +224,16 @@ func TestSetRoles(t *testing.T) {
 		assert.Equal(t, []string{targetID}, revoker.revokedUsers)
 	})
 
+	t.Run("revokes the impersonations the change ended", func(t *testing.T) {
+		ended := testUUID(t, "99999999-9999-4999-8999-999999999999")
+		store := &fakeStore{setResult: db.User{ID: testUUID(t, targetID)}, changed: true, rolesEnded: []pgtype.UUID{ended}}
+		revoker := &fakeRevoker{}
+		w := serve(newTestHandler(store, revoker).SetRoles, http.MethodPut, path, `{"roles":["student"]}`)
+
+		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
+		assert.Equal(t, []string{"99999999-9999-4999-8999-999999999999"}, revoker.revokedSessions)
+	})
+
 	t.Run("no change keeps the tokens", func(t *testing.T) {
 		store := &fakeStore{setResult: db.User{ID: testUUID(t, targetID)}, changed: false}
 		revoker := &fakeRevoker{}
@@ -241,6 +274,62 @@ func TestSetRoles(t *testing.T) {
 			w := serve(newTestHandler(store, &fakeRevoker{}).SetRoles, http.MethodPut, path, body)
 			assert.Equal(t, http.StatusBadRequest, w.Code)
 			assert.Nil(t, store.setRoles, "the store is never called")
+		})
+	}
+}
+
+func TestSetPermissions(t *testing.T) {
+	path := "/admin/users/" + targetID + "/permissions"
+	ended := "6a1f0c3e-0000-4000-8000-000000000001"
+
+	t.Run("applies the change and revokes ended impersonations", func(t *testing.T) {
+		store := &fakeStore{permResult: PermissionsResult{
+			User:                db.User{ID: testUUID(t, targetID), Roles: []string{constants.RoleAdmin}},
+			Changed:             true,
+			EndedImpersonations: []pgtype.UUID{testUUID(t, ended)},
+		}}
+		revoker := &fakeRevoker{}
+		w := serve(newTestHandler(store, revoker).SetPermissions, http.MethodPut, path, `{"permissions":[]}`)
+
+		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
+		assert.Equal(t, []string{}, store.setPermissions)
+		assert.Equal(t, testUUID(t, actorID), store.setActor)
+		assert.Equal(t, []string{ended}, revoker.revokedSessions)
+		assert.Empty(t, revoker.revokedUsers, "the user's own login stays valid")
+		assert.Contains(t, w.Body.String(), `"permissions":[]`)
+	})
+
+	errorCases := []struct {
+		name string
+		err  error
+		code int
+		want string
+	}{
+		{"not a superadmin", ErrNotSuperadmin, http.StatusForbidden, constants.Forbidden},
+		{"target not an admin", ErrPermissionRequiresAdmin, http.StatusBadRequest, constants.PermissionRequiresAdmin},
+		{"missing user", pgx.ErrNoRows, http.StatusNotFound, constants.UserNotFound},
+		{"database down", errors.New("boom"), http.StatusInternalServerError, constants.InternalServerError},
+	}
+	for _, tc := range errorCases {
+		t.Run(tc.name, func(t *testing.T) {
+			revoker := &fakeRevoker{}
+			w := serve(newTestHandler(&fakeStore{permErr: tc.err}, revoker).SetPermissions, http.MethodPut, path, `{"permissions":["impersonate"]}`)
+			assert.Equal(t, tc.code, w.Code)
+			assert.Equal(t, tc.want, decode(t, w).Code)
+			assert.Empty(t, revoker.revokedSessions)
+		})
+	}
+
+	for name, body := range map[string]string{
+		"unknown permission":  `{"permissions":["root"]}`,
+		"missing permissions": `{}`,
+		"too many":            `{"permissions":["impersonate","impersonate"]}`,
+	} {
+		t.Run("rejects "+name, func(t *testing.T) {
+			store := &fakeStore{}
+			w := serve(newTestHandler(store, &fakeRevoker{}).SetPermissions, http.MethodPut, path, body)
+			assert.Equal(t, http.StatusBadRequest, w.Code)
+			assert.Nil(t, store.setPermissions, "the store is never called")
 		})
 	}
 }

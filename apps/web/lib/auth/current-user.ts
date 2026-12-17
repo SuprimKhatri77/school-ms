@@ -1,6 +1,10 @@
 import type { User } from "@repo/types";
 import { cookies } from "next/headers";
-import { userFromAccessToken } from "./claims";
+import {
+  type Impersonation,
+  impersonationFromAccessToken,
+  userFromAccessToken,
+} from "./claims";
 import { ACCESS_TOKEN_COOKIE } from "./cookies";
 import { getApiV1AuthMe } from "@repo/api-client/server";
 import { createServerApiClient } from "@/lib/api/server-client";
@@ -47,4 +51,13 @@ export async function getCurrentUser(): Promise<User | null> {
   if (!accessToken) return null;
 
   return userFromAccessToken(accessToken);
+}
+
+/** The impersonation the access token carries, for the banner. */
+export async function getImpersonation(): Promise<Impersonation | null> {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
+  if (!accessToken) return null;
+
+  return impersonationFromAccessToken(accessToken);
 }

@@ -8,9 +8,11 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
+	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
 	"github.com/suprimkhatri77/school-ms/api/internal/session"
 	"golang.org/x/crypto/bcrypt"
 )
@@ -51,7 +53,10 @@ func TestResetPassword(t *testing.T) {
 
 		require.Equal(t, []string{"01010101-0101-0101-0101-010101010101"}, revoker.userIDs)
 		assert.WithinRange(t, revoker.cutoff, before, time.Now())
-		assert.Equal(t, h.Config.AccessTokenTTL, revoker.ttl)
+		assert.Equal(t, session.RevocationTTL(h.Config.AccessTokenTTL), revoker.ttl)
+		assert.Equal(t, []db.EndImpersonationsOfUserParams{{
+			UserID: testUUID(1), EndReason: pgtype.Text{String: "sessions_revoked", Valid: true},
+		}}, repo.endedOfUser, "impersonations the user is in end too")
 	})
 
 	t.Run("a failed revocation doesn't fail the reset", func(t *testing.T) {

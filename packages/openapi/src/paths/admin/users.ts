@@ -95,4 +95,36 @@ export function registerAdminUserPaths() {
       500: errorResponse("Internal server error"),
     },
   });
+
+  registry.registerPath({
+    method: "put",
+    path: "/api/v1/admin/users/{id}/permissions",
+    summary: "Set a user's permissions",
+    description:
+      "Replaces the user's permissions with the given set. Superadmins only. impersonate can only be given to admins (superadmins have it anyway). Removing it ends the impersonations the user has running.",
+    security: [{ accessTokenCookie: [] }],
+    request: {
+      params: userIdParam,
+      body: {
+        content: {
+          "application/json": { schema: schemas.SetUserPermissionsBodySchema },
+        },
+      },
+    },
+    responses: {
+      200: {
+        description: "Permissions updated",
+        content: {
+          "application/json": { schema: schemas.AdminUserDetailResponse },
+        },
+      },
+      400: errorResponse(
+        "Invalid user ID or body, or PERMISSION_REQUIRES_ADMIN: impersonate is for admins",
+      ),
+      401: errorResponse("Missing or invalid access token"),
+      403: errorResponse("Not a superadmin"),
+      404: errorResponse("User not found"),
+      500: errorResponse("Internal server error"),
+    },
+  });
 }

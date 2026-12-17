@@ -9,6 +9,8 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
+	"github.com/suprimkhatri77/school-ms/api/internal/session"
 )
 
 func TestLogoutAll(t *testing.T) {
@@ -24,7 +26,10 @@ func TestLogoutAll(t *testing.T) {
 		assert.Equal(t, []pgtype.UUID{testUUID(1)}, repo.revokedUsers)
 		assert.Equal(t, []string{userID}, revoker.userIDs)
 		assert.WithinRange(t, revoker.cutoff, before, time.Now())
-		assert.Equal(t, testConfig().AccessTokenTTL, revoker.ttl)
+		assert.Equal(t, session.RevocationTTL(testConfig().AccessTokenTTL), revoker.ttl)
+		assert.Equal(t, []db.EndImpersonationsOfUserParams{{
+			UserID: testUUID(1), EndReason: pgtype.Text{String: "sessions_revoked", Valid: true},
+		}}, repo.endedOfUser, "impersonations the user is in end too")
 		for _, name := range []string{"access_token", "refresh_token", "is_logged_in"} {
 			assert.Contains(t, setCookies(w), name, "cookie %s should be cleared", name)
 			assert.Empty(t, setCookies(w)[name], "cookie %s should be cleared", name)

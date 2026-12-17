@@ -13,6 +13,7 @@ import (
 // Logout ends this device's session, including its access token, which would
 // otherwise keep working until it expires. The user's other sessions stay.
 func (h *Handler) Logout(c *gin.Context) {
+	h.endImpersonation(c, "logout")
 	sessionID, userID, found := h.sessionFromCookies(c)
 	session.ClearCookies(c, h.Config)
 

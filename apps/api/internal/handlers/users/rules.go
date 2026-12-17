@@ -17,6 +17,12 @@ var (
 	// ErrLastSuperadmin means the change would leave the installation without a
 	// superadmin, and so without anyone able to make admins.
 	ErrLastSuperadmin = errors.New("cannot remove the last superadmin")
+	// ErrNotSuperadmin means the actor tried to change permissions, which only
+	// a superadmin may do.
+	ErrNotSuperadmin = errors.New("only a superadmin can change permissions")
+	// ErrPermissionRequiresAdmin means impersonate was granted to someone who
+	// isn't an admin, who couldn't use it.
+	ErrPermissionRequiresAdmin = errors.New("only admins can hold impersonate")
 )
 
 // roleChange is the difference between a user's roles before and after.

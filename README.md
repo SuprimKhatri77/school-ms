@@ -164,6 +164,18 @@ The access token carries the user's `roles`. `RequireRole(...)` lets a request t
 | `GET` | `/admin/users` | Page of users: `q` (name or email), `role`, `page`, `limit` (max 100). Admins only |
 | `GET` | `/admin/users/:id` | One user and their recent role changes. Admins only |
 | `PUT` | `/admin/users/:id/roles` | Replace a user's roles with `{ "roles": [...] }`. Admins only; admin roles need a superadmin |
+| `PUT` | `/admin/users/:id/permissions` | Replace a user's permissions with `{ "permissions": [...] }`. Superadmins only |
+
+### Impersonation
+
+Support staff can view the app as another user, read-only, to reproduce a problem the user reports. A superadmin always can; an admin needs the `impersonate` permission, which a superadmin grants (`users.permissions`, history in `user_permission_events`). Nobody can impersonate a superadmin, and only a superadmin can impersonate an admin.
+
+- **Starting:** `POST /admin/impersonations { user_id, reason }` swaps the access cookie for a 15-minute token for that user. The token has an `act` claim naming the impersonator and their login session. The impersonator's refresh cookie stays, so their own access returns when the impersonation ends.
+- **No refresh:** an impersonation token is never refreshed. Starting another ends the previous one.
+- **Read-only:** `RequireAuth` answers every write made with such a token with `403 IMPERSONATION_READ_ONLY`. The one exception is `POST /impersonation/stop`, marked with `AllowWhileImpersonating`.
+- **Ending:** besides Stop, an impersonation ends when the impersonator logs out, logs in again, or goes back to their own pages (the refresh that swaps the cookie back ends it). It is also cut short when the impersonator loses the permission (losing admin takes it away too), when either user's roles change, or when either user logs out everywhere or resets their password. Each of these ends the audit row and revokes the token.
+- **Audit:** every impersonation is a row in `impersonation_sessions` (actor, target, reason, times, how it ended, IP, user agent). `GET /admin/impersonations` lists them: superadmins see all, permitted admins their own. Request logs carry `impersonator_id` next to `actor_id`.
+- **Web:** the app shows a banner with a Stop button while a page is viewed as someone else.
 
 ### Academic structure
 

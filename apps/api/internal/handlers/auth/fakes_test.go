@@ -31,6 +31,9 @@ type fakeRepo struct {
 	revokedUsers []pgtype.UUID
 	revokeAllErr error
 
+	endedImpersonations []pgtype.UUID
+	endedOfUser         []db.EndImpersonationsOfUserParams
+
 	verificationToken *db.CreateEmailVerificationTokenParams
 	verificationErr   error
 	verifiedHash      string
@@ -89,6 +92,16 @@ func (r *fakeRepo) RotateSessionToken(context.Context, db.RotateSessionTokenPara
 func (r *fakeRepo) RevokeSession(_ context.Context, id pgtype.UUID) error {
 	r.revoked = append(r.revoked, id)
 	return nil
+}
+
+func (r *fakeRepo) EndImpersonation(_ context.Context, id pgtype.UUID) (int64, error) {
+	r.endedImpersonations = append(r.endedImpersonations, id)
+	return 1, nil
+}
+
+func (r *fakeRepo) EndImpersonationsOfUser(_ context.Context, params db.EndImpersonationsOfUserParams) ([]pgtype.UUID, error) {
+	r.endedOfUser = append(r.endedOfUser, params)
+	return nil, nil
 }
 
 func (r *fakeRepo) RevokeAllUserSessions(_ context.Context, userID pgtype.UUID) error {

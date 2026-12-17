@@ -230,6 +230,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -319,6 +323,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -457,6 +465,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -595,6 +607,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -732,6 +748,29 @@
           ]
         }
       },
+      "SetUserPermissionsBody": {
+        "type": "object",
+        "properties": {
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "impersonate"
+              ]
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "permissions"
+        ],
+        "example": {
+          "permissions": [
+            "impersonate"
+          ]
+        }
+      },
       "AdminUserListResponse": {
         "type": "object",
         "properties": {
@@ -768,6 +807,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -865,6 +908,15 @@
                     ]
                   }
                 },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "impersonate"
+                    ]
+                  }
+                },
                 "image_url": {
                   "type": "string",
                   "format": "uri"
@@ -882,6 +934,7 @@
                 "name",
                 "email",
                 "roles",
+                "permissions",
                 "email_verified",
                 "created_at"
               ]
@@ -905,6 +958,7 @@
               "roles": [
                 "teacher"
               ],
+              "permissions": [],
               "email_verified": true,
               "created_at": "2026-09-01T08:00:00Z"
             }
@@ -954,6 +1008,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -1025,6 +1083,15 @@
                   ]
                 }
               },
+              "permissions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "impersonate"
+                  ]
+                }
+              },
               "image_url": {
                 "type": "string",
                 "format": "uri"
@@ -1082,6 +1149,48 @@
                     "created_at"
                   ]
                 }
+              },
+              "permission_events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "permission": {
+                      "type": "string",
+                      "enum": [
+                        "impersonate"
+                      ]
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "granted",
+                        "revoked"
+                      ]
+                    },
+                    "actor_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "actor_name": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "permission",
+                    "action",
+                    "created_at"
+                  ]
+                }
               }
             },
             "required": [
@@ -1089,9 +1198,11 @@
               "name",
               "email",
               "roles",
+              "permissions",
               "email_verified",
               "created_at",
-              "role_events"
+              "role_events",
+              "permission_events"
             ]
           }
         },
@@ -1110,6 +1221,7 @@
             "roles": [
               "teacher"
             ],
+            "permissions": [],
             "email_verified": true,
             "created_at": "2026-09-01T08:00:00Z",
             "role_events": [
@@ -1121,7 +1233,491 @@
                 "actor_name": "Admin User",
                 "created_at": "2026-09-01T08:00:00Z"
               }
+            ],
+            "permission_events": []
+          }
+        }
+      },
+      "ImpersonationSessionResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
             ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "actor": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "email"
+                ]
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "email"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "ended",
+                  "expired"
+                ]
+              },
+              "started_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "ended_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "end_reason": {
+                "type": "string",
+                "enum": [
+                  "stopped",
+                  "replaced",
+                  "permission_revoked",
+                  "roles_changed",
+                  "sessions_revoked"
+                ]
+              },
+              "ip": {
+                "type": "string"
+              },
+              "user_agent": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "actor",
+              "target",
+              "reason",
+              "status",
+              "started_at",
+              "expires_at"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Impersonation started",
+          "data": {
+            "id": "9b2e7c4a-1d3f-4e5a-8b6c-7d8e9f0a1b2c",
+            "actor": {
+              "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+              "name": "Admin User",
+              "email": "admin@example.com"
+            },
+            "target": {
+              "id": "550e8400-e29b-41d4-a716-446655440000",
+              "name": "Jane Doe",
+              "email": "jane@example.com"
+            },
+            "reason": "Her assignments page shows an error",
+            "status": "active",
+            "started_at": "2026-09-01T08:00:00Z",
+            "expires_at": "2026-09-01T08:15:00Z",
+            "ip": "203.0.113.7",
+            "user_agent": "Mozilla/5.0"
+          }
+        }
+      },
+      "StartImpersonationBody": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "user_id",
+          "reason"
+        ],
+        "example": {
+          "user_id": "550e8400-e29b-41d4-a716-446655440000",
+          "reason": "Her assignments page shows an error"
+        }
+      },
+      "ImpersonationListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "number"
+              },
+              "page": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "total_pages": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "total",
+              "page",
+              "limit",
+              "total_pages",
+              "offset"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "actor": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "email"
+                  ]
+                },
+                "target": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "email"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "ended",
+                    "expired"
+                  ]
+                },
+                "started_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "ended_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end_reason": {
+                  "type": "string",
+                  "enum": [
+                    "stopped",
+                    "replaced",
+                    "permission_revoked",
+                    "roles_changed",
+                    "sessions_revoked"
+                  ]
+                },
+                "ip": {
+                  "type": "string"
+                },
+                "user_agent": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "actor",
+                "target",
+                "reason",
+                "status",
+                "started_at",
+                "expires_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "meta",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Impersonations",
+          "data": [
+            {
+              "id": "9b2e7c4a-1d3f-4e5a-8b6c-7d8e9f0a1b2c",
+              "actor": {
+                "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+                "name": "Admin User",
+                "email": "admin@example.com"
+              },
+              "target": {
+                "id": "550e8400-e29b-41d4-a716-446655440000",
+                "name": "Jane Doe",
+                "email": "jane@example.com"
+              },
+              "reason": "Her assignments page shows an error",
+              "status": "active",
+              "started_at": "2026-09-01T08:00:00Z",
+              "expires_at": "2026-09-01T08:15:00Z",
+              "ip": "203.0.113.7",
+              "user_agent": "Mozilla/5.0"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "total_pages": 1,
+            "page": 1,
+            "limit": 20,
+            "offset": 0
           }
         }
       },
@@ -1161,6 +1757,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -1381,6 +1981,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -1531,6 +2135,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -1763,6 +2371,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -1852,6 +2464,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -2020,6 +2636,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -2176,6 +2796,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -2584,6 +3208,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -2760,6 +3388,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -2934,6 +3566,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -3210,6 +3846,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -3650,6 +4290,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -3808,6 +4452,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -4015,6 +4663,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -4248,6 +4900,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -4373,6 +5029,10 @@
               "USER_ALREADY_EXISTS",
               "ROLE_CHANGE_FORBIDDEN",
               "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
               "NOT_FOUND",
               "ALREADY_EXISTS",
               "IN_USE",
@@ -5599,6 +6259,336 @@
           },
           "409": {
             "description": "LAST_SUPERADMIN: would remove the last superadmin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}/permissions": {
+      "put": {
+        "summary": "Set a user's permissions",
+        "description": "Replaces the user's permissions with the given set. Superadmins only. impersonate can only be given to admins (superadmins have it anyway). Removing it ends the impersonations the user has running.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "User ID"
+            },
+            "required": true,
+            "description": "User ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUserPermissionsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Permissions updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user ID or body, or PERMISSION_REQUIRES_ADMIN: impersonate is for admins",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a superadmin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/impersonations": {
+      "post": {
+        "summary": "Start viewing the app as another user",
+        "description": "For support: reproduce what a user sees. Superadmins can always impersonate; admins need the impersonate permission. Nobody can impersonate a superadmin, and only a superadmin can impersonate an admin. Sets a 15-minute impersonation token as the access cookie and keeps the caller's refresh token, so the caller's own access returns when it ends. While it lasts every write is refused with 403 IMPERSONATION_READ_ONLY, except stopping it. Starting another ends the caller's previous one. Every start is recorded with its reason.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartImpersonationBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Impersonation started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpersonationSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, or IMPERSONATION_NOT_ALLOWED: the caller picked themselves",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN: no permission to impersonate, or IMPERSONATION_NOT_ALLOWED: the user ranks too high",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "USER_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List impersonations",
+        "description": "The audit of impersonations, newest first. Superadmins see everyone's; admins with the impersonate permission see only their own.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "actor_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "target_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of impersonations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpersonationListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed to see impersonations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/impersonation/stop": {
+      "post": {
+        "summary": "Stop the current impersonation",
+        "description": "Ends the impersonation the access token belongs to and removes that token, so the next request refreshes into the impersonator's own access. The only write an impersonation token may make. Stopping one that already ended is harmless.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Impersonation ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "NOT_IMPERSONATING",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
             "content": {
               "application/json": {
                 "schema": {

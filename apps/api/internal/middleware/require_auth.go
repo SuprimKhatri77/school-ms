@@ -41,18 +41,56 @@ func RequireAuth(cfg *config.Config, revoker session.TokenRevoker) gin.HandlerFu
 			return
 		}
 
-		if tokenRevoked(c, revoker, claims) {
+		if tokenRevoked(c, revoker, claims.UserID, claims.SessionID, claims) {
 			rlog.Warn(c, "revoked access token", "user_id", claims.UserID, "session_id", claims.SessionID)
 
 			response.Abort(c, http.StatusUnauthorized, constants.InvalidToken, "Invalid access token")
 			return
 		}
 
-		rlog.Debug(c, "authenticated request", "user_id", claims.UserID, "roles", claims.Roles)
-
 		c.Set(constants.UserIDKey, claims.UserID)
 		c.Set(constants.RolesKey, constants.NormalizeRoles(claims.Roles))
+		c.Set(constants.SessionIDKey, claims.SessionID)
 
+		if act := claims.Act; act != nil {
+			// The impersonator logging out, being demoted or losing the
+			// permission ends the impersonation as well.
+			if tokenRevoked(c, revoker, act.UserID, act.SessionID, claims) {
+				rlog.Warn(c, "impersonator's access revoked", "user_id", claims.UserID, "impersonator_id", act.UserID)
+
+				response.Abort(c, http.StatusUnauthorized, constants.InvalidToken, "Invalid access token")
+				return
+			}
+			c.Set(constants.ImpersonatorIDKey, act.UserID)
+			c.Set(constants.ImpersonationIDKey, claims.SessionID)
+
+			if !readOnlyMethods[c.Request.Method] && !c.GetBool(constants.AllowWhileImpersonatingKey) {
+				rlog.Warn(c, "write refused while impersonating")
+
+				response.Abort(c, http.StatusForbidden, constants.ImpersonationReadOnly, "You're viewing as another user, so changes are turned off")
+				return
+			}
+		}
+
+		rlog.Debug(c, "authenticated request", "user_id", claims.UserID, "roles", claims.Roles)
+
+		c.Next()
+	}
+}
+
+// readOnlyMethods are what an impersonation token may send. Every GET in the API
+// only reads.
+var readOnlyMethods = map[string]bool{
+	http.MethodGet:     true,
+	http.MethodHead:    true,
+	http.MethodOptions: true,
+}
+
+// AllowWhileImpersonating lets an impersonation token make this write, such as
+// stopping the impersonation. Put it before RequireAuth.
+func AllowWhileImpersonating() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.Set(constants.AllowWhileImpersonatingKey, true)
 		c.Next()
 	}
 }
@@ -60,13 +98,16 @@ func RequireAuth(cfg *config.Config, revoker session.TokenRevoker) gin.HandlerFu
 // tokenRevoked checks for a revocation such as a logout or a password reset. If
 // Redis fails it logs the error and allows the request: an outage shouldn't log out
 // every user, and tokens still expire on their own within minutes.
-func tokenRevoked(c *gin.Context, revoker session.TokenRevoker, claims *session.AccessClaims) bool {
+//
+// The markers checked are those of userID and sessionID: the token's own, or
+// for an impersonation, also the impersonator's.
+func tokenRevoked(c *gin.Context, revoker session.TokenRevoker, userID, sessionID string, claims *session.AccessClaims) bool {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), revocationCheckTimeout)
 	defer cancel()
 
-	revocations, err := revoker.Revocations(ctx, claims.UserID, claims.SessionID)
+	revocations, err := revoker.Revocations(ctx, userID, sessionID)
 	if err != nil {
-		rlog.Error(c, "token revocation check failed, allowing request", err, "user_id", claims.UserID)
+		rlog.Error(c, "token revocation check failed, allowing request", err, "user_id", userID)
 		return false
 	}
 	return revocations.Rejects(claims)

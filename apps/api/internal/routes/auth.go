@@ -3,11 +3,10 @@ package routes
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/auth"
-	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
 	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
 )
 
-func setupAuthRoutes(router *gin.RouterGroup, deps Deps) {
+func setupAuthRoutes(router *gin.RouterGroup, deps Deps, requireAuth gin.HandlerFunc) {
 	h := &auth.Handler{
 		Store:   deps.Queries,
 		Config:  deps.Config,
@@ -16,8 +15,6 @@ func setupAuthRoutes(router *gin.RouterGroup, deps Deps) {
 		Mailer:  deps.Mailer,
 		Jobs:    deps.Jobs,
 	}
-	requireAuth := middleware.RequireAuth(deps.Config, deps.Redis)
-
 	r := router.Group("/auth")
 	r.POST("/login", ratelimit.ByIP(deps.Redis, ratelimit.LoginPerIP), h.Login)
 	r.POST("/register", ratelimit.ByIP(deps.Redis, ratelimit.RegisterPerIP), h.Register)

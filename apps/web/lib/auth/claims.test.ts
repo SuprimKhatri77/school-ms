@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { userFromAccessToken } from "./claims";
+import { impersonationFromAccessToken, userFromAccessToken } from "./claims";
 import { testAccessToken } from "./test-tokens";
 
 test("reads the user from a valid token", () => {
@@ -29,4 +29,26 @@ test("garbage has no user", () => {
 test("a token from before role lists has no user, so the proxy refreshes it", () => {
   const legacy = testAccessToken({ roles: undefined });
   expect(userFromAccessToken(legacy)).toBeNull();
+});
+
+test("an impersonation token names who is viewing and when it ends", () => {
+  const token = testAccessToken({
+    roles: ["student"],
+    act: { sub: "admin-1", sid: "s-1", name: "Grace Hopper" },
+  });
+  const impersonation = impersonationFromAccessToken(token);
+  expect(impersonation?.impersonatorName).toBe("Grace Hopper");
+  expect(impersonation?.expiresAt).toBeGreaterThan(Date.now());
+  // The page still renders as the viewed user.
+  expect(userFromAccessToken(token)?.roles).toEqual(["student"]);
+});
+
+test("a normal or expired token carries no impersonation", () => {
+  expect(impersonationFromAccessToken(testAccessToken())).toBeNull();
+  expect(
+    impersonationFromAccessToken(
+      testAccessToken({ expiresIn: -60, act: { sub: "admin-1", name: "G" } }),
+    ),
+  ).toBeNull();
+  expect(impersonationFromAccessToken("not-a-jwt")).toBeNull();
 });

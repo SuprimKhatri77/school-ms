@@ -19,6 +19,18 @@ type Actor struct {
 	ID    pgtype.UUID
 	IDStr string
 	Roles []string
+	// SessionID is the login session the token belongs to, or the
+	// impersonation session for an impersonation token.
+	SessionID string
+	// ImpersonatorID is set when someone else is viewing the app as this user
+	// (read-only; RequireAuth refuses writes).
+	ImpersonatorID string
+}
+
+// Impersonated reports whether the request comes from someone viewing the app
+// as this user.
+func (a Actor) Impersonated() bool {
+	return a.ImpersonatorID != ""
 }
 
 // Has reports whether the actor holds at least one of roles.
@@ -48,8 +60,10 @@ func FromContext(c *gin.Context) (Actor, bool) {
 		return Actor{}, false
 	}
 	return Actor{
-		ID:    id,
-		IDStr: text,
-		Roles: c.GetStringSlice(constants.RolesKey),
+		ID:             id,
+		IDStr:          text,
+		Roles:          c.GetStringSlice(constants.RolesKey),
+		SessionID:      c.GetString(constants.SessionIDKey),
+		ImpersonatorID: c.GetString(constants.ImpersonatorIDKey),
 	}, true
 }
