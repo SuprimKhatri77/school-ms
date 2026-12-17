@@ -1,6 +1,6 @@
 module github.com/suprimkhatri77/school-ms/api
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/cloudinary/cloudinary-go/v2 v2.16.1
