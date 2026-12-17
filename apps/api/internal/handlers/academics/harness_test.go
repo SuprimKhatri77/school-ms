@@ -167,14 +167,6 @@ func (e *testEnv) user(roles ...string) db.User {
 	return user
 }
 
-func date(s string) pgtype.Date {
-	t, err := time.Parse(time.DateOnly, s)
-	if err != nil {
-		panic(err)
-	}
-	return pgtype.Date{Time: t, Valid: true}
-}
-
 // year makes an academic year. Years can't overlap, and a dev database may have
 // some, so tests use far-future dates: base 3000 gives 3000-01-01..3000-12-31.
 func (e *testEnv) year(base int) db.AcademicYear {

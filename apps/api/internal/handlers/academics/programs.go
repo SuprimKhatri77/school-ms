@@ -131,8 +131,8 @@ func checkLevelNames(names []string) error {
 	return nil
 }
 
-// ProgramDetail returns a program with its levels and curriculum.
-func (s *Store) ProgramDetail(ctx context.Context, id pgtype.UUID) (programDetail, error) {
+// programDetailByID returns a program with its levels and curriculum.
+func (s *Store) programDetailByID(ctx context.Context, id pgtype.UUID) (programDetail, error) {
 	p, err := s.GetProgram(ctx, id)
 	if err != nil {
 		return programDetail{}, err
@@ -140,9 +140,9 @@ func (s *Store) ProgramDetail(ctx context.Context, id pgtype.UUID) (programDetai
 	return loadProgramDetail(ctx, s.Queries, p)
 }
 
-// CreateProgramWithLevels creates a program and its levels, numbered from 1,
+// createProgramWithLevels creates a program and its levels, numbered from 1,
 // in one transaction.
-func (s *Store) CreateProgramWithLevels(ctx context.Context, params db.CreateProgramParams, levelNames []string) (programDetail, error) {
+func (s *Store) createProgramWithLevels(ctx context.Context, params db.CreateProgramParams, levelNames []string) (programDetail, error) {
 	if err := checkLevelNames(levelNames); err != nil {
 		return programDetail{}, err
 	}
@@ -167,10 +167,10 @@ func (s *Store) CreateProgramWithLevels(ctx context.Context, params db.CreatePro
 	return detail, err
 }
 
-// SetProgramLevels makes items the program's levels, in order. A level with an
+// setProgramLevels makes items the program's levels, in order. A level with an
 // ID keeps its curriculum and sections; one without is created; one left out is
 // deleted, unless it has sections.
-func (s *Store) SetProgramLevels(ctx context.Context, programID pgtype.UUID, items []levelInput) (programDetail, error) {
+func (s *Store) setProgramLevels(ctx context.Context, programID pgtype.UUID, items []levelInput) (programDetail, error) {
 	var detail programDetail
 	err := database.InTx(ctx, s.conn, func(q *db.Queries) error {
 		p, err := q.GetProgramForUpdate(ctx, programID)
@@ -246,9 +246,9 @@ type curriculumItem struct {
 	IsElective bool
 }
 
-// SetCurriculum replaces a level's subjects with items and returns the level's
+// setCurriculum replaces a level's subjects with items and returns the level's
 // program.
-func (s *Store) SetCurriculum(ctx context.Context, levelID pgtype.UUID, items []curriculumItem) (programDetail, error) {
+func (s *Store) setCurriculum(ctx context.Context, levelID pgtype.UUID, items []curriculumItem) (programDetail, error) {
 	var detail programDetail
 	err := database.InTx(ctx, s.conn, func(q *db.Queries) error {
 		level, err := q.GetProgramLevel(ctx, levelID)
@@ -319,7 +319,7 @@ func (h *Handler) GetProgram(c *gin.Context) {
 	if !ok {
 		return
 	}
-	detail, err := h.Store.ProgramDetail(c.Request.Context(), id)
+	detail, err := h.Store.programDetailByID(c.Request.Context(), id)
 	if err != nil {
 		writeError(c, err, "Program not found")
 		return
@@ -359,7 +359,7 @@ func (h *Handler) CreateProgram(c *gin.Context) {
 	for _, l := range req.Levels {
 		names = append(names, l.Name)
 	}
-	detail, err := h.Store.CreateProgramWithLevels(c.Request.Context(), db.CreateProgramParams{
+	detail, err := h.Store.createProgramWithLevels(c.Request.Context(), db.CreateProgramParams{
 		Code:        strings.ToUpper(req.Code),
 		Name:        req.Name,
 		Description: utils.OptionalText(req.Description),
@@ -445,7 +445,7 @@ func (h *Handler) SetProgramLevels(c *gin.Context) {
 	for _, l := range req.Levels {
 		items = append(items, levelInput{ID: utils.PtrToNullableUUID(l.ID), Name: l.Name})
 	}
-	detail, err := h.Store.SetProgramLevels(c.Request.Context(), id, items)
+	detail, err := h.Store.setProgramLevels(c.Request.Context(), id, items)
 	if err != nil {
 		writeError(c, err, "Program not found")
 		return
@@ -479,7 +479,7 @@ func (h *Handler) SetCurriculum(c *gin.Context) {
 		}
 		items = append(items, curriculumItem{SubjectID: subjectID, IsElective: s.IsElective})
 	}
-	detail, err := h.Store.SetCurriculum(c.Request.Context(), id, items)
+	detail, err := h.Store.setCurriculum(c.Request.Context(), id, items)
 	if err != nil {
 		writeError(c, err, "Level not found")
 		return
