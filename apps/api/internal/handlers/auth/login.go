@@ -1,7 +1,9 @@
 package auth
 
 import (
+	"context"
 	"errors"
+	"log/slog"
 	"net/http"
 	"sync"
 	"time"
@@ -9,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
+	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
 	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
 	"github.com/suprimkhatri77/school-ms/api/internal/response"
 	"github.com/suprimkhatri77/school-ms/api/internal/rlog"
@@ -46,7 +49,10 @@ func (h *Handler) Login(c *gin.Context) {
 	if !ratelimit.Check(c, h.Limiter, ratelimit.LoginPerAccount, ratelimit.AccountKey(c, req.Email)) {
 		return
 	}
-	if !ratelimit.Check(c, h.Limiter, ratelimit.LoginPerAccountAnyIP, ratelimit.HashEmail(req.Email)) {
+	// A browser that has logged in to this account before skips the cap, so
+	// whoever spends it can't lock the owner out.
+	if !h.isKnownDevice(c, req.Email) &&
+		!ratelimit.Check(c, h.Limiter, ratelimit.LoginPerAccountAnyIP, ratelimit.HashEmail(req.Email)) {
 		return
 	}
 
@@ -82,6 +88,7 @@ func (h *Handler) Login(c *gin.Context) {
 	}
 
 	rlog.Info(c, "password verified", "user_id", user.ID)
+	h.upgradePasswordHash(c, user, req.Password)
 
 	// Checked after the password, so only someone who knows it learns that the
 	// account exists and isn't verified.
@@ -100,7 +107,31 @@ func (h *Handler) Login(c *gin.Context) {
 		return
 	}
 
+	h.rememberDevice(c, user.Email)
 	rlog.Info(c, "login successful", "user_id", user.ID)
 
 	response.OK(c, http.StatusOK, "logged in successfully", newUserResponse(user))
+}
+
+// upgradePasswordHash re-hashes a password stored at a lower bcrypt cost than
+// new passwords get. Until then a wrong password for that account is answered
+// faster than one for an unknown email (which is checked against a hash at
+// the current cost), which would tell the two apart.
+func (h *Handler) upgradePasswordHash(c *gin.Context, user db.User, password string) {
+	cost, err := bcrypt.Cost([]byte(user.PasswordHash))
+	if err != nil || cost >= constants.PasswordHashCost {
+		return
+	}
+	requestID := c.GetString(constants.RequestIDKey)
+	h.Jobs.Go("password hash upgrade", func(ctx context.Context) {
+		newHash, err := bcrypt.GenerateFromPassword([]byte(password), constants.PasswordHashCost)
+		if err == nil {
+			err = h.Store.UpgradePasswordHash(ctx, db.UpgradePasswordHashParams{
+				ID: user.ID, OldHash: user.PasswordHash, NewHash: string(newHash),
+			})
+		}
+		if err != nil {
+			slog.Error("failed to upgrade password hash", "request_id", requestID, "user_id", user.ID, "error", err)
+		}
+	})
 }

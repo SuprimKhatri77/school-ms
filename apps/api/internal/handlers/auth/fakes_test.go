@@ -35,6 +35,8 @@ type fakeRepo struct {
 	endedImpersonations []pgtype.UUID
 	endedOfUser         []db.EndImpersonationsOfUserParams
 
+	upgradedHash *db.UpgradePasswordHashParams
+
 	verificationToken *db.CreateEmailVerificationTokenParams
 	verificationErr   error
 	verifiedHash      string
@@ -54,6 +56,11 @@ func (r *fakeRepo) VerifyEmailWithToken(_ context.Context, tokenHash string) (db
 func (r *fakeRepo) GetUserByEmail(_ context.Context, email string) (db.User, error) {
 	r.lookedUp = email
 	return r.user, r.getUserErr
+}
+
+func (r *fakeRepo) UpgradePasswordHash(_ context.Context, params db.UpgradePasswordHashParams) error {
+	r.upgradedHash = &params
+	return nil
 }
 
 func (r *fakeRepo) GetUserByID(context.Context, pgtype.UUID) (db.User, error) {

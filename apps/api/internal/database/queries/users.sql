@@ -63,6 +63,13 @@ UPDATE users SET
 WHERE id = $1
 RETURNING id;
 
+-- name: UpgradePasswordHash :exec
+-- Only while the hash is still the one the password was checked against, so a
+-- reset that lands meanwhile isn't undone.
+UPDATE users SET
+  password_hash = sqlc.arg(new_hash)
+WHERE id = sqlc.arg(id) AND password_hash = sqlc.arg(old_hash);
+
 -- name: DeleteUser :execresult
 DELETE FROM users
 WHERE id = $1;

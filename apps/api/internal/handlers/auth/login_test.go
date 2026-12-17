@@ -2,6 +2,7 @@ package auth
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
@@ -12,6 +13,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
+	"golang.org/x/crypto/bcrypt"
 )
 
 func TestLogin(t *testing.T) {
@@ -112,6 +114,67 @@ func TestLogin(t *testing.T) {
 			assert.Equal(t, "ratelimit:login:account-any-ip:"+ratelimit.HashEmail("ada@example.com"), limiter.keys[1],
 				"keyed on the account alone")
 		}
+	})
+
+	t.Run("a browser that logged in before skips the cap across all addresses", func(t *testing.T) {
+		// Whoever spends the cap with wrong passwords mustn't lock the owner
+		// out of the devices they already use.
+		const body = `{"email":"ada@example.com","password":"` + testPassword + `"}`
+		first := serve(newHandler(&fakeRepo{user: testUser(t)}).Login, body)
+		require.Equal(t, http.StatusOK, first.Code, first.Body.String())
+		device := setCookies(first)["known_device"]
+		require.NotEmpty(t, device, "no known-device cookie")
+
+		blocked := func(cookie *http.Cookie) int {
+			limiter := &fakeLimiter{blockRule: "login:account-any-ip"}
+			return serve(newHandler(&fakeRepo{user: testUser(t)}, limiter).Login, body, cookie).Code
+		}
+		assert.Equal(t, http.StatusOK, blocked(&http.Cookie{Name: "known_device", Value: device}))
+		assert.Equal(t, http.StatusOK, blocked(&http.Cookie{Name: "known_device", Value: "other." + device}),
+			"one of several accounts on the browser")
+		assert.Equal(t, http.StatusTooManyRequests, blocked(&http.Cookie{Name: "known_device", Value: device[:len(device)-1] + "A"}),
+			"a forged cookie")
+
+		other := newHandler(&fakeRepo{user: testUser(t)})
+		other.Config.JWTRefreshSecret = "another-secret"
+		assert.NotEqual(t, device, other.knownDeviceMAC("ada@example.com"), "the MAC doesn't depend on the secret")
+		assert.NotEqual(t, device, newHandler(nil).knownDeviceMAC("eve@example.com"), "the MAC doesn't depend on the account")
+	})
+
+	t.Run("the known-device cookie keeps the newest accounts", func(t *testing.T) {
+		h := newHandler(&fakeRepo{user: testUser(t)})
+		var entries []string
+		for i := range knownDeviceMaxAccounts + 2 {
+			entries = append(entries, h.knownDeviceMAC(fmt.Sprintf("user%d@example.com", i)))
+		}
+		w := serve(h.Login, `{"email":"ada@example.com","password":"`+testPassword+`"}`,
+			&http.Cookie{Name: "known_device", Value: strings.Join(entries, ".")})
+		require.Equal(t, http.StatusOK, w.Code)
+
+		got := strings.Split(setCookies(w)["known_device"], ".")
+		require.Len(t, got, knownDeviceMaxAccounts)
+		assert.Equal(t, h.knownDeviceMAC("ada@example.com"), got[0], "the account just used comes first")
+		assert.Equal(t, entries[:knownDeviceMaxAccounts-1], got[1:])
+	})
+
+	t.Run("a password stored at a lower cost is re-hashed", func(t *testing.T) {
+		user := testUser(t) // hashed at bcrypt.MinCost
+		repo := &fakeRepo{user: user}
+		w := serve(newHandler(repo).Login, `{"email":"ada@example.com","password":"`+testPassword+`"}`)
+		require.Equal(t, http.StatusOK, w.Code)
+
+		require.NotNil(t, repo.upgradedHash, "not re-hashed")
+		assert.Equal(t, user.PasswordHash, repo.upgradedHash.OldHash)
+		cost, err := bcrypt.Cost([]byte(repo.upgradedHash.NewHash))
+		require.NoError(t, err)
+		assert.Equal(t, constants.PasswordHashCost, cost)
+		assert.NoError(t, bcrypt.CompareHashAndPassword([]byte(repo.upgradedHash.NewHash), []byte(testPassword)))
+	})
+
+	t.Run("a wrong password re-hashes nothing", func(t *testing.T) {
+		repo := &fakeRepo{user: testUser(t)}
+		serve(newHandler(repo).Login, `{"email":"ada@example.com","password":"wrong-password"}`)
+		assert.Nil(t, repo.upgradedHash)
 	})
 
 	t.Run("invalid body is rejected before the limiter and the lookup", func(t *testing.T) {

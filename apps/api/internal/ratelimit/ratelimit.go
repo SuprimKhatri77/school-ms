@@ -39,9 +39,9 @@ var (
 	// LoginPerAccount slows guessing one account's password from one address.
 	LoginPerAccount = Rule{Name: "login:account", Limit: 10, Window: 15 * time.Minute}
 	// LoginPerAccountAnyIP caps guesses at one account from any number of
-	// addresses (a botnet gets LoginPerAccount once per IP). It can lock the
-	// owner out for the rest of the hour while under attack; resetting the
-	// password clears it.
+	// addresses (a botnet gets LoginPerAccount once per IP). Browsers that have
+	// logged in to the account before skip it, so spending it doesn't lock the
+	// owner out; on a new device, resetting the password clears it.
 	LoginPerAccountAnyIP = Rule{Name: "login:account-any-ip", Limit: 50, Window: time.Hour}
 	// RegisterPerIP slows bulk account creation.
 	RegisterPerIP = Rule{Name: "register:ip", Limit: 10, Window: time.Hour}
