@@ -117,6 +117,22 @@ describe("handleProtectedRoute", () => {
     expect(location(res)).toBe("http://localhost:3000/");
   });
 
+  test("leaving an impersonation for an admin page sends its token along, so the API ends it", async () => {
+    refreshAnswers(200, rotated);
+    const viewingAs = testAccessToken({
+      roles: ["student"],
+      act: { sub: "a", sid: "s", name: "Admin" },
+    });
+    await handleProtectedRoute(
+      request("/admin", { access_token: viewingAs, refresh_token: "r" }),
+      new Headers(),
+      ["admin", "superadmin"],
+    );
+    expect(refreshCalls[0]?.headers.get("cookie")).toBe(
+      `refresh_token=r; access_token=${viewingAs}`,
+    );
+  });
+
   test("right after a session refresh, a missing role goes home without refreshing again", async () => {
     refreshAnswers(200, rotated);
     const res = await handleProtectedRoute(

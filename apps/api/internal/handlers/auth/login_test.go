@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
@@ -31,6 +32,14 @@ func TestLogin(t *testing.T) {
 		for _, key := range []string{"created_at", "updated_at", "image_url", "password_hash"} {
 			assert.NotContains(t, res.Data, key)
 		}
+	})
+
+	t.Run("ends an impersonation the access cookie carries, since the cookie is replaced", func(t *testing.T) {
+		repo := &fakeRepo{user: testUser(t)}
+		w := serve(newHandler(repo).Login, `{"email":"ada@example.com","password":"`+testPassword+`"}`, impersonationCookie(t, testUUID(9)))
+
+		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
+		assert.Equal(t, []pgtype.UUID{testUUID(9)}, repo.endedImpersonations)
 	})
 
 	t.Run("refuses an unverified email without creating a session", func(t *testing.T) {

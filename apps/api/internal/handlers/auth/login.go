@@ -89,6 +89,7 @@ func (h *Handler) Login(c *gin.Context) {
 		return
 	}
 
+	h.endImpersonation(c, "login")
 	if err := session.Issue(c, h.Store, h.Config, user, loadedAt); err != nil {
 		rlog.Error(c, "failed to issue session", err, "user_id", user.ID)
 

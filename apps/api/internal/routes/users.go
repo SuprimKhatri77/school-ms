@@ -7,15 +7,9 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
 )
 
-func setupUserRoutes(router *gin.RouterGroup, deps Deps) {
-	h := &users.Handler{
-		Store:   users.NewStore(deps.Pool),
-		Config:  deps.Config,
-		Revoker: deps.Redis,
-	}
-
+func setupUserRoutes(router *gin.RouterGroup, h *users.Handler, requireAuth gin.HandlerFunc) {
 	r := router.Group("/admin/users",
-		middleware.RequireAuth(deps.Config, deps.Redis),
+		requireAuth,
 		middleware.RequireRole(constants.AdminRoles...),
 	)
 	r.GET("", h.List)

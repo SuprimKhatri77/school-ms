@@ -1,3 +1,11 @@
+-- name: GetUserForImpersonating :one
+-- Locks the impersonator until the transaction ends: role and permission
+-- changes wait for it, and so does their next start, which then sees and
+-- replaces this one. Foreign keys to the user aren't blocked.
+SELECT * FROM users
+WHERE id = $1
+FOR NO KEY UPDATE;
+
 -- name: GetUserForShare :one
 -- Locks the user against changes (roles, permissions) until the transaction
 -- ends, while letting other readers through.
@@ -25,12 +33,26 @@ WHERE actor_id = @actor_id
   AND expires_at > NOW()
 RETURNING id;
 
+-- name: EndImpersonationsOfUser :many
+-- Ends the running sessions the user is in, as impersonator or as target,
+-- returning their IDs. Used when the user's tokens are revoked, which already
+-- makes those sessions' tokens useless; this keeps the audit in step.
+UPDATE impersonation_sessions SET
+  ended_at = GREATEST(NOW(), started_at),
+  end_reason = @end_reason
+WHERE (actor_id = @user_id OR target_id = @user_id)
+  AND ended_at IS NULL
+  AND expires_at > NOW()
+RETURNING id;
+
 -- name: EndImpersonation :execrows
+-- An expired session keeps its natural end rather than being marked stopped.
 UPDATE impersonation_sessions SET
   ended_at = GREATEST(NOW(), started_at),
   end_reason = 'stopped'
 WHERE id = $1
-  AND ended_at IS NULL;
+  AND ended_at IS NULL
+  AND expires_at > NOW();
 
 -- name: ListImpersonationSessions :many
 SELECT

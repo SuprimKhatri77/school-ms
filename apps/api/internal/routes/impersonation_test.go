@@ -15,6 +15,7 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/academics"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/impersonation"
+	"github.com/suprimkhatri77/school-ms/api/internal/handlers/users"
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
 	"github.com/suprimkhatri77/school-ms/api/internal/session"
 )
@@ -22,7 +23,8 @@ import (
 // TestImpersonationTokenIsReadOnly sends every write route with an
 // impersonation token for an admin, and expects each to be refused before its
 // handler runs, except stopping the impersonation. The handlers have no
-// database, so one that runs panics into a 500.
+// database, so one that runs panics into a 500. The public auth routes don't
+// run RequireAuth at all, so they're listed and skipped.
 func TestImpersonationTokenIsReadOnly(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	r := gin.New()
@@ -31,6 +33,12 @@ func TestImpersonationTokenIsReadOnly(t *testing.T) {
 	api := r.Group(APIPrefix)
 	setupAcademicRoutes(api, academics.NewHandler(nil), requireAuth)
 	setupImpersonationRoutes(api, &impersonation.Handler{}, requireAuth)
+	setupUserRoutes(api, &users.Handler{}, requireAuth)
+	setupAuthRoutes(api, Deps{Config: &config.Config{}}, requireAuth)
+	public := map[string]bool{}
+	for _, p := range []string{"login", "register", "verify-email", "resend-verification", "forgot-password", "reset-password", "logout", "refresh"} {
+		public[APIPrefix+"/auth/"+p] = true
+	}
 
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, session.AccessClaims{
 		UserID:    "11111111-1111-4111-8111-111111111111",
@@ -55,7 +63,8 @@ func TestImpersonationTokenIsReadOnly(t *testing.T) {
 		return w.Code
 	}
 
-	writes := 0
+	writes, skipped := 0, 0
+	swept := map[string]bool{}
 	for _, route := range r.Routes() {
 		if route.Method == http.MethodGet {
 			continue
@@ -65,9 +74,19 @@ func TestImpersonationTokenIsReadOnly(t *testing.T) {
 			assert.NotContains(t, []int{http.StatusUnauthorized, http.StatusForbidden}, send(route.Method, path), "stop must stay open")
 			continue
 		}
+		if public[route.Path] {
+			skipped++
+			continue
+		}
 		writes++
+		swept[route.Path] = true
 		assert.Equal(t, http.StatusForbidden, send(route.Method, path), "%s %s", route.Method, route.Path)
 	}
 	assert.Greater(t, writes, 20, "the sweep found the write routes")
+	assert.Equal(t, len(public), skipped, "every public route listed still exists")
+	for _, path := range []string{"/auth/logout-all", "/admin/users/:id/roles", "/admin/users/:id/permissions", "/admin/impersonations"} {
+		assert.True(t, swept[APIPrefix+path], "%s was swept", path)
+	}
 	assert.Equal(t, http.StatusInternalServerError, send(http.MethodGet, APIPrefix+"/admin/subjects"), "reads reach the handler")
+	assert.Equal(t, http.StatusInternalServerError, send(http.MethodGet, APIPrefix+"/admin/users"), "reads reach the handler")
 }

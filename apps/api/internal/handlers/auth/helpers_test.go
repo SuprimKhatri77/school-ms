@@ -174,3 +174,14 @@ func serveAs(handler gin.HandlerFunc, userID string) *httptest.ResponseRecorder 
 	r.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/", nil))
 	return w
 }
+
+// impersonationCookie is an access cookie for testUser viewed by another user,
+// with impID as the impersonation.
+func impersonationCookie(t *testing.T, impID pgtype.UUID) *http.Cookie {
+	t.Helper()
+	token, err := session.SignImpersonation(testConfig(), testUser(t), impID, session.Impersonator{
+		UserID: "11111111-1111-4111-8111-111111111111", SessionID: testSessionID, Name: "Admin",
+	}, time.Now(), time.Now().Add(session.ImpersonationTTL))
+	require.NoError(t, err)
+	return &http.Cookie{Name: "access_token", Value: token}
+}

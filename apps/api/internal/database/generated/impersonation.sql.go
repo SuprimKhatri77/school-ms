@@ -116,14 +116,81 @@ UPDATE impersonation_sessions SET
   end_reason = 'stopped'
 WHERE id = $1
   AND ended_at IS NULL
+  AND expires_at > NOW()
 `
 
+// An expired session keeps its natural end rather than being marked stopped.
 func (q *Queries) EndImpersonation(ctx context.Context, id pgtype.UUID) (int64, error) {
 	result, err := q.db.Exec(ctx, endImpersonation, id)
 	if err != nil {
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const endImpersonationsOfUser = `-- name: EndImpersonationsOfUser :many
+UPDATE impersonation_sessions SET
+  ended_at = GREATEST(NOW(), started_at),
+  end_reason = $1
+WHERE (actor_id = $2 OR target_id = $2)
+  AND ended_at IS NULL
+  AND expires_at > NOW()
+RETURNING id
+`
+
+type EndImpersonationsOfUserParams struct {
+	EndReason pgtype.Text `json:"end_reason"`
+	UserID    pgtype.UUID `json:"user_id"`
+}
+
+// Ends the running sessions the user is in, as impersonator or as target,
+// returning their IDs. Used when the user's tokens are revoked, which already
+// makes those sessions' tokens useless; this keeps the audit in step.
+func (q *Queries) EndImpersonationsOfUser(ctx context.Context, arg EndImpersonationsOfUserParams) ([]pgtype.UUID, error) {
+	rows, err := q.db.Query(ctx, endImpersonationsOfUser, arg.EndReason, arg.UserID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []pgtype.UUID
+	for rows.Next() {
+		var id pgtype.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const getUserForImpersonating = `-- name: GetUserForImpersonating :one
+SELECT id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles, permissions FROM users
+WHERE id = $1
+FOR NO KEY UPDATE
+`
+
+// Locks the impersonator until the transaction ends: role and permission
+// changes wait for it, and so does their next start, which then sees and
+// replaces this one. Foreign keys to the user aren't blocked.
+func (q *Queries) GetUserForImpersonating(ctx context.Context, id pgtype.UUID) (User, error) {
+	row := q.db.QueryRow(ctx, getUserForImpersonating, id)
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Email,
+		&i.PasswordHash,
+		&i.ImageUrl,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.EmailVerifiedAt,
+		&i.Roles,
+		&i.Permissions,
+	)
+	return i, err
 }
 
 const getUserForShare = `-- name: GetUserForShare :one

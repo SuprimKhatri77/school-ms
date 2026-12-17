@@ -1398,7 +1398,9 @@
                 "enum": [
                   "stopped",
                   "replaced",
-                  "permission_revoked"
+                  "permission_revoked",
+                  "roles_changed",
+                  "sessions_revoked"
                 ]
               },
               "ip": {
@@ -1656,7 +1658,9 @@
                   "enum": [
                     "stopped",
                     "replaced",
-                    "permission_revoked"
+                    "permission_revoked",
+                    "roles_changed",
+                    "sessions_revoked"
                   ]
                 },
                 "ip": {

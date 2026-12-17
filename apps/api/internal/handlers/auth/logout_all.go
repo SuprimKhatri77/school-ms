@@ -26,6 +26,7 @@ func (h *Handler) LogoutAll(c *gin.Context) {
 	}
 
 	h.revokeUserTokens(c, userIDFromContext)
+	h.endImpersonationsOfUser(c, userID, "sessions_revoked")
 	session.ClearCookies(c, h.Config)
 
 	rlog.Info(c, "logged out on all devices", "user_id", userIDFromContext)

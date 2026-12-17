@@ -21,8 +21,11 @@ CREATE TABLE user_permission_events (
 CREATE INDEX idx_user_permission_events_user ON user_permission_events (user_id, created_at DESC);
 
 -- One row per impersonation, kept as the audit trail. A session ends when it
--- is stopped, replaced by the same person starting another, or cut short
--- because the impersonator lost the permission; otherwise it simply expires.
+-- is stopped (including by logging out or going back to one's own account),
+-- replaced by the same person starting another, cut short because the
+-- impersonator lost the permission, because either user's roles changed, or
+-- because either user's sessions were revoked (log out everywhere, password
+-- reset); otherwise it simply expires.
 -- The users are referenced without ON DELETE, so the trail can't vanish with
 -- an account.
 CREATE TABLE impersonation_sessions (
@@ -33,7 +36,7 @@ CREATE TABLE impersonation_sessions (
   started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   expires_at TIMESTAMPTZ NOT NULL,
   ended_at   TIMESTAMPTZ,
-  end_reason TEXT CHECK (end_reason IN ('stopped', 'replaced', 'permission_revoked')),
+  end_reason TEXT CHECK (end_reason IN ('stopped', 'replaced', 'permission_revoked', 'roles_changed', 'sessions_revoked')),
   ip         TEXT,
   user_agent TEXT,
   CONSTRAINT impersonation_sessions_not_self CHECK (actor_id <> target_id),

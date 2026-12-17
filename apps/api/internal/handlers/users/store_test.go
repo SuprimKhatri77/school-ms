@@ -63,10 +63,10 @@ func TestPgStoreSetRoles(t *testing.T) {
 		admin := createUser(t, q, constants.RoleAdmin)
 		target := createUser(t, q, constants.RoleStudent)
 
-		user, changed, err := store.SetRoles(ctx, admin.ID, target.ID, []string{constants.RoleTeacher, constants.RoleGuardian, constants.RoleTeacher})
+		result, err := store.SetRoles(ctx, admin.ID, target.ID, []string{constants.RoleTeacher, constants.RoleGuardian, constants.RoleTeacher})
 		require.NoError(t, err)
-		assert.True(t, changed)
-		assert.Equal(t, []string{constants.RoleGuardian, constants.RoleTeacher}, user.Roles)
+		assert.True(t, result.Changed)
+		assert.Equal(t, []string{constants.RoleGuardian, constants.RoleTeacher}, result.User.Roles)
 
 		events, err := q.ListUserRoleEvents(ctx, target.ID)
 		require.NoError(t, err)
@@ -86,9 +86,9 @@ func TestPgStoreSetRoles(t *testing.T) {
 		admin := createUser(t, q, constants.RoleAdmin)
 		target := createUser(t, q, constants.RoleTeacher)
 
-		_, changed, err := store.SetRoles(ctx, admin.ID, target.ID, []string{constants.RoleTeacher})
+		result, err := store.SetRoles(ctx, admin.ID, target.ID, []string{constants.RoleTeacher})
 		require.NoError(t, err)
-		assert.False(t, changed)
+		assert.False(t, result.Changed)
 		events, err := q.ListUserRoleEvents(ctx, target.ID)
 		require.NoError(t, err)
 		assert.Empty(t, events)
@@ -99,11 +99,11 @@ func TestPgStoreSetRoles(t *testing.T) {
 		plain := createUser(t, q)
 		other := createUser(t, q, constants.RoleAdmin)
 
-		_, _, err := store.SetRoles(ctx, admin.ID, plain.ID, []string{constants.RoleAdmin})
+		_, err := store.SetRoles(ctx, admin.ID, plain.ID, []string{constants.RoleAdmin})
 		assert.ErrorIs(t, err, ErrPrivilegedRole)
-		_, _, err = store.SetRoles(ctx, admin.ID, other.ID, []string{})
+		_, err = store.SetRoles(ctx, admin.ID, other.ID, []string{})
 		assert.ErrorIs(t, err, ErrPrivilegedRole)
-		_, _, err = store.SetRoles(ctx, admin.ID, admin.ID, []string{constants.RoleAdmin, constants.RoleSuperAdmin})
+		_, err = store.SetRoles(ctx, admin.ID, admin.ID, []string{constants.RoleAdmin, constants.RoleSuperAdmin})
 		assert.ErrorIs(t, err, ErrPrivilegedRole, "nor promote themselves")
 	})
 
@@ -111,7 +111,7 @@ func TestPgStoreSetRoles(t *testing.T) {
 		formerAdmin := createUser(t, q, constants.RoleTeacher)
 		target := createUser(t, q)
 
-		_, _, err := store.SetRoles(ctx, formerAdmin.ID, target.ID, []string{constants.RoleStudent})
+		_, err := store.SetRoles(ctx, formerAdmin.ID, target.ID, []string{constants.RoleStudent})
 		assert.ErrorIs(t, err, ErrNotAdmin)
 	})
 
@@ -119,16 +119,67 @@ func TestPgStoreSetRoles(t *testing.T) {
 		super := createUser(t, q, constants.RoleSuperAdmin)
 		target := createUser(t, q, constants.RoleTeacher)
 
-		user, _, err := store.SetRoles(ctx, super.ID, target.ID, []string{constants.RoleAdmin, constants.RoleTeacher})
+		result, err := store.SetRoles(ctx, super.ID, target.ID, []string{constants.RoleAdmin, constants.RoleTeacher})
 		require.NoError(t, err)
-		assert.Equal(t, []string{constants.RoleAdmin, constants.RoleTeacher}, user.Roles)
+		assert.Equal(t, []string{constants.RoleAdmin, constants.RoleTeacher}, result.User.Roles)
+	})
+
+	t.Run("losing admin loses impersonate, and the impersonations end", func(t *testing.T) {
+		super := createUser(t, q, constants.RoleSuperAdmin)
+		admin := createUser(t, q, constants.RoleAdmin)
+		student := createUser(t, q, constants.RoleStudent)
+		_, err := store.SetPermissions(ctx, super.ID, admin.ID, []string{constants.PermissionImpersonate})
+		require.NoError(t, err)
+		running, err := q.CreateImpersonationSession(ctx, db.CreateImpersonationSessionParams{
+			ActorID: admin.ID, TargetID: student.ID, Reason: "bug report", TtlSeconds: 900,
+		})
+		require.NoError(t, err)
+
+		result, err := store.SetRoles(ctx, super.ID, admin.ID, []string{constants.RoleTeacher})
+		require.NoError(t, err)
+		assert.Empty(t, result.User.Permissions)
+		assert.Equal(t, []pgtype.UUID{running.ID}, result.EndedImpersonations)
+
+		events, err := q.ListUserPermissionEvents(ctx, admin.ID)
+		require.NoError(t, err)
+		actions := []string{}
+		for _, e := range events {
+			actions = append(actions, e.Action)
+			assert.Equal(t, super.ID, e.ActorID)
+		}
+		assert.ElementsMatch(t, []string{"granted", "revoked"}, actions, "the removal is recorded")
+
+		// Promoted again, they need a new grant.
+		result, err = store.SetRoles(ctx, super.ID, admin.ID, []string{constants.RoleAdmin})
+		require.NoError(t, err)
+		assert.Empty(t, result.User.Permissions)
+		assert.False(t, constants.CanImpersonate(result.User.Roles, result.User.Permissions))
+	})
+
+	t.Run("a target's role change ends the impersonations of them", func(t *testing.T) {
+		super := createUser(t, q, constants.RoleSuperAdmin)
+		student := createUser(t, q, constants.RoleStudent)
+		running, err := q.CreateImpersonationSession(ctx, db.CreateImpersonationSessionParams{
+			ActorID: super.ID, TargetID: student.ID, Reason: "bug report", TtlSeconds: 900,
+		})
+		require.NoError(t, err)
+
+		result, err := store.SetRoles(ctx, super.ID, student.ID, []string{constants.RoleStudent, constants.RoleGuardian})
+		require.NoError(t, err)
+		assert.Equal(t, []pgtype.UUID{running.ID}, result.EndedImpersonations)
+		ended, err := q.ListImpersonationSessions(ctx, db.ListImpersonationSessionsParams{
+			TargetID: student.ID, Lim: 10,
+		})
+		require.NoError(t, err)
+		require.Len(t, ended, 1)
+		assert.Equal(t, "roles_changed", ended[0].EndReason.String)
 	})
 
 	t.Run("unknown target is not found", func(t *testing.T) {
 		admin := createUser(t, q, constants.RoleAdmin)
 		missing := pgtype.UUID{Bytes: uuid.New(), Valid: true}
 
-		_, _, err := store.SetRoles(ctx, admin.ID, missing, []string{})
+		_, err := store.SetRoles(ctx, admin.ID, missing, []string{})
 		assert.ErrorIs(t, err, pgx.ErrNoRows)
 	})
 }
@@ -144,13 +195,13 @@ func TestPgStoreKeepsOneSuperadmin(t *testing.T) {
 	require.NoError(t, err)
 
 	only := createUser(t, q, constants.RoleSuperAdmin)
-	_, _, err = store.SetRoles(ctx, only.ID, only.ID, []string{constants.RoleAdmin})
+	_, err = store.SetRoles(ctx, only.ID, only.ID, []string{constants.RoleAdmin})
 	assert.ErrorIs(t, err, ErrLastSuperadmin)
 
 	second := createUser(t, q, constants.RoleSuperAdmin)
-	user, _, err := store.SetRoles(ctx, second.ID, only.ID, []string{constants.RoleAdmin})
+	result, err := store.SetRoles(ctx, second.ID, only.ID, []string{constants.RoleAdmin})
 	require.NoError(t, err, "with two, one can be removed")
-	assert.Equal(t, []string{constants.RoleAdmin}, user.Roles)
+	assert.Equal(t, []string{constants.RoleAdmin}, result.User.Roles)
 }
 
 // Two superadmins removing each other at the same moment must not leave none.
@@ -178,13 +229,13 @@ func TestPgStoreConcurrentSuperadminRemoval(t *testing.T) {
 	first, err := pool.Begin(ctx)
 	require.NoError(t, err)
 	defer func() { _ = first.Rollback(ctx) }()
-	_, _, err = NewStore(first).SetRoles(ctx, a.ID, b.ID, []string{})
+	_, err = NewStore(first).SetRoles(ctx, a.ID, b.ID, []string{})
 	require.NoError(t, err)
 
 	// Meanwhile b removes a.
 	done := make(chan error, 1)
 	go func() {
-		_, _, err := NewStore(pool).SetRoles(ctx, b.ID, a.ID, []string{})
+		_, err := NewStore(pool).SetRoles(ctx, b.ID, a.ID, []string{})
 		done <- err
 	}()
 

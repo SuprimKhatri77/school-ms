@@ -1,7 +1,10 @@
 import type { User } from "@repo/types";
 import { type NextRequest, NextResponse } from "next/server";
 import { getApiUrl } from "@/lib/api/url";
-import { userFromAccessToken } from "@/lib/auth/claims";
+import {
+  impersonationFromAccessToken,
+  userFromAccessToken,
+} from "@/lib/auth/claims";
 import {
   ACCESS_TOKEN_COOKIE,
   LOGGED_IN_COOKIE,
@@ -59,12 +62,26 @@ type RefreshResult =
   /** An API error or no answer: the session may still be valid. */
   | { status: "failed" };
 
-async function refreshSession(refreshToken: string): Promise<RefreshResult> {
+/**
+ * Refreshing replaces the access token, so an impersonation token is sent
+ * along for the API to end that impersonation: leaving it for one's own pages
+ * is how an impersonator stops without the banner.
+ */
+async function refreshSession(
+  refreshToken: string,
+  req: NextRequest,
+): Promise<RefreshResult> {
+  const current = req.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
+  const cookies = [`${REFRESH_TOKEN_COOKIE}=${refreshToken}`];
+  if (current && impersonationFromAccessToken(current)) {
+    cookies.push(`${ACCESS_TOKEN_COOKIE}=${current}`);
+  }
+
   let res: Response;
   try {
     res = await fetch(`${getApiUrl()}/api/v1/auth/refresh`, {
       method: "POST",
-      headers: { Cookie: `${REFRESH_TOKEN_COOKIE}=${refreshToken}` },
+      headers: { Cookie: cookies.join("; ") },
     });
   } catch (error) {
     console.error("Refresh failed in proxy:", error);
@@ -99,7 +116,7 @@ export async function refreshForProtectedRoute(
   requestHeaders: Headers,
   rule: RouteRule,
 ): Promise<NextResponse> {
-  const result = await refreshSession(refreshToken);
+  const result = await refreshSession(refreshToken, req);
 
   if (result.status !== "refreshed") {
     const redirect = redirectTo(req, LOGIN_PATH);
@@ -138,7 +155,7 @@ export async function refreshForAuthRoute(
   req: NextRequest,
   requestHeaders: Headers,
 ): Promise<NextResponse> {
-  const result = await refreshSession(refreshToken);
+  const result = await refreshSession(refreshToken, req);
 
   if (result.status === "refreshed") {
     const redirect = redirectHome(req, result.user.roles);
@@ -168,7 +185,7 @@ export async function handleSessionRefresh(
     return redirectTo(req, SESSION_EXPIRED_PATH);
   }
 
-  const result = await refreshSession(refreshToken);
+  const result = await refreshSession(refreshToken, req);
   switch (result.status) {
     case "refreshed": {
       const redirect = redirectTo(req, next);

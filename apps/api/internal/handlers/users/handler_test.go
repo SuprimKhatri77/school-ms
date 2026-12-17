@@ -47,7 +47,9 @@ type fakeStore struct {
 	setActor  pgtype.UUID
 	setResult db.User
 	changed   bool
-	setErr    error
+	// rolesEnded are the impersonations SetRoles reports ending.
+	rolesEnded []pgtype.UUID
+	setErr     error
 
 	setPermissions []string
 	permResult     PermissionsResult
@@ -81,10 +83,10 @@ func (f *fakeStore) ListUserRoleEvents(context.Context, pgtype.UUID) ([]db.ListU
 	return nil, nil
 }
 
-func (f *fakeStore) SetRoles(_ context.Context, actor, _ pgtype.UUID, roles []string) (db.User, bool, error) {
+func (f *fakeStore) SetRoles(_ context.Context, actor, _ pgtype.UUID, roles []string) (RolesResult, error) {
 	f.setActor = actor
 	f.setRoles = roles
-	return f.setResult, f.changed, f.setErr
+	return RolesResult{User: f.setResult, Changed: f.changed, EndedImpersonations: f.rolesEnded}, f.setErr
 }
 
 type fakeRevoker struct {
@@ -220,6 +222,16 @@ func TestSetRoles(t *testing.T) {
 		assert.Equal(t, []string{"teacher", "student"}, store.setRoles)
 		assert.Equal(t, testUUID(t, actorID), store.setActor, "the actor comes from the token, not the body")
 		assert.Equal(t, []string{targetID}, revoker.revokedUsers)
+	})
+
+	t.Run("revokes the impersonations the change ended", func(t *testing.T) {
+		ended := testUUID(t, "99999999-9999-4999-8999-999999999999")
+		store := &fakeStore{setResult: db.User{ID: testUUID(t, targetID)}, changed: true, rolesEnded: []pgtype.UUID{ended}}
+		revoker := &fakeRevoker{}
+		w := serve(newTestHandler(store, revoker).SetRoles, http.MethodPut, path, `{"roles":["student"]}`)
+
+		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
+		assert.Equal(t, []string{"99999999-9999-4999-8999-999999999999"}, revoker.revokedSessions)
 	})
 
 	t.Run("no change keeps the tokens", func(t *testing.T) {

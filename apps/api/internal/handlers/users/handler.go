@@ -119,7 +119,8 @@ type setRolesRequest struct {
 
 // SetRoles replaces a user's roles. Admins can grant and revoke every role but
 // admin and superadmin, which only a superadmin can change. The user's access
-// tokens are revoked, so the change applies on their next request.
+// tokens are revoked, so the change applies on their next request, and so are
+// those of any impersonation they were in.
 func (h *Handler) SetRoles(c *gin.Context) {
 	ctx := c.Request.Context()
 
@@ -136,7 +137,7 @@ func (h *Handler) SetRoles(c *gin.Context) {
 		return
 	}
 
-	user, changed, err := h.Store.SetRoles(ctx, actor.ID, id, req.Roles)
+	result, err := h.Store.SetRoles(ctx, actor.ID, id, req.Roles)
 	if err != nil {
 		switch {
 		case errors.Is(err, pgx.ErrNoRows):
@@ -156,12 +157,13 @@ func (h *Handler) SetRoles(c *gin.Context) {
 		return
 	}
 
-	if changed {
-		rlog.Info(c, "roles changed", "target_id", id, "roles", user.Roles)
-		h.revokeTokens(c, user.ID)
+	if result.Changed {
+		rlog.Info(c, "roles changed", "target_id", id, "roles", result.User.Roles)
+		h.revokeTokens(c, result.User.ID)
 	}
+	h.revokeImpersonations(c, result.EndedImpersonations)
 
-	h.respondChanged(c, user, "Roles updated")
+	h.respondChanged(c, result.User, "Roles updated")
 }
 
 // history returns the user's recent role and permission changes.
@@ -261,7 +263,7 @@ func (h *Handler) revokeTokens(c *gin.Context, userID pgtype.UUID) {
 	}
 	ctx, cancel := context.WithTimeout(c.Request.Context(), revokeTimeout)
 	defer cancel()
-	if err := h.Revoker.RevokeTokensBefore(ctx, id, time.Now(), h.Config.AccessTokenTTL); err != nil {
+	if err := h.Revoker.RevokeTokensBefore(ctx, id, time.Now(), session.RevocationTTL(h.Config.AccessTokenTTL)); err != nil {
 		rlog.Error(c, "failed to revoke tokens after role change", err, "user_id", id)
 	}
 }

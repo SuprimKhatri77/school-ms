@@ -9,6 +9,7 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/academics"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/impersonation"
+	"github.com/suprimkhatri77/school-ms/api/internal/handlers/users"
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
 	"github.com/suprimkhatri77/school-ms/api/internal/response"
 	"github.com/suprimkhatri77/school-ms/api/internal/rlog"
@@ -37,8 +38,11 @@ func Setup(r *gin.Engine, deps Deps) {
 
 	router.GET("/ready", ready(deps.Pool, deps.Redis))
 
-	setupAuthRoutes(router, deps)
-	setupUserRoutes(router, deps)
+	setupAuthRoutes(router, deps, middleware.RequireAuth(deps.Config, deps.Redis))
+	setupUserRoutes(router,
+		&users.Handler{Store: users.NewStore(deps.Pool), Config: deps.Config, Revoker: deps.Redis},
+		middleware.RequireAuth(deps.Config, deps.Redis),
+	)
 	setupAcademicRoutes(router,
 		academics.NewHandler(academics.NewStore(deps.Pool)),
 		middleware.RequireAuth(deps.Config, deps.Redis),

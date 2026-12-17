@@ -59,6 +59,21 @@ func TestLogout(t *testing.T) {
 		assert.Contains(t, revoker.sessions, testSessionID)
 	})
 
+	t.Run("with only an impersonation token, the impersonator's session ends", func(t *testing.T) {
+		impID := testUUID(9)
+		imp, err := session.SignImpersonation(testConfig(), testUser(t), impID, session.Impersonator{
+			UserID: "11111111-1111-4111-8111-111111111111", SessionID: testSessionID, Name: "Admin",
+		}, time.Now(), time.Now().Add(session.ImpersonationTTL))
+		require.NoError(t, err)
+		repo := &fakeRepo{}
+		revoker := &fakeRevoker{}
+		w := serve(newHandler(repo, revoker).Logout, "", &http.Cookie{Name: "access_token", Value: imp})
+
+		require.Equal(t, http.StatusOK, w.Code)
+		assert.Equal(t, []pgtype.UUID{impID}, repo.endedImpersonations)
+		assert.Equal(t, []pgtype.UUID{testUUID(2)}, repo.revoked, "the impersonator's session, not the impersonation's")
+	})
+
 	t.Run("a Redis failure still logs out", func(t *testing.T) {
 		_, token, _ := refreshFixture(t)
 		repo := &fakeRepo{}

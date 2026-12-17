@@ -214,7 +214,7 @@ export type ImpersonationSessionResponse = {
         started_at: string;
         expires_at: string;
         ended_at?: string;
-        end_reason?: 'stopped' | 'replaced' | 'permission_revoked';
+        end_reason?: 'stopped' | 'replaced' | 'permission_revoked' | 'roles_changed' | 'sessions_revoked';
         ip?: string;
         user_agent?: string;
     };
@@ -258,7 +258,7 @@ export type ImpersonationListResponse = {
         started_at: string;
         expires_at: string;
         ended_at?: string;
-        end_reason?: 'stopped' | 'replaced' | 'permission_revoked';
+        end_reason?: 'stopped' | 'replaced' | 'permission_revoked' | 'roles_changed' | 'sessions_revoked';
         ip?: string;
         user_agent?: string;
     }>;

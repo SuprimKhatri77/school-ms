@@ -33,6 +33,13 @@ func SetAccessCookie(c *gin.Context, cfg *config.Config, accessToken string) {
 // the impersonator starts a new one if they need longer.
 const ImpersonationTTL = 15 * time.Minute
 
+// RevocationTTL is how long a revocation marker must be kept: until every
+// token it can apply to has expired. That includes impersonation tokens, which
+// are checked against the impersonator's markers too.
+func RevocationTTL(accessTokenTTL time.Duration) time.Duration {
+	return max(accessTokenTTL, ImpersonationTTL)
+}
+
 // SetImpersonationCookie puts an impersonation token in place of the access
 // token, for as long as the token lasts. The refresh token stays the
 // impersonator's own.

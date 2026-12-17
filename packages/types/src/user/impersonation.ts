@@ -18,9 +18,13 @@ const PersonSchema = z.object({
 });
 
 /**
- * One impersonation, as the audit keeps it. active: running; ended: stopped,
- * replaced by another, or cut short when the permission was removed (see
- * end_reason); expired: ran its full 15 minutes.
+ * One impersonation, as the audit keeps it. active: running; ended: see
+ * end_reason; expired: ran its full 15 minutes.
+ *
+ * end_reason: stopped (Stop, logging out, or going back to one's own account),
+ * replaced (the impersonator started another), permission_revoked (the
+ * impersonator lost impersonate), roles_changed (either user's roles changed),
+ * sessions_revoked (either user logged out everywhere or reset their password).
  */
 export const ImpersonationSessionSchema = z.object({
   id: z.uuid(),
@@ -31,7 +35,15 @@ export const ImpersonationSessionSchema = z.object({
   started_at: z.iso.datetime({ offset: true }),
   expires_at: z.iso.datetime({ offset: true }),
   ended_at: z.iso.datetime({ offset: true }).optional(),
-  end_reason: z.enum(["stopped", "replaced", "permission_revoked"]).optional(),
+  end_reason: z
+    .enum([
+      "stopped",
+      "replaced",
+      "permission_revoked",
+      "roles_changed",
+      "sessions_revoked",
+    ])
+    .optional(),
   ip: z.string().optional(),
   user_agent: z.string().optional(),
 });

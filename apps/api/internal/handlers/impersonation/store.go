@@ -65,14 +65,15 @@ type Started struct {
 }
 
 // start checks the rules and records the impersonation, ending any other the
-// actor has running. The actor is locked for share, so a permission or role
-// change waits for this to commit and then applies to it.
+// actor has running. Both users are locked until it commits: a role or
+// permission change to either waits and then ends this session, and the
+// actor's next start waits and then replaces it, so an actor never has two.
 func (s *Store) start(ctx context.Context, p StartParams) (Started, error) {
 	var out Started
 	err := database.InTx(ctx, s.conn, func(q *db.Queries) error {
 		out.LoadedAt = time.Now()
 
-		actor, err := q.GetUserForShare(ctx, p.ActorID)
+		actor, err := q.GetUserForImpersonating(ctx, p.ActorID)
 		if errors.Is(err, pgx.ErrNoRows) {
 			return ErrNoPermission
 		}
@@ -87,7 +88,7 @@ func (s *Store) start(ctx context.Context, p StartParams) (Started, error) {
 		}
 
 		// pgx.ErrNoRows passes through, so the handler can answer 404.
-		target, err := q.GetUserByID(ctx, p.TargetID)
+		target, err := q.GetUserForShare(ctx, p.TargetID)
 		if err != nil {
 			return err
 		}

@@ -23,8 +23,12 @@ import (
 //   - the previous token, rotated moments ago: a client that sent two refreshes
 //     at once, so issue an access token only
 //   - anything older: a reused, possibly stolen token, so end the session
+//
+// Every answer but a server error replaces or clears the access cookie, so an
+// impersonation it carried ends first.
 func (h *Handler) Refresh(c *gin.Context) {
 	ctx := c.Request.Context()
+	h.endImpersonation(c, "refresh")
 
 	refreshTokenString, err := c.Cookie(session.RefreshTokenCookie)
 	if err != nil {

@@ -20,6 +20,7 @@ type Store interface {
 	RevokeSession(ctx context.Context, id pgtype.UUID) error
 	RevokeAllUserSessions(ctx context.Context, userID pgtype.UUID) error
 	EndImpersonation(ctx context.Context, id pgtype.UUID) (int64, error)
+	EndImpersonationsOfUser(ctx context.Context, params db.EndImpersonationsOfUserParams) ([]pgtype.UUID, error)
 
 	CreatePasswordResetToken(ctx context.Context, params db.CreatePasswordResetTokenParams) error
 	ResetPasswordWithToken(ctx context.Context, params db.ResetPasswordWithTokenParams) (db.User, error)
