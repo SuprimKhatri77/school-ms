@@ -45,7 +45,8 @@ func (h *Handler) Register(c *gin.Context) {
 		Name:         req.Name,
 		Email:        req.Email,
 		PasswordHash: string(passwordHash),
-		Role:         constants.RoleMember,
+		// No roles: applying for admission or being given access by an admin adds them.
+		Roles: []string{},
 	})
 
 	if err != nil {

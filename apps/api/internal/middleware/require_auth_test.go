@@ -60,7 +60,7 @@ func signSessionToken(t *testing.T, secret, sessionID string, issuedAt *jwt.Nume
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, session.AccessClaims{
 		UserID:    "user-1",
 		SessionID: sessionID,
-		Role:      constants.RoleMember,
+		Roles:     []string{constants.RoleTeacher},
 		RegisteredClaims: jwt.RegisteredClaims{
 			IssuedAt:  issuedAt,
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
@@ -98,7 +98,7 @@ func TestRequireAuthRevocation(t *testing.T) {
 		want     int
 	}{
 		{"before the cutoff", &fakeRevoker{cutoff: cutoff, found: true}, at(cutoff.Add(-time.Minute)), http.StatusUnauthorized},
-		{"same second as the cutoff", &fakeRevoker{cutoff: cutoff, found: true}, at(cutoff), http.StatusUnauthorized},
+		{"at the cutoff", &fakeRevoker{cutoff: cutoff, found: true}, at(cutoff), http.StatusUnauthorized},
 		{"after the cutoff", &fakeRevoker{cutoff: cutoff, found: true}, at(cutoff.Add(time.Second)), http.StatusOK},
 		{"no cutoff", &fakeRevoker{}, at(cutoff), http.StatusOK},
 		{"no issue time with a cutoff", &fakeRevoker{cutoff: cutoff, found: true}, nil, http.StatusUnauthorized},
@@ -146,4 +146,54 @@ func TestRequireAuthChecksSignatureBeforeRedis(t *testing.T) {
 
 	assert.Equal(t, http.StatusUnauthorized, w.Code)
 	assert.Zero(t, revoker.calls, "an invalid token reached Redis")
+}
+
+func signRolesToken(t *testing.T, roles []string) string {
+	t.Helper()
+	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, session.AccessClaims{
+		UserID:    "user-1",
+		SessionID: testSessionID,
+		Roles:     roles,
+		RegisteredClaims: jwt.RegisteredClaims{
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
+		},
+	}).SignedString([]byte(testAccessSecret))
+	require.NoError(t, err)
+	return token
+}
+
+func TestRequireAuthRoles(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+
+	serveRoles := func(token string) (*httptest.ResponseRecorder, []string) {
+		var seen []string
+		r := gin.New()
+		r.GET("/", RequireAuth(&config.Config{JWTAccessSecret: testAccessSecret}, &fakeRevoker{}), func(c *gin.Context) {
+			seen = c.GetStringSlice(constants.RolesKey)
+			c.Status(http.StatusOK)
+		})
+		req := httptest.NewRequest(http.MethodGet, "/", nil)
+		req.AddCookie(&http.Cookie{Name: "access_token", Value: token})
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w, seen
+	}
+
+	t.Run("passes the roles on, normalized", func(t *testing.T) {
+		w, seen := serveRoles(signRolesToken(t, []string{constants.RoleTeacher, constants.RoleAdmin, constants.RoleTeacher}))
+		assert.Equal(t, http.StatusOK, w.Code)
+		assert.Equal(t, []string{constants.RoleAdmin, constants.RoleTeacher}, seen)
+	})
+
+	t.Run("no roles is a valid signed-in user", func(t *testing.T) {
+		w, seen := serveRoles(signRolesToken(t, nil))
+		assert.Equal(t, http.StatusOK, w.Code)
+		assert.Empty(t, seen)
+	})
+
+	t.Run("an unknown role rejects the token", func(t *testing.T) {
+		w, _ := serveRoles(signRolesToken(t, []string{constants.RoleStudent, "root"}))
+		assert.Equal(t, http.StatusUnauthorized, w.Code)
+	})
 }

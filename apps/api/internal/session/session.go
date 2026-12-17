@@ -16,11 +16,13 @@ type SessionCreator interface {
 	CreateSession(ctx context.Context, params db.CreateSessionParams) (db.Session, error)
 }
 
-func Issue(c *gin.Context, queries SessionCreator, cfg *config.Config, user db.User) error {
+// Issue starts a session for user and sets its cookies. loadedAt is when user
+// was read from the database (see SignAccess).
+func Issue(c *gin.Context, queries SessionCreator, cfg *config.Config, user db.User, loadedAt time.Time) error {
 	sessionID := uuid.New()
 	familyID := pgtype.UUID{Bytes: sessionID, Valid: true}
 
-	tokens, err := NewTokens(cfg, user, familyID)
+	tokens, err := NewTokens(cfg, user, familyID, loadedAt)
 	if err != nil {
 		return err
 	}

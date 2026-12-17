@@ -8,7 +8,7 @@ export type User = {
     id: string;
     name: string;
     email: string;
-    role: 'superadmin' | 'admin' | 'member';
+    roles: Array<'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher'>;
     image_url?: string;
 };
 
@@ -43,7 +43,7 @@ export type ResendVerificationBody = {
 export type HealthResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -55,7 +55,7 @@ export type HealthResponse = {
 export type AuthUserResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -66,7 +66,7 @@ export type AuthUserResponse = {
         id: string;
         name: string;
         email: string;
-        role: 'superadmin' | 'admin' | 'member';
+        roles: Array<'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher'>;
         image_url?: string;
     };
 };
@@ -74,7 +74,7 @@ export type AuthUserResponse = {
 export type MeResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -85,7 +85,7 @@ export type MeResponse = {
         id: string;
         name: string;
         email: string;
-        role: 'superadmin' | 'admin' | 'member';
+        roles: Array<'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher'>;
         image_url?: string;
     };
 };
@@ -93,7 +93,7 @@ export type MeResponse = {
 export type AuthSuccessResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -111,6 +111,66 @@ export type ApiErrorResponse = {
         field?: string;
         message: string;
     }>;
+};
+
+export type SetUserRolesBody = {
+    roles: Array<'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher'>;
+};
+
+export type AdminUserListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta: {
+        total: number;
+        page: number;
+        limit: number;
+        total_pages: number;
+        offset: number;
+    };
+    data: Array<{
+        id: string;
+        name: string;
+        email: string;
+        roles: Array<'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher'>;
+        image_url?: string;
+        email_verified: boolean;
+        created_at: string;
+    }>;
+};
+
+export type AdminUserDetailResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        name: string;
+        email: string;
+        roles: Array<'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher'>;
+        image_url?: string;
+        email_verified: boolean;
+        created_at: string;
+        role_events: Array<{
+            id: string;
+            role: 'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher';
+            action: 'granted' | 'revoked';
+            actor_id?: string;
+            actor_name?: string;
+            created_at: string;
+        }>;
+    };
 };
 
 export type GetApiV1HealthData = {
@@ -511,3 +571,141 @@ export type PostApiV1AuthResendVerificationResponses = {
 };
 
 export type PostApiV1AuthResendVerificationResponse = PostApiV1AuthResendVerificationResponses[keyof PostApiV1AuthResendVerificationResponses];
+
+export type GetApiV1AdminUsersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        q?: string;
+        role?: 'admin' | 'applicant' | 'guardian' | 'student' | 'superadmin' | 'teacher';
+        page?: number;
+        limit?: number;
+    };
+    url: '/api/v1/admin/users';
+};
+
+export type GetApiV1AdminUsersErrors = {
+    /**
+     * Invalid query parameters
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminUsersError = GetApiV1AdminUsersErrors[keyof GetApiV1AdminUsersErrors];
+
+export type GetApiV1AdminUsersResponses = {
+    /**
+     * A page of users
+     */
+    200: AdminUserListResponse;
+};
+
+export type GetApiV1AdminUsersResponse = GetApiV1AdminUsersResponses[keyof GetApiV1AdminUsersResponses];
+
+export type GetApiV1AdminUsersByIdData = {
+    body?: never;
+    path: {
+        /**
+         * User ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/users/{id}';
+};
+
+export type GetApiV1AdminUsersByIdErrors = {
+    /**
+     * Invalid user ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * User not found
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminUsersByIdError = GetApiV1AdminUsersByIdErrors[keyof GetApiV1AdminUsersByIdErrors];
+
+export type GetApiV1AdminUsersByIdResponses = {
+    /**
+     * The user
+     */
+    200: AdminUserDetailResponse;
+};
+
+export type GetApiV1AdminUsersByIdResponse = GetApiV1AdminUsersByIdResponses[keyof GetApiV1AdminUsersByIdResponses];
+
+export type PutApiV1AdminUsersByIdRolesData = {
+    body?: SetUserRolesBody;
+    path: {
+        /**
+         * User ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/users/{id}/roles';
+};
+
+export type PutApiV1AdminUsersByIdRolesErrors = {
+    /**
+     * Invalid user ID or body
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin, or ROLE_CHANGE_FORBIDDEN: only a superadmin can change admin roles
+     */
+    403: ApiErrorResponse;
+    /**
+     * User not found
+     */
+    404: ApiErrorResponse;
+    /**
+     * LAST_SUPERADMIN: would remove the last superadmin
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminUsersByIdRolesError = PutApiV1AdminUsersByIdRolesErrors[keyof PutApiV1AdminUsersByIdRolesErrors];
+
+export type PutApiV1AdminUsersByIdRolesResponses = {
+    /**
+     * Roles updated
+     */
+    200: AdminUserDetailResponse;
+};
+
+export type PutApiV1AdminUsersByIdRolesResponse = PutApiV1AdminUsersByIdRolesResponses[keyof PutApiV1AdminUsersByIdRolesResponses];

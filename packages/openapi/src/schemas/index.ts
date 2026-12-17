@@ -1,4 +1,5 @@
 import { registry } from "../registry.ts";
+import * as adminUsers from "./admin-users.ts";
 import * as auth from "./auth.ts";
 import * as common from "./common.ts";
 import * as user from "./user.ts";
@@ -7,6 +8,7 @@ export const schemas = {
   ...common,
   ...user,
   ...auth,
+  ...adminUsers,
 };
 
 function registerSecuritySchemes() {
@@ -41,6 +43,9 @@ export function registerSchemas() {
   registry.register("MeResponse", schemas.MeResponse);
   registry.register("AuthSuccessResponse", schemas.AuthSuccessResponse);
   registry.register("ApiErrorResponse", schemas.ApiErrorResponse);
+  registry.register("SetUserRolesBody", schemas.SetUserRolesBodySchema);
+  registry.register("AdminUserListResponse", schemas.AdminUserListResponse);
+  registry.register("AdminUserDetailResponse", schemas.AdminUserDetailResponse);
 
   registerSecuritySchemes();
 }

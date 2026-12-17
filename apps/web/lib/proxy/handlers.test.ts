@@ -9,6 +9,7 @@ import {
 } from "bun:test";
 import { NextRequest, type NextResponse } from "next/server";
 import { testAccessToken } from "@/lib/auth/test-tokens";
+import { handleSessionRefresh } from "./auth";
 import { handleAuthRoute, handleProtectedRoute } from "./handlers";
 
 const API = "http://api.test";
@@ -52,7 +53,7 @@ function request(path: string, cookies: Record<string, string>) {
   });
 }
 
-const newAccess = testAccessToken({ role: "member" });
+const newAccess = testAccessToken({ roles: [] });
 const rotated = [
   `access_token=${newAccess}; Path=/; HttpOnly`,
   "refresh_token=new-refresh; Path=/; HttpOnly",
@@ -74,14 +75,15 @@ const clearsSession = (res: NextResponse) =>
   );
 
 describe("handleProtectedRoute", () => {
-  const roles = ["member", "admin", "superadmin"] as const;
+  // Every signed-in user, as /dashboard allows.
+  const roles = "signed-in" as const;
 
   test("no refresh token goes to login without calling the API", async () => {
     refreshAnswers(200, rotated);
     const res = await handleProtectedRoute(
       request("/dashboard", {}),
       new Headers(),
-      [...roles],
+      roles,
     );
     expect(location(res)).toBe("http://localhost:3000/auth/login");
     expect(refreshCalls).toHaveLength(0);
@@ -95,22 +97,58 @@ describe("handleProtectedRoute", () => {
         refresh_token: "r",
       }),
       new Headers(),
-      [...roles],
+      roles,
     );
     expect(continues(res)).toBe(true);
     expect(refreshCalls).toHaveLength(0);
   });
 
-  test("a valid token with the wrong role goes home", async () => {
+  test("a valid token without the role refreshes, and goes home if still without it", async () => {
+    refreshAnswers(200, rotated);
     const res = await handleProtectedRoute(
       request("/admin", {
-        access_token: testAccessToken({ role: "member" }),
+        access_token: testAccessToken({ roles: ["teacher", "student"] }),
         refresh_token: "r",
       }),
       new Headers(),
-      ["admin"],
+      ["admin", "superadmin"],
+    );
+    expect(refreshCalls).toHaveLength(1);
+    expect(location(res)).toBe("http://localhost:3000/");
+  });
+
+  test("right after a session refresh, a missing role goes home without refreshing again", async () => {
+    refreshAnswers(200, rotated);
+    const res = await handleProtectedRoute(
+      request("/teacher", {
+        access_token: testAccessToken({ roles: ["student"] }),
+        refresh_token: "r",
+        session_refreshed: "1",
+      }),
+      new Headers(),
+      ["teacher"],
     );
     expect(location(res)).toBe("http://localhost:3000/");
+    expect(refreshCalls).toHaveLength(0);
+  });
+
+  test("a role granted since the token was issued is picked up by the refresh", async () => {
+    const teacherAccess = testAccessToken({ roles: ["teacher"] });
+    refreshAnswers(200, [
+      `access_token=${teacherAccess}; Path=/; HttpOnly`,
+      "refresh_token=new-refresh; Path=/; HttpOnly",
+    ]);
+    const res = await handleProtectedRoute(
+      request("/teacher", {
+        access_token: testAccessToken({ roles: ["student"] }),
+        refresh_token: "r",
+      }),
+      new Headers(),
+      ["teacher"],
+    );
+    expect(refreshCalls).toHaveLength(1);
+    expect(continues(res)).toBe(true);
+    expect(forwardedCookies(res)).toContain(teacherAccess);
   });
 
   test("an expired token is refreshed and the page sees the new tokens", async () => {
@@ -122,7 +160,7 @@ describe("handleProtectedRoute", () => {
         theme: "dark",
       }),
       new Headers(),
-      [...roles],
+      roles,
     );
 
     expect(refreshCalls).toHaveLength(1);
@@ -146,7 +184,7 @@ describe("handleProtectedRoute", () => {
     const res = await handleProtectedRoute(
       request("/dashboard", { refresh_token: "old-refresh" }),
       new Headers(),
-      [...roles],
+      roles,
     );
     expect(forwardedCookies(res)).toBe(
       `access_token=${newAccess}; refresh_token=old-refresh`,
@@ -162,7 +200,7 @@ describe("handleProtectedRoute", () => {
     const res = await handleProtectedRoute(
       request("/dashboard", { refresh_token: "old-refresh" }),
       new Headers(),
-      [...roles],
+      roles,
     );
     expect(continues(res)).toBe(true);
     expect(forwardedCookies(res)).toBe(
@@ -190,7 +228,7 @@ describe("handleProtectedRoute", () => {
     const res = await handleProtectedRoute(
       request("/dashboard", { refresh_token: "r" }),
       new Headers(),
-      [...roles],
+      roles,
     );
     expect(location(res)).toBe("http://localhost:3000/auth/login");
     expect(clearsSession(res)).toBe(true);
@@ -201,7 +239,7 @@ describe("handleProtectedRoute", () => {
     const res = await handleProtectedRoute(
       request("/dashboard", { refresh_token: "r" }),
       new Headers(),
-      [...roles],
+      roles,
     );
     expect(location(res)).toBe("http://localhost:3000/auth/login");
     expect(res.headers.getSetCookie()).toEqual([]);
@@ -212,7 +250,7 @@ describe("handleProtectedRoute", () => {
     const res = await handleProtectedRoute(
       request("/dashboard", { refresh_token: "r" }),
       new Headers(),
-      [...roles],
+      roles,
     );
     expect(location(res)).toBe("http://localhost:3000/auth/login");
     expect(res.headers.getSetCookie()).toEqual([]);
@@ -227,7 +265,7 @@ describe("handleProtectedRoute", () => {
       const res = await handleProtectedRoute(
         request("/dashboard", { refresh_token: "r" }),
         new Headers(),
-        [...roles],
+        roles,
       );
       expect(location(res)).toBe("http://localhost:3000/auth/login");
     }
@@ -258,7 +296,7 @@ describe("handleAuthRoute", () => {
   test("a logged-in user goes to their home page", async () => {
     const res = await handleAuthRoute(
       request("/auth/login", {
-        access_token: testAccessToken({ role: "admin" }),
+        access_token: testAccessToken({ roles: ["admin"] }),
         refresh_token: "r",
       }),
       new Headers(),
@@ -318,5 +356,67 @@ describe("handleAuthRoute", () => {
     );
     expect(continues(res)).toBe(true);
     expect(clearsSession(res)).toBe(true);
+  });
+});
+
+describe("handleSessionRefresh", () => {
+  test("refreshes and goes back to the page with the new cookies", async () => {
+    refreshAnswers(200, rotated);
+    const res = await handleSessionRefresh(
+      request("/session/refresh?next=%2Fteacher%3Ftab%3D2", {
+        refresh_token: "r",
+      }),
+    );
+    expect(location(res)).toBe("http://localhost:3000/teacher?tab=2");
+    expect(setCookieNames(res)).toEqual([
+      "access_token",
+      "refresh_token",
+      "is_logged_in",
+      "session_refreshed",
+    ]);
+  });
+
+  test("never sends the user to another site", async () => {
+    for (const next of [
+      "//evil.test",
+      "https://evil.test",
+      "/\\evil.test",
+      "/\t/evil.test",
+      "/\n/evil.test",
+    ]) {
+      refreshAnswers(200, rotated);
+      const res = await handleSessionRefresh(
+        request(`/session/refresh?next=${encodeURIComponent(next)}`, {
+          refresh_token: "r",
+        }),
+      );
+      expect(location(res)).toBe("http://localhost:3000/");
+    }
+  });
+
+  test("a rejected session goes to log in again", async () => {
+    refreshAnswers(401);
+    const res = await handleSessionRefresh(
+      request("/session/refresh?next=%2Fteacher", { refresh_token: "r" }),
+    );
+    expect(location(res)).toBe("http://localhost:3000/auth/login?expired=1");
+  });
+
+  test("no refresh token goes to log in without calling the API", async () => {
+    refreshAnswers(200, rotated);
+    const res = await handleSessionRefresh(
+      request("/session/refresh?next=%2Fteacher", {}),
+    );
+    expect(location(res)).toBe("http://localhost:3000/auth/login?expired=1");
+    expect(refreshCalls).toHaveLength(0);
+  });
+
+  test("an unreachable API answers 503 instead of looping", async () => {
+    refreshFails();
+    const res = await handleSessionRefresh(
+      request("/session/refresh?next=%2Fteacher", { refresh_token: "r" }),
+    );
+    expect(res.status).toBe(503);
+    expect(location(res)).toBeNull();
   });
 });

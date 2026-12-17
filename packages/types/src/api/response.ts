@@ -47,7 +47,7 @@ export type ApiResponse<T = unknown> = {
   meta?: unknown;
 };
 
-const PaginationMetaSchema = z.object({
+export const PaginationMetaSchema = z.object({
   total: z.number(),
   page: z.number(),
   limit: z.number(),

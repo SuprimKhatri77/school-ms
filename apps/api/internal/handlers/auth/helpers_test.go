@@ -58,7 +58,7 @@ func testUser(t *testing.T) db.User {
 		Name:            "Ada Lovelace",
 		Email:           "ada@example.com",
 		PasswordHash:    string(hash),
-		Role:            constants.RoleMember,
+		Roles:           []string{},
 		EmailVerifiedAt: pgtype.Timestamptz{Time: time.Now().Add(-time.Hour), Valid: true},
 	}
 }
@@ -147,7 +147,7 @@ func refreshFixture(t *testing.T) (db.User, string, db.Session) {
 	t.Helper()
 	cfg := testConfig()
 	user := testUser(t)
-	tokens, err := session.NewTokens(cfg, user, testUUID(2))
+	tokens, err := session.NewTokens(cfg, user, testUUID(2), time.Now())
 	require.NoError(t, err)
 	return user, tokens.RefreshToken, db.Session{
 		ID:               testUUID(2),

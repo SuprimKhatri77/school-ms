@@ -13,13 +13,15 @@ type AccessTokenClaims = Omit<User, "id"> & {
  */
 export function userFromAccessToken(token: string): User | null {
   try {
-    const { user_id, sid, name, email, role, image_url, exp } =
+    const { user_id, sid, name, email, roles, image_url, exp } =
       jwtDecode<AccessTokenClaims>(token);
     if (exp * 1000 < Date.now()) return null;
     // The API refuses tokens without a session ID, so treat one as expired and
     // let the proxy refresh it instead of the page failing.
     if (!sid) return null;
-    return { id: user_id, name, email, role, image_url };
+    // Tokens from before users could hold several roles have none; refresh them.
+    if (!Array.isArray(roles)) return null;
+    return { id: user_id, name, email, roles, image_url };
   } catch {
     return null;
   }

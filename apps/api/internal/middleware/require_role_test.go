@@ -3,6 +3,7 @@ package middleware
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/gin-gonic/gin"
@@ -14,20 +15,27 @@ func TestRequireRole(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
 	tests := []struct {
-		role string
-		want int
+		roles []string
+		want  int
 	}{
-		{constants.RoleAdmin, http.StatusOK},
-		{constants.RoleSuperAdmin, http.StatusOK},
-		{constants.RoleMember, http.StatusForbidden},
+		{[]string{constants.RoleAdmin}, http.StatusOK},
+		{[]string{constants.RoleSuperAdmin}, http.StatusOK},
+		{[]string{constants.RoleStudent, constants.RoleAdmin}, http.StatusOK},
+		{[]string{constants.RoleTeacher}, http.StatusForbidden},
+		{[]string{}, http.StatusForbidden},
+		{nil, http.StatusForbidden},
 	}
 
 	for _, tt := range tests {
-		t.Run(tt.role, func(t *testing.T) {
+		t.Run(strings.Join(tt.roles, ","), func(t *testing.T) {
 			r := gin.New()
 			r.GET("/",
-				func(c *gin.Context) { c.Set(constants.RoleKey, tt.role) },
-				RequireRole(constants.RoleAdmin, constants.RoleSuperAdmin),
+				func(c *gin.Context) {
+					if tt.roles != nil {
+						c.Set(constants.RolesKey, tt.roles)
+					}
+				},
+				RequireRole(constants.AdminRoles...),
 				func(c *gin.Context) { c.Status(http.StatusOK) },
 			)
 			w := httptest.NewRecorder()

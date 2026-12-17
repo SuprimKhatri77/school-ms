@@ -58,6 +58,8 @@ func (h *Handler) Refresh(c *gin.Context) {
 		return
 	}
 
+	// Before the read, so a role change committed meanwhile revokes these tokens.
+	loadedAt := time.Now()
 	user, err := h.Store.GetUserByID(ctx, sess.UserID)
 	if err != nil {
 		rlog.Error(c, "failed to fetch user", err, "user_id", sess.UserID)
@@ -69,9 +71,9 @@ func (h *Handler) Refresh(c *gin.Context) {
 
 	switch {
 	case presentedHash == sess.CurrentTokenHash:
-		h.rotate(c, user, sess, presentedHash)
+		h.rotate(c, user, sess, presentedHash, loadedAt)
 	case withinGrace(sess, presentedHash, h.Config.RefreshReuseWindow, time.Now()):
-		h.issueGraceAccess(c, user, familyID)
+		h.issueGraceAccess(c, user, familyID, loadedAt)
 	default:
 		h.endReusedSession(c, user, sess, claims.FamilyID)
 	}
@@ -80,8 +82,8 @@ func (h *Handler) Refresh(c *gin.Context) {
 // rotate issues a new token pair and swaps the session's current token for it.
 // The swap only succeeds if the session still holds presentedHash, so two
 // concurrent refreshes can't both rotate.
-func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presentedHash string) {
-	tokens, err := session.NewTokens(h.Config, user, sess.ID)
+func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presentedHash string, loadedAt time.Time) {
+	tokens, err := session.NewTokens(h.Config, user, sess.ID, loadedAt)
 	if err != nil {
 		rlog.Error(c, "failed to sign tokens", err, "user_id", user.ID)
 		response.Internal(c)
@@ -95,7 +97,7 @@ func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presente
 		ExpiresAt:         pgtype.Timestamptz{Time: time.Now().Add(h.Config.RefreshTokenTTL), Valid: true},
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
-		h.handleLostRace(c, user, sess.ID, presentedHash)
+		h.handleLostRace(c, user, sess.ID, presentedHash, loadedAt)
 		return
 	}
 	if err != nil {
@@ -113,7 +115,7 @@ func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presente
 // request's read and its swap. That request now holds the new pair, so this one
 // is treated as presenting the previous token: reload the session and serve the
 // grace path instead of failing the client.
-func (h *Handler) handleLostRace(c *gin.Context, user db.User, familyID pgtype.UUID, presentedHash string) {
+func (h *Handler) handleLostRace(c *gin.Context, user db.User, familyID pgtype.UUID, presentedHash string, loadedAt time.Time) {
 	reloaded, err := h.Store.GetActiveSessionByID(c.Request.Context(), familyID)
 	if errors.Is(err, pgx.ErrNoRows) {
 		rlog.Warn(c, "session gone after lost rotation race")
@@ -130,13 +132,13 @@ func (h *Handler) handleLostRace(c *gin.Context, user db.User, familyID pgtype.U
 		rejectSession(c, h.Config, constants.InvalidToken, "Session invalid, please log in again")
 		return
 	}
-	h.issueGraceAccess(c, user, familyID)
+	h.issueGraceAccess(c, user, familyID, loadedAt)
 }
 
 // issueGraceAccess answers a refresh with the previous token: a new access token,
 // but no new refresh token, since the client already received one.
-func (h *Handler) issueGraceAccess(c *gin.Context, user db.User, familyID pgtype.UUID) {
-	accessToken, err := session.NewAccessToken(h.Config, user, familyID)
+func (h *Handler) issueGraceAccess(c *gin.Context, user db.User, familyID pgtype.UUID, loadedAt time.Time) {
+	accessToken, err := session.NewAccessToken(h.Config, user, familyID, loadedAt)
 	if err != nil {
 		rlog.Error(c, "failed to sign access token", err, "user_id", user.ID)
 		response.Internal(c)

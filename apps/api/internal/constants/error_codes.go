@@ -10,9 +10,9 @@ const (
 	ValidationFailed    = "VALIDATION_FAILED"
 	Unauthorized        = "UNAUTHORIZED"
 	InvalidPageParam    = "INVALID_PAGE_PARAMETER" // starter
-	InvalidIDFormat     = "INVALID_ID_FORMAT"      // starter
-	InvalidQueryParam   = "INVALID_QUERY_PARAM"    // starter
-	PageNotFound        = "PAGE_NOT_FOUND"         // starter
+	InvalidIDFormat     = "INVALID_ID_FORMAT"
+	InvalidQueryParam   = "INVALID_QUERY_PARAM"
+	PageNotFound        = "PAGE_NOT_FOUND" // starter
 	RateLimited         = "RATE_LIMITED"
 	ServiceUnavailable  = "SERVICE_UNAVAILABLE"
 	PayloadTooLarge     = "PAYLOAD_TOO_LARGE"
@@ -29,6 +29,10 @@ const (
 	// user
 	UserNotFound      = "USER_NOT_FOUND"
 	UserAlreadyExists = "USER_ALREADY_EXISTS"
+
+	// roles
+	RoleChangeForbidden = "ROLE_CHANGE_FORBIDDEN"
+	LastSuperadmin      = "LAST_SUPERADMIN"
 
 	// password reset
 	InvalidResetToken = "INVALID_RESET_TOKEN"

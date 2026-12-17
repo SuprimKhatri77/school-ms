@@ -41,13 +41,19 @@
             "type": "string",
             "format": "email"
           },
-          "role": {
-            "type": "string",
-            "enum": [
-              "superadmin",
-              "admin",
-              "member"
-            ]
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "applicant",
+                "guardian",
+                "student",
+                "superadmin",
+                "teacher"
+              ]
+            }
           },
           "image_url": {
             "type": "string",
@@ -58,13 +64,16 @@
           "id",
           "name",
           "email",
-          "role"
+          "roles"
         ],
         "example": {
           "id": "550e8400-e29b-41d4-a716-446655440000",
           "name": "Jane Doe",
           "email": "jane@example.com",
-          "role": "member"
+          "roles": [
+            "admin",
+            "teacher"
+          ]
         }
       },
       "RegisterBody": {
@@ -219,6 +228,8 @@
               "FORBIDDEN",
               "USER_NOT_FOUND",
               "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -292,6 +303,8 @@
               "FORBIDDEN",
               "USER_NOT_FOUND",
               "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -335,13 +348,19 @@
                 "type": "string",
                 "format": "email"
               },
-              "role": {
-                "type": "string",
-                "enum": [
-                  "superadmin",
-                  "admin",
-                  "member"
-                ]
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "admin",
+                    "applicant",
+                    "guardian",
+                    "student",
+                    "superadmin",
+                    "teacher"
+                  ]
+                }
               },
               "image_url": {
                 "type": "string",
@@ -352,7 +371,7 @@
               "id",
               "name",
               "email",
-              "role"
+              "roles"
             ]
           }
         },
@@ -368,7 +387,9 @@
             "id": "550e8400-e29b-41d4-a716-446655440000",
             "name": "Jane Doe",
             "email": "jane@example.com",
-            "role": "member"
+            "roles": [
+              "teacher"
+            ]
           }
         }
       },
@@ -406,6 +427,8 @@
               "FORBIDDEN",
               "USER_NOT_FOUND",
               "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -449,13 +472,19 @@
                 "type": "string",
                 "format": "email"
               },
-              "role": {
-                "type": "string",
-                "enum": [
-                  "superadmin",
-                  "admin",
-                  "member"
-                ]
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "admin",
+                    "applicant",
+                    "guardian",
+                    "student",
+                    "superadmin",
+                    "teacher"
+                  ]
+                }
               },
               "image_url": {
                 "type": "string",
@@ -466,7 +495,7 @@
               "id",
               "name",
               "email",
-              "role"
+              "roles"
             ]
           }
         },
@@ -482,7 +511,9 @@
             "id": "550e8400-e29b-41d4-a716-446655440000",
             "name": "Jane Doe",
             "email": "jane@example.com",
-            "role": "member"
+            "roles": [
+              "teacher"
+            ]
           }
         }
       },
@@ -520,6 +551,8 @@
               "FORBIDDEN",
               "USER_NOT_FOUND",
               "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -612,6 +645,400 @@
               "message": "email must be a valid email address"
             }
           ]
+        }
+      },
+      "SetUserRolesBody": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "applicant",
+                "guardian",
+                "student",
+                "superadmin",
+                "teacher"
+              ]
+            },
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "roles"
+        ],
+        "example": {
+          "roles": [
+            "guardian",
+            "teacher"
+          ]
+        }
+      },
+      "AdminUserListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "number"
+              },
+              "page": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "total_pages": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "total",
+              "page",
+              "limit",
+              "total_pages",
+              "offset"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "applicant",
+                      "guardian",
+                      "student",
+                      "superadmin",
+                      "teacher"
+                    ]
+                  }
+                },
+                "image_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "email_verified": {
+                  "type": "boolean"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "email",
+                "roles",
+                "email_verified",
+                "created_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "meta",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Users",
+          "data": [
+            {
+              "id": "550e8400-e29b-41d4-a716-446655440000",
+              "name": "Jane Doe",
+              "email": "jane@example.com",
+              "roles": [
+                "teacher"
+              ],
+              "email_verified": true,
+              "created_at": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "total_pages": 1,
+            "page": 1,
+            "limit": 20,
+            "offset": 0
+          }
+        }
+      },
+      "AdminUserDetailResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "admin",
+                    "applicant",
+                    "guardian",
+                    "student",
+                    "superadmin",
+                    "teacher"
+                  ]
+                }
+              },
+              "image_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "email_verified": {
+                "type": "boolean"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "role_events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "applicant",
+                        "guardian",
+                        "student",
+                        "superadmin",
+                        "teacher"
+                      ]
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "granted",
+                        "revoked"
+                      ]
+                    },
+                    "actor_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "actor_name": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "role",
+                    "action",
+                    "created_at"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "email",
+              "roles",
+              "email_verified",
+              "created_at",
+              "role_events"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "User",
+          "data": {
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "name": "Jane Doe",
+            "email": "jane@example.com",
+            "roles": [
+              "teacher"
+            ],
+            "email_verified": true,
+            "created_at": "2026-09-01T08:00:00Z",
+            "role_events": [
+              {
+                "id": "7d2f6c1e-9a7b-4f3e-8b1a-2c3d4e5f6a7b",
+                "role": "teacher",
+                "action": "granted",
+                "actor_id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+                "actor_name": "Admin User",
+                "created_at": "2026-09-01T08:00:00Z"
+              }
+            ]
+          }
         }
       }
     },
@@ -1277,6 +1704,306 @@
           },
           "429": {
             "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "summary": "List users",
+        "description": "A page of users, newest first. Search matches name or email; role filters to users holding that role. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "applicant",
+                "guardian",
+                "student",
+                "superadmin",
+                "teacher"
+              ]
+            },
+            "required": false,
+            "name": "role",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of users",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}": {
+      "get": {
+        "summary": "Get a user",
+        "description": "One user with their 50 most recent role changes. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "User ID"
+            },
+            "required": true,
+            "description": "User ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}/roles": {
+      "put": {
+        "summary": "Set a user's roles",
+        "description": "Replaces the user's roles with the given set. Admins can change every role except admin and superadmin, which only a superadmin can grant or remove. There is always at least one superadmin. The user's access tokens are revoked so the change applies on their next request.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "User ID"
+            },
+            "required": true,
+            "description": "User ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUserRolesBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Roles updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user ID or body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin, or ROLE_CHANGE_FORBIDDEN: only a superadmin can change admin roles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "LAST_SUPERADMIN: would remove the last superadmin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {

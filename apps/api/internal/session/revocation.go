@@ -32,12 +32,13 @@ func (r Revocations) Rejects(claims *AccessClaims) bool {
 	return r.SessionRevoked || (r.HasCutoff && claims.IssuedAtOrBefore(r.Cutoff))
 }
 
-// IssuedAtOrBefore reports whether the token was issued at or before cutoff. JWT
-// times have one-second precision, so a token from the same second counts as older.
-// A token with no issue time also counts as older.
+// IssuedAtOrBefore reports whether the token was issued at or before cutoff, to
+// the millisecond. A token with no issue time counts as older.
 func (c *AccessClaims) IssuedAtOrBefore(cutoff time.Time) bool {
 	if c.IssuedAt == nil {
 		return true
 	}
-	return c.IssuedAt.Unix() <= cutoff.Unix()
+	// Both rounded the same way, so a token issued at the cutoff instant counts
+	// as older whatever its sub-millisecond part.
+	return c.IssuedAt.Round(time.Millisecond).UnixMilli() <= cutoff.Round(time.Millisecond).UnixMilli()
 }

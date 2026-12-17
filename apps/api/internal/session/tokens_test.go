@@ -31,7 +31,7 @@ func testUser() db.User {
 		ID:    pgtype.UUID{Bytes: id, Valid: true},
 		Name:  "Ada Lovelace",
 		Email: "ada@example.com",
-		Role:  constants.RoleMember,
+		Roles: []string{constants.RoleTeacher, constants.RoleAdmin, constants.RoleTeacher},
 	}
 }
 
@@ -44,14 +44,15 @@ func TestSignAndParseAccess(t *testing.T) {
 	cfg := testConfig()
 	user := testUser()
 
-	token, err := SignAccess(cfg, user, uuid.New(), testFamilyID())
+	token, err := SignAccess(cfg, user, uuid.New(), testFamilyID(), time.Now())
 	require.NoError(t, err)
 
 	claims, err := ParseAccess(token, cfg.JWTAccessSecret)
 	require.NoError(t, err)
 
 	require.Equal(t, "11111111-1111-1111-1111-111111111111", claims.UserID)
-	require.Equal(t, constants.RoleMember, claims.Role)
+	// Stored roles are signed sorted and without duplicates.
+	require.Equal(t, []string{constants.RoleAdmin, constants.RoleTeacher}, claims.Roles)
 	require.Equal(t, user.Email, claims.Email)
 	require.Equal(t, "22222222-2222-2222-2222-222222222222", claims.SessionID)
 }
@@ -60,7 +61,7 @@ func TestParseAccessRejectsMissingSessionID(t *testing.T) {
 	cfg := testConfig()
 	claims := AccessClaims{
 		UserID: "11111111-1111-1111-1111-111111111111",
-		Role:   constants.RoleMember,
+		Roles:  []string{},
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute)),
 		},
@@ -76,7 +77,7 @@ func TestSignAccessSetsIssuedAt(t *testing.T) {
 	cfg := testConfig()
 	before := time.Now().Truncate(time.Second)
 
-	token, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID())
+	token, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID(), time.Now())
 	require.NoError(t, err)
 	claims, err := ParseAccess(token, cfg.JWTAccessSecret)
 	require.NoError(t, err)
@@ -105,7 +106,7 @@ func TestNewTokensIncludesFamilyID(t *testing.T) {
 	user := testUser()
 	familyID := testFamilyID()
 
-	tokens, err := NewTokens(cfg, user, familyID)
+	tokens, err := NewTokens(cfg, user, familyID, time.Now())
 	require.NoError(t, err)
 
 	claims, err := ParseRefresh(tokens.RefreshToken, cfg.JWTRefreshSecret)
@@ -117,7 +118,7 @@ func TestNewAccessToken(t *testing.T) {
 	cfg := testConfig()
 	user := testUser()
 
-	token, err := NewAccessToken(cfg, user, testFamilyID())
+	token, err := NewAccessToken(cfg, user, testFamilyID(), time.Now())
 	require.NoError(t, err)
 
 	claims, err := ParseAccess(token, cfg.JWTAccessSecret)
@@ -144,7 +145,7 @@ func TestParseRefreshRejectsMissingFamilyID(t *testing.T) {
 
 func TestParseAccessRejectsWrongSecret(t *testing.T) {
 	cfg := testConfig()
-	token, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID())
+	token, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID(), time.Now())
 	require.NoError(t, err)
 
 	_, err = ParseAccess(token, "other-secret")
@@ -155,7 +156,7 @@ func TestParseAccessRejectsWrongAlg(t *testing.T) {
 	claims := AccessClaims{
 		UserID:    "11111111-1111-1111-1111-111111111111",
 		SessionID: "22222222-2222-2222-2222-222222222222",
-		Role:      constants.RoleMember,
+		Roles:     []string{},
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute)),
 		},
@@ -170,7 +171,7 @@ func TestParseAccessRejectsWrongAlg(t *testing.T) {
 
 func TestParseRefreshRejectsAccessToken(t *testing.T) {
 	cfg := testConfig()
-	access, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID())
+	access, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID(), time.Now())
 	require.NoError(t, err)
 
 	_, err = ParseRefresh(access, cfg.JWTRefreshSecret)
@@ -197,4 +198,35 @@ func TestEmailTokensAreRandomAndURLSafe(t *testing.T) {
 	assert.Len(t, first, 43, "32 bytes")
 	assert.False(t, strings.ContainsAny(first, "+/="), "token isn't URL safe: %s", first)
 	assert.Equal(t, HashToken(first), firstHash, "hash doesn't match")
+}
+
+func TestSignAccessUsesTheLoadTime(t *testing.T) {
+	cfg := testConfig()
+	loadedAt := time.Now().Add(-1500 * time.Millisecond).Truncate(time.Millisecond)
+
+	token, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID(), loadedAt)
+	require.NoError(t, err)
+	claims, err := ParseAccess(token, cfg.JWTAccessSecret)
+	require.NoError(t, err)
+
+	// Kept to the millisecond, so revocation can tell it apart from a cutoff
+	// earlier in the same second.
+	require.Equal(t, loadedAt.UnixMilli(), claims.IssuedAt.Round(time.Millisecond).UnixMilli())
+	require.Equal(t, loadedAt.Add(cfg.AccessTokenTTL).UnixMilli(), claims.ExpiresAt.Round(time.Millisecond).UnixMilli())
+}
+
+// Every millisecond survives the trip through the token, whatever float
+// rounding does to it.
+func TestIssueTimeRoundTripsEveryMillisecond(t *testing.T) {
+	cfg := testConfig()
+	base := time.Now().Truncate(time.Second)
+	for ms := range 1000 {
+		at := base.Add(time.Duration(ms) * time.Millisecond)
+		token, err := SignAccess(cfg, testUser(), uuid.New(), testFamilyID(), at)
+		require.NoError(t, err)
+		claims, err := ParseAccess(token, cfg.JWTAccessSecret)
+		require.NoError(t, err)
+		require.False(t, claims.IssuedAtOrBefore(at.Add(-time.Millisecond)), "issued 1ms after the cutoff at %dms", ms)
+		require.True(t, claims.IssuedAtOrBefore(at), "issued at the cutoff at %dms", ms)
+	}
 }

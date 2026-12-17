@@ -34,8 +34,8 @@ func RequireAuth(cfg *config.Config, revoker session.TokenRevoker) gin.HandlerFu
 			return
 		}
 
-		if !constants.IsValidRole(claims.Role) {
-			rlog.Warn(c, "invalid role in claims", "user_id", claims.UserID, "role", claims.Role)
+		if !constants.AllValidRoles(claims.Roles) {
+			rlog.Warn(c, "invalid role in claims", "user_id", claims.UserID, "roles", claims.Roles)
 
 			response.Abort(c, http.StatusUnauthorized, constants.Unauthorized, "Invalid token claims")
 			return
@@ -48,10 +48,10 @@ func RequireAuth(cfg *config.Config, revoker session.TokenRevoker) gin.HandlerFu
 			return
 		}
 
-		rlog.Debug(c, "authenticated request", "user_id", claims.UserID, "role", claims.Role)
+		rlog.Debug(c, "authenticated request", "user_id", claims.UserID, "roles", claims.Roles)
 
 		c.Set(constants.UserIDKey, claims.UserID)
-		c.Set(constants.RoleKey, claims.Role)
+		c.Set(constants.RolesKey, constants.NormalizeRoles(claims.Roles))
 
 		c.Next()
 	}

@@ -12,6 +12,29 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const acquireRoleChangeLock = `-- name: AcquireRoleChangeLock :exec
+SELECT pg_advisory_xact_lock(hashtext('user_roles'))
+`
+
+// Role changes from the admin area run one at a time, so two superadmins
+// removing each other at once can't leave none. Released at commit or rollback.
+func (q *Queries) AcquireRoleChangeLock(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, acquireRoleChangeLock)
+	return err
+}
+
+const countSuperadmins = `-- name: CountSuperadmins :one
+SELECT COUNT(*) FROM users
+WHERE roles @> ARRAY['superadmin']::TEXT[]
+`
+
+func (q *Queries) CountSuperadmins(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countSuperadmins)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countUsers = `-- name: CountUsers :one
 SELECT COUNT(*) FROM users
 WHERE
@@ -22,7 +45,7 @@ WHERE
   )
   AND (
     $2::TEXT IS NULL
-    OR role = $2::TEXT
+    OR roles @> ARRAY[$2::TEXT]
   )
 `
 
@@ -43,19 +66,19 @@ INSERT INTO users (
   name,
   email,
   password_hash,
-  role,
+  roles,
   image_url
 ) VALUES (
   $1, $2, $3, $4, $5
 )
-RETURNING id, name, email, password_hash, role, image_url, created_at, updated_at, email_verified_at
+RETURNING id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles
 `
 
 type CreateUserParams struct {
 	Name         string      `json:"name"`
 	Email        string      `json:"email"`
 	PasswordHash string      `json:"-"`
-	Role         string      `json:"role"`
+	Roles        []string    `json:"roles"`
 	ImageUrl     pgtype.Text `json:"image_url"`
 }
 
@@ -64,7 +87,7 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 		arg.Name,
 		arg.Email,
 		arg.PasswordHash,
-		arg.Role,
+		arg.Roles,
 		arg.ImageUrl,
 	)
 	var i User
@@ -73,11 +96,11 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
-		&i.Role,
 		&i.ImageUrl,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.EmailVerifiedAt,
+		&i.Roles,
 	)
 	return i, err
 }
@@ -92,7 +115,7 @@ func (q *Queries) DeleteUser(ctx context.Context, id pgtype.UUID) (pgconn.Comman
 }
 
 const getUserByEmail = `-- name: GetUserByEmail :one
-SELECT id, name, email, password_hash, role, image_url, created_at, updated_at, email_verified_at FROM users
+SELECT id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles FROM users
 WHERE email = $1
 `
 
@@ -104,17 +127,17 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (User, error
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
-		&i.Role,
 		&i.ImageUrl,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.EmailVerifiedAt,
+		&i.Roles,
 	)
 	return i, err
 }
 
 const getUserByID = `-- name: GetUserByID :one
-SELECT id, name, email, password_hash, role, image_url, created_at, updated_at, email_verified_at FROM users
+SELECT id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles FROM users
 WHERE id = $1
 `
 
@@ -126,18 +149,113 @@ func (q *Queries) GetUserByID(ctx context.Context, id pgtype.UUID) (User, error)
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
-		&i.Role,
 		&i.ImageUrl,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.EmailVerifiedAt,
+		&i.Roles,
 	)
 	return i, err
 }
 
+const getUserByIDForUpdate = `-- name: GetUserByIDForUpdate :one
+SELECT id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles FROM users
+WHERE id = $1
+FOR UPDATE
+`
+
+// Locks the user for the rest of the transaction, so two role changes to the
+// same user apply one after the other.
+func (q *Queries) GetUserByIDForUpdate(ctx context.Context, id pgtype.UUID) (User, error) {
+	row := q.db.QueryRow(ctx, getUserByIDForUpdate, id)
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Email,
+		&i.PasswordHash,
+		&i.ImageUrl,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.EmailVerifiedAt,
+		&i.Roles,
+	)
+	return i, err
+}
+
+const insertUserRoleEvents = `-- name: InsertUserRoleEvents :exec
+INSERT INTO user_role_events (user_id, role, action, actor_id)
+SELECT $1, role, $2, $3::UUID
+FROM unnest($4::TEXT[]) AS role
+`
+
+type InsertUserRoleEventsParams struct {
+	UserID  pgtype.UUID `json:"user_id"`
+	Action  string      `json:"action"`
+	ActorID pgtype.UUID `json:"actor_id"`
+	Roles   []string    `json:"roles"`
+}
+
+func (q *Queries) InsertUserRoleEvents(ctx context.Context, arg InsertUserRoleEventsParams) error {
+	_, err := q.db.Exec(ctx, insertUserRoleEvents,
+		arg.UserID,
+		arg.Action,
+		arg.ActorID,
+		arg.Roles,
+	)
+	return err
+}
+
+const listUserRoleEvents = `-- name: ListUserRoleEvents :many
+SELECT
+  e.id, e.role, e.action, e.created_at,
+  e.actor_id, a.name AS actor_name
+FROM user_role_events e
+LEFT JOIN users a ON a.id = e.actor_id
+WHERE e.user_id = $1
+ORDER BY e.created_at DESC, e.id
+LIMIT 50
+`
+
+type ListUserRoleEventsRow struct {
+	ID        pgtype.UUID        `json:"id"`
+	Role      string             `json:"role"`
+	Action    string             `json:"action"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	ActorID   pgtype.UUID        `json:"actor_id"`
+	ActorName pgtype.Text        `json:"actor_name"`
+}
+
+func (q *Queries) ListUserRoleEvents(ctx context.Context, userID pgtype.UUID) ([]ListUserRoleEventsRow, error) {
+	rows, err := q.db.Query(ctx, listUserRoleEvents, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListUserRoleEventsRow
+	for rows.Next() {
+		var i ListUserRoleEventsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Role,
+			&i.Action,
+			&i.CreatedAt,
+			&i.ActorID,
+			&i.ActorName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listUsers = `-- name: ListUsers :many
 SELECT
-  id, name, email, role, image_url, created_at, updated_at
+  id, name, email, roles, image_url, email_verified_at, created_at, updated_at
 FROM users
 WHERE
   (
@@ -147,9 +265,9 @@ WHERE
   )
   AND (
     $2::TEXT IS NULL
-    OR role = $2::TEXT
+    OR roles @> ARRAY[$2::TEXT]
   )
-ORDER BY created_at DESC
+ORDER BY created_at DESC, id
 LIMIT  $4::INT
 OFFSET $3::INT
 `
@@ -162,13 +280,14 @@ type ListUsersParams struct {
 }
 
 type ListUsersRow struct {
-	ID        pgtype.UUID        `json:"id"`
-	Name      string             `json:"name"`
-	Email     string             `json:"email"`
-	Role      string             `json:"role"`
-	ImageUrl  pgtype.Text        `json:"image_url"`
-	CreatedAt pgtype.Timestamptz `json:"created_at"`
-	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	ID              pgtype.UUID        `json:"id"`
+	Name            string             `json:"name"`
+	Email           string             `json:"email"`
+	Roles           []string           `json:"roles"`
+	ImageUrl        pgtype.Text        `json:"image_url"`
+	EmailVerifiedAt pgtype.Timestamptz `json:"email_verified_at"`
+	CreatedAt       pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt       pgtype.Timestamptz `json:"updated_at"`
 }
 
 func (q *Queries) ListUsers(ctx context.Context, arg ListUsersParams) ([]ListUsersRow, error) {
@@ -189,8 +308,9 @@ func (q *Queries) ListUsers(ctx context.Context, arg ListUsersParams) ([]ListUse
 			&i.ID,
 			&i.Name,
 			&i.Email,
-			&i.Role,
+			&i.Roles,
 			&i.ImageUrl,
+			&i.EmailVerifiedAt,
 			&i.CreatedAt,
 			&i.UpdatedAt,
 		); err != nil {
@@ -204,21 +324,48 @@ func (q *Queries) ListUsers(ctx context.Context, arg ListUsersParams) ([]ListUse
 	return items, nil
 }
 
+const setUserRoles = `-- name: SetUserRoles :one
+UPDATE users SET
+  roles = $1::TEXT[]
+WHERE id = $2
+RETURNING id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles
+`
+
+type SetUserRolesParams struct {
+	Roles []string    `json:"roles"`
+	ID    pgtype.UUID `json:"id"`
+}
+
+func (q *Queries) SetUserRoles(ctx context.Context, arg SetUserRolesParams) (User, error) {
+	row := q.db.QueryRow(ctx, setUserRoles, arg.Roles, arg.ID)
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Email,
+		&i.PasswordHash,
+		&i.ImageUrl,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.EmailVerifiedAt,
+		&i.Roles,
+	)
+	return i, err
+}
+
 const updateUser = `-- name: UpdateUser :one
 UPDATE users SET
   name      = COALESCE($2::TEXT,      name),
   email     = COALESCE($3::TEXT,     email),
-  role      = COALESCE($4::TEXT,      role),
-  image_url = COALESCE($5::TEXT, image_url)
+  image_url = COALESCE($4::TEXT, image_url)
 WHERE id = $1
-RETURNING id, name, email, password_hash, role, image_url, created_at, updated_at, email_verified_at
+RETURNING id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles
 `
 
 type UpdateUserParams struct {
 	ID       pgtype.UUID `json:"id"`
 	Name     pgtype.Text `json:"name"`
 	Email    pgtype.Text `json:"email"`
-	Role     pgtype.Text `json:"role"`
 	ImageUrl pgtype.Text `json:"image_url"`
 }
 
@@ -227,7 +374,6 @@ func (q *Queries) UpdateUser(ctx context.Context, arg UpdateUserParams) (User, e
 		arg.ID,
 		arg.Name,
 		arg.Email,
-		arg.Role,
 		arg.ImageUrl,
 	)
 	var i User
@@ -236,11 +382,11 @@ func (q *Queries) UpdateUser(ctx context.Context, arg UpdateUserParams) (User, e
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
-		&i.Role,
 		&i.ImageUrl,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.EmailVerifiedAt,
+		&i.Roles,
 	)
 	return i, err
 }

@@ -144,7 +144,26 @@ Auth uses HTTP-only cookies:
 - `refresh_token` — 30-day JWT, hashed and stored in DB
 - `is_logged_in` — public flag for the frontend
 
-User roles: `superadmin`, `admin`, `member`
+### Roles
+
+A user holds any number of roles at once (an admin who also teaches, a teacher who is also a guardian). A user with none is an account that has signed up but has no access yet; registering never grants a role.
+
+| Role | Area | Notes |
+| --- | --- | --- |
+| `superadmin` | `/admin` | Owns the installation. The only role that can grant or remove `admin` and `superadmin`. There is always at least one |
+| `admin` | `/admin` | Runs the school: academic setup, users, admissions, fees |
+| `teacher` | `/teacher` | |
+| `student` | `/student` | |
+| `guardian` | | Parent or guardian of students |
+| `applicant` | | Applying for admission |
+
+The access token carries the user's `roles`. `RequireRole(...)` lets a request through when the user holds any of the given roles; checks on a specific record (a course the caller teaches) happen in the handler, through `internal/authz`. Changing someone's roles revokes their access tokens, so the change applies on their next request. Every grant and removal is recorded in `user_role_events`.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/admin/users` | Page of users: `q` (name or email), `role`, `page`, `limit` (max 100). Admins only |
+| `GET` | `/admin/users/:id` | One user and their recent role changes. Admins only |
+| `PUT` | `/admin/users/:id/roles` | Replace a user's roles with `{ "roles": [...] }`. Admins only; admin roles need a superadmin |
 
 ### Email verification
 
@@ -555,10 +574,10 @@ bun run db:seed
 
 Creates (if missing):
 
-| Email | Role |
+| Email | Roles |
 | --- | --- |
-| `admin@example.com` | admin |
-| `member@example.com` | member |
+| `admin@example.com` | admin, superadmin |
+| `member@example.com` | none (a signed-up account) |
 
 Optional overrides: `SEED_ADMIN_EMAIL`, `SEED_MEMBER_EMAIL`, `SEED_ADMIN_NAME`, `SEED_MEMBER_NAME` (see `.env.example`).
 

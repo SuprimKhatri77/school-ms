@@ -57,3 +57,18 @@ func Abort(c *gin.Context, status int, code, message string) {
 func Internal(c *gin.Context) {
 	Error(c, http.StatusInternalServerError, constants.InternalServerError, "Something went wrong")
 }
+
+// NewPaginationMeta describes one page of a list of total items.
+func NewPaginationMeta(total, page, limit int) PaginationMeta {
+	totalPages := 0
+	if limit > 0 {
+		totalPages = (total + limit - 1) / limit
+	}
+	return PaginationMeta{
+		Total:      total,
+		TotalPages: totalPages,
+		Page:       page,
+		Limit:      limit,
+		Offset:     (page - 1) * limit,
+	}
+}
