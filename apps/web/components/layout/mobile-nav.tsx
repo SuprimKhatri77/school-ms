@@ -43,12 +43,12 @@ export function MobileNav({
           <Button variant="ghost" size="icon" aria-label="Open navigation" />
         }
       >
-        <ListIcon className="size-5" />
+        <ListIcon className="size-[18px]" />
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Backdrop className="fixed inset-0 z-40 min-h-dvh bg-black opacity-[calc(0.45*(1-var(--drawer-swipe-progress,0)))] transition-opacity duration-300 ease-out-expo data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0 motion-reduce:transition-none" />
         <Drawer.Viewport className="fixed inset-0 z-50 flex items-stretch justify-start">
-          <Drawer.Popup className="flex h-full w-80 max-w-[calc(100vw-3rem)] flex-col overflow-y-auto overscroll-contain bg-sidebar text-sidebar-foreground outline-none [transform:translateX(var(--drawer-swipe-movement-x,0px))] transition-transform duration-300 ease-out-expo data-ending-style:[transform:translateX(-100%)] data-starting-style:[transform:translateX(-100%)] data-swiping:select-none motion-reduce:transition-none">
+          <Drawer.Popup className="flex h-full w-[236px] max-w-[calc(100vw-3rem)] border-r border-sidebar-border flex-col overflow-y-auto overscroll-contain bg-sidebar text-sidebar-foreground outline-none [transform:translateX(var(--drawer-swipe-movement-x,0px))] transition-transform duration-300 ease-out-expo data-ending-style:[transform:translateX(-100%)] data-starting-style:[transform:translateX(-100%)] data-swiping:select-none motion-reduce:transition-none">
             <Drawer.Content
               className="flex flex-1 flex-col"
               // A link to the page already showing doesn't change the path;
@@ -60,7 +60,7 @@ export function MobileNav({
                 }
               }}
             >
-              <div className="flex items-center justify-between px-4 pt-3">
+              <div className="flex items-center justify-between px-3 pt-2">
                 <Drawer.Title className="sr-only">{title}</Drawer.Title>
                 <span />
                 <Drawer.Close
@@ -69,11 +69,11 @@ export function MobileNav({
                       variant="ghost"
                       size="icon"
                       aria-label="Close navigation"
-                      className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                      className="text-sidebar-foreground hover:bg-hover hover:text-sidebar-foreground"
                     />
                   }
                 >
-                  <XIcon className="size-5" />
+                  <XIcon className="size-4" />
                 </Drawer.Close>
               </div>
               {children}

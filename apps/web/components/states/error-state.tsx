@@ -40,18 +40,18 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-start gap-3 border border-destructive/30 bg-destructive/5 px-6 py-6",
+        "flex flex-col items-start gap-3 rounded-lg border border-bad/25 bg-bad-bg px-5 py-5",
         className,
       )}
     >
       <div className="flex items-start gap-3">
         <WarningCircleIcon
           aria-hidden
-          className="mt-0.5 size-5 shrink-0 text-destructive"
+          className="mt-0.5 size-4 shrink-0 text-bad"
         />
         <div className="space-y-1">
-          <h3 className="text-base font-semibold">{title}</h3>
-          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
+          <h3 className="text-sm font-semibold">{title}</h3>
+          <p className="max-w-prose text-[13px] leading-relaxed text-muted-foreground">
             {children}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function ErrorState({
         size="sm"
         pending={pending}
         onClick={retry}
-        className="ml-8"
+        className="ml-7"
       >
         Try again
       </Button>

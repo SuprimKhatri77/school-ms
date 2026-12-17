@@ -9,7 +9,7 @@ export function FormAlert({ children }: { children: React.ReactNode }) {
   return (
     <div
       role="alert"
-      className="flex items-start gap-2.5 border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
+      className="flex items-start gap-2 rounded-md border border-bad/25 bg-bad-bg px-3 py-2 text-[13px] text-bad"
     >
       <WarningCircleIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
       <p>{children}</p>

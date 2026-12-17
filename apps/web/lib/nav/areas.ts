@@ -18,7 +18,13 @@ export type NavIcon =
   | "courses"
   | "account";
 
-export type NavItem = { label: string; href: string; icon: NavIcon };
+export type NavItem = {
+  label: string;
+  href: string;
+  icon: NavIcon;
+  /** A heading the navigation sets this item under; items without one lead. */
+  group?: string;
+};
 
 /**
  * A part of the app for one role. Someone with several roles switches between
@@ -44,11 +50,17 @@ export const AREAS: readonly Area[] = [
     rule: ROLE_RULES["/admin"]!,
     items: [
       { label: "Overview", href: "/admin", icon: "overview" },
-      { label: "School", href: "/admin/school", icon: "institution" },
+      {
+        label: "School",
+        href: "/admin/school",
+        icon: "institution",
+        group: "Setup",
+      },
       {
         label: "Academic calendar",
         href: "/admin/calendar",
         icon: "calendar",
+        group: "Setup",
       },
     ],
   },

@@ -2,14 +2,10 @@
 
 import Link from "next/link";
 import type { User } from "@repo/types";
+import { buttonVariants } from "@/components/ui/button";
 import { homePathForRoles } from "@/lib/auth/routes";
 import { useAuthStore } from "@/store/auth";
 import { LogoutButton } from "./logout-button";
-
-const primaryLink =
-  "inline-flex h-9 items-center border border-transparent bg-primary px-4 text-xs font-medium text-primary-foreground transition hover:bg-primary/80";
-const secondaryLink =
-  "inline-flex h-9 items-center border border-border px-4 text-xs font-medium transition hover:bg-muted";
 
 /**
  * The server only sees a user whose access token hasn't expired. The store also
@@ -22,8 +18,8 @@ export function LandingActions({ user: serverUser }: { user: User | null }) {
   if (user) {
     return (
       <>
-        <Link className={primaryLink} href={homePathForRoles(user.roles)}>
-          Go to dashboard
+        <Link className={buttonVariants()} href={homePathForRoles(user.roles)}>
+          Go to your dashboard
         </Link>
         <LogoutButton />
       </>
@@ -32,11 +28,14 @@ export function LandingActions({ user: serverUser }: { user: User | null }) {
 
   return (
     <>
-      <Link className={primaryLink} href="/auth/register">
-        Create an account
-      </Link>
-      <Link className={secondaryLink} href="/auth/login">
+      <Link className={buttonVariants()} href="/auth/login">
         Sign in
+      </Link>
+      <Link
+        className={buttonVariants({ variant: "outline" })}
+        href="/auth/register"
+      >
+        Create an account
       </Link>
     </>
   );

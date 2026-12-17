@@ -7,8 +7,8 @@ export function PageHeaderSkeleton({
   description?: boolean;
 }) {
   return (
-    <div aria-hidden className="space-y-3">
-      <Skeleton className="h-9 w-56" />
+    <div aria-hidden className="space-y-2">
+      <Skeleton className="h-7 w-56" />
       {description ? <SkeletonText className="w-80" /> : null}
     </div>
   );

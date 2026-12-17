@@ -4,12 +4,14 @@ import { homePathForRoles } from "@/lib/auth/routes";
 import { getPublicInstitution } from "@/lib/institution";
 import { type Area, AREAS, areasForRoles } from "@/lib/nav/areas";
 import { ImpersonationBanner } from "@/modules/impersonation/components/impersonation-banner";
+import { Breadcrumbs } from "./breadcrumbs";
 import { MobileNav } from "./mobile-nav";
 import { SchoolMark, SidebarContent } from "./sidebar";
 
 /**
  * The frame of every signed-in page: a navigation rail on wide screens, a
- * top bar with a menu sheet on phones and tablets, and the page beside it.
+ * top bar with a menu sheet on phones and tablets, and the page beside it,
+ * full width, under a breadcrumb bar on wide screens.
  * Pages render their own header (PageHeader) inside.
  */
 export async function AppShell({
@@ -40,10 +42,10 @@ export async function AppShell({
   );
 
   return (
-    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:rounded-md focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:ring-2 focus:ring-ring"
       >
         Skip to content
       </a>
@@ -58,14 +60,17 @@ export async function AppShell({
             expiresAt={impersonation.expiresAt}
           />
         )}
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-sidebar-border bg-sidebar px-2 text-sidebar-foreground lg:hidden">
+        <header className="sticky top-0 z-30 flex h-12 items-center gap-2 border-b border-sidebar-border bg-sidebar px-2 text-sidebar-foreground lg:hidden">
           <MobileNav title={`${area.label} navigation`}>{sidebar}</MobileNav>
           <SchoolMark name={shortName} href={homePathForRoles(user.roles)} />
         </header>
+        <div className="sticky top-0 z-30 hidden h-12 shrink-0 items-center border-b border-border bg-background px-5 lg:flex">
+          <Breadcrumbs area={area} />
+        </div>
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-6 outline-none sm:px-8 sm:py-10"
+          className="flex w-full flex-1 flex-col gap-5 px-4 py-4 outline-none sm:px-5 sm:py-5"
         >
           {children}
         </main>

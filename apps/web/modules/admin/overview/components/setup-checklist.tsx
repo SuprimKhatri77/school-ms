@@ -57,13 +57,13 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
   return (
     <section
       aria-labelledby="setup-heading"
-      className="border border-border bg-card"
+      className="overflow-hidden rounded-lg border border-border bg-card"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border px-5 py-4 sm:px-6">
-        <h2 id="setup-heading" className="text-lg font-semibold">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border px-4 py-3 sm:px-5">
+        <h2 id="setup-heading" className="text-[15px] font-semibold">
           Set up the school
         </h2>
-        <p className="text-[13px] font-medium text-muted-foreground tabular">
+        <p className="text-[12.5px] font-medium text-muted-foreground tabular">
           {steps.length - left} of {steps.length} done
         </p>
       </div>
@@ -74,14 +74,14 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
               <span
                 aria-hidden
                 className={cn(
-                  "grid size-7 shrink-0 place-items-center border text-[13px] font-semibold tabular",
+                  "grid size-6 shrink-0 place-items-center rounded-full border text-[12.5px] font-semibold tabular",
                   step.done
-                    ? "border-success bg-success text-white"
-                    : "border-input text-muted-foreground",
+                    ? "border-ok-mark bg-ok-mark text-white"
+                    : "border-border-strong text-muted-foreground",
                 )}
               >
                 {step.done ? (
-                  <CheckIcon weight="bold" className="size-4" />
+                  <CheckIcon weight="bold" className="size-3.5" />
                 ) : (
                   index + 1
                 )}
@@ -89,7 +89,7 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
               <span className="flex min-w-0 flex-col">
                 <span
                   className={cn(
-                    "text-[15px] font-medium",
+                    "text-sm font-medium",
                     step.done &&
                       "text-muted-foreground line-through decoration-1",
                   )}
@@ -99,7 +99,7 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
                     {step.done ? ", done" : ", to do"}
                   </span>
                 </span>
-                <span className="text-[13px] text-muted-foreground">
+                <span className="text-[12.5px] text-muted-foreground">
                   {step.detail}
                 </span>
               </span>
@@ -110,12 +110,12 @@ export function SetupChecklist({ overview }: { overview: AdminOverview }) {
               {step.href && !step.done ? (
                 <Link
                   href={step.href}
-                  className="flex items-center gap-4 px-5 py-3.5 outline-none hover:bg-accent focus-visible:bg-accent sm:px-6"
+                  className="flex items-center gap-3 px-4 py-2.5 outline-none hover:bg-hover focus-visible:bg-hover sm:px-5"
                 >
                   {body}
                 </Link>
               ) : (
-                <div className="flex items-center gap-4 px-5 py-3.5 sm:px-6">
+                <div className="flex items-center gap-3 px-4 py-2.5 sm:px-5">
                   {body}
                 </div>
               )}

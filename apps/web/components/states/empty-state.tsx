@@ -21,19 +21,19 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-start gap-3 border border-dashed border-input px-6 py-8",
+        "flex flex-col items-start gap-3 rounded-lg border border-dashed border-border-strong px-5 py-6",
         className,
       )}
     >
       {icon ? (
-        <div className="text-muted-foreground [&_svg]:size-6" aria-hidden>
+        <div className="text-muted-foreground [&_svg]:size-5" aria-hidden>
           {icon}
         </div>
       ) : null}
       <div className="space-y-1">
-        <h3 className="text-base font-semibold">{title}</h3>
+        <h3 className="text-sm font-semibold">{title}</h3>
         {children ? (
-          <div className="max-w-prose text-sm leading-relaxed text-muted-foreground">
+          <div className="max-w-prose text-[13px] leading-relaxed text-muted-foreground">
             {children}
           </div>
         ) : null}

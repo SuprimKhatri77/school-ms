@@ -6,6 +6,7 @@ import {
   postApiV1AdminAcademicYearsByIdMakeCurrent,
 } from "@repo/api-client";
 import type { AcademicTerm, AcademicYear } from "@repo/types";
+import { TrashIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
 import { apiClient } from "@/lib/api/client";
@@ -38,6 +39,11 @@ export function DeleteYearButton({ year }: { year: AcademicYear }) {
   const action = useApiAction();
   return (
     <HoldButton
+      size="action"
+      variant="ghost"
+      className="text-bad hover:bg-bad-bg hover:text-bad"
+      confirmText={`Press again to delete ${year.name}`}
+      armedLabel={<span className="text-[12.5px]">Delete?</span>}
       pending={action.pending}
       pendingText={`Deleting ${year.name}…`}
       onConfirm={() =>
@@ -54,7 +60,8 @@ export function DeleteYearButton({ year }: { year: AcademicYear }) {
         )
       }
     >
-      Delete year
+      <TrashIcon aria-hidden />
+      <span className="sr-only">Delete {year.name}</span>
     </HoldButton>
   );
 }
@@ -63,12 +70,13 @@ export function DeleteTermButton({ term }: { term: AcademicTerm }) {
   const action = useApiAction();
   return (
     <HoldButton
-      size="sm"
+      size="action"
       variant="ghost"
-      className="text-destructive hover:text-destructive"
+      className="text-bad hover:bg-bad-bg hover:text-bad"
       pending={action.pending}
       pendingText={`Deleting ${term.name}…`}
-      confirmText="Press again"
+      confirmText={`Press again to delete ${term.name}`}
+      armedLabel={<span className="text-[12.5px]">Delete?</span>}
       onConfirm={() =>
         action.run(async () => {
           const { data } = await deleteApiV1AdminAcademicTermsById({
@@ -80,7 +88,8 @@ export function DeleteTermButton({ term }: { term: AcademicTerm }) {
         })
       }
     >
-      Delete<span className="sr-only"> {term.name}</span>
+      <TrashIcon aria-hidden />
+      <span className="sr-only">Delete {term.name}</span>
     </HoldButton>
   );
 }

@@ -14,7 +14,9 @@ import { useFragmentToken } from "../hooks/use-fragment-token";
 function InvalidLink() {
   return (
     <AuthCard>
-      <h1 className="text-xl font-semibold">This link doesn&apos;t work</h1>
+      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+        This link doesn&apos;t work
+      </h1>
       <p className="mt-2 text-sm text-muted-foreground">
         It may have expired or already been used. Request a new one to reset
         your password.
@@ -73,7 +75,9 @@ export function ResetPasswordForm() {
   return (
     <AuthCardForm onSubmit={handleSubmit}>
       <div className="mb-6 space-y-1">
-        <h1 className="text-xl font-semibold">Set a new password</h1>
+        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+          Set a new password
+        </h1>
         <p className="text-sm text-muted-foreground">
           You&apos;ll be logged out on all devices, then you can sign in with
           your new password.

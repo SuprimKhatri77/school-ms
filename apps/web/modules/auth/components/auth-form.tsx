@@ -94,16 +94,11 @@ export function AuthForm(props: AuthFormProps) {
   return (
     <AuthCardForm onSubmit={handleSubmit}>
       <div className="mb-6 space-y-1">
-        <p className="text-xs uppercase tracking-widest text-muted-foreground">
-          School MS
-        </p>
-        <h1 className="text-xl font-semibold">
+        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
           {isRegister ? "Create your account" : "Welcome back"}
         </h1>
         <p className="text-sm text-muted-foreground">
-          {isRegister
-            ? "Register with the typed OpenAPI client."
-            : "Sign in with the typed OpenAPI client."}
+          {isRegister ? "Register to get access." : "Sign in to continue."}
         </p>
       </div>
 
@@ -140,7 +135,7 @@ export function AuthForm(props: AuthFormProps) {
           labelAside={
             isRegister ? undefined : (
               <Link
-                className="text-xs text-muted-foreground underline underline-offset-4"
+                className="rounded-sm text-[12.5px] text-link underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                 href="/auth/forgot-password"
               >
                 Forgot password?
@@ -154,10 +149,10 @@ export function AuthForm(props: AuthFormProps) {
         </Button>
       </FieldGroup>
 
-      <p className="mt-5 text-center text-sm text-muted-foreground">
-        {isRegister ? "Already have an account?" : "New to School MS?"}{" "}
+      <p className="mt-5 text-sm text-muted-foreground">
+        {isRegister ? "Already have an account?" : "No account yet?"}{" "}
         <Link
-          className="font-medium text-foreground underline underline-offset-4"
+          className="rounded-sm font-medium text-link underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
           href={isRegister ? "/auth/login" : "/auth/register"}
         >
           {isRegister ? "Sign in" : "Create an account"}

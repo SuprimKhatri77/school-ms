@@ -11,7 +11,9 @@ import { useFragmentToken } from "../hooks/use-fragment-token";
 function InvalidLink() {
   return (
     <AuthCard>
-      <h1 className="text-xl font-semibold">This link doesn&apos;t work</h1>
+      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+        This link doesn&apos;t work
+      </h1>
       <p className="mt-2 text-sm text-muted-foreground">
         It may have expired, already been used, or been replaced by a newer
         link. Enter your email to get a new one.
@@ -51,7 +53,9 @@ export function VerifyEmailStatus() {
     }
     return (
       <AuthCard>
-        <h1 className="text-xl font-semibold">Something went wrong</h1>
+        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+          Something went wrong
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           We couldn&apos;t verify your email just now. Your link still works.
         </p>
@@ -69,7 +73,9 @@ export function VerifyEmailStatus() {
   if (verify.isSuccess) {
     return (
       <AuthCard>
-        <h1 className="text-xl font-semibold">Email verified</h1>
+        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+          Email verified
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Your account is ready. Sign in to continue.
         </p>
@@ -80,7 +86,9 @@ export function VerifyEmailStatus() {
 
   return (
     <AuthCard role="status">
-      <h1 className="text-xl font-semibold">Verifying your email…</h1>
+      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+        Verifying your email…
+      </h1>
     </AuthCard>
   );
 }

@@ -27,7 +27,6 @@ type Values = {
   email: string;
   phone: string;
   address: string;
-  website: string;
   timezone: string;
   calendar: Calendar;
   currency: string;
@@ -41,7 +40,6 @@ const NEW_SCHOOL: Values = {
   email: "",
   phone: "",
   address: "",
-  website: "",
   timezone: "Asia/Kathmandu",
   calendar: "bs",
   currency: "NPR",
@@ -56,7 +54,6 @@ function initialValues(institution: Institution | null): Values {
     email: institution.email ?? "",
     phone: institution.phone ?? "",
     address: institution.address ?? "",
-    website: institution.website ?? "",
     timezone: institution.timezone,
     calendar: institution.calendar,
     currency: institution.currency,
@@ -104,7 +101,6 @@ export function InstitutionForm({
       email: optional(values.email),
       phone: optional(values.phone),
       address: optional(values.address),
-      website: optional(values.website),
       // Not editable here yet (uploads come later); sent back so saving
       // doesn't clear it.
       logo_url: institution?.logo_url,
@@ -120,7 +116,7 @@ export function InstitutionForm({
     <form
       onSubmit={save}
       noValidate
-      className="border border-border bg-card"
+      className="flex flex-col gap-8"
       aria-label="School settings"
     >
       <FormSection
@@ -136,7 +132,6 @@ export function InstitutionForm({
           autoComplete="organization"
           maxLength={200}
           required
-          className="sm:col-span-2"
         />
         <TextField
           id="short_name"
@@ -196,18 +191,6 @@ export function InstitutionForm({
           maxLength={500}
           className="sm:col-span-2"
         />
-        <TextField
-          id="website"
-          label="Website"
-          type="url"
-          value={values.website}
-          onChange={(value) => set("website", value)}
-          error={errors.website}
-          placeholder="https://"
-          autoComplete="url"
-          maxLength={500}
-          className="sm:col-span-2"
-        />
       </FormSection>
 
       <FormSection
@@ -240,6 +223,7 @@ export function InstitutionForm({
           value={values.timezone}
           onChange={(value) => set("timezone", value)}
           options={timeZones}
+          searchPlaceholder="Search time zones"
           error={errors.timezone}
         />
         <SelectField
@@ -248,12 +232,13 @@ export function InstitutionForm({
           value={values.currency}
           onChange={(value) => set("currency", value)}
           options={currencies}
+          searchPlaceholder="Search currencies"
           error={errors.currency}
         />
       </FormSection>
 
-      <div className="flex flex-col gap-3 border-t border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="sm:max-w-md">
+      <div className="sticky bottom-0 z-10 -mt-4 flex flex-col gap-3 bg-background py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="sm:max-w-xl">
           <FormAlert>{form.formError}</FormAlert>
         </div>
         <Button type="submit" pending={form.pending} className="sm:ml-auto">
@@ -264,6 +249,14 @@ export function InstitutionForm({
   );
 }
 
+/**
+ * One section of the settings: its own quiet panel, a title column on the
+ * left and the fields beside it in two columns (one on phones), so fields
+ * line up row by row across sections. A wide field or a radio group takes a
+ * row of its own with `sm:col-span-2`. Fields start at the top of their row,
+ * so a helper line under one doesn't push its neighbour. Sections sit apart
+ * with a gap, not divider lines.
+ */
 function FormSection({
   title,
   detail,
@@ -274,14 +267,16 @@ function FormSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-x-10 gap-y-5 border-b border-border px-5 py-6 last-of-type:border-b-0 sm:px-6 lg:grid-cols-[16rem_1fr]">
+    <section className="grid gap-x-10 gap-y-5 rounded-lg bg-panel px-4 py-6 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)]">
       <div className="space-y-1">
-        <h2 className="text-base font-semibold">{title}</h2>
-        <p className="text-[13px] leading-relaxed text-muted-foreground">
+        <h2 className="text-[15px] leading-snug font-semibold">{title}</h2>
+        <p className="text-[12.5px] leading-relaxed text-muted-foreground">
           {detail}
         </p>
       </div>
-      <div className="grid content-start gap-5 sm:grid-cols-2">{children}</div>
+      <div className="grid max-w-[880px] content-start items-start gap-x-5 gap-y-5 sm:grid-cols-2">
+        {children}
+      </div>
     </section>
   );
 }

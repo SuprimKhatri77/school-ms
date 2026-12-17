@@ -1,11 +1,10 @@
-import { PageHeaderSkeleton } from "@/components/layout/page-header-skeleton";
-import { YearListSkeleton } from "@/modules/admin/calendar/components/year-list";
+import { LoadingRegion, SkeletonText } from "@/components/ui/skeleton";
 
+/** The pane while the calendar's first page loads; the layout shows the rest. */
 export default function Loading() {
   return (
-    <>
-      <PageHeaderSkeleton />
-      <YearListSkeleton />
-    </>
+    <LoadingRegion label="the calendar">
+      <SkeletonText className="w-56" />
+    </LoadingRegion>
   );
 }

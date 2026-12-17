@@ -1,8 +1,8 @@
+import { Hint } from "@/components/ui/hint";
+import { Status } from "@/components/ui/status";
 import { ArrowLeftIcon, CalendarPlusIcon } from "@phosphor-icons/react/ssr";
 import type { AcademicYearDetail } from "@repo/types";
 import Link from "next/link";
-import { PageHeader } from "@/components/layout/page-header";
-import { PageHeaderSkeleton } from "@/components/layout/page-header-skeleton";
 import { EmptyState } from "@/components/states/empty-state";
 import {
   LoadingRegion,
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/skeleton";
 import { daysBetween, formatDate, todayIso } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
+import { monthSegments } from "../month-segments";
 import { yearProgress } from "../year-progress";
 import {
   DeleteTermButton,
@@ -20,11 +21,12 @@ import {
 import { AddTermButton, EditTermButton, EditYearButton } from "./year-dialogs";
 import { YearTimeline } from "./year-timeline";
 
+const plural = (count: number, word: string) =>
+  `${count} ${word}${count === 1 ? "" : "s"}`;
+
 /** Days from the first to the last day, both counted. */
-const length = (span: { starts_on: string; ends_on: string }) => {
-  const days = daysBetween(span.starts_on, span.ends_on) + 1;
-  return `${days} day${days === 1 ? "" : "s"}`;
-};
+const dayCount = (span: { starts_on: string; ends_on: string }) =>
+  daysBetween(span.starts_on, span.ends_on) + 1;
 
 export function BackToCalendar() {
   return (
@@ -38,50 +40,104 @@ export function BackToCalendar() {
   );
 }
 
-/** One year: its dates, its terms on a line and in a list, and its actions. */
+/** Where today stands against the year, in a few words. */
+function nowText(progress: ReturnType<typeof yearProgress>): string {
+  if (progress.phase === "before") {
+    return `Starts in ${plural(progress.daysUntilStart, "day")}`;
+  }
+  if (progress.phase === "after") return "Over";
+  if (progress.currentTerm) {
+    return `${progress.currentTerm.name}, ${plural(progress.currentTerm.daysLeft, "day")} left`;
+  }
+  if (progress.nextTerm) {
+    return `${progress.nextTerm.name} in ${plural(progress.nextTerm.daysUntil, "day")}`;
+  }
+  return `${plural(progress.daysLeftInYear, "day")} left`;
+}
+
+/** A date in the school's calendar, with the other calendar's muted beside. */
+function DateCell({
+  iso,
+  primary,
+  other,
+}: {
+  iso: string;
+  primary: "bs" | "ad";
+  other: "bs" | "ad";
+}) {
+  return (
+    <>
+      {formatDate(iso, primary, "medium")}
+      <span className="ml-1.5 text-[12.5px] text-muted-foreground">
+        {formatDate(iso, other, "medium")}
+        {other === "bs" ? " BS" : ""}
+      </span>
+    </>
+  );
+}
+
+/**
+ * One year in the pane beside the list: its name and actions, a strip of
+ * facts, the month timeline with its terms, and the terms in a table.
+ * Dates show in the school's calendar with the other one muted beside them.
+ */
 export async function YearDetail({ year }: { year: AcademicYearDetail }) {
   const dates = await getDateSettings();
-  const show = (iso: string) => formatDate(iso, dates.calendar, "medium");
+  const primary = dates.calendar;
+  const other = primary === "bs" ? "ad" : "bs";
+  const show = (iso: string) => formatDate(iso, primary, "medium");
+  const today = todayIso(dates.timeZone);
   const terms = [...year.terms].sort((a, b) =>
     a.starts_on.localeCompare(b.starts_on),
   );
-  const progress = yearProgress(year, terms, todayIso(dates.timeZone));
+  const progress = yearProgress(year, terms, today);
+  const months = monthSegments(year.starts_on, year.ends_on, today, primary);
+
+  const facts = [
+    { label: "Starts", value: show(year.starts_on) },
+    { label: "Ends", value: show(year.ends_on) },
+    { label: "Length", value: plural(dayCount(year), "day") },
+    { label: "Today", value: nowText(progress) },
+  ];
 
   return (
-    <>
-      <div className="space-y-3">
-        <BackToCalendar />
-        <PageHeader
-          title={year.name}
-          description={
-            <>
-              {show(year.starts_on)} – {show(year.ends_on)} · {length(year)}
-              {year.is_current ? (
-                <span className="font-medium text-primary">
-                  {" "}
-                  · Current year
-                </span>
-              ) : null}
-            </>
-          }
-          actions={
-            <>
-              {year.is_current ? null : <MakeCurrentButton year={year} />}
-              <EditYearButton year={year} />
-              <DeleteYearButton year={year} />
-            </>
-          }
-        />
-      </div>
+    <div className="flex flex-col gap-5">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="flex min-w-0 items-center gap-2 text-lg leading-7 font-semibold tracking-[-0.01em]">
+          <span className="truncate">{year.name}</span>
+          {year.is_current ? (
+            <Status tone="now" className="shrink-0">
+              Current
+            </Status>
+          ) : null}
+        </h2>
+        <div className="flex shrink-0 flex-wrap items-center gap-1">
+          {year.is_current ? null : <MakeCurrentButton year={year} />}
+          <Hint label="Edit year">
+            <EditYearButton year={year} />
+          </Hint>
+          <Hint label="Delete year: hold, or press twice">
+            <DeleteYearButton year={year} />
+          </Hint>
+        </div>
+      </header>
 
-      <section
-        aria-labelledby="terms-heading"
-        className="space-y-4 border border-border bg-card p-5 sm:p-6"
-      >
+      <dl className="flex flex-wrap gap-x-7 gap-y-2">
+        {facts.map((fact) => (
+          <div key={fact.label} className="grid">
+            <dt className="text-[12.5px] text-muted-foreground">
+              {fact.label}
+            </dt>
+            <dd className="text-[15px] font-semibold tabular">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section aria-labelledby="terms-heading" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="terms-heading" className="text-lg font-semibold">
+          <h3 id="terms-heading" className="text-[15px] font-semibold">
             Terms
-          </h2>
+          </h3>
           {terms.length > 0 ? <AddTermButton year={year} /> : null}
         </div>
 
@@ -98,55 +154,124 @@ export async function YearDetail({ year }: { year: AcademicYearDetail }) {
           <>
             <YearTimeline
               progress={progress}
+              months={months}
               startLabel={show(year.starts_on)}
               endLabel={show(year.ends_on)}
             />
-            <ul className="divide-y divide-border border-y border-border">
-              {terms.map((term) => (
-                <li
-                  key={term.id}
-                  className="flex flex-wrap items-center gap-x-6 gap-y-1 py-3"
-                >
-                  <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-6">
-                    <span className="block text-[15px] font-medium sm:w-44 sm:shrink-0">
-                      {term.name}
-                    </span>
-                    <span className="block text-[13px] text-muted-foreground tabular">
-                      {show(term.starts_on)} – {show(term.ends_on)} ·{" "}
-                      {length(term)}
-                    </span>
-                  </span>
-                  <span className="flex gap-1">
-                    <EditTermButton year={year} term={term} />
-                    <DeleteTermButton term={term} />
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="relative overflow-x-auto rounded-lg border border-border">
+              <table className="w-full min-w-[640px] border-collapse text-sm">
+                <caption className="sr-only">Terms of {year.name}</caption>
+                <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">
+                  <tr>
+                    <th scope="col" className="h-9 px-3 font-medium">
+                      Term
+                    </th>
+                    <th scope="col" className="h-9 px-3 font-medium">
+                      Starts
+                    </th>
+                    <th scope="col" className="h-9 px-3 font-medium">
+                      Ends
+                    </th>
+                    <th scope="col" className="h-9 px-3 text-right font-medium">
+                      Days
+                    </th>
+                    <th scope="col" className="h-9 px-3 font-medium">
+                      Status
+                    </th>
+                    <th scope="col" className="h-9 px-3">
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {terms.map((term) => {
+                    const live =
+                      term.starts_on <= today && today <= term.ends_on;
+                    const over = term.ends_on < today;
+                    return (
+                      <tr
+                        key={term.id}
+                        className="h-[38px] border-t border-border"
+                      >
+                        <th scope="row" className="px-3 text-left font-medium">
+                          {term.name}
+                        </th>
+                        <td className="px-3 whitespace-nowrap tabular">
+                          <DateCell
+                            iso={term.starts_on}
+                            primary={primary}
+                            other={other}
+                          />
+                        </td>
+                        <td className="px-3 whitespace-nowrap tabular">
+                          <DateCell
+                            iso={term.ends_on}
+                            primary={primary}
+                            other={other}
+                          />
+                        </td>
+                        <td className="px-3 text-right tabular">
+                          {dayCount(term)}
+                        </td>
+                        <td className="px-3">
+                          <Status tone={live ? "ok" : "neutral"}>
+                            {live
+                              ? "In progress"
+                              : over
+                                ? "Finished"
+                                : "Upcoming"}
+                          </Status>
+                        </td>
+                        <td className="px-3">
+                          <span className="flex justify-end gap-0.5">
+                            <Hint label="Edit">
+                              <EditTermButton year={year} term={term} />
+                            </Hint>
+                            <Hint label="Delete: hold, or press twice">
+                              <DeleteTermButton term={term} />
+                            </Hint>
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </>
         )}
       </section>
-    </>
+    </div>
   );
 }
 
+/** The pane's shape while a year loads: header, facts, timeline, table rows. */
 export function YearDetailSkeleton() {
   return (
-    <LoadingRegion label="the academic year" className="space-y-8">
-      <div className="space-y-3">
-        <SkeletonText className="w-32" />
-        <PageHeaderSkeleton />
+    <LoadingRegion label="the academic year" className="flex flex-col gap-5">
+      <div className="flex justify-between gap-3">
+        <Skeleton className="h-6 w-32" />
+        <Skeleton className="h-[34px] w-40" />
       </div>
-      <div className="space-y-4 border border-border bg-card p-5 sm:p-6">
-        <div className="flex justify-between">
-          <Skeleton className="h-5 w-20" />
-          <Skeleton className="h-9 w-28" />
-        </div>
-        <Skeleton className="h-12 w-full" />
+      <div className="flex gap-7">
+        {[0, 1, 2, 3].map((fact) => (
+          <div key={fact} className="space-y-1.5">
+            <SkeletonText className="h-3 w-12" />
+            <SkeletonText className="h-4 w-24" />
+          </div>
+        ))}
+      </div>
+      <Skeleton className="h-[76px] w-full" />
+      <div className="rounded-lg border border-border">
+        <div className="h-9 rounded-t-lg bg-tint" />
         {[0, 1, 2].map((row) => (
-          <div key={row} className="flex gap-6 py-1.5">
-            <SkeletonText className="w-28" />
-            <SkeletonText className="w-56" />
+          <div
+            key={row}
+            className="flex h-[38px] items-center gap-6 border-t border-border px-3"
+          >
+            <SkeletonText className="w-24" />
+            <SkeletonText className="w-40" />
+            <SkeletonText className="w-40" />
           </div>
         ))}
       </div>

@@ -2,10 +2,9 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const cardClassName =
-  "w-full max-w-sm border border-border bg-card p-6 text-card-foreground shadow-sm";
+const cardClassName = "w-full text-foreground";
 
-/** The bordered card each auth page sits in. */
+/** The block each auth page sits in; the layout supplies the width and background. */
 export function AuthCard({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn(cardClassName, className)} {...props} />;
 }
@@ -17,7 +16,7 @@ export function AuthCardForm({ className, ...props }: ComponentProps<"form">) {
   );
 }
 
-/** A centred link at the bottom of a card, like "Back to sign in". */
+/** A link at the bottom of a card, like "Back to sign in". */
 export function AuthCardLink({
   href,
   children,
@@ -26,8 +25,11 @@ export function AuthCardLink({
   children: ReactNode;
 }) {
   return (
-    <p className="mt-5 text-center text-sm">
-      <Link className="font-medium underline underline-offset-4" href={href}>
+    <p className="mt-5 text-sm">
+      <Link
+        className="rounded-sm font-medium text-link underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+        href={href}
+      >
         {children}
       </Link>
     </p>

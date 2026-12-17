@@ -31,17 +31,17 @@ export function DialogContent({
       <DialogPrimitive.Viewport className="fixed inset-0 z-50 grid place-items-center overflow-y-auto px-4 py-10">
         <DialogPrimitive.Popup
           className={cn(
-            "relative w-full max-w-md border border-border bg-card text-card-foreground shadow-[0_16px_48px_-12px_rgb(0_0_0/0.3)] outline-none transition-[scale,opacity] duration-200 ease-out-expo data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-none",
+            "relative w-full max-w-md rounded-lg border border-border bg-card text-card-foreground shadow-[0_16px_48px_-16px_rgb(0_0_0/0.28)] outline-none transition-[scale,opacity] duration-200 ease-out-expo data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-none",
             className,
           )}
         >
-          <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-            <div className="min-w-0 space-y-1">
-              <DialogPrimitive.Title className="text-lg font-semibold">
+          <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-3.5">
+            <div className="min-w-0 space-y-0.5">
+              <DialogPrimitive.Title className="text-[15px] font-semibold">
                 {title}
               </DialogPrimitive.Title>
               {description ? (
-                <DialogPrimitive.Description className="text-[13px] leading-relaxed text-muted-foreground">
+                <DialogPrimitive.Description className="text-[12.5px] leading-relaxed text-muted-foreground">
                   {description}
                 </DialogPrimitive.Description>
               ) : null}
@@ -52,7 +52,7 @@ export function DialogContent({
                   variant="ghost"
                   size="icon-sm"
                   aria-label="Close"
-                  className="-mr-2 -mt-1"
+                  className="-mr-2 -mt-0.5"
                 />
               }
             >

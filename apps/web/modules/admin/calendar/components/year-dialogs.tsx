@@ -1,6 +1,6 @@
 "use client";
 
-import { PlusIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import {
   postApiV1AdminAcademicYears,
   postApiV1AdminAcademicYearsByIdTerms,
@@ -50,7 +50,11 @@ export function EditYearButton({ year }: { year: AcademicYear }) {
       title={`Edit ${year.name}`}
       description="Its terms have to stay within the new dates."
       submitLabel="Save changes"
-      trigger={<Button variant="outline">Edit</Button>}
+      trigger={
+        <Button variant="ghost" size="action" aria-label={`Edit ${year.name}`}>
+          <PencilSimpleIcon aria-hidden />
+        </Button>
+      }
       onSubmit={async (body) => {
         const { data } = await putApiV1AdminAcademicYearsById({
           client: apiClient,
@@ -114,8 +118,8 @@ export function EditTermButton({
       min={year.starts_on}
       max={year.ends_on}
       trigger={
-        <Button variant="ghost" size="sm" aria-label={`Edit ${term.name}`}>
-          Edit
+        <Button variant="ghost" size="action" aria-label={`Edit ${term.name}`}>
+          <PencilSimpleIcon aria-hidden />
         </Button>
       }
       onSubmit={async (body) => {

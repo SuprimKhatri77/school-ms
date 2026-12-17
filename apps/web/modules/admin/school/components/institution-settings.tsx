@@ -35,31 +35,37 @@ export async function InstitutionSettings() {
   );
 }
 
+/** The settings panel's shape while it loads: three bands and the save bar. */
 export function InstitutionSettingsSkeleton() {
   return (
     <LoadingRegion label="the school's settings">
-      <div className="border border-border bg-card">
+      <div className="rounded-lg border border-border bg-card">
         {[3, 4, 3].map((fields, section) => (
           <div
             key={section}
-            className="grid gap-x-10 gap-y-5 border-b border-border px-5 py-6 sm:px-6 lg:grid-cols-[16rem_1fr]"
+            className="grid gap-x-8 gap-y-4 border-b border-border px-4 py-5 sm:px-5 lg:grid-cols-[220px_minmax(0,1fr)]"
           >
             <div className="space-y-2">
               <Skeleton className="h-4 w-28" />
               <SkeletonText className="w-52" />
             </div>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {Array.from({ length: fields }, (_, index) => (
-                <div key={index} className="space-y-2">
+                <div
+                  key={index}
+                  className={
+                    index === 0 ? "space-y-2 sm:col-span-2" : "space-y-2"
+                  }
+                >
                   <SkeletonText className="h-3 w-20" />
-                  <Skeleton className="h-9 w-full" />
+                  <Skeleton className="h-[34px] w-full" />
                 </div>
               ))}
             </div>
           </div>
         ))}
-        <div className="flex justify-end px-5 py-4 sm:px-6">
-          <Skeleton className="h-9 w-32" />
+        <div className="flex justify-end rounded-b-lg bg-tint px-4 py-3 sm:px-5">
+          <Skeleton className="h-[34px] w-32" />
         </div>
       </div>
     </LoadingRegion>

@@ -11,6 +11,7 @@ import { formatDate, todayIso } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
 import type { AdminOverview } from "../data";
 import { YearTimeline } from "@/modules/admin/calendar/components/year-timeline";
+import { monthSegments } from "@/modules/admin/calendar/month-segments";
 import { yearProgress } from "@/modules/admin/calendar/year-progress";
 
 const plural = (count: number, word: string) =>
@@ -47,6 +48,12 @@ export async function CurrentYear({ overview }: { overview: AdminOverview }) {
   const today = todayIso(dates.timeZone);
   const progress = yearProgress(year, year.terms, today);
   const show = (iso: string) => formatDate(iso, dates.calendar, "medium");
+  const months = monthSegments(
+    year.starts_on,
+    year.ends_on,
+    today,
+    dates.calendar,
+  );
 
   let status: string;
   if (progress.phase === "before") {
@@ -64,27 +71,28 @@ export async function CurrentYear({ overview }: { overview: AdminOverview }) {
   return (
     <section
       aria-labelledby="year-heading"
-      className="space-y-5 border border-border bg-card p-5 sm:p-6"
+      className="space-y-4 rounded-lg border border-border bg-card p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 id="year-heading" className="text-lg font-semibold">
+        <h2 id="year-heading" className="text-[15px] font-semibold">
           {year.name}
           <span className="font-normal text-muted-foreground">
             {" "}
             · current year
           </span>
         </h2>
-        <p className="text-[15px] font-medium">{status}</p>
+        <p className="text-sm font-medium">{status}</p>
       </div>
 
       <YearTimeline
         progress={progress}
+        months={months}
         startLabel={show(year.starts_on)}
         endLabel={show(year.ends_on)}
       />
 
       {year.terms.length === 0 ? (
-        <p className="text-[15px] text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           This year has no terms yet. Add them to show where the school is in
           the year.
         </p>
@@ -94,8 +102,8 @@ export async function CurrentYear({ overview }: { overview: AdminOverview }) {
             .sort((a, b) => a.starts_on.localeCompare(b.starts_on))
             .map((term) => (
               <li key={term.id} className="flex flex-col">
-                <span className="text-[15px] font-medium">{term.name}</span>
-                <span className="text-[13px] text-muted-foreground tabular">
+                <span className="text-sm font-medium">{term.name}</span>
+                <span className="text-[12.5px] text-muted-foreground tabular">
                   {show(term.starts_on)} – {show(term.ends_on)}
                 </span>
               </li>
@@ -109,13 +117,13 @@ export async function CurrentYear({ overview }: { overview: AdminOverview }) {
 export function CurrentYearSkeleton() {
   return (
     <LoadingRegion label="the current year">
-      <div className="space-y-5 border border-border bg-card p-5 sm:p-6">
+      <div className="space-y-4 rounded-lg border border-border bg-card p-4 sm:p-5">
         <div className="flex justify-between gap-6">
           <Skeleton className="h-5 w-48" />
           <Skeleton className="h-5 w-36" />
         </div>
         <div className="space-y-2">
-          <Skeleton className="h-12 w-full" />
+          <Skeleton className="h-[76px] w-full" />
           <div className="flex justify-between">
             <SkeletonText className="w-24" />
             <SkeletonText className="w-24" />

@@ -7,13 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Manrope for the interface; Mukta draws Devanagari (Nepali names). */
+  /* IBM Plex for everything; its Devanagari draws Nepali names and places. */
   --font-sans:
-    var(--font-manrope), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
-  /* Page titles and the date leaf. */
-  --font-heading: var(--font-crimson), var(--font-mukta), ui-serif, serif;
+    var(--font-plex-sans), var(--font-plex-devanagari), ui-sans-serif,
+    system-ui, sans-serif;
   /* Codes and identifiers only, never as a look. */
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -23,18 +22,33 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-field: var(--field);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-tint: var(--tint);
+  --color-panel: var(--panel);
+  --color-link: var(--link);
+  --color-hi: var(--hi);
+  --color-hi-bg: var(--hi-bg);
+  --color-hi-fg: var(--hi-fg);
   --color-destructive: var(--destructive);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-crimson: var(--crimson);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-mark: var(--ok-mark);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-mark: var(--warn-mark);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-mark: var(--bad-mark);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -47,100 +61,132 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* 6px on controls, 8px on panels, tables and dialogs. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /*
- * Paper and ink. A warm paper ground, navy ink, and the two colours of the
- * flag: blue does the work (buttons, links, focus, the rail), crimson only
- * marks today and the school's mark. Red for errors stays a separate, warmer
- * red so it never reads as branding.
+ * Deep teal and coral (the design direction in .claude/design/direction.md).
+ * Teal does the work: buttons, links, focus, selection. Coral only marks
+ * "now": today, the current year, an unsaved change. Dark mode uses neutral
+ * greys, never blue-tinted ones. Status colours (ok, warn, bad) are reserved
+ * for state and always come with a word or an icon.
  */
 :root {
-  --background: oklch(0.982 0.005 85);
-  --foreground: oklch(0.22 0.03 262);
-  --card: oklch(0.997 0.002 85);
-  --card-foreground: oklch(0.22 0.03 262);
-  --popover: oklch(0.997 0.002 85);
-  --popover-foreground: oklch(0.22 0.03 262);
-  --primary: oklch(0.42 0.15 262);
-  --primary-foreground: oklch(0.985 0.005 85);
-  --secondary: oklch(0.945 0.012 262);
-  --secondary-foreground: oklch(0.3 0.06 262);
-  --muted: oklch(0.951 0.007 85);
-  --muted-foreground: oklch(0.46 0.025 262);
-  --accent: oklch(0.945 0.012 262);
-  --accent-foreground: oklch(0.22 0.03 262);
-  --destructive: oklch(0.55 0.2 32);
-  --success: oklch(0.5 0.11 155);
-  --warning: oklch(0.6 0.13 70);
-  --crimson: oklch(0.52 0.2 22);
-  --border: oklch(0.895 0.01 85);
-  --input: oklch(0.85 0.012 85);
-  --ring: oklch(0.5 0.15 262);
-  --chart-1: oklch(0.42 0.15 262);
-  --chart-2: oklch(0.6 0.1 220);
-  --chart-3: oklch(0.52 0.2 22);
-  --chart-4: oklch(0.6 0.13 70);
-  --chart-5: oklch(0.5 0.11 155);
-  /* Square corners throughout, like a printed register. */
-  --radius: 0rem;
-  --sidebar: oklch(0.26 0.07 262);
-  --sidebar-foreground: oklch(0.95 0.01 262);
-  --sidebar-muted: oklch(0.76 0.03 262);
-  --sidebar-primary: oklch(0.985 0.005 85);
-  --sidebar-primary-foreground: oklch(0.26 0.07 262);
-  --sidebar-accent: oklch(0.33 0.075 262);
-  --sidebar-accent-foreground: oklch(0.99 0.003 85);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.8 0.08 262);
-  --shimmer: oklch(1 0 0 / 70%);
+  --background: #ffffff;
+  --foreground: #10201f;
+  --card: #ffffff;
+  --card-foreground: #10201f;
+  --popover: #ffffff;
+  --popover-foreground: #10201f;
+  --primary: #0c5e5b;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf2f1;
+  --secondary-foreground: #10201f;
+  --muted: #f1f6f6;
+  --muted-foreground: #526665;
+  --accent: #eaf2f1;
+  --accent-foreground: #10201f;
+  --hover: #eaf2f1;
+  --selected: #dff0ee;
+  --tint: #f1f6f6;
+  /* Settings sections: quieter than tint, so white fields still read. */
+  --panel: #f8fafa;
+  --link: #0c6b67;
+  --hi: #d4553c;
+  --hi-bg: #fde9e4;
+  --hi-fg: #9c3522;
+  --destructive: #b1241c;
+  --ok: #11663a;
+  --ok-bg: #e3f4e9;
+  --ok-mark: #2f9e5f;
+  --warn: #7f4c00;
+  --warn-bg: #fcefd6;
+  --warn-mark: #d99a1e;
+  --bad: #b1241c;
+  --bad-bg: #fcebea;
+  --bad-mark: #d2453b;
+  --border: #e0e8e8;
+  --border-strong: #c9d6d6;
+  --input: #c9d6d6;
+  --field: #ffffff;
+  --ring: #0c6b67;
+  /* Chart series, in this order, never cycled (checked for colour blindness). */
+  --chart-1: #00918a;
+  --chart-2: #b8860b;
+  --chart-3: #3b6fc4;
+  --chart-4: #e0674f;
+  --sidebar: #f3f7f7;
+  --sidebar-foreground: #10201f;
+  --sidebar-muted: #526665;
+  --sidebar-primary: #0c5e5b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dff0ee;
+  --sidebar-accent-foreground: #10201f;
+  --sidebar-border: #e0e8e8;
+  --sidebar-ring: #0c6b67;
+  --skeleton: #ececee;
+  --shimmer: #f7f7f8;
 }
 
 .dark {
-  --background: oklch(0.17 0.02 262);
-  --foreground: oklch(0.94 0.008 85);
-  --card: oklch(0.205 0.022 262);
-  --card-foreground: oklch(0.94 0.008 85);
-  --popover: oklch(0.22 0.024 262);
-  --popover-foreground: oklch(0.94 0.008 85);
-  --primary: oklch(0.76 0.11 262);
-  --primary-foreground: oklch(0.18 0.03 262);
-  --secondary: oklch(0.26 0.03 262);
-  --secondary-foreground: oklch(0.92 0.01 262);
-  --muted: oklch(0.235 0.022 262);
-  --muted-foreground: oklch(0.73 0.02 262);
-  --accent: oklch(0.27 0.032 262);
-  --accent-foreground: oklch(0.94 0.008 85);
-  --destructive: oklch(0.7 0.17 30);
-  --success: oklch(0.74 0.12 155);
-  --warning: oklch(0.8 0.12 75);
-  --crimson: oklch(0.68 0.18 22);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.7 0.11 262);
-  --chart-1: oklch(0.76 0.11 262);
-  --chart-2: oklch(0.72 0.09 220);
-  --chart-3: oklch(0.68 0.18 22);
-  --chart-4: oklch(0.8 0.12 75);
-  --chart-5: oklch(0.74 0.12 155);
-  --sidebar: oklch(0.135 0.022 262);
-  --sidebar-foreground: oklch(0.93 0.01 262);
-  --sidebar-muted: oklch(0.7 0.025 262);
-  --sidebar-primary: oklch(0.94 0.008 85);
-  --sidebar-primary-foreground: oklch(0.17 0.02 262);
-  --sidebar-accent: oklch(0.22 0.04 262);
-  --sidebar-accent-foreground: oklch(0.99 0.003 85);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.7 0.11 262);
-  --shimmer: oklch(1 0 0 / 7%);
+  --background: #111414;
+  --foreground: #e3eceb;
+  --card: #111414;
+  --card-foreground: #e3eceb;
+  --popover: #171b1b;
+  --popover-foreground: #e3eceb;
+  --primary: #2fb0a8;
+  --primary-foreground: #031917;
+  --secondary: #1b2121;
+  --secondary-foreground: #e3eceb;
+  --muted: #181d1d;
+  --muted-foreground: #95a6a5;
+  --accent: #1b2121;
+  --accent-foreground: #e3eceb;
+  --hover: #1b2121;
+  --selected: #133331;
+  --tint: #181d1d;
+  --panel: #161a1a;
+  --link: #55c9c1;
+  --hi: #ec7a60;
+  --hi-bg: #36190f;
+  --hi-fg: #f59a84;
+  --destructive: #ff8f86;
+  --ok: #6ad49a;
+  --ok-bg: #0f2a1b;
+  --ok-mark: #3fb877;
+  --warn: #f2b85a;
+  --warn-bg: #2e2210;
+  --warn-mark: #c9922c;
+  --bad: #ff8f86;
+  --bad-bg: #351715;
+  --bad-mark: #e5584d;
+  --border: #232a2a;
+  --border-strong: #323c3c;
+  --input: #323c3c;
+  --field: #131717;
+  --ring: #55c9c1;
+  --chart-1: #13a097;
+  --chart-2: #b8861a;
+  --chart-3: #4f85d6;
+  --chart-4: #d86a55;
+  --sidebar: #151919;
+  --sidebar-foreground: #e3eceb;
+  --sidebar-muted: #95a6a5;
+  --sidebar-primary: #2fb0a8;
+  --sidebar-primary-foreground: #031917;
+  --sidebar-accent: #133331;
+  --sidebar-accent-foreground: #e3eceb;
+  --sidebar-border: #232a2a;
+  --sidebar-ring: #55c9c1;
+  --skeleton: #1c1d1e;
+  --shimmer: #28292b;
 }
 
 @layer base {
@@ -157,7 +203,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: "cv11";
+    font-size: 14px;
   }
   ::selection {
     background: color-mix(in oklch, var(--primary) 22%, transparent);
@@ -170,13 +216,13 @@
 }
 
 /*
- * Loading placeholders: a block in the muted colour with a soft light sweeping
+ * Loading placeholders: a grey block with a lighter band sweeping
  * across. With reduced motion it stays a still block.
  */
 @utility skeleton {
   position: relative;
   overflow: hidden;
-  background-color: var(--muted);
+  background-color: var(--skeleton);
   &::after {
     content: "";
     position: absolute;
@@ -238,17 +284,102 @@
   --nc-hover: var(--accent);
   --nc-focus: var(--ring);
   --nc-disabled: var(--muted-foreground);
-  --nc-radius: var(--radius);
+  --nc-radius: 6px;
   --nc-font: inherit;
+}
+
+/* The field drawn like the app's other inputs: a line underneath, no box,
+   text in line with the label (see components/form/input-class.ts). */
+:root .nc-date-picker-field {
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  font-size: 0.875rem;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+:root .nc-date-picker-field:hover {
+  border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+:root .nc-date-picker-field:focus-within {
+  border-color: var(--ring);
+  box-shadow: inset 0 -1px 0 var(--ring);
 }
 
 /* Invalid: an error from the form (nc-invalid on the field) or text the
    picker can't read as a date (its own aria-invalid). */
-.nc-date-picker-field.nc-invalid,
-.nc-date-picker-field:has(.nc-date-picker-input[aria-invalid="true"]) {
+:root .nc-date-picker-field.nc-invalid,
+:root .nc-date-picker-field:has(.nc-date-picker-input[aria-invalid="true"]) {
   border-color: var(--destructive);
+  box-shadow: inset 0 -1px 0 var(--destructive);
 }
 
 .nc-date-picker-input[aria-invalid="true"] {
   text-decoration-color: var(--destructive);
+}
+
+/*
+ * Glossy buttons: a soft top-to-bottom sheen, a light line along the top
+ * edge and a darker rim, so a button reads as something to press. Pressing
+ * flattens it. Kept subtle: no glow, no bright gradient.
+ */
+@utility gloss-primary {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--primary) 84%, white) 0%,
+    var(--primary) 60%,
+    color-mix(in oklab, var(--primary) 92%, black) 100%
+  );
+  /* The rim is the border itself, so no page colour shows between the two. */
+  border-color: color-mix(in oklab, var(--primary) 78%, black);
+  background-clip: border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -1px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.16);
+
+  &:hover {
+    filter: brightness(1.06);
+  }
+  &:active {
+    filter: none;
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--primary) 92%, black),
+      var(--primary)
+    );
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+  }
+}
+
+@utility gloss-quiet {
+  background-image: linear-gradient(
+    to bottom,
+    var(--field),
+    color-mix(in oklab, var(--field) 95%, var(--foreground))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(0 0 0 / 0.06);
+
+  .dark & {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.05),
+      0 1px 2px rgb(0 0 0 / 0.3);
+  }
+  &:hover {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--field) 97%, var(--foreground)),
+      color-mix(in oklab, var(--field) 92%, var(--foreground))
+    );
+  }
+  &:active {
+    background-image: none;
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+  }
 }
