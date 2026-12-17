@@ -23,7 +23,6 @@ type institution struct {
 	Email     *string   `json:"email,omitempty"`
 	Phone     *string   `json:"phone,omitempty"`
 	Address   *string   `json:"address,omitempty"`
-	Website   *string   `json:"website,omitempty"`
 	LogoURL   *string   `json:"logo_url,omitempty"`
 	Timezone  string    `json:"timezone"`
 	Calendar  string    `json:"calendar"`
@@ -39,7 +38,6 @@ func newInstitution(i db.Institution) institution {
 		Email:     utils.TextPtr(i.Email),
 		Phone:     utils.TextPtr(i.Phone),
 		Address:   utils.TextPtr(i.Address),
-		Website:   utils.TextPtr(i.Website),
 		LogoURL:   utils.TextPtr(i.LogoUrl),
 		Timezone:  i.Timezone,
 		Calendar:  i.Calendar,
@@ -49,7 +47,7 @@ func newInstitution(i db.Institution) institution {
 }
 
 // GetInstitution serves both the public and the admin route: the settings are
-// the same, and the website header needs the name before anyone signs in.
+// the same, and the public site's header needs the name before anyone signs in.
 func (h *Handler) GetInstitution(c *gin.Context) {
 	row, err := h.Store.GetInstitution(c.Request.Context())
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -70,7 +68,6 @@ type institutionRequest struct {
 	Email     *string `json:"email" binding:"omitempty,email,max=254"`
 	Phone     *string `json:"phone" binding:"omitempty,max=30"`
 	Address   *string `json:"address" binding:"omitempty,max=500"`
-	Website   *string `json:"website" binding:"omitempty,max=500,https_url"`
 	LogoURL   *string `json:"logo_url" label:"Logo URL" binding:"omitempty,max=500,image_url"`
 	Timezone  string  `json:"timezone" binding:"required,max=64,iana_timezone"`
 	Calendar  string  `json:"calendar" binding:"required,oneof=bs ad"`
@@ -96,7 +93,6 @@ func (h *Handler) UpdateInstitution(c *gin.Context) {
 		Email:     utils.OptionalText(email),
 		Phone:     utils.OptionalText(req.Phone),
 		Address:   utils.OptionalText(req.Address),
-		Website:   utils.OptionalText(req.Website),
 		LogoUrl:   utils.OptionalText(req.LogoURL),
 		Timezone:  req.Timezone,
 		Calendar:  req.Calendar,

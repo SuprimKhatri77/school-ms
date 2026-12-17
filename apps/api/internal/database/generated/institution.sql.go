@@ -12,7 +12,7 @@ import (
 )
 
 const getInstitution = `-- name: GetInstitution :one
-SELECT id, name, short_name, kind, email, phone, address, website, logo_url, timezone, currency, created_at, updated_at, calendar FROM institution
+SELECT id, name, short_name, kind, email, phone, address, logo_url, timezone, currency, created_at, updated_at, calendar FROM institution
 `
 
 func (q *Queries) GetInstitution(ctx context.Context) (Institution, error) {
@@ -26,7 +26,6 @@ func (q *Queries) GetInstitution(ctx context.Context) (Institution, error) {
 		&i.Email,
 		&i.Phone,
 		&i.Address,
-		&i.Website,
 		&i.LogoUrl,
 		&i.Timezone,
 		&i.Currency,
@@ -39,9 +38,9 @@ func (q *Queries) GetInstitution(ctx context.Context) (Institution, error) {
 
 const upsertInstitution = `-- name: UpsertInstitution :one
 INSERT INTO institution (
-  id, name, short_name, kind, email, phone, address, website, logo_url, timezone, calendar, currency
+  id, name, short_name, kind, email, phone, address, logo_url, timezone, calendar, currency
 ) VALUES (
-  TRUE, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11
+  TRUE, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10
 )
 ON CONFLICT (id) DO UPDATE SET
   name       = EXCLUDED.name,
@@ -50,12 +49,11 @@ ON CONFLICT (id) DO UPDATE SET
   email      = EXCLUDED.email,
   phone      = EXCLUDED.phone,
   address    = EXCLUDED.address,
-  website    = EXCLUDED.website,
   logo_url   = EXCLUDED.logo_url,
   timezone   = EXCLUDED.timezone,
   calendar   = EXCLUDED.calendar,
   currency   = EXCLUDED.currency
-RETURNING id, name, short_name, kind, email, phone, address, website, logo_url, timezone, currency, created_at, updated_at, calendar
+RETURNING id, name, short_name, kind, email, phone, address, logo_url, timezone, currency, created_at, updated_at, calendar
 `
 
 type UpsertInstitutionParams struct {
@@ -65,7 +63,6 @@ type UpsertInstitutionParams struct {
 	Email     pgtype.Text `json:"email"`
 	Phone     pgtype.Text `json:"phone"`
 	Address   pgtype.Text `json:"address"`
-	Website   pgtype.Text `json:"website"`
 	LogoUrl   pgtype.Text `json:"logo_url"`
 	Timezone  string      `json:"timezone"`
 	Calendar  string      `json:"calendar"`
@@ -80,7 +77,6 @@ func (q *Queries) UpsertInstitution(ctx context.Context, arg UpsertInstitutionPa
 		arg.Email,
 		arg.Phone,
 		arg.Address,
-		arg.Website,
 		arg.LogoUrl,
 		arg.Timezone,
 		arg.Calendar,
@@ -95,7 +91,6 @@ func (q *Queries) UpsertInstitution(ctx context.Context, arg UpsertInstitutionPa
 		&i.Email,
 		&i.Phone,
 		&i.Address,
-		&i.Website,
 		&i.LogoUrl,
 		&i.Timezone,
 		&i.Currency,

@@ -281,7 +281,6 @@ export type InstitutionResponse = {
         email?: string;
         phone?: string;
         address?: string;
-        website?: string;
         logo_url?: string;
         timezone: string;
         calendar: 'bs' | 'ad';
@@ -297,7 +296,6 @@ export type InstitutionBody = {
     email?: string;
     phone?: string;
     address?: string;
-    website?: string;
     logo_url?: string;
     timezone: string;
     calendar: 'bs' | 'ad';

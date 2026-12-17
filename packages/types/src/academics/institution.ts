@@ -52,7 +52,6 @@ export const InstitutionSchema = z.object({
   email: z.string().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),
-  website: z.string().optional(),
   logo_url: z.string().optional(),
   /** An IANA zone name such as Asia/Kathmandu. */
   timezone: z.string(),
@@ -72,12 +71,6 @@ export const InstitutionBodySchema = z.object({
   email: z.email().max(254).optional(),
   phone: z.string().max(30).optional(),
   address: z.string().max(500).optional(),
-  /** An https link; http would be mixed content on the site. */
-  website: z
-    .url({ protocol: /^https$/, error: labelled("must be an https:// link") })
-    .max(500)
-    .refine(hasNoUserInfo, noUserInfo)
-    .optional(),
   /** An image on Cloudinary, the one image host the web app's CSP allows. */
   logo_url: z
     .url({

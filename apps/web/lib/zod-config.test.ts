@@ -253,11 +253,14 @@ describe("matches the API's messages", () => {
         ["kind", "castle", "Choose a valid kind"], // oneof
         // max
         ["short_name", long(51), "Short name cannot exceed 50 characters"],
-        // https_url
-        ["website", "http://example.com", "Website must be an https:// link"],
         [
           "logo_url", // image_url
           "https://example.com/a.png",
+          "Logo URL must be an image uploaded to res.cloudinary.com",
+        ],
+        [
+          "logo_url", // image_url, https only
+          "http://res.cloudinary.com/a.png",
           "Logo URL must be an image uploaded to res.cloudinary.com",
         ],
         [
@@ -321,9 +324,9 @@ describe("a field's own message", () => {
   });
 
   test("on a URL, leaves its length to the map", () => {
-    const website = `https://example.com/${"a".repeat(500)}`;
-    expect(messageFor(InstitutionBodySchema, { website }, "website")).toBe(
-      "Website cannot exceed 500 characters",
+    const logo_url = `https://res.cloudinary.com/${"a".repeat(500)}`;
+    expect(messageFor(InstitutionBodySchema, { logo_url }, "logo_url")).toBe(
+      "Logo URL cannot exceed 500 characters",
     );
   });
 
@@ -331,10 +334,10 @@ describe("a field's own message", () => {
     expect(
       messageFor(
         InstitutionBodySchema,
-        { website: "https://user:pass@example.com" },
-        "website",
+        { logo_url: "https://user:pass@res.cloudinary.com/a.png" },
+        "logo_url",
       ),
-    ).toBe("Website must not contain a user name or password");
+    ).toBe("Logo URL must not contain a user name or password");
     expect(
       messageFor(
         InstitutionBodySchema,
@@ -345,9 +348,6 @@ describe("a field's own message", () => {
   });
 
   test("text that isn't a link gets the link's message", () => {
-    expect(
-      messageFor(InstitutionBodySchema, { website: "nope" }, "website"),
-    ).toBe("Website must be an https:// link");
     expect(
       messageFor(InstitutionBodySchema, { logo_url: "nope" }, "logo_url"),
     ).toBe("Logo URL must be an image uploaded to res.cloudinary.com");
