@@ -26,7 +26,7 @@ type LoginRequest struct {
 // dummyPasswordHash is compared against when the email is unknown, so that path
 // takes as long as a wrong password and response time doesn't reveal which emails exist.
 var dummyPasswordHash = sync.OnceValue(func() []byte {
-	hash, err := bcrypt.GenerateFromPassword([]byte("dummy-password-for-timing"), bcrypt.DefaultCost)
+	hash, err := bcrypt.GenerateFromPassword([]byte("dummy-password-for-timing"), constants.PasswordHashCost)
 	if err != nil {
 		panic(err)
 	}
@@ -44,6 +44,9 @@ func (h *Handler) Login(c *gin.Context) {
 	req.Email = utils.NormalizeEmail(req.Email)
 
 	if !ratelimit.Check(c, h.Limiter, ratelimit.LoginPerAccount, ratelimit.AccountKey(c, req.Email)) {
+		return
+	}
+	if !ratelimit.Check(c, h.Limiter, ratelimit.LoginPerAccountAnyIP, ratelimit.HashEmail(req.Email)) {
 		return
 	}
 

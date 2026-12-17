@@ -98,7 +98,7 @@ func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presente
 		ID:                sess.ID,
 		NewTokenHash:      session.HashToken(tokens.RefreshToken),
 		ExpectedTokenHash: presentedHash,
-		ExpiresAt:         pgtype.Timestamptz{Time: time.Now().Add(h.Config.RefreshTokenTTL), Valid: true},
+		ExpiresAt:         pgtype.Timestamptz{Time: rotatedExpiry(h.Config, sess, time.Now()), Valid: true},
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
 		h.handleLostRace(c, user, sess.ID, presentedHash, loadedAt)
@@ -113,6 +113,18 @@ func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presente
 	session.SetCookies(c, h.Config, tokens.AccessToken, tokens.RefreshToken)
 	rlog.Info(c, "tokens rotated successfully", "user_id", user.ID)
 	response.OK(c, http.StatusOK, "Tokens refreshed", nil)
+}
+
+// rotatedExpiry is when a session ends after this refresh: RefreshTokenTTL
+// from now, but never later than SessionMaxLifetime after login.
+func rotatedExpiry(cfg *config.Config, sess db.Session, now time.Time) time.Time {
+	expiry := now.Add(cfg.RefreshTokenTTL)
+	if cfg.SessionMaxLifetime > 0 && sess.CreatedAt.Valid {
+		if limit := sess.CreatedAt.Time.Add(cfg.SessionMaxLifetime); limit.Before(expiry) {
+			expiry = limit
+		}
+	}
+	return expiry
 }
 
 // handleLostRace runs when another request rotated the token between this

@@ -11,6 +11,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
+	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
 )
 
 func TestLogin(t *testing.T) {
@@ -92,10 +93,25 @@ func TestLogin(t *testing.T) {
 		user := testUser(t)
 		serve(newHandler(&fakeRepo{user: user}, limiter).Login, `{"email":"ada@example.com","password":"`+testPassword+`"}`)
 		serve(newHandler(&fakeRepo{user: user}, limiter).Login, `{"email":"ADA@example.com","password":"`+testPassword+`"}`)
-		if assert.Len(t, limiter.keys, 2) {
-			assert.Equal(t, limiter.keys[0], limiter.keys[1])
+		if assert.Len(t, limiter.keys, 4, "two rules per attempt") {
+			assert.Equal(t, limiter.keys[0], limiter.keys[2])
+			assert.Equal(t, limiter.keys[1], limiter.keys[3])
 		}
-		assert.NotContains(t, limiter.keys[0], "ada@example.com", "key contains the raw email")
+		for _, key := range limiter.keys {
+			assert.NotContains(t, key, "ada@example.com", "key contains the raw email")
+		}
+	})
+
+	t.Run("the cap across all addresses blocks, whatever the IP", func(t *testing.T) {
+		repo := &fakeRepo{user: testUser(t)}
+		limiter := &fakeLimiter{blockRule: "login:account-any-ip"}
+		w := serve(newHandler(repo, limiter).Login, `{"email":"ada@example.com","password":"`+testPassword+`"}`)
+		require.Equal(t, http.StatusTooManyRequests, w.Code)
+		assert.Empty(t, repo.lookedUp, "user was looked up despite the limit")
+		if assert.Len(t, limiter.keys, 2) {
+			assert.Equal(t, "ratelimit:login:account-any-ip:"+ratelimit.HashEmail("ada@example.com"), limiter.keys[1],
+				"keyed on the account alone")
+		}
 	})
 
 	t.Run("invalid body is rejected before the limiter and the lookup", func(t *testing.T) {

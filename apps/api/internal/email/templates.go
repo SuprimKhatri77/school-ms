@@ -27,12 +27,19 @@ var verificationHTML = template.Must(template.New("email_verification").Parse(`<
 <p>This link expires in {{.Hours}} hours. If you didn't create an account, you can ignore this email.</p>
 `))
 
+var accountExistsHTML = template.Must(template.New("account_exists").Parse(`<p>Hi {{.Name}},</p>
+<p>Someone tried to create a {{.AppName}} account with this email address, which already has one.</p>
+<p>If it was you, <a href="{{.URL}}">log in</a>, or <a href="{{.ResetURL}}">reset your password</a> if you've forgotten it.</p>
+<p>If it wasn't you, you can ignore this email. Nothing about your account has changed.</p>
+`))
+
 type templateData struct {
-	AppName string
-	Name    string
-	URL     string
-	Minutes int
-	Hours   int
+	AppName  string
+	Name     string
+	URL      string
+	ResetURL string
+	Minutes  int
+	Hours    int
 }
 
 // PasswordResetEmail builds the email containing a reset link.
@@ -85,6 +92,25 @@ func VerificationEmail(to, name, verifyURL string, validFor time.Duration) (Mess
 		Text: fmt.Sprintf(
 			"Hi %s,\n\nConfirm this is your email address to finish setting up your %s account. Open this link:\n\n%s\n\nThis link expires in %d hours. If you didn't create an account, you can ignore this email.\n",
 			name, AppName, verifyURL, hours,
+		),
+		HTML: html,
+	}, nil
+}
+
+// AccountExistsEmail is sent instead of an error when someone registers with an
+// address that already has an account, so the register form can't be used to
+// find out who has one.
+func AccountExistsEmail(to, name, loginURL, resetURL string) (Message, error) {
+	html, err := render(accountExistsHTML, templateData{AppName: AppName, Name: name, URL: loginURL, ResetURL: resetURL})
+	if err != nil {
+		return Message{}, err
+	}
+	return Message{
+		To:      to,
+		Subject: fmt.Sprintf("You already have a %s account", AppName),
+		Text: fmt.Sprintf(
+			"Hi %s,\n\nSomeone tried to create a %s account with this email address, which already has one.\n\nIf it was you, log in:\n\n%s\n\nor reset your password if you've forgotten it:\n\n%s\n\nIf it wasn't you, you can ignore this email. Nothing about your account has changed.\n",
+			name, AppName, loginURL, resetURL,
 		),
 		HTML: html,
 	}, nil

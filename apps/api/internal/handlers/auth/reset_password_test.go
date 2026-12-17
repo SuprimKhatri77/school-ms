@@ -35,8 +35,9 @@ func TestResetPassword(t *testing.T) {
 			assert.Contains(t, setCookies(w), name, "cookie %s should be cleared", name)
 			assert.Empty(t, setCookies(w)[name], "cookie %s should be cleared", name)
 		}
-		if assert.Len(t, limiter.cleared, 1) {
+		if assert.Len(t, limiter.cleared, 2, "this client's limit and the one across all addresses") {
 			assert.True(t, strings.HasPrefix(limiter.cleared[0], "ratelimit:login:account:"), "cleared = %v", limiter.cleared)
+			assert.True(t, strings.HasPrefix(limiter.cleared[1], "ratelimit:login:account-any-ip:"), "cleared = %v", limiter.cleared)
 		}
 		if assert.Len(t, mailer.sent, 1) {
 			assert.Contains(t, mailer.sent[0].Subject, "changed")

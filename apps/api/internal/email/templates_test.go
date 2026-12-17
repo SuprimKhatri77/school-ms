@@ -42,8 +42,10 @@ func TestEmailsEscapeNamesInHTML(t *testing.T) {
 	require.NoError(t, err)
 	changed, err := PasswordChangedEmail("a@example.com", name)
 	require.NoError(t, err)
+	exists, err := AccountExistsEmail("a@example.com", name, "https://example.com/login", "https://example.com/reset")
+	require.NoError(t, err)
 
-	for _, html := range []string{reset.HTML, changed.HTML} {
+	for _, html := range []string{reset.HTML, changed.HTML, exists.HTML} {
 		assert.NotContains(t, html, "<script>", "name was not escaped")
 	}
 }
@@ -53,4 +55,17 @@ func TestPasswordChangedEmail(t *testing.T) {
 	require.NoError(t, err)
 	assert.Contains(t, msg.Subject, "changed")
 	assert.Contains(t, msg.Text, "logged out")
+}
+
+func TestAccountExistsEmail(t *testing.T) {
+	login, reset := "https://app.example.com/auth/login", "https://app.example.com/auth/forgot-password"
+	msg, err := AccountExistsEmail("ada@example.com", "Ada", login, reset)
+	require.NoError(t, err)
+
+	assert.Equal(t, "ada@example.com", msg.To)
+	assert.Contains(t, msg.Subject, "already have")
+	for _, body := range []string{msg.Text, msg.HTML} {
+		assert.Contains(t, body, login, "body is missing the login link")
+		assert.Contains(t, body, reset, "body is missing the reset link")
+	}
 }

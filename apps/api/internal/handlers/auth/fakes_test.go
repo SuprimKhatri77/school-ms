@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -131,8 +132,10 @@ func (r *resetRepo) ResetPasswordWithToken(_ context.Context, params db.ResetPas
 
 type fakeLimiter struct {
 	blocked bool
-	keys    []string
-	cleared []string
+	// blockRule blocks only keys of this rule, such as "login:account-any-ip".
+	blockRule string
+	keys      []string
+	cleared   []string
 }
 
 func (l *fakeLimiter) Clear(_ context.Context, key string) error {
@@ -142,6 +145,9 @@ func (l *fakeLimiter) Clear(_ context.Context, key string) error {
 
 func (l *fakeLimiter) Allow(_ context.Context, key string, _ int, _ time.Duration) (bool, time.Duration, error) {
 	l.keys = append(l.keys, key)
+	if l.blockRule != "" {
+		return !strings.HasPrefix(key, "ratelimit:"+l.blockRule+":"), time.Minute, nil
+	}
 	return !l.blocked, time.Minute, nil
 }
 

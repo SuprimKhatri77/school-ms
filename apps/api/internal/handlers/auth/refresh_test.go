@@ -196,3 +196,20 @@ func TestWithinGrace(t *testing.T) {
 		})
 	}
 }
+
+func TestRotatedExpiry(t *testing.T) {
+	cfg := testConfig()
+	cfg.RefreshTokenTTL = 30 * 24 * time.Hour
+	cfg.SessionMaxLifetime = 90 * 24 * time.Hour
+	now := time.Date(2026, 12, 17, 10, 0, 0, 0, time.UTC)
+	loggedIn := func(ago time.Duration) db.Session {
+		return db.Session{CreatedAt: pgtype.Timestamptz{Time: now.Add(-ago), Valid: true}}
+	}
+
+	assert.Equal(t, now.Add(30*24*time.Hour), rotatedExpiry(cfg, loggedIn(time.Hour), now),
+		"a fresh session gets the full refresh TTL")
+	assert.Equal(t, now.Add(10*24*time.Hour), rotatedExpiry(cfg, loggedIn(80*24*time.Hour), now),
+		"refreshing never takes a session past its lifetime")
+	assert.False(t, rotatedExpiry(cfg, loggedIn(91*24*time.Hour), now).After(now),
+		"a session past its lifetime can't be extended")
+}

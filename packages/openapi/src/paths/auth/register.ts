@@ -8,7 +8,7 @@ export function registerRegisterPath() {
     path: "/api/v1/auth/register",
     summary: "Register a new user",
     description:
-      "Creates a new member account and emails a link to verify the address. It doesn't log the user in: login is refused until the email is verified.",
+      "Creates a new member account and emails a link to verify the address. It doesn't log the user in: login is refused until the email is verified. The answer is the same when the address already has an account, so this can't be used to find out who has one; the owner gets an email instead (a new verification link if they never verified).",
     request: {
       body: {
         content: {
@@ -18,13 +18,13 @@ export function registerRegisterPath() {
     },
     responses: {
       201: {
-        description: "Account created and verification email queued",
+        description:
+          "Registration accepted; an email is on its way to the address",
         content: {
           "application/json": { schema: schemas.AuthSuccessResponse },
         },
       },
       400: errorResponse("Validation failed"),
-      409: errorResponse("User already exists"),
       413: errorResponse("Request body is too large"),
       429: errorResponse("Too many registration attempts"),
       500: errorResponse("Internal server error"),
