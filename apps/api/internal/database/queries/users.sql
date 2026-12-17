@@ -20,7 +20,7 @@ WHERE email = $1;
 
 -- name: ListUsers :many
 SELECT
-  id, name, email, roles, image_url, email_verified_at, created_at, updated_at
+  id, name, email, roles, permissions, image_url, email_verified_at, created_at, updated_at
 FROM users
 WHERE
   (
@@ -99,6 +99,27 @@ SELECT
   e.id, e.role, e.action, e.created_at,
   e.actor_id, a.name AS actor_name
 FROM user_role_events e
+LEFT JOIN users a ON a.id = e.actor_id
+WHERE e.user_id = $1
+ORDER BY e.created_at DESC, e.id
+LIMIT 50;
+
+-- name: SetUserPermissions :one
+UPDATE users SET
+  permissions = @permissions::TEXT[]
+WHERE id = @id
+RETURNING *;
+
+-- name: InsertUserPermissionEvents :exec
+INSERT INTO user_permission_events (user_id, permission, action, actor_id)
+SELECT @user_id, permission, @action, sqlc.narg('actor_id')::UUID
+FROM unnest(@permissions::TEXT[]) AS permission;
+
+-- name: ListUserPermissionEvents :many
+SELECT
+  e.id, e.permission, e.action, e.created_at,
+  e.actor_id, a.name AS actor_name
+FROM user_permission_events e
 LEFT JOIN users a ON a.id = e.actor_id
 WHERE e.user_id = $1
 ORDER BY e.created_at DESC, e.id

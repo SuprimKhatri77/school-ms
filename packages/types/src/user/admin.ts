@@ -2,12 +2,22 @@ import { z } from "zod";
 import { createApiResponseSchema, PaginationMetaSchema } from "../api/response";
 import { UserRoleSchema } from "./user";
 
+/**
+ * Abilities granted to individual users on top of their roles. impersonate
+ * lets an admin view the app as another user, read-only; superadmins have it
+ * without a grant.
+ */
+export const PermissionSchema = z.enum(["impersonate"]);
+
+export type Permission = z.infer<typeof PermissionSchema>;
+
 /** A row in the admin user list. */
 export const AdminUserSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   email: z.email(),
   roles: z.array(UserRoleSchema),
+  permissions: z.array(PermissionSchema),
   image_url: z.url().optional(),
   email_verified: z.boolean(),
   created_at: z.iso.datetime({ offset: true }),
@@ -26,9 +36,21 @@ export const RoleEventSchema = z.object({
 
 export type RoleEvent = z.infer<typeof RoleEventSchema>;
 
-/** One user in the admin area, with their recent role changes. */
+export const PermissionEventSchema = z.object({
+  id: z.uuid(),
+  permission: PermissionSchema,
+  action: z.enum(["granted", "revoked"]),
+  actor_id: z.uuid().optional(),
+  actor_name: z.string().optional(),
+  created_at: z.iso.datetime({ offset: true }),
+});
+
+export type PermissionEvent = z.infer<typeof PermissionEventSchema>;
+
+/** One user in the admin area, with their recent role and permission changes. */
 export const AdminUserDetailSchema = AdminUserSchema.extend({
   role_events: z.array(RoleEventSchema),
+  permission_events: z.array(PermissionEventSchema),
 });
 
 export type AdminUserDetail = z.infer<typeof AdminUserDetailSchema>;
@@ -48,6 +70,15 @@ export const SetUserRolesBodySchema = z.object({
 });
 
 export type SetUserRolesBody = z.infer<typeof SetUserRolesBodySchema>;
+
+/** The user's complete set of permissions after the change. */
+export const SetUserPermissionsBodySchema = z.object({
+  permissions: z.array(PermissionSchema).max(1),
+});
+
+export type SetUserPermissionsBody = z.infer<
+  typeof SetUserPermissionsBodySchema
+>;
 
 export const AdminUserListResponseSchema = createApiResponseSchema(
   z.array(AdminUserSchema),

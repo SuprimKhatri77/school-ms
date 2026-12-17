@@ -34,6 +34,12 @@ const (
 	RoleChangeForbidden = "ROLE_CHANGE_FORBIDDEN"
 	LastSuperadmin      = "LAST_SUPERADMIN"
 
+	// impersonation
+	ImpersonationReadOnly   = "IMPERSONATION_READ_ONLY"
+	ImpersonationNotAllowed = "IMPERSONATION_NOT_ALLOWED"
+	NotImpersonating        = "NOT_IMPERSONATING"
+	PermissionRequiresAdmin = "PERMISSION_REQUIRES_ADMIN"
+
 	// academic records (institution, years, programs, subjects, sections,
 	// enrollments). NOT_FOUND, ALREADY_EXISTS and IN_USE are shared by them all;
 	// the message names the record.

@@ -2,6 +2,7 @@ package session
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/suprimkhatri77/school-ms/api/internal/config"
@@ -26,6 +27,23 @@ func SetCookies(c *gin.Context, cfg *config.Config, accessToken, refreshToken st
 // SetAccessCookie replaces only the access token, leaving the refresh token as is.
 func SetAccessCookie(c *gin.Context, cfg *config.Config, accessToken string) {
 	setCookie(c, cfg, AccessTokenCookie, accessToken, cfg.AccessCookieMaxAge(), true)
+}
+
+// ImpersonationTTL is how long an impersonation lasts. There is no refresh;
+// the impersonator starts a new one if they need longer.
+const ImpersonationTTL = 15 * time.Minute
+
+// SetImpersonationCookie puts an impersonation token in place of the access
+// token, for as long as the token lasts. The refresh token stays the
+// impersonator's own.
+func SetImpersonationCookie(c *gin.Context, cfg *config.Config, accessToken string, ttl time.Duration) {
+	setCookie(c, cfg, AccessTokenCookie, accessToken, int(ttl.Seconds()), true)
+}
+
+// ClearAccessCookie removes only the access token. The next request refreshes
+// it from the refresh token, which ends an impersonation in the browser.
+func ClearAccessCookie(c *gin.Context, cfg *config.Config) {
+	setCookie(c, cfg, AccessTokenCookie, "", -1, true)
 }
 
 // ClearCookies removes the session cookies.

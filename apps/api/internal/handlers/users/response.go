@@ -16,6 +16,7 @@ type userSummary struct {
 	Name          string    `json:"name"`
 	Email         string    `json:"email"`
 	Roles         []string  `json:"roles"`
+	Permissions   []string  `json:"permissions"`
 	ImageURL      *string   `json:"image_url,omitempty"`
 	EmailVerified bool      `json:"email_verified"`
 	CreatedAt     time.Time `json:"created_at"`
@@ -27,6 +28,7 @@ func newUserSummary(row db.ListUsersRow) userSummary {
 		Name:          row.Name,
 		Email:         row.Email,
 		Roles:         constants.NormalizeRoles(row.Roles),
+		Permissions:   constants.NormalizeRoles(row.Permissions),
 		ImageURL:      textPtr(row.ImageUrl),
 		EmailVerified: row.EmailVerifiedAt.Valid,
 		CreatedAt:     row.CreatedAt.Time,
@@ -46,21 +48,47 @@ type roleEvent struct {
 // in @repo/types.
 type userDetail struct {
 	userSummary
-	RoleEvents []roleEvent `json:"role_events"`
+	RoleEvents       []roleEvent       `json:"role_events"`
+	PermissionEvents []permissionEvent `json:"permission_events"`
 }
 
-func newUserDetail(user db.User, events []db.ListUserRoleEventsRow) userDetail {
+type permissionEvent struct {
+	ID         string    `json:"id"`
+	Permission string    `json:"permission"`
+	Action     string    `json:"action"`
+	ActorID    *string   `json:"actor_id,omitempty"`
+	ActorName  *string   `json:"actor_name,omitempty"`
+	CreatedAt  time.Time `json:"created_at"`
+}
+
+func newUserDetail(user db.User, events []db.ListUserRoleEventsRow, permissionEvents []db.ListUserPermissionEventsRow) userDetail {
 	detail := userDetail{
 		userSummary: userSummary{
 			ID:            uuidString(user.ID),
 			Name:          user.Name,
 			Email:         user.Email,
 			Roles:         constants.NormalizeRoles(user.Roles),
+			Permissions:   constants.NormalizeRoles(user.Permissions),
 			ImageURL:      textPtr(user.ImageUrl),
 			EmailVerified: user.EmailVerifiedAt.Valid,
 			CreatedAt:     user.CreatedAt.Time,
 		},
-		RoleEvents: make([]roleEvent, 0, len(events)),
+		RoleEvents:       make([]roleEvent, 0, len(events)),
+		PermissionEvents: make([]permissionEvent, 0, len(permissionEvents)),
+	}
+	for _, e := range permissionEvents {
+		event := permissionEvent{
+			ID:         uuidString(e.ID),
+			Permission: e.Permission,
+			Action:     e.Action,
+			ActorName:  textPtr(e.ActorName),
+			CreatedAt:  e.CreatedAt.Time,
+		}
+		if e.ActorID.Valid {
+			id := uuidString(e.ActorID)
+			event.ActorID = &id
+		}
+		detail.PermissionEvents = append(detail.PermissionEvents, event)
 	}
 	for _, e := range events {
 		event := roleEvent{

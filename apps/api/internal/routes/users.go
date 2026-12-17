@@ -21,4 +21,5 @@ func setupUserRoutes(router *gin.RouterGroup, deps Deps) {
 	r.GET("", h.List)
 	r.GET("/:id", h.Get)
 	r.PUT("/:id/roles", h.SetRoles)
+	r.PUT("/:id/permissions", h.SetPermissions)
 }

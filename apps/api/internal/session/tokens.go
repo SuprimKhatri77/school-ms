@@ -84,6 +84,23 @@ func NewAccessToken(cfg *config.Config, user db.User, sessionID pgtype.UUID, iss
 // carrying roles read before the change must count as older, even when it is
 // signed a moment after.
 func SignAccess(cfg *config.Config, user db.User, jti uuid.UUID, sessionID pgtype.UUID, issuedAt time.Time) (string, error) {
+	issuedAt = issuedAt.Truncate(time.Millisecond)
+	return signAccess(cfg, user, jti, sessionID, issuedAt, issuedAt.Add(cfg.AccessTokenTTL), nil)
+}
+
+// SignImpersonation signs an access token for target on behalf of act, for the
+// impersonation session sessionID, valid until expiresAt (the session's). There
+// is no refresh token: when it expires, the impersonator's own refresh token
+// brings back their access. issuedAt is when the impersonator and target were
+// read, as for SignAccess.
+func SignImpersonation(cfg *config.Config, target db.User, sessionID pgtype.UUID, act Impersonator, issuedAt, expiresAt time.Time) (string, error) {
+	if act.UserID == "" || act.SessionID == "" {
+		return "", fmt.Errorf("impersonator needs a user and session id")
+	}
+	return signAccess(cfg, target, uuid.New(), sessionID, issuedAt.Truncate(time.Millisecond), expiresAt, &act)
+}
+
+func signAccess(cfg *config.Config, user db.User, jti uuid.UUID, sessionID pgtype.UUID, issuedAt, expiresAt time.Time, act *Impersonator) (string, error) {
 	userID, err := utils.UUIDString(user.ID)
 	if err != nil {
 		return "", err
@@ -101,10 +118,11 @@ func SignAccess(cfg *config.Config, user db.User, jti uuid.UUID, sessionID pgtyp
 		Email:     user.Email,
 		Name:      user.Name,
 		ImageURL:  textValue(user.ImageUrl),
+		Act:       act,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ID:        jti.String(),
-			IssuedAt:  jwt.NewNumericDate(issuedAt.Truncate(time.Millisecond)),
-			ExpiresAt: jwt.NewNumericDate(issuedAt.Truncate(time.Millisecond).Add(cfg.AccessTokenTTL)),
+			IssuedAt:  jwt.NewNumericDate(issuedAt),
+			ExpiresAt: jwt.NewNumericDate(expiresAt),
 		},
 	}
 
@@ -159,6 +177,10 @@ func ParseAccess(tokenString, secret string) (*AccessClaims, error) {
 	// The client then refreshes and gets one that has it.
 	if parsed.SessionID == "" {
 		return nil, fmt.Errorf("missing sid")
+	}
+	// An impersonation must be revocable from the impersonator's side too.
+	if parsed.Act != nil && (parsed.Act.UserID == "" || parsed.Act.SessionID == "") {
+		return nil, fmt.Errorf("incomplete act claim")
 	}
 	return parsed, nil
 }

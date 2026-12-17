@@ -1,6 +1,7 @@
 import {
   AdminUserDetailResponseSchema,
   AdminUserListResponseSchema,
+  SetUserPermissionsBodySchema as SetUserPermissionsBodySchemaBase,
   SetUserRolesBodySchema as SetUserRolesBodySchemaBase,
 } from "@repo/types";
 
@@ -9,6 +10,7 @@ const exampleUser = {
   name: "Jane Doe",
   email: "jane@example.com",
   roles: ["teacher" as const],
+  permissions: [],
   email_verified: true,
   created_at: "2026-09-01T08:00:00Z",
 };
@@ -17,6 +19,11 @@ export const SetUserRolesBodySchema = SetUserRolesBodySchemaBase.openapi(
   "SetUserRolesBody",
   { example: { roles: ["guardian", "teacher"] } },
 );
+
+export const SetUserPermissionsBodySchema =
+  SetUserPermissionsBodySchemaBase.openapi("SetUserPermissionsBody", {
+    example: { permissions: ["impersonate"] },
+  });
 
 export const AdminUserListResponse = AdminUserListResponseSchema.openapi(
   "AdminUserListResponse",
@@ -48,6 +55,7 @@ export const AdminUserDetailResponse = AdminUserDetailResponseSchema.openapi(
             created_at: "2026-09-01T08:00:00Z",
           },
         ],
+        permission_events: [],
       },
     },
   },

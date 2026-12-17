@@ -8,6 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/academics"
+	"github.com/suprimkhatri77/school-ms/api/internal/handlers/impersonation"
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
 	"github.com/suprimkhatri77/school-ms/api/internal/response"
 	"github.com/suprimkhatri77/school-ms/api/internal/rlog"
@@ -40,6 +41,10 @@ func Setup(r *gin.Engine, deps Deps) {
 	setupUserRoutes(router, deps)
 	setupAcademicRoutes(router,
 		academics.NewHandler(academics.NewStore(deps.Pool)),
+		middleware.RequireAuth(deps.Config, deps.Redis),
+	)
+	setupImpersonationRoutes(router,
+		&impersonation.Handler{Store: impersonation.NewStore(deps.Pool), Config: deps.Config, Revoker: deps.Redis},
 		middleware.RequireAuth(deps.Config, deps.Redis),
 	)
 	if deps.Config.DocsEnabled {

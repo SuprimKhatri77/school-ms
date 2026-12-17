@@ -44,6 +44,10 @@ export function registerSchemas() {
   registry.register("AuthSuccessResponse", schemas.AuthSuccessResponse);
   registry.register("ApiErrorResponse", schemas.ApiErrorResponse);
   registry.register("SetUserRolesBody", schemas.SetUserRolesBodySchema);
+  registry.register(
+    "SetUserPermissionsBody",
+    schemas.SetUserPermissionsBodySchema,
+  );
   registry.register("AdminUserListResponse", schemas.AdminUserListResponse);
   registry.register("AdminUserDetailResponse", schemas.AdminUserDetailResponse);
 

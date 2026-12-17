@@ -203,3 +203,75 @@ func TestPgStoreConcurrentSuperadminRemoval(t *testing.T) {
 	require.NoError(t, pool.QueryRow(ctx, `SELECT COUNT(*) FROM users WHERE roles @> '{superadmin}'`).Scan(&left))
 	assert.EqualValues(t, 1, left)
 }
+
+func TestPgStoreSetPermissions(t *testing.T) {
+	ctx := context.Background()
+	tx := testTx(t)
+	q := db.New(tx)
+	store := NewStore(tx)
+	imp := []string{constants.PermissionImpersonate}
+
+	t.Run("superadmin grants impersonate to an admin, with history", func(t *testing.T) {
+		super := createUser(t, q, constants.RoleSuperAdmin)
+		admin := createUser(t, q, constants.RoleAdmin)
+
+		result, err := store.SetPermissions(ctx, super.ID, admin.ID, imp)
+		require.NoError(t, err)
+		assert.True(t, result.Changed)
+		assert.Equal(t, imp, result.User.Permissions)
+
+		events, err := q.ListUserPermissionEvents(ctx, admin.ID)
+		require.NoError(t, err)
+		require.Len(t, events, 1)
+		assert.Equal(t, "granted", events[0].Action)
+		assert.Equal(t, super.ID, events[0].ActorID)
+
+		again, err := store.SetPermissions(ctx, super.ID, admin.ID, imp)
+		require.NoError(t, err)
+		assert.False(t, again.Changed)
+	})
+
+	t.Run("only a superadmin can change permissions", func(t *testing.T) {
+		admin := createUser(t, q, constants.RoleAdmin)
+		other := createUser(t, q, constants.RoleAdmin)
+
+		_, err := store.SetPermissions(ctx, admin.ID, other.ID, imp)
+		assert.ErrorIs(t, err, ErrNotSuperadmin)
+		_, err = store.SetPermissions(ctx, admin.ID, admin.ID, imp)
+		assert.ErrorIs(t, err, ErrNotSuperadmin, "nor grant it to themselves")
+	})
+
+	t.Run("only admins can be given impersonate", func(t *testing.T) {
+		super := createUser(t, q, constants.RoleSuperAdmin)
+		teacher := createUser(t, q, constants.RoleTeacher)
+
+		_, err := store.SetPermissions(ctx, super.ID, teacher.ID, imp)
+		assert.ErrorIs(t, err, ErrPermissionRequiresAdmin)
+	})
+
+	t.Run("revoking ends the admin's running impersonations", func(t *testing.T) {
+		super := createUser(t, q, constants.RoleSuperAdmin)
+		admin := createUser(t, q, constants.RoleAdmin)
+		student := createUser(t, q, constants.RoleStudent)
+		_, err := store.SetPermissions(ctx, super.ID, admin.ID, imp)
+		require.NoError(t, err)
+
+		running, err := q.CreateImpersonationSession(ctx, db.CreateImpersonationSessionParams{
+			ActorID: admin.ID, TargetID: student.ID, Reason: "bug report", TtlSeconds: 900,
+		})
+		require.NoError(t, err)
+
+		result, err := store.SetPermissions(ctx, super.ID, admin.ID, []string{})
+		require.NoError(t, err)
+		assert.Equal(t, []pgtype.UUID{running.ID}, result.EndedImpersonations)
+		assert.Empty(t, result.User.Permissions)
+	})
+
+	t.Run("unknown target is not found", func(t *testing.T) {
+		super := createUser(t, q, constants.RoleSuperAdmin)
+		missing := pgtype.UUID{Bytes: uuid.New(), Valid: true}
+
+		_, err := store.SetPermissions(ctx, super.ID, missing, imp)
+		assert.ErrorIs(t, err, pgx.ErrNoRows)
+	})
+}
