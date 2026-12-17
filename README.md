@@ -183,14 +183,14 @@ One deployment serves one institution: a school, college or university. One mode
 
 | Record | What it is | Example |
 | --- | --- | --- |
-| Institution | Name, contact details, time zone, currency | Sample Academy, Asia/Kathmandu, NPR |
-| Academic year | Dated, never overlapping; one is current | 2026/27 |
+| Institution | Name, contact details, time zone, calendar, currency | Sample Academy, Asia/Kathmandu, BS, NPR |
+| Academic year | Dated, never overlapping; one is current | 2083 (Baisakh 1 to the end of Chaitra) |
 | Term | A dated part of a year, shared by every program | First term, Fall semester |
 | Program | Advances by `year` or by `term` | School (Nursery–12) by year; BSc CSIT by term |
 | Level | An ordered stage of a program | Grade 5; Semester 3 |
 | Subject | Code, name, optional credit hours | MATH; CSC110 C Programming (3) |
 | Curriculum | The subjects a level studies | Grade 5: ENG, NEP, MATH, SCI, SOC, COMP |
-| Section | One level in one year, and one term for term-based programs | Grade 5 "A" 2026/27; Semester 1 "A" in First term |
+| Section | One level in one year, and one term for term-based programs | Grade 5 "A" 2083; Semester 1 "A" in First term |
 | Course | A subject taught to a section, with its teachers | Maths in 5-A |
 | Enrollment | A student in a section | Active, completed, withdrawn or transferred |
 
@@ -230,6 +230,16 @@ A new section gets a course for each subject in its level's curriculum. Class te
 | `GET` | `/student/enrollments` | The student's enrollments with courses and teachers |
 
 `/admin` routes need `admin` or `superadmin`, `/teacher` routes `teacher`, and `/student` routes `student`; `internal/routes/academics_test.go` checks every route against every other role. Record-level checks (`authz.CanTeachCourse`, `authz.IsEnrolledInCourse`) decide which courses a teacher or student may see.
+
+### Dates and the Nepali calendar
+
+Dates are stored and sent as Gregorian everywhere: Postgres `DATE`/`TIMESTAMPTZ`, and ISO strings in the API (`2026-12-17`). Bikram Sambat (BS) only exists at the edges, where people read and pick dates:
+- **Setting:** the institution's `calendar` is `bs` (the default) or `ad`, next to its `timezone`.
+- **Web:** `lib/dates` converts and formats with [bikram-sambat-ts](https://www.npmjs.com/package/bikram-sambat-ts) (`formatDate`, `formatDateTime`, `todayIso`). The header shows today's date, e.g. "Thursday, 2 Poush 2083".
+  - `<DateField>` shows the [bikram-sambat-react](https://www.npmjs.com/package/bikram-sambat-react) picker in BS mode, or the browser's date input in AD mode. Its value and the field it submits are always Gregorian ISO dates.
+  - The picker takes its colours from the app's tokens (`globals.css`).
+- **"Today":** worked out in the institution's time zone, not the server's. A server on UTC is still on yesterday for the first 5 h 45 min of a day in Nepal.
+- **API:** [go-bs](https://github.com/suprimkhatri77/go-bs) is used where Go needs BS, such as the seed's academic year. Never scan a database `DATE` into `bs.Date`: its `Scan` reads the value as a BS date.
 
 ### Email verification
 
@@ -648,7 +658,7 @@ Creates (if missing):
 | `student@example.com` | student (development only; member's password) |
 
 Outside release mode, the seed also adds a sample academic structure when there are no programs yet. It includes:
-- Sample Academy, with the current academic year and two terms;
+- Sample Academy, with the current BS academic year (e.g. 2083, from Baisakh 1) and two terms split at Kartik 1;
 - a Nursery–12 school program with curricula;
 - an eight-semester BSc CSIT program;
 - a Grade 5 "A" section, where the demo teacher is class teacher and teaches Maths, and the demo student is enrolled;
