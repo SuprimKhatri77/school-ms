@@ -42,10 +42,12 @@ export function ViewAsButton({
       return data.message;
     },
     {
+      // The response set the impersonation cookie. Requesting this admin page
+      // again as this user would make the proxy refresh the session, and that
+      // ends the impersonation. So no refresh: a full page load to their home,
+      // which also drops everything cached as the admin.
+      refresh: false,
       onDone: () => {
-        // The response set the impersonation cookie. A full page load drops
-        // everything cached as the admin and wins over the refresh useApiForm
-        // starts (which, as this user, can't open this page any more).
         window.location.assign(homePathForRoles(user.roles));
       },
     },

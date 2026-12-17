@@ -73,7 +73,16 @@ export function useApiAction() {
 export function useApiForm<Schema extends z.ZodType>(
   schema: Schema,
   submit: (body: z.output<Schema>) => Promise<string>,
-  { onDone }: Pick<Options, "onDone"> = {},
+  {
+    onDone,
+    refresh = true,
+  }: Pick<Options, "onDone"> & {
+    /**
+     * False when onDone leaves the page with a full load and this page must
+     * not be requested again, such as after a change of who is signed in.
+     */
+    refresh?: boolean;
+  } = {},
 ) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -92,7 +101,7 @@ export function useApiForm<Schema extends z.ZodType>(
       try {
         const message = await submit(parsed.data);
         startTransition(() => {
-          router.refresh();
+          if (refresh) router.refresh();
           onDone?.();
         });
         toast.success(message);
