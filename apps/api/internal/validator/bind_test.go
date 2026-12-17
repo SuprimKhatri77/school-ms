@@ -45,6 +45,32 @@ func TestBindJSON(t *testing.T) {
 		assert.Equal(t, 3, req.Count)
 	})
 
+	t.Run("trims optional fields and nested items too", func(t *testing.T) {
+		type item struct {
+			Name   string `json:"name"`
+			Secret string `json:"secret" trim:"-"`
+		}
+		type nestedRequest struct {
+			Note  *string  `json:"note"`
+			None  *string  `json:"none"`
+			Items []item   `json:"items"`
+			Tags  []string `json:"tags"`
+		}
+		gin.SetMode(gin.TestMode)
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(
+			`{"note":" hi ","items":[{"name":" Grade 1 ","secret":" s "}],"tags":[" a "]}`))
+
+		req, ok := BindJSON[nestedRequest](c)
+		require.True(t, ok, w.Body.String())
+		require.NotNil(t, req.Note)
+		assert.Equal(t, "hi", *req.Note)
+		assert.Nil(t, req.None)
+		assert.Equal(t, []item{{Name: "Grade 1", Secret: " s "}}, req.Items)
+		assert.Equal(t, []string{"a"}, req.Tags)
+	})
+
 	t.Run("a value of only spaces counts as missing", func(t *testing.T) {
 		req, w := bind(t, `{"email":"ada@example.com","name":"   ","password":"secret"}`)
 

@@ -17,6 +17,11 @@ var once sync.Once
 // by spaces or the punctuation found in real names (O'Brien, Mary-Jane, J. Smith).
 var personNamePattern = regexp.MustCompile(`^[\p{L}\p{M}]+(?:[ '’.\-]+[\p{L}\p{M}]+)*\.?$`)
 
+// shortCodePattern is a code people type, such as a program (BSC-CSIT) or
+// subject (MATH-101) code: letters, digits and hyphens, up to 20, not starting
+// with a hyphen. Either case passes; handlers store it upper-cased.
+var shortCodePattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9-]{0,19}$`)
+
 func Init() {
 	once.Do(func() {
 		v, ok := binding.Validator.Engine().(*validator.Validate)
@@ -41,6 +46,10 @@ func Init() {
 		_ = v.RegisterValidation("date_format", func(fl validator.FieldLevel) bool {
 			_, err := time.Parse("2006-01-02", fl.Field().String())
 			return err == nil
+		})
+
+		_ = v.RegisterValidation("short_code", func(fl validator.FieldLevel) bool {
+			return shortCodePattern.MatchString(fl.Field().String())
 		})
 
 		_ = v.RegisterValidation("not_blank", func(fl validator.FieldLevel) bool {

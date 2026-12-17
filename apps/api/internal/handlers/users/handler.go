@@ -6,7 +6,6 @@ import (
 	"context"
 	"errors"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -50,7 +49,7 @@ func (h *Handler) List(c *gin.Context) {
 		return
 	}
 	page, limit, offset := query.Normalized()
-	q := pgtype.Text{String: escapeLike(query.Q), Valid: query.Q != ""}
+	q := pgtype.Text{String: utils.EscapeLike(query.Q), Valid: query.Q != ""}
 	role := pgtype.Text{String: query.Role, Valid: query.Role != ""}
 
 	rows, err := h.Store.ListUsers(ctx, db.ListUsersParams{
@@ -185,12 +184,4 @@ func (h *Handler) revokeTokens(c *gin.Context, userID pgtype.UUID) {
 	if err := h.Revoker.RevokeTokensBefore(ctx, id, time.Now(), h.Config.AccessTokenTTL); err != nil {
 		rlog.Error(c, "failed to revoke tokens after role change", err, "user_id", id)
 	}
-}
-
-// likeEscaper makes % and _ in a search match themselves rather than act as
-// ILIKE wildcards. Backslash is Postgres's default escape character.
-var likeEscaper = strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`)
-
-func escapeLike(s string) string {
-	return likeEscaper.Replace(s)
 }

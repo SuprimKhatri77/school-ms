@@ -36,6 +36,7 @@ func Setup(r *gin.Engine, deps Deps) {
 
 	setupAuthRoutes(router, deps)
 	setupUserRoutes(router, deps)
+	setupAcademicRoutes(router, deps)
 	if deps.Config.DocsEnabled {
 		setupDocsRoutes(router, deps)
 	}

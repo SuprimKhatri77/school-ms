@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses } from './types.gen';
+import type { DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -239,6 +239,92 @@ export const putApiV1AdminUsersByIdRoles = <ThrowOnError extends boolean = false
             type: 'apiKey'
         }],
     url: '/api/v1/admin/users/{id}/roles',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List subjects
+ *
+ * A page of subjects ordered by code. Search matches code or name. Admins only.
+ */
+export const getApiV1AdminSubjects = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminSubjectsData, ThrowOnError>): RequestResult<GetApiV1AdminSubjectsResponses, GetApiV1AdminSubjectsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminSubjectsResponses, GetApiV1AdminSubjectsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects',
+    ...options
+});
+
+/**
+ * Create a subject
+ *
+ * The code is stored upper-cased and must be unique. Leaving out is_active means active. Admins only.
+ */
+export const postApiV1AdminSubjects = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1AdminSubjectsData, ThrowOnError>): RequestResult<PostApiV1AdminSubjectsResponses, PostApiV1AdminSubjectsErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1AdminSubjectsResponses, PostApiV1AdminSubjectsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Delete a subject
+ *
+ * Only a subject no curriculum or course uses can be deleted; mark a used one inactive instead. Admins only.
+ */
+export const deleteApiV1AdminSubjectsById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1AdminSubjectsByIdData, ThrowOnError>): RequestResult<DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1AdminSubjectsByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1AdminSubjectsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects/{id}',
+    ...options
+});
+
+/**
+ * Get a subject
+ */
+export const getApiV1AdminSubjectsById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminSubjectsByIdData, ThrowOnError>): RequestResult<GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects/{id}',
+    ...options
+});
+
+/**
+ * Replace a subject
+ *
+ * Replaces every field; optional ones left out are cleared. Admins only.
+ */
+export const putApiV1AdminSubjectsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminSubjectsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminSubjectsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminSubjectsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects/{id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',

@@ -43,7 +43,7 @@ export type ResendVerificationBody = {
 export type HealthResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -55,7 +55,7 @@ export type HealthResponse = {
 export type AuthUserResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -74,7 +74,7 @@ export type AuthUserResponse = {
 export type MeResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -93,7 +93,7 @@ export type MeResponse = {
 export type AuthSuccessResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -120,7 +120,7 @@ export type SetUserRolesBody = {
 export type AdminUserListResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -147,7 +147,7 @@ export type AdminUserListResponse = {
 export type AdminUserDetailResponse = {
     success: true;
     message: string;
-    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
     errors?: Array<{
         code: string;
         field?: string;
@@ -171,6 +171,76 @@ export type AdminUserDetailResponse = {
             created_at: string;
         }>;
     };
+};
+
+export type SubjectListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta: {
+        total: number;
+        page: number;
+        limit: number;
+        total_pages: number;
+        offset: number;
+    };
+    data: Array<{
+        id: string;
+        code: string;
+        name: string;
+        description?: string;
+        credit_hours?: number;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+    }>;
+};
+
+export type SubjectResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        code: string;
+        name: string;
+        description?: string;
+        credit_hours?: number;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+    };
+};
+
+export type SubjectBody = {
+    code: string;
+    name: string;
+    description?: string;
+    credit_hours?: number;
+    is_active?: boolean;
+};
+
+export type DeletedResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
 };
 
 export type GetApiV1HealthData = {
@@ -709,3 +779,232 @@ export type PutApiV1AdminUsersByIdRolesResponses = {
 };
 
 export type PutApiV1AdminUsersByIdRolesResponse = PutApiV1AdminUsersByIdRolesResponses[keyof PutApiV1AdminUsersByIdRolesResponses];
+
+export type GetApiV1AdminSubjectsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        q?: string;
+        is_active?: 'true' | 'false';
+        page?: number;
+        limit?: number;
+    };
+    url: '/api/v1/admin/subjects';
+};
+
+export type GetApiV1AdminSubjectsErrors = {
+    /**
+     * Invalid query parameters
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminSubjectsError = GetApiV1AdminSubjectsErrors[keyof GetApiV1AdminSubjectsErrors];
+
+export type GetApiV1AdminSubjectsResponses = {
+    /**
+     * A page of subjects
+     */
+    200: SubjectListResponse;
+};
+
+export type GetApiV1AdminSubjectsResponse = GetApiV1AdminSubjectsResponses[keyof GetApiV1AdminSubjectsResponses];
+
+export type PostApiV1AdminSubjectsData = {
+    body?: SubjectBody;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/subjects';
+};
+
+export type PostApiV1AdminSubjectsErrors = {
+    /**
+     * Invalid body
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the code is taken
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminSubjectsError = PostApiV1AdminSubjectsErrors[keyof PostApiV1AdminSubjectsErrors];
+
+export type PostApiV1AdminSubjectsResponses = {
+    /**
+     * Subject created
+     */
+    201: SubjectResponse;
+};
+
+export type PostApiV1AdminSubjectsResponse = PostApiV1AdminSubjectsResponses[keyof PostApiV1AdminSubjectsResponses];
+
+export type DeleteApiV1AdminSubjectsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Subject ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/subjects/{id}';
+};
+
+export type DeleteApiV1AdminSubjectsByIdErrors = {
+    /**
+     * Invalid subject ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: a curriculum or course uses the subject
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1AdminSubjectsByIdError = DeleteApiV1AdminSubjectsByIdErrors[keyof DeleteApiV1AdminSubjectsByIdErrors];
+
+export type DeleteApiV1AdminSubjectsByIdResponses = {
+    /**
+     * Subject deleted
+     */
+    200: DeletedResponse;
+};
+
+export type DeleteApiV1AdminSubjectsByIdResponse = DeleteApiV1AdminSubjectsByIdResponses[keyof DeleteApiV1AdminSubjectsByIdResponses];
+
+export type GetApiV1AdminSubjectsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Subject ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/subjects/{id}';
+};
+
+export type GetApiV1AdminSubjectsByIdErrors = {
+    /**
+     * Invalid subject ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminSubjectsByIdError = GetApiV1AdminSubjectsByIdErrors[keyof GetApiV1AdminSubjectsByIdErrors];
+
+export type GetApiV1AdminSubjectsByIdResponses = {
+    /**
+     * The subject
+     */
+    200: SubjectResponse;
+};
+
+export type GetApiV1AdminSubjectsByIdResponse = GetApiV1AdminSubjectsByIdResponses[keyof GetApiV1AdminSubjectsByIdResponses];
+
+export type PutApiV1AdminSubjectsByIdData = {
+    body?: SubjectBody;
+    path: {
+        /**
+         * Subject ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/subjects/{id}';
+};
+
+export type PutApiV1AdminSubjectsByIdErrors = {
+    /**
+     * Invalid subject ID or body
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the code is taken
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminSubjectsByIdError = PutApiV1AdminSubjectsByIdErrors[keyof PutApiV1AdminSubjectsByIdErrors];
+
+export type PutApiV1AdminSubjectsByIdResponses = {
+    /**
+     * Subject updated
+     */
+    200: SubjectResponse;
+};
+
+export type PutApiV1AdminSubjectsByIdResponse = PutApiV1AdminSubjectsByIdResponses[keyof PutApiV1AdminSubjectsByIdResponses];

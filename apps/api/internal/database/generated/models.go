@@ -8,6 +8,48 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type AcademicTerm struct {
+	ID             pgtype.UUID        `json:"id"`
+	AcademicYearID pgtype.UUID        `json:"academic_year_id"`
+	Name           string             `json:"name"`
+	StartsOn       pgtype.Date        `json:"starts_on"`
+	EndsOn         pgtype.Date        `json:"ends_on"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
+}
+
+type AcademicYear struct {
+	ID        pgtype.UUID        `json:"id"`
+	Name      string             `json:"name"`
+	StartsOn  pgtype.Date        `json:"starts_on"`
+	EndsOn    pgtype.Date        `json:"ends_on"`
+	IsCurrent bool               `json:"is_current"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+}
+
+type Course struct {
+	ID        pgtype.UUID        `json:"id"`
+	SectionID pgtype.UUID        `json:"section_id"`
+	SubjectID pgtype.UUID        `json:"subject_id"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+}
+
+type CourseTeacher struct {
+	CourseID  pgtype.UUID        `json:"course_id"`
+	TeacherID pgtype.UUID        `json:"teacher_id"`
+	IsLead    bool               `json:"is_lead"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+}
+
+type CurriculumSubject struct {
+	ProgramLevelID pgtype.UUID        `json:"program_level_id"`
+	SubjectID      pgtype.UUID        `json:"subject_id"`
+	IsElective     bool               `json:"is_elective"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+}
+
 type EmailVerificationToken struct {
 	ID        pgtype.UUID        `json:"id"`
 	UserID    pgtype.UUID        `json:"user_id"`
@@ -18,6 +60,37 @@ type EmailVerificationToken struct {
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 }
 
+type Enrollment struct {
+	ID             pgtype.UUID        `json:"id"`
+	StudentID      pgtype.UUID        `json:"student_id"`
+	SectionID      pgtype.UUID        `json:"section_id"`
+	ProgramID      pgtype.UUID        `json:"program_id"`
+	AcademicYearID pgtype.UUID        `json:"academic_year_id"`
+	AcademicTermID pgtype.UUID        `json:"academic_term_id"`
+	Status         string             `json:"status"`
+	RollNumber     pgtype.Text        `json:"roll_number"`
+	EnrolledOn     pgtype.Date        `json:"enrolled_on"`
+	EndedOn        pgtype.Date        `json:"ended_on"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
+}
+
+type Institution struct {
+	ID        bool               `json:"id"`
+	Name      string             `json:"name"`
+	ShortName pgtype.Text        `json:"short_name"`
+	Kind      string             `json:"kind"`
+	Email     pgtype.Text        `json:"email"`
+	Phone     pgtype.Text        `json:"phone"`
+	Address   pgtype.Text        `json:"address"`
+	Website   pgtype.Text        `json:"website"`
+	LogoUrl   pgtype.Text        `json:"logo_url"`
+	Timezone  string             `json:"timezone"`
+	Currency  string             `json:"currency"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+}
+
 type PasswordResetToken struct {
 	ID        pgtype.UUID        `json:"id"`
 	UserID    pgtype.UUID        `json:"user_id"`
@@ -25,6 +98,38 @@ type PasswordResetToken struct {
 	ExpiresAt pgtype.Timestamptz `json:"expires_at"`
 	UsedAt    pgtype.Timestamptz `json:"used_at"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
+}
+
+type Program struct {
+	ID          pgtype.UUID        `json:"id"`
+	Code        string             `json:"code"`
+	Name        string             `json:"name"`
+	Description pgtype.Text        `json:"description"`
+	AdvancesBy  string             `json:"advances_by"`
+	IsActive    bool               `json:"is_active"`
+	CreatedAt   pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
+}
+
+type ProgramLevel struct {
+	ID        pgtype.UUID        `json:"id"`
+	ProgramID pgtype.UUID        `json:"program_id"`
+	Position  int16              `json:"position"`
+	Name      string             `json:"name"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+}
+
+type Section struct {
+	ID             pgtype.UUID        `json:"id"`
+	ProgramLevelID pgtype.UUID        `json:"program_level_id"`
+	AcademicYearID pgtype.UUID        `json:"academic_year_id"`
+	AcademicTermID pgtype.UUID        `json:"academic_term_id"`
+	Name           string             `json:"name"`
+	ClassTeacherID pgtype.UUID        `json:"class_teacher_id"`
+	Capacity       pgtype.Int4        `json:"capacity"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
 }
 
 type Session struct {
@@ -39,6 +144,17 @@ type Session struct {
 	LastSeenAt        pgtype.Timestamptz `json:"last_seen_at"`
 	ExpiresAt         pgtype.Timestamptz `json:"expires_at"`
 	RevokedAt         pgtype.Timestamptz `json:"revoked_at"`
+}
+
+type Subject struct {
+	ID          pgtype.UUID        `json:"id"`
+	Code        string             `json:"code"`
+	Name        string             `json:"name"`
+	Description pgtype.Text        `json:"description"`
+	CreditHours pgtype.Numeric     `json:"credit_hours"`
+	IsActive    bool               `json:"is_active"`
+	CreatedAt   pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
 }
 
 type User struct {
