@@ -19,7 +19,7 @@ Browser ─▶ ALB                                                   ├─ inte
 
 The web app and API must share a parent domain, because auth cookies use `SameSite=Lax`. Give them a parent of their own, and set `COOKIE_DOMAIN` to it rather than to your main domain. For example, the web app at `portal.example.com` and the API at `api.portal.example.com`, with `COOKIE_DOMAIN=portal.example.com`.
 
-The auth cookies go to every host under `COOKIE_DOMAIN`. With `COOKIE_DOMAIN=example.com`, the school's website at `www.example.com` (often WordPress or a hosted site builder) would receive every user's 30-day session token, and anything that logs or leaks requests there would leak sessions. The API refuses to start unless `FRONTEND_URL`'s host is `COOKIE_DOMAIN` or under it.
+The auth cookies go to every host under `COOKIE_DOMAIN`. With `COOKIE_DOMAIN=example.com`, the school's website at `www.example.com` (often WordPress or a hosted site builder) would receive every user's 30-day session token, and anything that logs or leaks requests there would leak sessions. The API refuses to start unless `FRONTEND_URL`'s host is `COOKIE_DOMAIN` or under it. The API's own host must be under it too, or browsers drop the cookies it sets and nobody can log in. The API can't check that one, because it doesn't know its public address.
 
 ## 1. Build and push the images
 

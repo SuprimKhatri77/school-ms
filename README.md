@@ -281,11 +281,12 @@ To read verification and reset emails locally, open Mailpit at <http://localhost
   - 20 attempts a minute per IP;
   - 10 per 15 minutes per IP and account;
   - 50 an hour per account from any number of IPs, so a botnet can't keep guessing one password.
-  - The last can lock the owner out for the rest of the hour while under attack. Resetting the password clears it.
-- **Registration, forgot password, resend verification:** limited per IP and per email address. None of them reveal whether an account exists. Registering with a taken address emails its owner instead (a new verification link if they never verified), at most 3 times an hour.
+  - A browser that has logged in to the account before skips the last limit (an `HttpOnly` `known_device` cookie, signed by the API), so an attacker spending it can't lock the owner out of their own devices. On a new device the owner can reset the password, which clears it.
+- **Registration, forgot password, resend verification:** limited per IP and per email address. None of their answers reveal whether an account exists. Registering with a taken address emails its owner instead, at most 3 times an hour. If that account was never verified, the email links to setting a new password rather than verifying, so whoever registered the address first can't keep a password its owner didn't choose.
+  - What's left: someone who registers an address can log in with the password they chose, and a new account answers "verify your email" where an existing one says "invalid credentials". The probe emails the address's owner either way.
 - **When Redis is down:** limits count in each API instance's memory instead of switching off.
 - **Sessions:** a refresh extends a session by 30 days, but never past 90 days after login.
-- **Passwords:** hashed with bcrypt at cost 12. Older hashes keep their cost.
+- **Passwords:** hashed with bcrypt at cost 12. A password stored at a lower cost is re-hashed when its owner logs in.
 - **Request bodies:** must be `application/json`, or the API answers 415. Cross-site forms can't send JSON, so forged posts never reach a handler. Bodies are capped at 1 MB.
 - **List pages:** stop at page 1000.
 
