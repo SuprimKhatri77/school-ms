@@ -44,8 +44,14 @@ export function useApiAction() {
         // After an await, updates need their own transition to keep it
         // pending until the new page is in.
         startTransition(() => {
-          if (redirectTo) router.replace(redirectTo);
-          else router.refresh();
+          if (redirectTo) {
+            router.replace(redirectTo);
+            // A layout kept across the move (a list beside the deleted
+            // record) only reloads its data on a refresh.
+            router.refresh();
+          } else {
+            router.refresh();
+          }
           onDone?.();
         });
         toast.success(message);
