@@ -3,7 +3,12 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { NepaliDatePicker } from "bikram-sambat-react";
 import { type BSDate, fromNepaliDigits, parseBsDate } from "bikram-sambat-ts";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { inputClassName } from "./input-class";
 import { bsToIso, isoToBs, todayIso } from "@/lib/dates/dates";
 import { useDateSettings } from "@/providers/date-settings-provider";
@@ -19,6 +24,8 @@ type DateFieldProps = {
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  /** A line under the input, such as what a blank date means. */
+  description?: ReactNode;
   /** The first date allowed, as an ISO date. */
   min?: string;
   /** The last date allowed, as an ISO date. */
@@ -49,6 +56,7 @@ export function DateField({
   value,
   onChange,
   error,
+  description,
   min,
   max,
   required,
@@ -56,6 +64,9 @@ export function DateField({
 }: DateFieldProps) {
   const { calendar, timeZone } = useDateSettings();
   const errorId = error ? `${id}-error` : undefined;
+  const descriptionId = description ? `${id}-description` : undefined;
+  const describedBy =
+    [errorId, descriptionId].filter(Boolean).join(" ") || undefined;
   // A stored date beyond what the BS calendar covers (1979–2100) gets the
   // Gregorian input, so it stays visible and can be changed.
   const useBs =
@@ -70,7 +81,7 @@ export function DateField({
           value={value}
           onChange={onChange}
           invalid={Boolean(error)}
-          errorId={errorId}
+          describedBy={describedBy}
           min={min}
           max={max}
           required={required}
@@ -90,9 +101,12 @@ export function DateField({
           required={required}
           disabled={disabled}
           aria-invalid={Boolean(error)}
-          aria-describedby={errorId}
+          aria-describedby={describedBy}
         />
       )}
+      {description ? (
+        <FieldDescription id={descriptionId}>{description}</FieldDescription>
+      ) : null}
       <FieldError id={errorId}>{error}</FieldError>
     </Field>
   );
@@ -101,7 +115,7 @@ export function DateField({
 type BsDateInputProps = Pick<
   DateFieldProps,
   "id" | "value" | "onChange" | "min" | "max" | "required" | "disabled"
-> & { invalid: boolean; errorId?: string; timeZone: string };
+> & { invalid: boolean; describedBy?: string; timeZone: string };
 
 /** No date to hold: the picker shows the field's value. */
 const NOT_HOLDING = null;
@@ -111,7 +125,7 @@ function BsDateInput({
   value,
   onChange,
   invalid,
-  errorId,
+  describedBy,
   min,
   max,
   required,
@@ -189,7 +203,7 @@ function BsDateInput({
         clearable={!required}
         required={required}
         disabled={disabled}
-        aria-describedby={errorId}
+        aria-describedby={describedBy}
         className="w-full"
         classNames={{ field: invalid ? "nc-invalid" : undefined }}
       />
