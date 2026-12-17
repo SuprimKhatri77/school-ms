@@ -14,13 +14,13 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0 space-y-1.5">
-        <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+    <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0 space-y-1">
+        <h1 className="text-[21px] leading-7 font-semibold tracking-[-0.01em]">
           {title}
         </h1>
         {description ? (
-          <p className="max-w-prose text-[15px] leading-relaxed text-muted-foreground">
+          <p className="max-w-prose text-sm text-muted-foreground">
             {description}
           </p>
         ) : null}

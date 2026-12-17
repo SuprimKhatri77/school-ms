@@ -64,7 +64,7 @@ func (h *Handler) StudentRoutes(r gin.IRoutes) {
 }
 
 // PublicRoutes mounts endpoints anyone may call, such as the institution's
-// name for the website header.
+// name for the public site's header.
 func (h *Handler) PublicRoutes(r gin.IRoutes) {
 	r.GET("/institution", h.GetInstitution)
 }

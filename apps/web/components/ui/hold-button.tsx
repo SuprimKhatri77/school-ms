@@ -22,6 +22,7 @@ export function HoldButton({
   pending = false,
   pendingText = "Working…",
   confirmText = "Press again to confirm",
+  armedLabel,
   children,
   variant = "destructive",
   size,
@@ -34,6 +35,11 @@ export function HoldButton({
   pendingText?: string;
   /** The label after a first press, until the second. */
   confirmText?: string;
+  /**
+   * What the button shows after a first press, if not confirmText: a short
+   * word for an icon-only button, such as "Delete?".
+   */
+  armedLabel?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
   disabled?: boolean;
@@ -159,7 +165,9 @@ export function HoldButton({
           )}
           style={holding ? { transitionDuration: `${HOLD_MS}ms` } : undefined}
         />
-        <span className="relative">{armed ? confirmText : children}</span>
+        <span className="relative">
+          {armed ? (armedLabel ?? confirmText) : children}
+        </span>
       </Button>
       <span role="status" className="sr-only">
         {status}

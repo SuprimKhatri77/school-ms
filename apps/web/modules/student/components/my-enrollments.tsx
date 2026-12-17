@@ -62,10 +62,7 @@ export async function MyEnrollments() {
                   ? ` · ${current.academic_term.name}`
                   : ""}
               </p>
-              <h2
-                id="current-class"
-                className="font-heading text-2xl font-semibold"
-              >
+              <h2 id="current-class" className="text-[21px] font-semibold">
                 {current.level_name} {current.section.name}
               </h2>
               <p className="text-[15px] text-muted-foreground">

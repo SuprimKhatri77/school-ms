@@ -96,7 +96,6 @@ type Institution struct {
 	Email     pgtype.Text        `json:"email"`
 	Phone     pgtype.Text        `json:"phone"`
 	Address   pgtype.Text        `json:"address"`
-	Website   pgtype.Text        `json:"website"`
 	LogoUrl   pgtype.Text        `json:"logo_url"`
 	Timezone  string             `json:"timezone"`
 	Currency  string             `json:"currency"`

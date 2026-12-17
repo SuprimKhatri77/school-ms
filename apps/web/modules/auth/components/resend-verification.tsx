@@ -5,7 +5,7 @@ import { ResendVerificationBodySchema } from "@repo/types";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { TextField } from "@/components/form/text-field";
-import { toFieldErrors } from "@/modules/auth/lib/form-errors";
+import { toFieldErrors } from "@/lib/forms/form-errors";
 import { useResendVerification } from "../hooks/mutations/use-resend-verification";
 
 /**

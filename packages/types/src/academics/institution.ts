@@ -23,10 +23,22 @@ export type Calendar = z.infer<typeof CalendarSchema>;
 export const IANA_ZONE_PATTERN =
   /^(?:UTC|(?:Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific|Etc)\/[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)*)$/;
 
+/*
+ * A failed URL check doesn't stop the parse, so the refinements below still
+ * run on text that isn't a URL. They pass it: the URL check has already
+ * reported it.
+ */
+
 /** The API refuses links with credentials in them ("https://user:pass@…"). */
 function hasNoUserInfo(value: string): boolean {
+  if (!URL.canParse(value)) return true;
   const url = new URL(value);
   return url.username === "" && url.password === "";
+}
+
+/** Whether a link leaves the port to its scheme. */
+function hasNoPort(value: string): boolean {
+  return !URL.canParse(value) || new URL(value).port === "";
 }
 
 const noUserInfo = {
@@ -40,7 +52,6 @@ export const InstitutionSchema = z.object({
   email: z.string().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),
-  website: z.string().optional(),
   logo_url: z.string().optional(),
   /** An IANA zone name such as Asia/Kathmandu. */
   timezone: z.string(),
@@ -60,12 +71,6 @@ export const InstitutionBodySchema = z.object({
   email: z.email().max(254).optional(),
   phone: z.string().max(30).optional(),
   address: z.string().max(500).optional(),
-  /** An https link; http would be mixed content on the site. */
-  website: z
-    .url({ protocol: /^https$/, error: labelled("must be an https:// link") })
-    .max(500)
-    .refine(hasNoUserInfo, noUserInfo)
-    .optional(),
   /** An image on Cloudinary, the one image host the web app's CSP allows. */
   logo_url: z
     .url({
@@ -75,7 +80,7 @@ export const InstitutionBodySchema = z.object({
     })
     .max(500)
     .refine(hasNoUserInfo, noUserInfo)
-    .refine((value) => new URL(value).port === "", {
+    .refine(hasNoPort, {
       error: labelled("must not name a port"),
     })
     .optional(),

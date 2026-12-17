@@ -10,7 +10,9 @@ export function CheckEmail() {
 
   return (
     <AuthCard>
-      <h1 className="text-xl font-semibold">Verify your email</h1>
+      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+        Verify your email
+      </h1>
       <p className="mt-2 text-sm text-muted-foreground">
         {email ? (
           <>

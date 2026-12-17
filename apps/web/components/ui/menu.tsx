@@ -36,7 +36,7 @@ export function MenuContent({
       >
         <MenuPrimitive.Popup
           className={cn(
-            "min-w-56 origin-(--transform-origin) border border-border bg-popover py-1 text-popover-foreground shadow-[0_8px_24px_-6px_rgb(0_0_0/0.18)] outline-none transition-[scale,opacity] duration-150 ease-out-expo data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+            "min-w-56 origin-(--transform-origin) rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)] outline-none transition-[scale,opacity] duration-150 ease-out-expo data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
             className,
           )}
         >
@@ -48,7 +48,7 @@ export function MenuContent({
 }
 
 const itemClassName =
-  "flex h-9 cursor-default items-center gap-2.5 px-3 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
+  "flex h-8 cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-hover data-highlighted:text-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
 
 export function MenuItem({
   className,
@@ -88,7 +88,7 @@ export function MenuRadioItem({
       {...props}
     >
       {children}
-      <MenuPrimitive.RadioItemIndicator className="ml-auto size-1.5 bg-primary" />
+      <MenuPrimitive.RadioItemIndicator className="ml-auto size-1.5 rounded-full bg-primary" />
     </MenuPrimitive.RadioItem>
   );
 }
@@ -102,7 +102,7 @@ export function MenuLabel({
   return (
     <MenuPrimitive.GroupLabel
       className={cn(
-        "px-3 pt-2 pb-1 text-[13px] font-medium text-muted-foreground",
+        "px-2 pt-1.5 pb-1 text-[12.5px] font-medium text-muted-foreground",
         className,
       )}
       {...props}

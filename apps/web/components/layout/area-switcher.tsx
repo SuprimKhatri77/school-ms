@@ -26,7 +26,7 @@ export function AreaSwitcher({
   const others = areas.filter((area) => area.key !== current.key);
   if (others.length === 0) {
     return (
-      <p className="px-3 text-[13px] font-medium text-sidebar-muted">
+      <p className="px-2 text-[12.5px] font-medium text-sidebar-muted">
         {current.label}
       </p>
     );
@@ -34,11 +34,11 @@ export function AreaSwitcher({
 
   return (
     <Menu>
-      <MenuTrigger className="flex h-9 w-full items-center justify-between gap-2 border border-sidebar-border px-3 text-left text-[13px] font-medium text-sidebar-foreground outline-none hover:bg-sidebar-accent/60 focus-visible:ring-2 focus-visible:ring-sidebar-ring data-popup-open:bg-sidebar-accent/60">
+      <MenuTrigger className="flex h-8 w-full items-center justify-between gap-2 rounded-md border border-border-strong bg-field px-2.5 text-left text-[13px] font-medium text-sidebar-foreground outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring data-popup-open:bg-hover">
         <span className="truncate">{current.label}</span>
         <ArrowsLeftRightIcon
           aria-hidden
-          className="size-4 shrink-0 text-sidebar-muted"
+          className="size-3.5 shrink-0 text-sidebar-muted"
         />
         <span className="sr-only">, switch area</span>
       </MenuTrigger>

@@ -5,7 +5,7 @@ import { ForgotPasswordBodySchema } from "@repo/types";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { TextField } from "@/components/form/text-field";
-import { toFieldErrors } from "@/modules/auth/lib/form-errors";
+import { toFieldErrors } from "@/lib/forms/form-errors";
 import { AuthCard, AuthCardForm, AuthCardLink } from "./auth-card";
 import { useForgotPassword } from "../hooks/mutations/use-forgot-password";
 
@@ -30,7 +30,9 @@ export function ForgotPasswordForm() {
   if (forgotPassword.isSuccess) {
     return (
       <AuthCard>
-        <h1 className="text-xl font-semibold">Check your email</h1>
+        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+          Check your email
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           If {email} has an account, we&apos;ve sent a link to reset the
           password. It expires in 1 hour.
@@ -43,7 +45,9 @@ export function ForgotPasswordForm() {
   return (
     <AuthCardForm onSubmit={handleSubmit}>
       <div className="mb-6 space-y-1">
-        <h1 className="text-xl font-semibold">Forgot your password?</h1>
+        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
+          Forgot your password?
+        </h1>
         <p className="text-sm text-muted-foreground">
           Enter your email and we&apos;ll send you a link to reset it.
         </p>

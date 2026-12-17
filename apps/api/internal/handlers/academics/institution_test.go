@@ -37,7 +37,6 @@ func TestInstitution(t *testing.T) {
 	t.Run("put creates the settings", func(t *testing.T) {
 		res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
 			"short_name": "Everest", "email": "Office@Everest.test", "phone": " ",
-			"website": "https://everest.test",
 		}))
 		requireStatus(t, res, http.StatusOK)
 		got := decodeData[institution](t, res)
@@ -83,15 +82,12 @@ func TestInstitution(t *testing.T) {
 		}
 	})
 
-	t.Run("links must be https, and the logo on the image host", func(t *testing.T) {
-		for field, value := range map[string]string{
-			"website": "http://everest.test", "logo_url": "https://example.com/logo.png",
+	t.Run("the logo must be an https link on the image host", func(t *testing.T) {
+		for _, logo := range []string{
+			"https://example.com/logo.png", "http://res.cloudinary.com/demo/logo.png",
+			"javascript:alert(1)", "https://user:pass@res.cloudinary.com/demo/logo.png", "https://",
 		} {
-			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{field: value}))
-			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
-		}
-		for _, website := range []string{"javascript:alert(1)", "https://user:pass@everest.test", "https://user@everest.test", "https://"} {
-			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"website": website}))
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"logo_url": logo}))
 			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
 		}
 		for _, logo := range []string{"https://res.cloudinary.com:8443/demo/logo.png", "https://user@res.cloudinary.com/demo/logo.png"} {
@@ -104,11 +100,16 @@ func TestInstitution(t *testing.T) {
 			"https://RES.CLOUDINARY.COM/demo/logo.png",
 			"https://res.cloudinary.com:443/demo/logo.png",
 		} {
-			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
-				"website": "https://everest.test:8443/about", "logo_url": logo,
-			}))
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"logo_url": logo}))
 			requireStatus(t, res, http.StatusOK)
 		}
+	})
+
+	t.Run("a removed website field is ignored", func(t *testing.T) {
+		// Unknown JSON keys aren't rejected, so an old client still saves.
+		res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"website": "https://everest.test"}))
+		requireStatus(t, res, http.StatusOK)
+		assert.NotContains(t, res.Raw, "website")
 	})
 
 	t.Run("zones Go knows but browsers don't are a 400", func(t *testing.T) {

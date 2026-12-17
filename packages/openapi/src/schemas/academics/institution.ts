@@ -10,7 +10,6 @@ export const exampleInstitution = {
   email: "office@everest.edu.np",
   phone: "+977 1 4000000",
   address: "Lalitpur, Nepal",
-  website: "https://everest.edu.np",
   timezone: "Asia/Kathmandu",
   calendar: "bs" as const,
   currency: "NPR",

@@ -42,6 +42,14 @@ export function initials(name: string): string {
   return (Array.from(first)[0] ?? "") + (Array.from(last)[0] ?? "");
 }
 
+/** The user's roles in words ("Admin, Teacher"), or their email with none. */
+function roleLabel(user: User): string {
+  if (user.roles.length === 0) return user.email;
+  return user.roles
+    .map((role) => role.charAt(0).toUpperCase() + role.slice(1))
+    .join(", ");
+}
+
 /** Who is signed in, with the theme, their account page and logging out. */
 export function UserMenu({ user }: { user: User }) {
   const { theme, setTheme } = useTheme();
@@ -62,23 +70,25 @@ export function UserMenu({ user }: { user: User }) {
     <Menu>
       <MenuTrigger
         ref={triggerRef}
-        className="flex w-full items-center gap-3 px-2 py-2 text-left outline-none hover:bg-sidebar-accent/60 focus-visible:ring-2 focus-visible:ring-sidebar-ring data-popup-open:bg-sidebar-accent/60"
+        className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring data-popup-open:bg-hover"
       >
         <span
           aria-hidden
-          className="grid size-9 shrink-0 place-items-center bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground"
+          className="grid size-[26px] shrink-0 place-items-center rounded-full border border-border-strong bg-tint text-[11px] font-semibold"
         >
           {initials(user.name)}
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-sm font-semibold">{user.name}</span>
-          <span className="truncate text-xs text-sidebar-muted">
-            {user.email}
+          <span className="truncate text-sm leading-tight font-medium">
+            {user.name}
+          </span>
+          <span className="truncate text-[12.5px] leading-tight text-sidebar-muted">
+            {roleLabel(user)}
           </span>
         </span>
         <CaretUpDownIcon
           aria-hidden
-          className="size-4 shrink-0 text-sidebar-muted"
+          className="size-3.5 shrink-0 text-sidebar-muted"
         />
       </MenuTrigger>
       <MenuContent side="top" align="start" className="w-64">
