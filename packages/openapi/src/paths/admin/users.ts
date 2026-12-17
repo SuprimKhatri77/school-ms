@@ -26,7 +26,7 @@ export function registerAdminUserPaths() {
       query: z.object({
         q: z.string().max(100).optional(),
         role: UserRoleSchema.optional(),
-        page: z.coerce.number().int().min(1).optional(),
+        page: z.coerce.number().int().min(1).max(1000).optional(),
         limit: z.coerce.number().int().min(1).max(100).optional(),
       }),
     },

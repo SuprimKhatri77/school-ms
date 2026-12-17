@@ -90,14 +90,25 @@ func TestInstitution(t *testing.T) {
 			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{field: value}))
 			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
 		}
-		for _, website := range []string{"javascript:alert(1)", "https://user:pass@everest.test", "https://"} {
+		for _, website := range []string{"javascript:alert(1)", "https://user:pass@everest.test", "https://user@everest.test", "https://"} {
 			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"website": website}))
 			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
 		}
-		res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
-			"website": "https://everest.test", "logo_url": "https://res.cloudinary.com/demo/image/upload/logo.png",
-		}))
-		requireStatus(t, res, http.StatusOK)
+		for _, logo := range []string{"https://res.cloudinary.com:8443/demo/logo.png", "https://user@res.cloudinary.com/demo/logo.png"} {
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{"logo_url": logo}))
+			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		}
+		// The same values the web app's schema accepts.
+		for _, logo := range []string{
+			"https://res.cloudinary.com/demo/image/upload/logo.png",
+			"https://RES.CLOUDINARY.COM/demo/logo.png",
+			"https://res.cloudinary.com:443/demo/logo.png",
+		} {
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
+				"website": "https://everest.test:8443/about", "logo_url": logo,
+			}))
+			requireStatus(t, res, http.StatusOK)
+		}
 	})
 
 	t.Run("zones Go knows but browsers don't are a 400", func(t *testing.T) {

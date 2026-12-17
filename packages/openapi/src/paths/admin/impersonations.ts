@@ -43,7 +43,7 @@ export function registerImpersonationPaths() {
       query: z.object({
         actor_id: z.uuid().optional(),
         target_id: z.uuid().optional(),
-        page: z.coerce.number().int().min(1).optional(),
+        page: z.coerce.number().int().min(1).max(1000).optional(),
         limit: z.coerce.number().int().min(1).max(100).optional(),
       }),
     },

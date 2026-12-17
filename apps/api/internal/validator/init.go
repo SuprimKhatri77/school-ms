@@ -80,10 +80,13 @@ func Init() {
 		})
 
 		// image_url is an https URL on the image host the web app's CSP allows
-		// (img-src), so a stored image actually shows.
+		// (img-src), so a stored image actually shows. Hosts compare without
+		// case, and the only port allowed is https's own, as browsers (and the
+		// web app's check) see it.
 		_ = v.RegisterValidation("image_url", func(fl validator.FieldLevel) bool {
 			u, err := url.Parse(fl.Field().String())
-			return err == nil && u.Scheme == "https" && u.Host == ImageHost && u.User == nil
+			return err == nil && u.Scheme == "https" && u.User == nil &&
+				strings.EqualFold(u.Hostname(), ImageHost) && (u.Port() == "" || u.Port() == "443")
 		})
 
 		_ = v.RegisterValidation("not_blank", func(fl validator.FieldLevel) bool {

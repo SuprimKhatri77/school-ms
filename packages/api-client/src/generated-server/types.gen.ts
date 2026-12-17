@@ -905,6 +905,10 @@ export type PostApiV1AuthRegisterErrors = {
      */
     413: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Too many registration attempts
      */
     429: ApiErrorResponse;
@@ -949,6 +953,10 @@ export type PostApiV1AuthLoginErrors = {
      * Request body is too large
      */
     413: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Too many login attempts
      */
@@ -1119,6 +1127,10 @@ export type PostApiV1AuthForgotPasswordErrors = {
      */
     413: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Too many requests
      */
     429: ApiErrorResponse;
@@ -1151,6 +1163,10 @@ export type PostApiV1AuthResetPasswordErrors = {
      * Request body is too large
      */
     413: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Too many requests
      */
@@ -1189,6 +1205,10 @@ export type PostApiV1AuthVerifyEmailErrors = {
      */
     413: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Too many requests
      */
     429: ApiErrorResponse;
@@ -1225,6 +1245,10 @@ export type PostApiV1AuthResendVerificationErrors = {
      * Request body is too large
      */
     413: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Too many requests
      */
@@ -1364,6 +1388,10 @@ export type PutApiV1AdminUsersByIdRolesErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -1409,6 +1437,10 @@ export type PutApiV1AdminUsersByIdPermissionsErrors = {
      * User not found
      */
     404: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -1492,6 +1524,10 @@ export type PostApiV1AdminImpersonationsErrors = {
      * USER_NOT_FOUND
      */
     404: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -1629,6 +1665,10 @@ export type PutApiV1AdminInstitutionErrors = {
      */
     403: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -1702,6 +1742,10 @@ export type PostApiV1AdminAcademicYearsErrors = {
      * ALREADY_EXISTS: the name is taken; DATES_OVERLAP: the dates overlap another year
      */
     409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -1849,6 +1893,10 @@ export type PutApiV1AdminAcademicYearsByIdErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -1948,6 +1996,10 @@ export type PostApiV1AdminAcademicYearsByIdTermsErrors = {
      * ALREADY_EXISTS: the year has a term with this name; DATES_OVERLAP: the dates overlap another term
      */
     409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -2049,6 +2101,10 @@ export type PutApiV1AdminAcademicTermsByIdErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -2122,6 +2178,10 @@ export type PostApiV1AdminProgramsErrors = {
      * ALREADY_EXISTS: the code is taken
      */
     409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -2269,6 +2329,10 @@ export type PutApiV1AdminProgramsByIdErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -2319,6 +2383,10 @@ export type PutApiV1AdminProgramsByIdLevelsErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -2364,6 +2432,10 @@ export type PutApiV1AdminProgramLevelsByIdSubjectsErrors = {
      * NOT_FOUND
      */
     404: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -2447,6 +2519,10 @@ export type PostApiV1AdminSubjectsErrors = {
      * ALREADY_EXISTS: the code is taken
      */
     409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -2594,6 +2670,10 @@ export type PutApiV1AdminSubjectsByIdErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -2678,6 +2758,10 @@ export type PostApiV1AdminSectionsErrors = {
      * ALREADY_EXISTS: the level has a section with this name for the period
      */
     409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -2825,6 +2909,10 @@ export type PutApiV1AdminSectionsByIdErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -2874,6 +2962,10 @@ export type PostApiV1AdminSectionsByIdCoursesErrors = {
      * ALREADY_EXISTS: the section already has this subject
      */
     409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -2970,6 +3062,10 @@ export type PutApiV1AdminCoursesByIdTeachersErrors = {
      * NOT_FOUND: no such course
      */
     404: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
@@ -3069,6 +3165,10 @@ export type PostApiV1AdminSectionsByIdEnrollmentsErrors = {
      */
     409: ApiErrorResponse;
     /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
      * Internal server error
      */
     500: ApiErrorResponse;
@@ -3118,6 +3218,10 @@ export type PutApiV1AdminEnrollmentsByIdErrors = {
      * SECTION_FULL; ALREADY_ENROLLED: active elsewhere in the program for the period; ALREADY_EXISTS: roll number taken
      */
     409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
     /**
      * Internal server error
      */
