@@ -69,3 +69,16 @@ func TestAccountExistsEmail(t *testing.T) {
 		assert.Contains(t, body, reset, "body is missing the reset link")
 	}
 }
+
+func TestAccountPendingEmail(t *testing.T) {
+	link := "https://app.example.com/auth/reset-password#token=abc"
+	msg, err := AccountPendingEmail("ada@example.com", link, time.Hour)
+	require.NoError(t, err)
+
+	assert.Equal(t, "ada@example.com", msg.To)
+	assert.Contains(t, msg.Subject, "Finish setting up")
+	for _, body := range []string{msg.Text, msg.HTML} {
+		assert.Contains(t, body, link, "body is missing the link")
+		assert.Contains(t, body, "60 minutes")
+	}
+}

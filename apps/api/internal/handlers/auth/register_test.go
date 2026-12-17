@@ -76,16 +76,21 @@ func TestRegister(t *testing.T) {
 		assert.Nil(t, repo.verificationToken, "a verified account needs no new link")
 	})
 
-	t.Run("an unverified owner gets a new verification link instead", func(t *testing.T) {
-		repo := &fakeRepo{createErr: &pgconn.PgError{Code: "23505"}, user: unverifiedUser(t)}
+	t.Run("an unverified owner gets a link that sets a new password, not one that verifies", func(t *testing.T) {
+		// Verifying would keep the password of whoever registered the address
+		// first, and they could then log in as its owner.
+		repo := &resetRepo{fakeRepo: fakeRepo{createErr: &pgconn.PgError{Code: "23505"}, user: unverifiedUser(t)}}
 		mailer := &fakeMailer{}
 		w := serve(newHandler(repo, mailer).Register, body("Ada", "ada@example.com", testPassword))
 
 		require.Equal(t, http.StatusCreated, w.Code)
+		assert.Nil(t, repo.verificationToken, "a verification token was created")
 		require.Len(t, mailer.sent, 1)
-		token := verifyTokenFromEmail(t, mailer.sent[0])
-		require.NotNil(t, repo.verificationToken)
-		assert.Equal(t, session.HashToken(token), repo.verificationToken.TokenHash)
+		assert.Contains(t, mailer.sent[0].Subject, "Finish setting up")
+		token := tokenFromEmail(t, mailer.sent[0])
+		assert.Equal(t, session.HashToken(token), repo.createdToken.TokenHash)
+		assert.Equal(t, repo.user.ID, repo.createdToken.UserID)
+		assert.NotContains(t, mailer.sent[0].Text, repo.user.Name, "the name was typed by whoever started the account")
 	})
 
 	t.Run("emails about an existing account are limited per address", func(t *testing.T) {
@@ -101,12 +106,11 @@ func TestRegister(t *testing.T) {
 		}
 	})
 
-	t.Run("other database errors aren't shown either, and send no email", func(t *testing.T) {
-		// The work happens after the answer; the error is logged.
+	t.Run("other database errors are a 500 and send no email", func(t *testing.T) {
 		for _, err := range []error{errDB, &pgconn.PgError{Code: "23503"}} {
 			mailer := &fakeMailer{}
 			w := serve(newHandler(&fakeRepo{createErr: err}, mailer).Register, body("Ada", "a@example.com", testPassword))
-			assert.Equal(t, http.StatusCreated, w.Code, "%v", err)
+			assert.Equal(t, http.StatusInternalServerError, w.Code, "%v", err)
 			assert.Empty(t, mailer.sent, "%v", err)
 		}
 	})

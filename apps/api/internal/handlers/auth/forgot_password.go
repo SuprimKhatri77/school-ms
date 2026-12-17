@@ -53,23 +53,30 @@ func (h *Handler) sendPasswordResetEmail(ctx context.Context, emailAddress strin
 		return err
 	}
 
-	token, tokenHash, err := session.NewEmailToken()
+	link, err := h.newPasswordResetLink(ctx, user)
 	if err != nil {
 		return err
 	}
-
-	ttl := h.Config.PasswordResetTTL
-	if err := h.Store.CreatePasswordResetToken(ctx, db.CreatePasswordResetTokenParams{
-		UserID:    user.ID,
-		TokenHash: tokenHash,
-		ExpiresAt: pgtype.Timestamptz{Time: time.Now().Add(ttl), Valid: true},
-	}); err != nil {
-		return err
-	}
-
-	message, err := email.PasswordResetEmail(user.Email, user.Name, frontendLink(h.Config, "/auth/reset-password", token), ttl)
+	message, err := email.PasswordResetEmail(user.Email, user.Name, link, h.Config.PasswordResetTTL)
 	if err != nil {
 		return err
 	}
 	return h.Mailer.Send(ctx, message)
+}
+
+// newPasswordResetLink stores a new reset token for user, which makes older
+// links stop working, and returns the link that carries it.
+func (h *Handler) newPasswordResetLink(ctx context.Context, user db.User) (string, error) {
+	token, tokenHash, err := session.NewEmailToken()
+	if err != nil {
+		return "", err
+	}
+	if err := h.Store.CreatePasswordResetToken(ctx, db.CreatePasswordResetTokenParams{
+		UserID:    user.ID,
+		TokenHash: tokenHash,
+		ExpiresAt: pgtype.Timestamptz{Time: time.Now().Add(h.Config.PasswordResetTTL), Valid: true},
+	}); err != nil {
+		return "", err
+	}
+	return frontendLink(h.Config, "/auth/reset-password", token), nil
 }

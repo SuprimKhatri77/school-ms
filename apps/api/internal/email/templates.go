@@ -33,6 +33,14 @@ var accountExistsHTML = template.Must(template.New("account_exists").Parse(`<p>H
 <p>If it wasn't you, you can ignore this email. Nothing about your account has changed.</p>
 `))
 
+// accountPendingHTML greets no one by name: the name on an unverified account
+// was typed by whoever started it, who may not own the address.
+var accountPendingHTML = template.Must(template.New("account_pending").Parse(`<p>Hello,</p>
+<p>Someone tried to create a {{.AppName}} account with this email address. An account for it was started before but never verified.</p>
+<p>If it was you, <a href="{{.URL}}">set your password</a> to finish setting it up.</p>
+<p>This link works once and expires in {{.Minutes}} minutes. If it wasn't you, you can ignore this email.</p>
+`))
+
 type templateData struct {
 	AppName  string
 	Name     string
@@ -111,6 +119,26 @@ func AccountExistsEmail(to, name, loginURL, resetURL string) (Message, error) {
 		Text: fmt.Sprintf(
 			"Hi %s,\n\nSomeone tried to create a %s account with this email address, which already has one.\n\nIf it was you, log in:\n\n%s\n\nor reset your password if you've forgotten it:\n\n%s\n\nIf it wasn't you, you can ignore this email. Nothing about your account has changed.\n",
 			name, AppName, loginURL, resetURL,
+		),
+		HTML: html,
+	}, nil
+}
+
+// AccountPendingEmail answers a registration for an address whose account was
+// never verified. Its link sets a new password, so whoever started the account
+// can't keep a password the owner didn't choose.
+func AccountPendingEmail(to, setPasswordURL string, validFor time.Duration) (Message, error) {
+	minutes := int(validFor.Minutes())
+	html, err := render(accountPendingHTML, templateData{AppName: AppName, URL: setPasswordURL, Minutes: minutes})
+	if err != nil {
+		return Message{}, err
+	}
+	return Message{
+		To:      to,
+		Subject: fmt.Sprintf("Finish setting up your %s account", AppName),
+		Text: fmt.Sprintf(
+			"Hello,\n\nSomeone tried to create a %s account with this email address. An account for it was started before but never verified.\n\nIf it was you, set your password to finish setting it up:\n\n%s\n\nThis link works once and expires in %d minutes. If it wasn't you, you can ignore this email.\n",
+			AppName, setPasswordURL, minutes,
 		),
 		HTML: html,
 	}, nil
