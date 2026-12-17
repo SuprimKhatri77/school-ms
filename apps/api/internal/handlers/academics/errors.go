@@ -71,7 +71,9 @@ func writeError(c *gin.Context, err error, notFound string) {
 		writeNotFound(c, notFound)
 		return
 	}
-	if database.IsForeignKeyViolation(err) {
+	// A mapped foreign key (sections_term_in_year) says more than the generic
+	// answer below.
+	if _, mapped := constraintErrors[database.ViolatedConstraint(err)]; !mapped && database.IsForeignKeyViolation(err) {
 		rlog.Warn(c, "reference to a missing record", "constraint", database.ViolatedConstraint(err))
 		response.Error(c, http.StatusBadRequest, constants.InvalidReference, "A record this refers to doesn't exist")
 		return

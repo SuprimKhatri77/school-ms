@@ -51,6 +51,9 @@ FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 CREATE FUNCTION check_term_within_year() RETURNS TRIGGER LANGUAGE plpgsql AS $$
 BEGIN
   IF TG_TABLE_NAME = 'academic_terms' THEN
+    -- A concurrent change to the year's dates waits for this insert or update,
+    -- and its own check (below) then sees this term.
+    PERFORM 1 FROM academic_years WHERE id = NEW.academic_year_id FOR SHARE;
     IF EXISTS (
       SELECT 1 FROM academic_years y
       WHERE y.id = NEW.academic_year_id

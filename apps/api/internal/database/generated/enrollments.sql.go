@@ -114,9 +114,68 @@ func (q *Queries) GetEnrollmentForUpdate(ctx context.Context, id pgtype.UUID) (E
 	return i, err
 }
 
+const getEnrollmentView = `-- name: GetEnrollmentView :one
+SELECT
+  e.id,
+  e.section_id,
+  e.student_id,
+  u.name AS student_name,
+  u.email AS student_email,
+  e.status,
+  e.roll_number,
+  e.enrolled_on,
+  e.ended_on
+FROM enrollments e
+JOIN users u ON u.id = e.student_id
+WHERE e.id = $1
+`
+
+type GetEnrollmentViewRow struct {
+	ID           pgtype.UUID `json:"id"`
+	SectionID    pgtype.UUID `json:"section_id"`
+	StudentID    pgtype.UUID `json:"student_id"`
+	StudentName  string      `json:"student_name"`
+	StudentEmail string      `json:"student_email"`
+	Status       string      `json:"status"`
+	RollNumber   pgtype.Text `json:"roll_number"`
+	EnrolledOn   pgtype.Date `json:"enrolled_on"`
+	EndedOn      pgtype.Date `json:"ended_on"`
+}
+
+func (q *Queries) GetEnrollmentView(ctx context.Context, id pgtype.UUID) (GetEnrollmentViewRow, error) {
+	row := q.db.QueryRow(ctx, getEnrollmentView, id)
+	var i GetEnrollmentViewRow
+	err := row.Scan(
+		&i.ID,
+		&i.SectionID,
+		&i.StudentID,
+		&i.StudentName,
+		&i.StudentEmail,
+		&i.Status,
+		&i.RollNumber,
+		&i.EnrolledOn,
+		&i.EndedOn,
+	)
+	return i, err
+}
+
+const institutionToday = `-- name: InstitutionToday :one
+SELECT (NOW() AT TIME ZONE COALESCE((SELECT timezone FROM institution), 'UTC'))::DATE AS today
+`
+
+// Today's date where the institution is, for defaults such as the day an
+// enrollment starts or ends. UTC until the institution's time zone is set.
+func (q *Queries) InstitutionToday(ctx context.Context) (pgtype.Date, error) {
+	row := q.db.QueryRow(ctx, institutionToday)
+	var today pgtype.Date
+	err := row.Scan(&today)
+	return today, err
+}
+
 const listSectionEnrollments = `-- name: ListSectionEnrollments :many
 SELECT
   e.id,
+  e.section_id,
   e.student_id,
   u.name AS student_name,
   u.email AS student_email,
@@ -138,6 +197,7 @@ type ListSectionEnrollmentsParams struct {
 
 type ListSectionEnrollmentsRow struct {
 	ID           pgtype.UUID `json:"id"`
+	SectionID    pgtype.UUID `json:"section_id"`
 	StudentID    pgtype.UUID `json:"student_id"`
 	StudentName  string      `json:"student_name"`
 	StudentEmail string      `json:"student_email"`
@@ -158,6 +218,7 @@ func (q *Queries) ListSectionEnrollments(ctx context.Context, arg ListSectionEnr
 		var i ListSectionEnrollmentsRow
 		if err := rows.Scan(
 			&i.ID,
+			&i.SectionID,
 			&i.StudentID,
 			&i.StudentName,
 			&i.StudentEmail,

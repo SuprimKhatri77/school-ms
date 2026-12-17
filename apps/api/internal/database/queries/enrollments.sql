@@ -1,6 +1,7 @@
 -- name: ListSectionEnrollments :many
 SELECT
   e.id,
+  e.section_id,
   e.student_id,
   u.name AS student_name,
   u.email AS student_email,
@@ -13,6 +14,26 @@ JOIN users u ON u.id = e.student_id
 WHERE e.section_id = @section_id
   AND (sqlc.narg('status')::TEXT IS NULL OR e.status = sqlc.narg('status')::TEXT)
 ORDER BY e.status = 'active' DESC, e.roll_number NULLS LAST, u.name, e.id;
+
+-- name: GetEnrollmentView :one
+SELECT
+  e.id,
+  e.section_id,
+  e.student_id,
+  u.name AS student_name,
+  u.email AS student_email,
+  e.status,
+  e.roll_number,
+  e.enrolled_on,
+  e.ended_on
+FROM enrollments e
+JOIN users u ON u.id = e.student_id
+WHERE e.id = $1;
+
+-- Today's date where the institution is, for defaults such as the day an
+-- enrollment starts or ends. UTC until the institution's time zone is set.
+-- name: InstitutionToday :one
+SELECT (NOW() AT TIME ZONE COALESCE((SELECT timezone FROM institution), 'UTC'))::DATE AS today;
 
 -- name: GetEnrollment :one
 SELECT * FROM enrollments

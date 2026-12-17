@@ -48,11 +48,13 @@ DELETE FROM program_levels
 WHERE program_id = @program_id
   AND NOT (id = ANY (@keep_ids::UUID[]));
 
--- Moves every level of the program out of the way of positions 1..n, so the
--- reorder that follows can't collide with a position still in use.
--- name: ShiftProgramLevelPositions :exec
+-- Moves every level of the program out of the way before a reorder: positions
+-- past any real one and names to the level's own ID, so setting the final
+-- positions and names one by one can't collide with a value still in use (two
+-- levels swapping names, say). The caller then sets every remaining level.
+-- name: ParkProgramLevels :exec
 UPDATE program_levels
-SET position = position + 10000
+SET position = position + 10000, name = id::TEXT
 WHERE program_id = $1;
 
 -- name: CreateProgramLevel :one

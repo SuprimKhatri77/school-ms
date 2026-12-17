@@ -7,21 +7,12 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
 )
 
-func setupAcademicRoutes(router *gin.RouterGroup, deps Deps) {
-	h := academics.NewHandler(academics.NewStore(deps.Pool))
-
+// setupAcademicRoutes mounts the academic structure: public, admin, teacher and
+// student routes. requireAuth is middleware.RequireAuth; tests pass one with a
+// fake token revoker.
+func setupAcademicRoutes(router *gin.RouterGroup, h *academics.Handler, requireAuth gin.HandlerFunc) {
 	h.PublicRoutes(router)
-
-	h.AdminRoutes(router.Group("/admin",
-		middleware.RequireAuth(deps.Config, deps.Redis),
-		middleware.RequireRole(constants.AdminRoles...),
-	))
-	h.TeacherRoutes(router.Group("/teacher",
-		middleware.RequireAuth(deps.Config, deps.Redis),
-		middleware.RequireRole(constants.RoleTeacher),
-	))
-	h.StudentRoutes(router.Group("/student",
-		middleware.RequireAuth(deps.Config, deps.Redis),
-		middleware.RequireRole(constants.RoleStudent),
-	))
+	h.AdminRoutes(router.Group("/admin", requireAuth, middleware.RequireRole(constants.AdminRoles...)))
+	h.TeacherRoutes(router.Group("/teacher", requireAuth, middleware.RequireRole(constants.RoleTeacher)))
+	h.StudentRoutes(router.Group("/student", requireAuth, middleware.RequireRole(constants.RoleStudent)))
 }

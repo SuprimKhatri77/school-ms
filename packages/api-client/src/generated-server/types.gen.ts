@@ -173,6 +173,231 @@ export type AdminUserDetailResponse = {
     };
 };
 
+export type InstitutionResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        name: string;
+        short_name?: string;
+        kind: 'school' | 'college' | 'university';
+        email?: string;
+        phone?: string;
+        address?: string;
+        website?: string;
+        logo_url?: string;
+        timezone: string;
+        currency: string;
+        updated_at: string;
+    };
+};
+
+export type InstitutionBody = {
+    name: string;
+    short_name?: string;
+    kind: 'school' | 'college' | 'university';
+    email?: string;
+    phone?: string;
+    address?: string;
+    website?: string;
+    logo_url?: string;
+    timezone: string;
+    currency: string;
+};
+
+export type AcademicYearListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        id: string;
+        name: string;
+        starts_on: string;
+        ends_on: string;
+        is_current: boolean;
+        created_at: string;
+        updated_at: string;
+        term_count: number;
+    }>;
+};
+
+export type AcademicYearDetailResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        name: string;
+        starts_on: string;
+        ends_on: string;
+        is_current: boolean;
+        created_at: string;
+        updated_at: string;
+        terms: Array<{
+            id: string;
+            academic_year_id: string;
+            name: string;
+            starts_on: string;
+            ends_on: string;
+            created_at: string;
+            updated_at: string;
+        }>;
+    };
+};
+
+export type AcademicYearBody = {
+    name: string;
+    starts_on: string;
+    ends_on: string;
+};
+
+export type DeletedResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+};
+
+export type AcademicTermResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        academic_year_id: string;
+        name: string;
+        starts_on: string;
+        ends_on: string;
+        created_at: string;
+        updated_at: string;
+    };
+};
+
+export type AcademicTermBody = {
+    name: string;
+    starts_on: string;
+    ends_on: string;
+};
+
+export type ProgramListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        id: string;
+        code: string;
+        name: string;
+        description?: string;
+        advances_by: 'year' | 'term';
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+        level_count: number;
+    }>;
+};
+
+export type ProgramDetailResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        code: string;
+        name: string;
+        description?: string;
+        advances_by: 'year' | 'term';
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+        levels: Array<{
+            id: string;
+            position: number;
+            name: string;
+            subjects: Array<{
+                subject_id: string;
+                code: string;
+                name: string;
+                credit_hours?: number;
+                is_elective: boolean;
+            }>;
+        }>;
+    };
+};
+
+export type ProgramBody = {
+    code: string;
+    name: string;
+    description?: string;
+    advances_by: 'year' | 'term';
+    is_active?: boolean;
+    levels?: Array<{
+        name: string;
+    }>;
+};
+
+export type UpdateProgramBody = {
+    code: string;
+    name: string;
+    description?: string;
+    advances_by: 'year' | 'term';
+    is_active?: boolean;
+};
+
+export type SetProgramLevelsBody = {
+    levels: Array<{
+        id?: string;
+        name: string;
+    }>;
+};
+
+export type SetCurriculumBody = {
+    subjects: Array<{
+        subject_id: string;
+        is_elective?: boolean;
+    }>;
+};
+
 export type SubjectListResponse = {
     success: true;
     message: string;
@@ -231,7 +456,55 @@ export type SubjectBody = {
     is_active?: boolean;
 };
 
-export type DeletedResponse = {
+export type SectionListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta: {
+        total: number;
+        page: number;
+        limit: number;
+        total_pages: number;
+        offset: number;
+    };
+    data: Array<{
+        id: string;
+        name: string;
+        capacity?: number;
+        program: {
+            id: string;
+            code: string;
+            name: string;
+        };
+        level: {
+            id: string;
+            name: string;
+            position: number;
+        };
+        academic_year: {
+            id: string;
+            name: string;
+        };
+        academic_term?: {
+            id: string;
+            name: string;
+        };
+        class_teacher?: {
+            id: string;
+            name: string;
+        };
+        student_count: number;
+        course_count: number;
+        created_at: string;
+    }>;
+};
+
+export type SectionDetailResponse = {
     success: true;
     message: string;
     code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
@@ -241,6 +514,244 @@ export type DeletedResponse = {
         message: string;
     }>;
     meta?: unknown;
+    data: {
+        id: string;
+        name: string;
+        capacity?: number;
+        program: {
+            id: string;
+            code: string;
+            name: string;
+        };
+        level: {
+            id: string;
+            name: string;
+            position: number;
+        };
+        academic_year: {
+            id: string;
+            name: string;
+        };
+        academic_term?: {
+            id: string;
+            name: string;
+        };
+        class_teacher?: {
+            id: string;
+            name: string;
+        };
+        student_count: number;
+        course_count: number;
+        created_at: string;
+        courses: Array<{
+            id: string;
+            subject: {
+                id: string;
+                code: string;
+                name: string;
+                credit_hours?: number;
+            };
+            teachers: Array<{
+                id: string;
+                name: string;
+                is_lead: boolean;
+            }>;
+        }>;
+    };
+};
+
+export type CreateSectionBody = {
+    program_level_id: string;
+    academic_year_id: string;
+    academic_term_id?: string;
+    name: string;
+    class_teacher_id?: string;
+    capacity?: number;
+};
+
+export type UpdateSectionBody = {
+    name: string;
+    class_teacher_id?: string;
+    capacity?: number;
+};
+
+export type AddCourseBody = {
+    subject_id: string;
+};
+
+export type SetCourseTeachersBody = {
+    teachers: Array<{
+        teacher_id: string;
+        is_lead?: boolean;
+    }>;
+};
+
+export type EnrollmentListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        id: string;
+        section_id: string;
+        student_id: string;
+        student_name: string;
+        student_email: string;
+        status: 'active' | 'completed' | 'withdrawn' | 'transferred';
+        roll_number?: string;
+        enrolled_on: string;
+        ended_on?: string;
+    }>;
+};
+
+export type EnrollmentResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        section_id: string;
+        student_id: string;
+        student_name: string;
+        student_email: string;
+        status: 'active' | 'completed' | 'withdrawn' | 'transferred';
+        roll_number?: string;
+        enrolled_on: string;
+        ended_on?: string;
+    };
+};
+
+export type EnrollBody = {
+    student_id: string;
+    roll_number?: string;
+    enrolled_on?: string;
+};
+
+export type UpdateEnrollmentBody = {
+    status: 'active' | 'completed' | 'withdrawn' | 'transferred';
+    roll_number?: string;
+    ended_on?: string;
+};
+
+export type TeacherCourseListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        id: string;
+        is_lead: boolean;
+        subject: {
+            id: string;
+            code: string;
+            name: string;
+            credit_hours?: number;
+        };
+        section: {
+            id: string;
+            name: string;
+        };
+        level_name: string;
+        program: {
+            id: string;
+            name: string;
+        };
+        academic_year: {
+            id: string;
+            name: string;
+        };
+        academic_term?: {
+            id: string;
+            name: string;
+        };
+        student_count: number;
+    }>;
+};
+
+export type CourseStudentListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        enrollment_id: string;
+        student_id: string;
+        name: string;
+        roll_number?: string;
+    }>;
+};
+
+export type StudentEnrollmentListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        id: string;
+        status: 'active' | 'completed' | 'withdrawn' | 'transferred';
+        roll_number?: string;
+        enrolled_on: string;
+        ended_on?: string;
+        section: {
+            id: string;
+            name: string;
+        };
+        level_name: string;
+        program: {
+            id: string;
+            name: string;
+        };
+        academic_year: {
+            id: string;
+            name: string;
+            is_current: boolean;
+        };
+        academic_term?: {
+            id: string;
+            name: string;
+        };
+        class_teacher_name?: string;
+        courses: Array<{
+            id: string;
+            subject: {
+                id: string;
+                code: string;
+                name: string;
+                credit_hours?: number;
+            };
+            teachers: Array<{
+                id: string;
+                name: string;
+                is_lead: boolean;
+            }>;
+        }>;
+    }>;
 };
 
 export type GetApiV1HealthData = {
@@ -780,6 +1291,841 @@ export type PutApiV1AdminUsersByIdRolesResponses = {
 
 export type PutApiV1AdminUsersByIdRolesResponse = PutApiV1AdminUsersByIdRolesResponses[keyof PutApiV1AdminUsersByIdRolesResponses];
 
+export type GetApiV1InstitutionData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/institution';
+};
+
+export type GetApiV1InstitutionErrors = {
+    /**
+     * INSTITUTION_NOT_CONFIGURED: the settings haven't been saved yet
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1InstitutionError = GetApiV1InstitutionErrors[keyof GetApiV1InstitutionErrors];
+
+export type GetApiV1InstitutionResponses = {
+    /**
+     * The institution
+     */
+    200: InstitutionResponse;
+};
+
+export type GetApiV1InstitutionResponse = GetApiV1InstitutionResponses[keyof GetApiV1InstitutionResponses];
+
+export type GetApiV1AdminInstitutionData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/institution';
+};
+
+export type GetApiV1AdminInstitutionErrors = {
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * INSTITUTION_NOT_CONFIGURED: the settings haven't been saved yet
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminInstitutionError = GetApiV1AdminInstitutionErrors[keyof GetApiV1AdminInstitutionErrors];
+
+export type GetApiV1AdminInstitutionResponses = {
+    /**
+     * The institution
+     */
+    200: InstitutionResponse;
+};
+
+export type GetApiV1AdminInstitutionResponse = GetApiV1AdminInstitutionResponses[keyof GetApiV1AdminInstitutionResponses];
+
+export type PutApiV1AdminInstitutionData = {
+    body?: InstitutionBody;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/institution';
+};
+
+export type PutApiV1AdminInstitutionErrors = {
+    /**
+     * VALIDATION_FAILED: for example an unknown time zone or currency
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminInstitutionError = PutApiV1AdminInstitutionErrors[keyof PutApiV1AdminInstitutionErrors];
+
+export type PutApiV1AdminInstitutionResponses = {
+    /**
+     * Institution updated
+     */
+    200: InstitutionResponse;
+};
+
+export type PutApiV1AdminInstitutionResponse = PutApiV1AdminInstitutionResponses[keyof PutApiV1AdminInstitutionResponses];
+
+export type GetApiV1AdminAcademicYearsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/academic-years';
+};
+
+export type GetApiV1AdminAcademicYearsErrors = {
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminAcademicYearsError = GetApiV1AdminAcademicYearsErrors[keyof GetApiV1AdminAcademicYearsErrors];
+
+export type GetApiV1AdminAcademicYearsResponses = {
+    /**
+     * The academic years
+     */
+    200: AcademicYearListResponse;
+};
+
+export type GetApiV1AdminAcademicYearsResponse = GetApiV1AdminAcademicYearsResponses[keyof GetApiV1AdminAcademicYearsResponses];
+
+export type PostApiV1AdminAcademicYearsData = {
+    body?: AcademicYearBody;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/academic-years';
+};
+
+export type PostApiV1AdminAcademicYearsErrors = {
+    /**
+     * INVALID_DATES: the end date isn't after the start date; VALIDATION_FAILED: invalid body
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the name is taken; DATES_OVERLAP: the dates overlap another year
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminAcademicYearsError = PostApiV1AdminAcademicYearsErrors[keyof PostApiV1AdminAcademicYearsErrors];
+
+export type PostApiV1AdminAcademicYearsResponses = {
+    /**
+     * Academic year created
+     */
+    201: AcademicYearDetailResponse;
+};
+
+export type PostApiV1AdminAcademicYearsResponse = PostApiV1AdminAcademicYearsResponses[keyof PostApiV1AdminAcademicYearsResponses];
+
+export type DeleteApiV1AdminAcademicYearsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Academic year ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/academic-years/{id}';
+};
+
+export type DeleteApiV1AdminAcademicYearsByIdErrors = {
+    /**
+     * Invalid academic year ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: the year has sections
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1AdminAcademicYearsByIdError = DeleteApiV1AdminAcademicYearsByIdErrors[keyof DeleteApiV1AdminAcademicYearsByIdErrors];
+
+export type DeleteApiV1AdminAcademicYearsByIdResponses = {
+    /**
+     * Academic year deleted
+     */
+    200: DeletedResponse;
+};
+
+export type DeleteApiV1AdminAcademicYearsByIdResponse = DeleteApiV1AdminAcademicYearsByIdResponses[keyof DeleteApiV1AdminAcademicYearsByIdResponses];
+
+export type GetApiV1AdminAcademicYearsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Academic year ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/academic-years/{id}';
+};
+
+export type GetApiV1AdminAcademicYearsByIdErrors = {
+    /**
+     * Invalid academic year ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminAcademicYearsByIdError = GetApiV1AdminAcademicYearsByIdErrors[keyof GetApiV1AdminAcademicYearsByIdErrors];
+
+export type GetApiV1AdminAcademicYearsByIdResponses = {
+    /**
+     * The academic year
+     */
+    200: AcademicYearDetailResponse;
+};
+
+export type GetApiV1AdminAcademicYearsByIdResponse = GetApiV1AdminAcademicYearsByIdResponses[keyof GetApiV1AdminAcademicYearsByIdResponses];
+
+export type PutApiV1AdminAcademicYearsByIdData = {
+    body?: AcademicYearBody;
+    path: {
+        /**
+         * Academic year ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/academic-years/{id}';
+};
+
+export type PutApiV1AdminAcademicYearsByIdErrors = {
+    /**
+     * INVALID_DATES: the end date isn't after the start date; VALIDATION_FAILED: invalid body; DATES_OUTSIDE_YEAR: a term would fall outside the year
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the name is taken; DATES_OVERLAP: the dates overlap another year
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminAcademicYearsByIdError = PutApiV1AdminAcademicYearsByIdErrors[keyof PutApiV1AdminAcademicYearsByIdErrors];
+
+export type PutApiV1AdminAcademicYearsByIdResponses = {
+    /**
+     * Academic year updated
+     */
+    200: AcademicYearDetailResponse;
+};
+
+export type PutApiV1AdminAcademicYearsByIdResponse = PutApiV1AdminAcademicYearsByIdResponses[keyof PutApiV1AdminAcademicYearsByIdResponses];
+
+export type PostApiV1AdminAcademicYearsByIdMakeCurrentData = {
+    body?: never;
+    path: {
+        /**
+         * Academic year ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/academic-years/{id}/make-current';
+};
+
+export type PostApiV1AdminAcademicYearsByIdMakeCurrentErrors = {
+    /**
+     * Invalid academic year ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminAcademicYearsByIdMakeCurrentError = PostApiV1AdminAcademicYearsByIdMakeCurrentErrors[keyof PostApiV1AdminAcademicYearsByIdMakeCurrentErrors];
+
+export type PostApiV1AdminAcademicYearsByIdMakeCurrentResponses = {
+    /**
+     * Academic year made current
+     */
+    200: AcademicYearDetailResponse;
+};
+
+export type PostApiV1AdminAcademicYearsByIdMakeCurrentResponse = PostApiV1AdminAcademicYearsByIdMakeCurrentResponses[keyof PostApiV1AdminAcademicYearsByIdMakeCurrentResponses];
+
+export type PostApiV1AdminAcademicYearsByIdTermsData = {
+    body?: AcademicTermBody;
+    path: {
+        /**
+         * Academic year ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/academic-years/{id}/terms';
+};
+
+export type PostApiV1AdminAcademicYearsByIdTermsErrors = {
+    /**
+     * INVALID_DATES: the end date isn't after the start date; VALIDATION_FAILED: invalid body; DATES_OUTSIDE_YEAR: the term isn't within the year
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such academic year
+     */
+    404: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the year has a term with this name; DATES_OVERLAP: the dates overlap another term
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminAcademicYearsByIdTermsError = PostApiV1AdminAcademicYearsByIdTermsErrors[keyof PostApiV1AdminAcademicYearsByIdTermsErrors];
+
+export type PostApiV1AdminAcademicYearsByIdTermsResponses = {
+    /**
+     * Term created
+     */
+    201: AcademicTermResponse;
+};
+
+export type PostApiV1AdminAcademicYearsByIdTermsResponse = PostApiV1AdminAcademicYearsByIdTermsResponses[keyof PostApiV1AdminAcademicYearsByIdTermsResponses];
+
+export type DeleteApiV1AdminAcademicTermsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Term ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/academic-terms/{id}';
+};
+
+export type DeleteApiV1AdminAcademicTermsByIdErrors = {
+    /**
+     * Invalid term ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: the term has sections
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1AdminAcademicTermsByIdError = DeleteApiV1AdminAcademicTermsByIdErrors[keyof DeleteApiV1AdminAcademicTermsByIdErrors];
+
+export type DeleteApiV1AdminAcademicTermsByIdResponses = {
+    /**
+     * Term deleted
+     */
+    200: DeletedResponse;
+};
+
+export type DeleteApiV1AdminAcademicTermsByIdResponse = DeleteApiV1AdminAcademicTermsByIdResponses[keyof DeleteApiV1AdminAcademicTermsByIdResponses];
+
+export type PutApiV1AdminAcademicTermsByIdData = {
+    body?: AcademicTermBody;
+    path: {
+        /**
+         * Term ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/academic-terms/{id}';
+};
+
+export type PutApiV1AdminAcademicTermsByIdErrors = {
+    /**
+     * INVALID_DATES: the end date isn't after the start date; VALIDATION_FAILED: invalid body; DATES_OUTSIDE_YEAR: the term isn't within the year
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the year has a term with this name; DATES_OVERLAP: the dates overlap another term
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminAcademicTermsByIdError = PutApiV1AdminAcademicTermsByIdErrors[keyof PutApiV1AdminAcademicTermsByIdErrors];
+
+export type PutApiV1AdminAcademicTermsByIdResponses = {
+    /**
+     * Term updated
+     */
+    200: AcademicTermResponse;
+};
+
+export type PutApiV1AdminAcademicTermsByIdResponse = PutApiV1AdminAcademicTermsByIdResponses[keyof PutApiV1AdminAcademicTermsByIdResponses];
+
+export type GetApiV1AdminProgramsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/programs';
+};
+
+export type GetApiV1AdminProgramsErrors = {
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminProgramsError = GetApiV1AdminProgramsErrors[keyof GetApiV1AdminProgramsErrors];
+
+export type GetApiV1AdminProgramsResponses = {
+    /**
+     * The programs
+     */
+    200: ProgramListResponse;
+};
+
+export type GetApiV1AdminProgramsResponse = GetApiV1AdminProgramsResponses[keyof GetApiV1AdminProgramsResponses];
+
+export type PostApiV1AdminProgramsData = {
+    body?: ProgramBody;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/programs';
+};
+
+export type PostApiV1AdminProgramsErrors = {
+    /**
+     * Invalid body or two levels share a name
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the code is taken
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminProgramsError = PostApiV1AdminProgramsErrors[keyof PostApiV1AdminProgramsErrors];
+
+export type PostApiV1AdminProgramsResponses = {
+    /**
+     * Program created
+     */
+    201: ProgramDetailResponse;
+};
+
+export type PostApiV1AdminProgramsResponse = PostApiV1AdminProgramsResponses[keyof PostApiV1AdminProgramsResponses];
+
+export type DeleteApiV1AdminProgramsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Program ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/programs/{id}';
+};
+
+export type DeleteApiV1AdminProgramsByIdErrors = {
+    /**
+     * Invalid program ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: a level has sections
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1AdminProgramsByIdError = DeleteApiV1AdminProgramsByIdErrors[keyof DeleteApiV1AdminProgramsByIdErrors];
+
+export type DeleteApiV1AdminProgramsByIdResponses = {
+    /**
+     * Program deleted
+     */
+    200: DeletedResponse;
+};
+
+export type DeleteApiV1AdminProgramsByIdResponse = DeleteApiV1AdminProgramsByIdResponses[keyof DeleteApiV1AdminProgramsByIdResponses];
+
+export type GetApiV1AdminProgramsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Program ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/programs/{id}';
+};
+
+export type GetApiV1AdminProgramsByIdErrors = {
+    /**
+     * Invalid program ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminProgramsByIdError = GetApiV1AdminProgramsByIdErrors[keyof GetApiV1AdminProgramsByIdErrors];
+
+export type GetApiV1AdminProgramsByIdResponses = {
+    /**
+     * The program
+     */
+    200: ProgramDetailResponse;
+};
+
+export type GetApiV1AdminProgramsByIdResponse = GetApiV1AdminProgramsByIdResponses[keyof GetApiV1AdminProgramsByIdResponses];
+
+export type PutApiV1AdminProgramsByIdData = {
+    body?: UpdateProgramBody;
+    path: {
+        /**
+         * Program ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/programs/{id}';
+};
+
+export type PutApiV1AdminProgramsByIdErrors = {
+    /**
+     * Invalid program ID or body
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the code is taken. ADVANCES_BY_LOCKED: the program has sections
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminProgramsByIdError = PutApiV1AdminProgramsByIdErrors[keyof PutApiV1AdminProgramsByIdErrors];
+
+export type PutApiV1AdminProgramsByIdResponses = {
+    /**
+     * Program updated
+     */
+    200: ProgramDetailResponse;
+};
+
+export type PutApiV1AdminProgramsByIdResponse = PutApiV1AdminProgramsByIdResponses[keyof PutApiV1AdminProgramsByIdResponses];
+
+export type PutApiV1AdminProgramsByIdLevelsData = {
+    body?: SetProgramLevelsBody;
+    path: {
+        /**
+         * Program ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/programs/{id}/levels';
+};
+
+export type PutApiV1AdminProgramsByIdLevelsErrors = {
+    /**
+     * Invalid body, a repeated id or name, or INVALID_REFERENCE: a level isn't this program's
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: a level you left out has sections
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminProgramsByIdLevelsError = PutApiV1AdminProgramsByIdLevelsErrors[keyof PutApiV1AdminProgramsByIdLevelsErrors];
+
+export type PutApiV1AdminProgramsByIdLevelsResponses = {
+    /**
+     * Levels updated
+     */
+    200: ProgramDetailResponse;
+};
+
+export type PutApiV1AdminProgramsByIdLevelsResponse = PutApiV1AdminProgramsByIdLevelsResponses[keyof PutApiV1AdminProgramsByIdLevelsResponses];
+
+export type PutApiV1AdminProgramLevelsByIdSubjectsData = {
+    body?: SetCurriculumBody;
+    path: {
+        /**
+         * Program level ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/program-levels/{id}/subjects';
+};
+
+export type PutApiV1AdminProgramLevelsByIdSubjectsErrors = {
+    /**
+     * Invalid body, a subject listed twice, or INVALID_REFERENCE: a subject doesn't exist
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminProgramLevelsByIdSubjectsError = PutApiV1AdminProgramLevelsByIdSubjectsErrors[keyof PutApiV1AdminProgramLevelsByIdSubjectsErrors];
+
+export type PutApiV1AdminProgramLevelsByIdSubjectsResponses = {
+    /**
+     * Curriculum updated
+     */
+    200: ProgramDetailResponse;
+};
+
+export type PutApiV1AdminProgramLevelsByIdSubjectsResponse = PutApiV1AdminProgramLevelsByIdSubjectsResponses[keyof PutApiV1AdminProgramLevelsByIdSubjectsResponses];
+
 export type GetApiV1AdminSubjectsData = {
     body?: never;
     path?: never;
@@ -1008,3 +2354,646 @@ export type PutApiV1AdminSubjectsByIdResponses = {
 };
 
 export type PutApiV1AdminSubjectsByIdResponse = PutApiV1AdminSubjectsByIdResponses[keyof PutApiV1AdminSubjectsByIdResponses];
+
+export type GetApiV1AdminSectionsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        academic_year_id?: string;
+        academic_term_id?: string;
+        program_id?: string;
+        program_level_id?: string;
+        page?: number;
+        limit?: number;
+    };
+    url: '/api/v1/admin/sections';
+};
+
+export type GetApiV1AdminSectionsErrors = {
+    /**
+     * Invalid query parameters
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminSectionsError = GetApiV1AdminSectionsErrors[keyof GetApiV1AdminSectionsErrors];
+
+export type GetApiV1AdminSectionsResponses = {
+    /**
+     * A page of sections
+     */
+    200: SectionListResponse;
+};
+
+export type GetApiV1AdminSectionsResponse = GetApiV1AdminSectionsResponses[keyof GetApiV1AdminSectionsResponses];
+
+export type PostApiV1AdminSectionsData = {
+    body?: CreateSectionBody;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/sections';
+};
+
+export type PostApiV1AdminSectionsErrors = {
+    /**
+     * Invalid body; TERM_MISMATCH; NOT_A_TEACHER; INVALID_REFERENCE: a level, year, term or user that doesn't exist
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the level has a section with this name for the period
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminSectionsError = PostApiV1AdminSectionsErrors[keyof PostApiV1AdminSectionsErrors];
+
+export type PostApiV1AdminSectionsResponses = {
+    /**
+     * Section created
+     */
+    201: SectionDetailResponse;
+};
+
+export type PostApiV1AdminSectionsResponse = PostApiV1AdminSectionsResponses[keyof PostApiV1AdminSectionsResponses];
+
+export type DeleteApiV1AdminSectionsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Section ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/sections/{id}';
+};
+
+export type DeleteApiV1AdminSectionsByIdErrors = {
+    /**
+     * Invalid section ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: the section has enrollments
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1AdminSectionsByIdError = DeleteApiV1AdminSectionsByIdErrors[keyof DeleteApiV1AdminSectionsByIdErrors];
+
+export type DeleteApiV1AdminSectionsByIdResponses = {
+    /**
+     * Section deleted
+     */
+    200: DeletedResponse;
+};
+
+export type DeleteApiV1AdminSectionsByIdResponse = DeleteApiV1AdminSectionsByIdResponses[keyof DeleteApiV1AdminSectionsByIdResponses];
+
+export type GetApiV1AdminSectionsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Section ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/sections/{id}';
+};
+
+export type GetApiV1AdminSectionsByIdErrors = {
+    /**
+     * Invalid section ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminSectionsByIdError = GetApiV1AdminSectionsByIdErrors[keyof GetApiV1AdminSectionsByIdErrors];
+
+export type GetApiV1AdminSectionsByIdResponses = {
+    /**
+     * The section
+     */
+    200: SectionDetailResponse;
+};
+
+export type GetApiV1AdminSectionsByIdResponse = GetApiV1AdminSectionsByIdResponses[keyof GetApiV1AdminSectionsByIdResponses];
+
+export type PutApiV1AdminSectionsByIdData = {
+    body?: UpdateSectionBody;
+    path: {
+        /**
+         * Section ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/sections/{id}';
+};
+
+export type PutApiV1AdminSectionsByIdErrors = {
+    /**
+     * Invalid section ID or body; NOT_A_TEACHER
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: name taken; SECTION_FULL: more students are enrolled than the new capacity
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminSectionsByIdError = PutApiV1AdminSectionsByIdErrors[keyof PutApiV1AdminSectionsByIdErrors];
+
+export type PutApiV1AdminSectionsByIdResponses = {
+    /**
+     * Section updated
+     */
+    200: SectionDetailResponse;
+};
+
+export type PutApiV1AdminSectionsByIdResponse = PutApiV1AdminSectionsByIdResponses[keyof PutApiV1AdminSectionsByIdResponses];
+
+export type PostApiV1AdminSectionsByIdCoursesData = {
+    body?: AddCourseBody;
+    path: {
+        /**
+         * Section ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/sections/{id}/courses';
+};
+
+export type PostApiV1AdminSectionsByIdCoursesErrors = {
+    /**
+     * Invalid ID or body; INVALID_REFERENCE: no such subject
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such section
+     */
+    404: ApiErrorResponse;
+    /**
+     * ALREADY_EXISTS: the section already has this subject
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminSectionsByIdCoursesError = PostApiV1AdminSectionsByIdCoursesErrors[keyof PostApiV1AdminSectionsByIdCoursesErrors];
+
+export type PostApiV1AdminSectionsByIdCoursesResponses = {
+    /**
+     * Course added
+     */
+    201: SectionDetailResponse;
+};
+
+export type PostApiV1AdminSectionsByIdCoursesResponse = PostApiV1AdminSectionsByIdCoursesResponses[keyof PostApiV1AdminSectionsByIdCoursesResponses];
+
+export type DeleteApiV1AdminCoursesByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Course ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/courses/{id}';
+};
+
+export type DeleteApiV1AdminCoursesByIdErrors = {
+    /**
+     * Invalid course ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: records depend on the course
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1AdminCoursesByIdError = DeleteApiV1AdminCoursesByIdErrors[keyof DeleteApiV1AdminCoursesByIdErrors];
+
+export type DeleteApiV1AdminCoursesByIdResponses = {
+    /**
+     * Course deleted
+     */
+    200: DeletedResponse;
+};
+
+export type DeleteApiV1AdminCoursesByIdResponse = DeleteApiV1AdminCoursesByIdResponses[keyof DeleteApiV1AdminCoursesByIdResponses];
+
+export type PutApiV1AdminCoursesByIdTeachersData = {
+    body?: SetCourseTeachersBody;
+    path: {
+        /**
+         * Course ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/courses/{id}/teachers';
+};
+
+export type PutApiV1AdminCoursesByIdTeachersErrors = {
+    /**
+     * Invalid ID or body; a teacher listed twice; NOT_A_TEACHER; INVALID_REFERENCE: no such user
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such course
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminCoursesByIdTeachersError = PutApiV1AdminCoursesByIdTeachersErrors[keyof PutApiV1AdminCoursesByIdTeachersErrors];
+
+export type PutApiV1AdminCoursesByIdTeachersResponses = {
+    /**
+     * Teachers updated
+     */
+    200: SectionDetailResponse;
+};
+
+export type PutApiV1AdminCoursesByIdTeachersResponse = PutApiV1AdminCoursesByIdTeachersResponses[keyof PutApiV1AdminCoursesByIdTeachersResponses];
+
+export type GetApiV1AdminSectionsByIdEnrollmentsData = {
+    body?: never;
+    path: {
+        /**
+         * Section ID
+         */
+        id: string;
+    };
+    query?: {
+        status?: 'active' | 'completed' | 'withdrawn' | 'transferred';
+    };
+    url: '/api/v1/admin/sections/{id}/enrollments';
+};
+
+export type GetApiV1AdminSectionsByIdEnrollmentsErrors = {
+    /**
+     * Invalid section ID or status
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1AdminSectionsByIdEnrollmentsError = GetApiV1AdminSectionsByIdEnrollmentsErrors[keyof GetApiV1AdminSectionsByIdEnrollmentsErrors];
+
+export type GetApiV1AdminSectionsByIdEnrollmentsResponses = {
+    /**
+     * The section's enrollments
+     */
+    200: EnrollmentListResponse;
+};
+
+export type GetApiV1AdminSectionsByIdEnrollmentsResponse = GetApiV1AdminSectionsByIdEnrollmentsResponses[keyof GetApiV1AdminSectionsByIdEnrollmentsResponses];
+
+export type PostApiV1AdminSectionsByIdEnrollmentsData = {
+    body?: EnrollBody;
+    path: {
+        /**
+         * Section ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/sections/{id}/enrollments';
+};
+
+export type PostApiV1AdminSectionsByIdEnrollmentsErrors = {
+    /**
+     * Invalid ID or body; NOT_A_STUDENT; INVALID_REFERENCE: no such user
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such section
+     */
+    404: ApiErrorResponse;
+    /**
+     * SECTION_FULL; ALREADY_ENROLLED: in this section, or another of the program for the same period; ALREADY_EXISTS: roll number taken
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1AdminSectionsByIdEnrollmentsError = PostApiV1AdminSectionsByIdEnrollmentsErrors[keyof PostApiV1AdminSectionsByIdEnrollmentsErrors];
+
+export type PostApiV1AdminSectionsByIdEnrollmentsResponses = {
+    /**
+     * Student enrolled
+     */
+    201: EnrollmentResponse;
+};
+
+export type PostApiV1AdminSectionsByIdEnrollmentsResponse = PostApiV1AdminSectionsByIdEnrollmentsResponses[keyof PostApiV1AdminSectionsByIdEnrollmentsResponses];
+
+export type PutApiV1AdminEnrollmentsByIdData = {
+    body?: UpdateEnrollmentBody;
+    path: {
+        /**
+         * Enrollment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/enrollments/{id}';
+};
+
+export type PutApiV1AdminEnrollmentsByIdErrors = {
+    /**
+     * Invalid ID or body; INVALID_DATES
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not an admin
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND
+     */
+    404: ApiErrorResponse;
+    /**
+     * SECTION_FULL; ALREADY_ENROLLED: active elsewhere in the program for the period; ALREADY_EXISTS: roll number taken
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1AdminEnrollmentsByIdError = PutApiV1AdminEnrollmentsByIdErrors[keyof PutApiV1AdminEnrollmentsByIdErrors];
+
+export type PutApiV1AdminEnrollmentsByIdResponses = {
+    /**
+     * Enrollment updated
+     */
+    200: EnrollmentResponse;
+};
+
+export type PutApiV1AdminEnrollmentsByIdResponse = PutApiV1AdminEnrollmentsByIdResponses[keyof PutApiV1AdminEnrollmentsByIdResponses];
+
+export type GetApiV1TeacherCoursesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        academic_year_id?: string;
+    };
+    url: '/api/v1/teacher/courses';
+};
+
+export type GetApiV1TeacherCoursesErrors = {
+    /**
+     * Invalid academic year ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherCoursesError = GetApiV1TeacherCoursesErrors[keyof GetApiV1TeacherCoursesErrors];
+
+export type GetApiV1TeacherCoursesResponses = {
+    /**
+     * The teacher's courses
+     */
+    200: TeacherCourseListResponse;
+};
+
+export type GetApiV1TeacherCoursesResponse = GetApiV1TeacherCoursesResponses[keyof GetApiV1TeacherCoursesResponses];
+
+export type GetApiV1TeacherCoursesByIdStudentsData = {
+    body?: never;
+    path: {
+        /**
+         * Course ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/courses/{id}/students';
+};
+
+export type GetApiV1TeacherCoursesByIdStudentsErrors = {
+    /**
+     * Invalid course ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such course, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherCoursesByIdStudentsError = GetApiV1TeacherCoursesByIdStudentsErrors[keyof GetApiV1TeacherCoursesByIdStudentsErrors];
+
+export type GetApiV1TeacherCoursesByIdStudentsResponses = {
+    /**
+     * The course's students
+     */
+    200: CourseStudentListResponse;
+};
+
+export type GetApiV1TeacherCoursesByIdStudentsResponse = GetApiV1TeacherCoursesByIdStudentsResponses[keyof GetApiV1TeacherCoursesByIdStudentsResponses];
+
+export type GetApiV1StudentEnrollmentsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/student/enrollments';
+};
+
+export type GetApiV1StudentEnrollmentsErrors = {
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a student
+     */
+    403: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1StudentEnrollmentsError = GetApiV1StudentEnrollmentsErrors[keyof GetApiV1StudentEnrollmentsErrors];
+
+export type GetApiV1StudentEnrollmentsResponses = {
+    /**
+     * The student's enrollments
+     */
+    200: StudentEnrollmentListResponse;
+};
+
+export type GetApiV1StudentEnrollmentsResponse = GetApiV1StudentEnrollmentsResponses[keyof GetApiV1StudentEnrollmentsResponses];
