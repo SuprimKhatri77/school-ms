@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { User } from "@repo/types";
+import { getImpersonation } from "@/lib/auth/current-user";
 import { LogoutButton } from "@/modules/auth/components/logout-button";
+import { ImpersonationBanner } from "@/modules/impersonation/components/impersonation-banner";
 
-export function AppShell({
+export async function AppShell({
   user,
   title,
   children,
@@ -11,8 +13,17 @@ export function AppShell({
   title: string;
   children: React.ReactNode;
 }) {
+  const impersonation = await getImpersonation();
+
   return (
     <div className="flex flex-1 flex-col">
+      {impersonation && (
+        <ImpersonationBanner
+          userName={user.name}
+          impersonatorName={impersonation.impersonatorName}
+          expiresAt={impersonation.expiresAt}
+        />
+      )}
       <header className="border-b border-border">
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-6 py-3">
           <Link className="text-sm font-semibold tracking-tight" href="/">

@@ -9,6 +9,7 @@ export function testAccessToken(
     roles?: UserRole[];
     sid?: string;
     expiresIn?: number;
+    act?: { sub?: string; sid?: string; name?: string };
   } = {},
 ): string {
   const payload = {
@@ -18,6 +19,7 @@ export function testAccessToken(
     roles: "roles" in claims ? claims.roles : [],
     sid: "sid" in claims ? claims.sid : "session-1",
     exp: Math.floor(Date.now() / 1000) + (claims.expiresIn ?? 900),
+    ...(claims.act ? { act: claims.act } : {}),
   };
   const encode = (value: object) =>
     btoa(JSON.stringify(value))
