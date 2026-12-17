@@ -3,11 +3,11 @@
 This runs the web app and API as separate containers on ECS Fargate behind an Application Load Balancer, with the database and Redis outside Docker. It hasn't been run against a real AWS account yet, so expect to adjust details on the first deploy.
 
 ```text
-              ┌─ app.example.com ─▶ web (ECS, port 3000) ─┐
-Browser ─▶ ALB                                            ├─ internal ─▶ api
-              └─ api.example.com ─▶ api (ECS, port 5000) ◀┘
-                                         │
-                       Neon or RDS ◀─────┴─────▶ ElastiCache or Upstash
+              ┌─ portal.example.com ─────▶ web (ECS, port 3000) ─┐
+Browser ─▶ ALB                                                   ├─ internal ─▶ api
+              └─ api.portal.example.com ─▶ api (ECS, port 5000) ◀┘
+                                                │
+                              Neon or RDS ◀─────┴─────▶ ElastiCache or Upstash
 ```
 
 ## What you need
@@ -17,7 +17,9 @@ Browser ─▶ ALB                                            ├─ internal �
 - Postgres on Neon or RDS
 - Redis on ElastiCache or Upstash, which is required for rate limiting
 
-The web app and API must share a parent domain, because auth cookies use `SameSite=Lax`. For example `app.example.com` and `api.example.com`, with `COOKIE_DOMAIN=.example.com`.
+The web app and API must share a parent domain, because auth cookies use `SameSite=Lax`. Give them a parent of their own, and set `COOKIE_DOMAIN` to it rather than to your main domain. For example, the web app at `portal.example.com` and the API at `api.portal.example.com`, with `COOKIE_DOMAIN=portal.example.com`.
+
+The auth cookies go to every host under `COOKIE_DOMAIN`. With `COOKIE_DOMAIN=example.com`, the school's website at `www.example.com` (often WordPress or a hosted site builder) would receive every user's 30-day session token, and anything that logs or leaks requests there would leak sessions. The API refuses to start unless `FRONTEND_URL`'s host is `COOKIE_DOMAIN` or under it.
 
 ## 1. Build and push the images
 
@@ -28,7 +30,7 @@ docker build -t "$REGISTRY/myapp-api:$TAG" apps/api
 docker push "$REGISTRY/myapp-api:$TAG"
 
 docker build -f apps/web/Dockerfile \
-  --build-arg NEXT_PUBLIC_API_URL=https://api.example.com \
+  --build-arg NEXT_PUBLIC_API_URL=https://api.portal.example.com \
   -t "$REGISTRY/myapp-web:$TAG" .
 docker push "$REGISTRY/myapp-web:$TAG"
 ```
@@ -51,29 +53,31 @@ Next builds `NEXT_PUBLIC_API_URL` into the web image, so each environment with a
 | `SMTP_HOST` | Such as `email-smtp.us-east-1.amazonaws.com` | Task definition |
 | `SMTP_PORT` | `587` | Task definition |
 | `EMAIL_FROM` | Such as `no-reply@example.com` | Task definition |
-| `FRONTEND_URL` | `https://app.example.com` | Task definition |
-| `COOKIE_DOMAIN` | `.example.com` | Task definition |
+| `FRONTEND_URL` | `https://portal.example.com` | Task definition |
+| `COOKIE_DOMAIN` | `portal.example.com` | Task definition |
 | `TRUSTED_PROXIES` | Your VPC CIDR, such as `10.0.0.0/16` | Task definition |
 
-The API refuses to start if the JWT secrets are weak, or `FRONTEND_URL`, `COOKIE_DOMAIN`, `SMTP_HOST` or `EMAIL_FROM` are missing.
+The API refuses to start if the JWT secrets are weak, `FRONTEND_URL`, `COOKIE_DOMAIN`, `TRUSTED_PROXIES`, `SMTP_HOST` or `EMAIL_FROM` are missing, or `COOKIE_DOMAIN` doesn't cover `FRONTEND_URL`'s host.
 
-`TRUSTED_PROXIES` matters behind an ALB. If it's unset, every request appears to come from the load balancer, so all users share one rate limit. Don't set it wider than your VPC, or clients can fake their IP.
+`TRUSTED_PROXIES` matters behind an ALB. Without it, every request appears to come from the load balancer, so all users share one rate limit and one person can lock the whole school out of logging in. Don't set it wider than your VPC, or clients can fake their IP. If nothing sits in front of the API, set it to `none`.
+
+Set the connection pool size in `DATABASE_URL` with `pool_max_conns`, such as `...?sslmode=require&pool_max_conns=10`. pgx otherwise uses the larger of 4 and the number of CPUs, which is 4 on a small task. Keep the total across all tasks under the database's connection limit.
 
 **Web:** container port 3000.
 
 | Variable | Value |
 | --- | --- |
 | `INTERNAL_API_URL` | How the web container reaches the API, such as `http://api:5000` with Service Connect |
-| `COOKIE_DOMAIN` | `.example.com` |
+| `COOKIE_DOMAIN` | `portal.example.com`, the same as the API's |
 
-Use ECS Service Connect for `INTERNAL_API_URL`, so server-side requests stay inside the VPC. `https://api.example.com` also works, but goes through the load balancer.
+Use ECS Service Connect for `INTERNAL_API_URL`, so server-side requests stay inside the VPC. `https://api.portal.example.com` also works, but goes through the load balancer.
 
 ## 3. Create the load balancer rules
 
 | Host | Target | Health check path |
 | --- | --- | --- |
-| `app.example.com` | Web service, port 3000 | `/api/health` |
-| `api.example.com` | API service, port 5000 | `/api/v1/health` |
+| `portal.example.com` | Web service, port 3000 | `/api/health` |
+| `api.portal.example.com` | API service, port 5000 | `/api/v1/health` |
 
 Terminate HTTPS at the ALB and redirect HTTP to HTTPS. Auth cookies are marked `Secure`, so login doesn't work over plain HTTP.
 
