@@ -2,14 +2,50 @@ package app
 
 import (
 	"context"
+	"errors"
 	"os"
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
 )
+
+// truncatedTx begins a transaction, rolled back when the test ends, in which
+// the tables (and, by CASCADE, everything referring to them) are empty.
+//
+// TRUNCATE locks its tables one at a time, while the other packages' tests
+// insert into them in their own long transactions, so waiting for a lock here
+// can deadlock with them. Instead it gives up on a lock it can't get quickly
+// and starts over, never waiting while it holds some of them.
+func truncatedTx(t *testing.T, pool *pgxpool.Pool, tables string) pgx.Tx {
+	t.Helper()
+	ctx := context.Background()
+	for attempt := 1; ; attempt++ {
+		tx, err := pool.Begin(ctx)
+		require.NoError(t, err)
+		_, err = tx.Exec(ctx, `SET LOCAL lock_timeout = '200ms'`)
+		require.NoError(t, err)
+		_, err = tx.Exec(ctx, `TRUNCATE `+tables+` CASCADE`)
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "55P03" && attempt < 50 {
+			_ = tx.Rollback(ctx)
+			time.Sleep(50 * time.Millisecond)
+			continue
+		}
+		if err != nil {
+			_ = tx.Rollback(ctx)
+		}
+		require.NoError(t, err)
+		_, err = tx.Exec(ctx, `SET LOCAL lock_timeout = 0`)
+		require.NoError(t, err)
+		t.Cleanup(func() { _ = tx.Rollback(ctx) })
+		return tx
+	}
+}
 
 // The sample seed must leave a database alone once anything academic is set
 // up, even when no program exists yet.
@@ -22,14 +58,9 @@ func TestSeedSampleAcademicsSkipsExistingData(t *testing.T) {
 	pool, err := pgxpool.New(ctx, url)
 	require.NoError(t, err)
 	t.Cleanup(pool.Close)
-	tx, err := pool.Begin(ctx)
-	require.NoError(t, err)
-	t.Cleanup(func() { _ = tx.Rollback(ctx) })
-	q := db.New(tx)
-
 	// Start from a database with only a subject in it.
-	_, err = tx.Exec(ctx, `TRUNCATE institution, academic_years, programs, subjects CASCADE`)
-	require.NoError(t, err)
+	tx := truncatedTx(t, pool, "institution, academic_years, programs, subjects")
+	q := db.New(tx)
 	_, err = q.CreateSubject(ctx, db.CreateSubjectParams{Code: "ONLY", Name: "Only subject", IsActive: true})
 	require.NoError(t, err)
 
@@ -68,11 +99,7 @@ func TestSeedCurrentYearFollowsTheBSYear(t *testing.T) {
 		{time.Date(2026, 12, 17, 9, 0, 0, 0, time.UTC), "2083", "2026-04-14", "2026-10-18", "2027-04-13"},
 	} {
 		t.Run(tc.now.String(), func(t *testing.T) {
-			tx, err := pool.Begin(ctx)
-			require.NoError(t, err)
-			defer func() { _ = tx.Rollback(ctx) }()
-			_, err = tx.Exec(ctx, `TRUNCATE academic_years CASCADE`)
-			require.NoError(t, err)
+			tx := truncatedTx(t, pool, "academic_years")
 
 			year, terms, err := seedCurrentYear(ctx, db.New(tx), tc.now)
 			require.NoError(t, err)
