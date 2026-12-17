@@ -69,6 +69,21 @@ func TestRefresh(t *testing.T) {
 		assert.Equal(t, []string{testSessionID}, revoker.sessions, "revoked session tokens")
 	})
 
+	t.Run("a session past its maximum lifetime ends instead of rotating", func(t *testing.T) {
+		user, token, sess := refreshFixture(t)
+		sess.CreatedAt = pgtype.Timestamptz{Time: time.Now().Add(-91 * 24 * time.Hour), Valid: true}
+		repo := &fakeRepo{user: user, sessions: []db.Session{sess}}
+		h := newHandler(repo)
+		h.Config.SessionMaxLifetime = 90 * 24 * time.Hour
+		w := serve(h.Refresh, "", refreshCookie(token))
+
+		require.Equal(t, http.StatusUnauthorized, w.Code)
+		assert.False(t, repo.rotated, "rotated")
+		assert.Equal(t, []pgtype.UUID{sess.ID}, repo.revoked)
+		assert.Empty(t, setCookies(w)["access_token"], "no new access token")
+		assert.Contains(t, setCookies(w), "refresh_token", "refresh cookie should be cleared")
+	})
+
 	t.Run("expired or revoked session clears cookies", func(t *testing.T) {
 		user, token, _ := refreshFixture(t)
 		w := serve(newHandler(&fakeRepo{user: user, sessionErr: pgx.ErrNoRows}).Refresh, "", refreshCookie(token))

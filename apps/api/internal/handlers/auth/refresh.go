@@ -87,6 +87,18 @@ func (h *Handler) Refresh(c *gin.Context) {
 // The swap only succeeds if the session still holds presentedHash, so two
 // concurrent refreshes can't both rotate.
 func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presentedHash string, loadedAt time.Time) {
+	now := time.Now()
+	expiry := rotatedExpiry(h.Config, sess, now)
+	if !expiry.After(now) {
+		// Past SessionMaxLifetime: rotating would hand out one more access token.
+		rlog.Info(c, "session reached its maximum lifetime", "user_id", user.ID)
+		if err := h.Store.RevokeSession(c.Request.Context(), sess.ID); err != nil {
+			rlog.Error(c, "failed to revoke session at its maximum lifetime", err)
+		}
+		rejectSession(c, h.Config, constants.InvalidToken, "Session expired, please log in again")
+		return
+	}
+
 	tokens, err := session.NewTokens(h.Config, user, sess.ID, loadedAt)
 	if err != nil {
 		rlog.Error(c, "failed to sign tokens", err, "user_id", user.ID)
@@ -98,7 +110,7 @@ func (h *Handler) rotate(c *gin.Context, user db.User, sess db.Session, presente
 		ID:                sess.ID,
 		NewTokenHash:      session.HashToken(tokens.RefreshToken),
 		ExpectedTokenHash: presentedHash,
-		ExpiresAt:         pgtype.Timestamptz{Time: rotatedExpiry(h.Config, sess, time.Now()), Valid: true},
+		ExpiresAt:         pgtype.Timestamptz{Time: expiry, Valid: true},
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
 		h.handleLostRace(c, user, sess.ID, presentedHash, loadedAt)
