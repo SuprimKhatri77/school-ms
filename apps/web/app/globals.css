@@ -7,9 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-mono);
-  --font-heading: var(--font-mono);
+  /* Manrope for the interface; Mukta draws Devanagari (Nepali names). */
+  --font-sans:
+    var(--font-manrope), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  /* Page titles and the date leaf. */
+  --font-heading: var(--font-crimson), var(--font-mukta), ui-serif, serif;
+  /* Codes and identifiers only, never as a look. */
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -17,6 +21,7 @@
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
   --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -27,6 +32,9 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-crimson: var(--crimson);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -46,88 +54,171 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/*
+ * Paper and ink. A warm paper ground, navy ink, and the two colours of the
+ * flag: blue does the work (buttons, links, focus, the rail), crimson only
+ * marks today and the school's mark. Red for errors stays a separate, warmer
+ * red so it never reads as branding.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: oklch(0.982 0.005 85);
+  --foreground: oklch(0.22 0.03 262);
+  --card: oklch(0.997 0.002 85);
+  --card-foreground: oklch(0.22 0.03 262);
+  --popover: oklch(0.997 0.002 85);
+  --popover-foreground: oklch(0.22 0.03 262);
+  --primary: oklch(0.42 0.15 262);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --secondary: oklch(0.945 0.012 262);
+  --secondary-foreground: oklch(0.3 0.06 262);
+  --muted: oklch(0.951 0.007 85);
+  --muted-foreground: oklch(0.46 0.025 262);
+  --accent: oklch(0.945 0.012 262);
+  --accent-foreground: oklch(0.22 0.03 262);
+  --destructive: oklch(0.55 0.2 32);
+  --success: oklch(0.5 0.11 155);
+  --warning: oklch(0.6 0.13 70);
+  --crimson: oklch(0.52 0.2 22);
+  --border: oklch(0.895 0.01 85);
+  --input: oklch(0.85 0.012 85);
+  --ring: oklch(0.5 0.15 262);
+  --chart-1: oklch(0.42 0.15 262);
+  --chart-2: oklch(0.6 0.1 220);
+  --chart-3: oklch(0.52 0.2 22);
+  --chart-4: oklch(0.6 0.13 70);
+  --chart-5: oklch(0.5 0.11 155);
+  /* Square corners throughout, like a printed register. */
+  --radius: 0rem;
+  --sidebar: oklch(0.26 0.07 262);
+  --sidebar-foreground: oklch(0.95 0.01 262);
+  --sidebar-muted: oklch(0.76 0.03 262);
+  --sidebar-primary: oklch(0.985 0.005 85);
+  --sidebar-primary-foreground: oklch(0.26 0.07 262);
+  --sidebar-accent: oklch(0.33 0.075 262);
+  --sidebar-accent-foreground: oklch(0.99 0.003 85);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.8 0.08 262);
+  --shimmer: oklch(1 0 0 / 70%);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --background: oklch(0.17 0.02 262);
+  --foreground: oklch(0.94 0.008 85);
+  --card: oklch(0.205 0.022 262);
+  --card-foreground: oklch(0.94 0.008 85);
+  --popover: oklch(0.22 0.024 262);
+  --popover-foreground: oklch(0.94 0.008 85);
+  --primary: oklch(0.76 0.11 262);
+  --primary-foreground: oklch(0.18 0.03 262);
+  --secondary: oklch(0.26 0.03 262);
+  --secondary-foreground: oklch(0.92 0.01 262);
+  --muted: oklch(0.235 0.022 262);
+  --muted-foreground: oklch(0.73 0.02 262);
+  --accent: oklch(0.27 0.032 262);
+  --accent-foreground: oklch(0.94 0.008 85);
+  --destructive: oklch(0.7 0.17 30);
+  --success: oklch(0.74 0.12 155);
+  --warning: oklch(0.8 0.12 75);
+  --crimson: oklch(0.68 0.18 22);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.7 0.11 262);
+  --chart-1: oklch(0.76 0.11 262);
+  --chart-2: oklch(0.72 0.09 220);
+  --chart-3: oklch(0.68 0.18 22);
+  --chart-4: oklch(0.8 0.12 75);
+  --chart-5: oklch(0.74 0.12 155);
+  --sidebar: oklch(0.135 0.022 262);
+  --sidebar-foreground: oklch(0.93 0.01 262);
+  --sidebar-muted: oklch(0.7 0.025 262);
+  --sidebar-primary: oklch(0.94 0.008 85);
+  --sidebar-primary-foreground: oklch(0.17 0.02 262);
+  --sidebar-accent: oklch(0.22 0.04 262);
+  --sidebar-accent-foreground: oklch(0.99 0.003 85);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.7 0.11 262);
+  --shimmer: oklch(1 0 0 / 7%);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv11";
   }
-  html {
-    @apply font-mono;
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
+
+/*
+ * Loading placeholders: a block in the muted colour with a soft light sweeping
+ * across. With reduced motion it stays a still block.
+ */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--muted);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--shimmer) 50%,
+      transparent
+    );
+    animation: shimmer 1.6s var(--ease-out-expo) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Numbers that line up in columns and don't jitter as they change. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The theme switch: the new theme opens as a circle from the toggle (the
+ * script sets the clip path). The browser's default cross-fade is turned off
+ * so only the circle moves.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /*
  * The Bikram Sambat picker (bikram-sambat-react) themed with the app's tokens,
  * which already switch in dark mode. The selectors outrank the package's own
@@ -147,7 +238,7 @@
   --nc-hover: var(--accent);
   --nc-focus: var(--ring);
   --nc-disabled: var(--muted-foreground);
-  --nc-radius: 0;
+  --nc-radius: var(--radius);
   --nc-font: inherit;
 }
 

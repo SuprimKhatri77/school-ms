@@ -1,21 +1,32 @@
 import type { Metadata } from "next";
-import { AppShell } from "@/components/layout/app-shell";
+import { Suspense } from "react";
+import { PageHeader } from "@/components/layout/page-header";
+import { SectionBoundary } from "@/components/states/section-boundary";
 import { requireUser } from "@/lib/auth/require-user";
 import { ROLE_RULES } from "@/lib/auth/routes";
+import {
+  MyEnrollments,
+  MyEnrollmentsSkeleton,
+} from "@/modules/student/components/my-enrollments";
 
 export const metadata: Metadata = {
-  title: "Student",
+  title: "My classes",
 };
 
-// The student dashboard is built in the next phase; this keeps the route protected.
 export default async function StudentPage() {
-  const user = await requireUser(ROLE_RULES["/student"]);
+  await requireUser(ROLE_RULES["/student"]);
 
   return (
-    <AppShell user={user} title="Student">
-      <p className="text-sm text-muted-foreground">
-        Signed in as {user.name}. Only students can see this page.
-      </p>
-    </AppShell>
+    <>
+      <PageHeader
+        title="My classes"
+        description="Your class this year, its subjects and who teaches them."
+      />
+      <SectionBoundary what="your classes">
+        <Suspense fallback={<MyEnrollmentsSkeleton />}>
+          <MyEnrollments />
+        </Suspense>
+      </SectionBoundary>
+    </>
   );
 }
