@@ -244,10 +244,3 @@ func TestSetRoles(t *testing.T) {
 		})
 	}
 }
-
-func TestEscapeLike(t *testing.T) {
-	assert.Equal(t, `100\%`, escapeLike("100%"))
-	assert.Equal(t, `a\_b`, escapeLike("a_b"))
-	assert.Equal(t, `c:\\temp`, escapeLike(`c:\temp`))
-	assert.Equal(t, "ada", escapeLike("ada"))
-}

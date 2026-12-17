@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses } from './types.gen';
+import type { DeleteApiV1AdminAcademicTermsByIdData, DeleteApiV1AdminAcademicTermsByIdErrors, DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicYearsByIdData, DeleteApiV1AdminAcademicYearsByIdErrors, DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminCoursesByIdData, DeleteApiV1AdminCoursesByIdErrors, DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminProgramsByIdData, DeleteApiV1AdminProgramsByIdErrors, DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminSectionsByIdData, DeleteApiV1AdminSectionsByIdErrors, DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, GetApiV1AdminAcademicYearsByIdData, GetApiV1AdminAcademicYearsByIdErrors, GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsData, GetApiV1AdminAcademicYearsErrors, GetApiV1AdminAcademicYearsResponses, GetApiV1AdminInstitutionData, GetApiV1AdminInstitutionErrors, GetApiV1AdminInstitutionResponses, GetApiV1AdminProgramsByIdData, GetApiV1AdminProgramsByIdErrors, GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsData, GetApiV1AdminProgramsErrors, GetApiV1AdminProgramsResponses, GetApiV1AdminSectionsByIdData, GetApiV1AdminSectionsByIdEnrollmentsData, GetApiV1AdminSectionsByIdEnrollmentsErrors, GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdErrors, GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsData, GetApiV1AdminSectionsErrors, GetApiV1AdminSectionsResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1InstitutionData, GetApiV1InstitutionErrors, GetApiV1InstitutionResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, GetApiV1StudentEnrollmentsData, GetApiV1StudentEnrollmentsErrors, GetApiV1StudentEnrollmentsResponses, GetApiV1TeacherCoursesByIdStudentsData, GetApiV1TeacherCoursesByIdStudentsErrors, GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesData, GetApiV1TeacherCoursesErrors, GetApiV1TeacherCoursesResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentData, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdTermsData, PostApiV1AdminAcademicYearsByIdTermsErrors, PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsData, PostApiV1AdminAcademicYearsErrors, PostApiV1AdminAcademicYearsResponses, PostApiV1AdminProgramsData, PostApiV1AdminProgramsErrors, PostApiV1AdminProgramsResponses, PostApiV1AdminSectionsByIdCoursesData, PostApiV1AdminSectionsByIdCoursesErrors, PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdEnrollmentsData, PostApiV1AdminSectionsByIdEnrollmentsErrors, PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsData, PostApiV1AdminSectionsErrors, PostApiV1AdminSectionsResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PutApiV1AdminAcademicTermsByIdData, PutApiV1AdminAcademicTermsByIdErrors, PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicYearsByIdData, PutApiV1AdminAcademicYearsByIdErrors, PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminCoursesByIdTeachersData, PutApiV1AdminCoursesByIdTeachersErrors, PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminEnrollmentsByIdData, PutApiV1AdminEnrollmentsByIdErrors, PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminInstitutionData, PutApiV1AdminInstitutionErrors, PutApiV1AdminInstitutionResponses, PutApiV1AdminProgramLevelsByIdSubjectsData, PutApiV1AdminProgramLevelsByIdSubjectsErrors, PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramsByIdData, PutApiV1AdminProgramsByIdErrors, PutApiV1AdminProgramsByIdLevelsData, PutApiV1AdminProgramsByIdLevelsErrors, PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdResponses, PutApiV1AdminSectionsByIdData, PutApiV1AdminSectionsByIdErrors, PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -244,4 +244,671 @@ export const putApiV1AdminUsersByIdRoles = <ThrowOnError extends boolean = false
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * Get the institution (public)
+ *
+ * The institution's name, contact details, time zone and currency, for the website header. No sign-in needed.
+ */
+export const getApiV1Institution = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1InstitutionData, ThrowOnError>): RequestResult<GetApiV1InstitutionResponses, GetApiV1InstitutionErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1InstitutionResponses, GetApiV1InstitutionErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/v1/institution',
+    ...options
+});
+
+/**
+ * Get the institution
+ *
+ * The same settings as the public route. Admins only.
+ */
+export const getApiV1AdminInstitution = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminInstitutionData, ThrowOnError>): RequestResult<GetApiV1AdminInstitutionResponses, GetApiV1AdminInstitutionErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminInstitutionResponses, GetApiV1AdminInstitutionErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/institution',
+    ...options
+});
+
+/**
+ * Save the institution
+ *
+ * Creates the settings the first time and replaces them after; optional fields left out are cleared. The email is stored lower-cased. Admins only.
+ */
+export const putApiV1AdminInstitution = <ThrowOnError extends boolean = false>(options?: Options<PutApiV1AdminInstitutionData, ThrowOnError>): RequestResult<PutApiV1AdminInstitutionResponses, PutApiV1AdminInstitutionErrors, ThrowOnError> => (options?.client ?? client).put<PutApiV1AdminInstitutionResponses, PutApiV1AdminInstitutionErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/institution',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * List academic years
+ *
+ * Every academic year, newest first, with how many terms each has. Not paged. Admins only.
+ */
+export const getApiV1AdminAcademicYears = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminAcademicYearsData, ThrowOnError>): RequestResult<GetApiV1AdminAcademicYearsResponses, GetApiV1AdminAcademicYearsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminAcademicYearsResponses, GetApiV1AdminAcademicYearsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-years',
+    ...options
+});
+
+/**
+ * Create an academic year
+ *
+ * Years can't overlap, and names are unique ignoring case. Admins only.
+ */
+export const postApiV1AdminAcademicYears = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1AdminAcademicYearsData, ThrowOnError>): RequestResult<PostApiV1AdminAcademicYearsResponses, PostApiV1AdminAcademicYearsErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1AdminAcademicYearsResponses, PostApiV1AdminAcademicYearsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-years',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Delete an academic year
+ *
+ * Deletes the year and its terms. A year that has sections can't be deleted. Admins only.
+ */
+export const deleteApiV1AdminAcademicYearsById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1AdminAcademicYearsByIdData, ThrowOnError>): RequestResult<DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminAcademicYearsByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminAcademicYearsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-years/{id}',
+    ...options
+});
+
+/**
+ * Get an academic year
+ *
+ * The year with its terms, ordered by start date. Admins only.
+ */
+export const getApiV1AdminAcademicYearsById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminAcademicYearsByIdData, ThrowOnError>): RequestResult<GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-years/{id}',
+    ...options
+});
+
+/**
+ * Replace an academic year
+ *
+ * The new dates must still contain every term of the year. Admins only.
+ */
+export const putApiV1AdminAcademicYearsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminAcademicYearsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminAcademicYearsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminAcademicYearsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-years/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Make an academic year current
+ *
+ * Marks the year as the one the app shows by default and clears the flag on the previous one. Admins only.
+ */
+export const postApiV1AdminAcademicYearsByIdMakeCurrent = <ThrowOnError extends boolean = false>(options: Options<PostApiV1AdminAcademicYearsByIdMakeCurrentData, ThrowOnError>): RequestResult<PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-years/{id}/make-current',
+    ...options
+});
+
+/**
+ * Add a term to an academic year
+ *
+ * The term must lie within the year and not overlap its other terms. Admins only.
+ */
+export const postApiV1AdminAcademicYearsByIdTerms = <ThrowOnError extends boolean = false>(options: Options<PostApiV1AdminAcademicYearsByIdTermsData, ThrowOnError>): RequestResult<PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsByIdTermsErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsByIdTermsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-years/{id}/terms',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a term
+ *
+ * A term that has sections can't be deleted. Admins only.
+ */
+export const deleteApiV1AdminAcademicTermsById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1AdminAcademicTermsByIdData, ThrowOnError>): RequestResult<DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicTermsByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicTermsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-terms/{id}',
+    ...options
+});
+
+/**
+ * Replace a term
+ */
+export const putApiV1AdminAcademicTermsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminAcademicTermsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicTermsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicTermsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/academic-terms/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List programs
+ *
+ * Every program, active ones first, with its number of levels. Not paged. Admins only.
+ */
+export const getApiV1AdminPrograms = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminProgramsData, ThrowOnError>): RequestResult<GetApiV1AdminProgramsResponses, GetApiV1AdminProgramsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminProgramsResponses, GetApiV1AdminProgramsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/programs',
+    ...options
+});
+
+/**
+ * Create a program
+ *
+ * The code is stored upper-cased and must be unique. Levels, if given, are numbered from 1 in the order listed and must have different names. Leaving out is_active means active. Admins only.
+ */
+export const postApiV1AdminPrograms = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1AdminProgramsData, ThrowOnError>): RequestResult<PostApiV1AdminProgramsResponses, PostApiV1AdminProgramsErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1AdminProgramsResponses, PostApiV1AdminProgramsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/programs',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Delete a program
+ *
+ * Deletes the program with its levels and curricula. A program whose levels have sections can't be deleted. Admins only.
+ */
+export const deleteApiV1AdminProgramsById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1AdminProgramsByIdData, ThrowOnError>): RequestResult<DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminProgramsByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminProgramsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/programs/{id}',
+    ...options
+});
+
+/**
+ * Get a program
+ *
+ * The program with its levels in order, each with its curriculum.
+ */
+export const getApiV1AdminProgramsById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminProgramsByIdData, ThrowOnError>): RequestResult<GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/programs/{id}',
+    ...options
+});
+
+/**
+ * Replace a program's details
+ *
+ * Replaces every field except the levels, which have their own endpoint. Once a program has sections it can no longer switch between yearly and term-based. Admins only.
+ */
+export const putApiV1AdminProgramsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminProgramsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminProgramsByIdResponses, PutApiV1AdminProgramsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminProgramsByIdResponses, PutApiV1AdminProgramsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/programs/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Replace a program's levels
+ *
+ * Sets the ordered list of levels. A level with an id keeps its curriculum and sections and may be renamed or moved; one without an id is created; one left out is deleted with its curriculum. Names must differ ignoring case. Admins only.
+ */
+export const putApiV1AdminProgramsByIdLevels = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminProgramsByIdLevelsData, ThrowOnError>): RequestResult<PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdLevelsErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdLevelsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/programs/{id}/levels',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Replace a level's curriculum
+ *
+ * Sets the subjects taught at the level, each core or elective. An empty list clears the curriculum. Returns the level's program. Admins only.
+ */
+export const putApiV1AdminProgramLevelsByIdSubjects = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminProgramLevelsByIdSubjectsData, ThrowOnError>): RequestResult<PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramLevelsByIdSubjectsErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramLevelsByIdSubjectsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/program-levels/{id}/subjects',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List subjects
+ *
+ * A page of subjects ordered by code. Search matches code or name. Admins only.
+ */
+export const getApiV1AdminSubjects = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminSubjectsData, ThrowOnError>): RequestResult<GetApiV1AdminSubjectsResponses, GetApiV1AdminSubjectsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminSubjectsResponses, GetApiV1AdminSubjectsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects',
+    ...options
+});
+
+/**
+ * Create a subject
+ *
+ * The code is stored upper-cased and must be unique. Leaving out is_active means active. Admins only.
+ */
+export const postApiV1AdminSubjects = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1AdminSubjectsData, ThrowOnError>): RequestResult<PostApiV1AdminSubjectsResponses, PostApiV1AdminSubjectsErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1AdminSubjectsResponses, PostApiV1AdminSubjectsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Delete a subject
+ *
+ * Only a subject no curriculum or course uses can be deleted; mark a used one inactive instead. Admins only.
+ */
+export const deleteApiV1AdminSubjectsById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1AdminSubjectsByIdData, ThrowOnError>): RequestResult<DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1AdminSubjectsByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1AdminSubjectsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects/{id}',
+    ...options
+});
+
+/**
+ * Get a subject
+ */
+export const getApiV1AdminSubjectsById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminSubjectsByIdData, ThrowOnError>): RequestResult<GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects/{id}',
+    ...options
+});
+
+/**
+ * Replace a subject
+ *
+ * Replaces every field; optional ones left out are cleared. Admins only.
+ */
+export const putApiV1AdminSubjectsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminSubjectsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminSubjectsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminSubjectsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/subjects/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List sections
+ *
+ * A page of sections, newest academic year first, then by program, level, term and name. Every filter is optional. Admins only.
+ */
+export const getApiV1AdminSections = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminSectionsData, ThrowOnError>): RequestResult<GetApiV1AdminSectionsResponses, GetApiV1AdminSectionsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminSectionsResponses, GetApiV1AdminSectionsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections',
+    ...options
+});
+
+/**
+ * Create a section
+ *
+ * Creates a section with a course for every subject in its level's curriculum. Term-based programs need academic_term_id, a term of the same year; yearly programs must leave it out. The class teacher must hold the teacher role. Admins only.
+ */
+export const postApiV1AdminSections = <ThrowOnError extends boolean = false>(options?: Options<PostApiV1AdminSectionsData, ThrowOnError>): RequestResult<PostApiV1AdminSectionsResponses, PostApiV1AdminSectionsErrors, ThrowOnError> => (options?.client ?? client).post<PostApiV1AdminSectionsResponses, PostApiV1AdminSectionsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Delete a section
+ *
+ * Deletes a section and its courses. A section with any enrollment, past or present, can't be deleted. Admins only.
+ */
+export const deleteApiV1AdminSectionsById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1AdminSectionsByIdData, ThrowOnError>): RequestResult<DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSectionsByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSectionsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections/{id}',
+    ...options
+});
+
+/**
+ * Get a section
+ *
+ * The section with its courses and their teachers. Admins only.
+ */
+export const getApiV1AdminSectionsById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminSectionsByIdData, ThrowOnError>): RequestResult<GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections/{id}',
+    ...options
+});
+
+/**
+ * Update a section
+ *
+ * Replaces the name, class teacher and capacity; fields left out are cleared. The level, year and term never change. Admins only.
+ */
+export const putApiV1AdminSectionsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminSectionsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSectionsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSectionsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Add a course to a section
+ *
+ * Adds a subject beyond the curriculum, such as an elective only this section offers. Admins only.
+ */
+export const postApiV1AdminSectionsByIdCourses = <ThrowOnError extends boolean = false>(options: Options<PostApiV1AdminSectionsByIdCoursesData, ThrowOnError>): RequestResult<PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdCoursesErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdCoursesErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections/{id}/courses',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a course
+ *
+ * Removes a course and its teacher assignments. Admins only.
+ */
+export const deleteApiV1AdminCoursesById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1AdminCoursesByIdData, ThrowOnError>): RequestResult<DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminCoursesByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminCoursesByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/courses/{id}',
+    ...options
+});
+
+/**
+ * Set a course's teachers
+ *
+ * Replaces who teaches the course. Each must hold the teacher role; an empty list removes them all. Answers with the course's section. Admins only.
+ */
+export const putApiV1AdminCoursesByIdTeachers = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminCoursesByIdTeachersData, ThrowOnError>): RequestResult<PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminCoursesByIdTeachersErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminCoursesByIdTeachersErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/courses/{id}/teachers',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List a section's enrollments
+ *
+ * Every enrollment in the section, active ones first, then by roll number and name. Admins only.
+ */
+export const getApiV1AdminSectionsByIdEnrollments = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminSectionsByIdEnrollmentsData, ThrowOnError>): RequestResult<GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdEnrollmentsErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdEnrollmentsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections/{id}/enrollments',
+    ...options
+});
+
+/**
+ * Enroll a student
+ *
+ * Puts a student (a user with the student role) in the section. A student has one active enrollment per program and period. enrolled_on defaults to today where the institution is. Admins only.
+ */
+export const postApiV1AdminSectionsByIdEnrollments = <ThrowOnError extends boolean = false>(options: Options<PostApiV1AdminSectionsByIdEnrollmentsData, ThrowOnError>): RequestResult<PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsByIdEnrollmentsErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsByIdEnrollmentsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/sections/{id}/enrollments',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update an enrollment
+ *
+ * Changes the status and roll number. Ending an enrollment records ended_on (today by default, or the date it already ended); making it active again clears it, if the section has room. Admins only.
+ */
+export const putApiV1AdminEnrollmentsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminEnrollmentsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminEnrollmentsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminEnrollmentsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/enrollments/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List my courses
+ *
+ * The courses the signed-in teacher teaches in the given academic year, or the current one when none is given (every year if none is current). Teachers only.
+ */
+export const getApiV1TeacherCourses = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1TeacherCoursesData, ThrowOnError>): RequestResult<GetApiV1TeacherCoursesResponses, GetApiV1TeacherCoursesErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1TeacherCoursesResponses, GetApiV1TeacherCoursesErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/courses',
+    ...options
+});
+
+/**
+ * List a course's students
+ *
+ * The active students of a course the signed-in teacher teaches or is class teacher for. Any other course answers 404, like one that doesn't exist. Teachers only.
+ */
+export const getApiV1TeacherCoursesByIdStudents = <ThrowOnError extends boolean = false>(options: Options<GetApiV1TeacherCoursesByIdStudentsData, ThrowOnError>): RequestResult<GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesByIdStudentsErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesByIdStudentsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/courses/{id}/students',
+    ...options
+});
+
+/**
+ * List my enrollments
+ *
+ * The signed-in student's enrollments, newest first, each with its courses and their teachers. Students only.
+ */
+export const getApiV1StudentEnrollments = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1StudentEnrollmentsData, ThrowOnError>): RequestResult<GetApiV1StudentEnrollmentsResponses, GetApiV1StudentEnrollmentsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1StudentEnrollmentsResponses, GetApiV1StudentEnrollmentsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/student/enrollments',
+    ...options
 });

@@ -165,6 +165,60 @@ The access token carries the user's `roles`. `RequireRole(...)` lets a request t
 | `GET` | `/admin/users/:id` | One user and their recent role changes. Admins only |
 | `PUT` | `/admin/users/:id/roles` | Replace a user's roles with `{ "roles": [...] }`. Admins only; admin roles need a superadmin |
 
+### Academic structure
+
+One deployment serves one institution: a school, college or university. One model covers a Nursery–12 school and yearly or semester university programs:
+
+| Record | What it is | Example |
+| --- | --- | --- |
+| Institution | Name, contact details, time zone, currency | Sample Academy, Asia/Kathmandu, NPR |
+| Academic year | Dated, never overlapping; one is current | 2026/27 |
+| Term | A dated part of a year, shared by every program | First term, Fall semester |
+| Program | Advances by `year` or by `term` | School (Nursery–12) by year; BSc CSIT by term |
+| Level | An ordered stage of a program | Grade 5; Semester 3 |
+| Subject | Code, name, optional credit hours | MATH; CSC110 C Programming (3) |
+| Curriculum | The subjects a level studies | Grade 5: ENG, NEP, MATH, SCI, SOC, COMP |
+| Section | One level in one year, and one term for term-based programs | Grade 5 "A" 2026/27; Semester 1 "A" in First term |
+| Course | A subject taught to a section, with its teachers | Maths in 5-A |
+| Enrollment | A student in a section | Active, completed, withdrawn or transferred |
+
+The schema enforces the rules, and each broken rule has its own error code (see `internal/handlers/academics/errors.go`):
+- years and terms don't overlap, and terms lie within their year;
+- a term-based program's sections have a term, and a yearly program's have none;
+- a section's level, year and term never change;
+- a student has one active enrollment per program and period;
+- `advances_by` is fixed once a program has sections.
+
+A new section gets a course for each subject in its level's curriculum. Class teachers and course teachers must hold the `teacher` role; enrolled users must hold `student`.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/institution` | Public: the institution's name and contact details |
+| `GET`, `PUT` | `/admin/institution` | Read or save the settings |
+| `GET`, `POST` | `/admin/academic-years` | List or create years |
+| `GET`, `PUT`, `DELETE` | `/admin/academic-years/:id` | One year with its terms |
+| `POST` | `/admin/academic-years/:id/make-current` | Make the year current |
+| `POST` | `/admin/academic-years/:id/terms` | Add a term |
+| `PUT`, `DELETE` | `/admin/academic-terms/:id` | Change or remove a term |
+| `GET`, `POST` | `/admin/programs` | List or create programs (optionally with levels) |
+| `GET`, `PUT`, `DELETE` | `/admin/programs/:id` | One program with its levels and curricula |
+| `PUT` | `/admin/programs/:id/levels` | Replace the ordered levels |
+| `PUT` | `/admin/program-levels/:id/subjects` | Replace a level's curriculum |
+| `GET`, `POST` | `/admin/subjects` | Page of subjects (`q`, `is_active`) or create one |
+| `GET`, `PUT`, `DELETE` | `/admin/subjects/:id` | One subject |
+| `GET`, `POST` | `/admin/sections` | Page of sections (filter by year, term, program, level) or create one |
+| `GET`, `PUT`, `DELETE` | `/admin/sections/:id` | One section with its courses and teachers |
+| `POST` | `/admin/sections/:id/courses` | Add a course beyond the curriculum |
+| `DELETE` | `/admin/courses/:id` | Remove a course |
+| `PUT` | `/admin/courses/:id/teachers` | Replace a course's teachers |
+| `GET`, `POST` | `/admin/sections/:id/enrollments` | List (`status`) or enroll a student |
+| `PUT` | `/admin/enrollments/:id` | Change status or roll number |
+| `GET` | `/teacher/courses` | The teacher's courses (current year by default) |
+| `GET` | `/teacher/courses/:id/students` | Roster of a course the teacher teaches or is class teacher for |
+| `GET` | `/student/enrollments` | The student's enrollments with courses and teachers |
+
+`/admin` routes need `admin` or `superadmin`, `/teacher` routes `teacher`, and `/student` routes `student`; `internal/routes/academics_test.go` checks every route against every other role. Record-level checks (`authz.CanTeachCourse`, `authz.IsEnrolledInCourse`) decide which courses a teacher or student may see.
+
 ### Email verification
 
 Users can't log in until they verify their email. Registering creates the account and emails a link, without logging the user in. The web app then shows `/auth/check-email`, which offers to resend the link. Logging in to an unverified account returns 403 `EMAIL_NOT_VERIFIED`, but only once the password is right, so the response reveals nothing to anyone who doesn't know it. The login form then sends the user to the same page.
@@ -578,6 +632,15 @@ Creates (if missing):
 | --- | --- |
 | `admin@example.com` | admin, superadmin |
 | `member@example.com` | none (a signed-up account) |
+| `teacher@example.com` | teacher (development only; member's password) |
+| `student@example.com` | student (development only; member's password) |
+
+Outside release mode, the seed also adds a sample academic structure when there are no programs yet. It includes:
+- Sample Academy, with the current academic year and two terms;
+- a Nursery–12 school program with curricula;
+- an eight-semester BSc CSIT program;
+- a Grade 5 "A" section, where the demo teacher is class teacher and teaches Maths, and the demo student is enrolled;
+- a Semester 1 "A" section, where the demo teacher teaches C Programming.
 
 Optional overrides: `SEED_ADMIN_EMAIL`, `SEED_MEMBER_EMAIL`, `SEED_ADMIN_NAME`, `SEED_MEMBER_NAME` (see `.env.example`).
 

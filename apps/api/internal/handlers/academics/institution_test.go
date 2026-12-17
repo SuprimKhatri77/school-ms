@@ -1,0 +1,82 @@
+package academics
+
+import (
+	"context"
+	"net/http"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"github.com/suprimkhatri77/school-ms/api/internal/constants"
+)
+
+func TestInstitution(t *testing.T) {
+	e := newTestEnv(t)
+	// A dev database may already hold the settings.
+	_, err := e.tx.Exec(context.Background(), "DELETE FROM institution")
+	require.NoError(t, err)
+
+	body := func(overrides map[string]any) map[string]any {
+		b := map[string]any{
+			"name": "Everest School", "kind": "school",
+			"timezone": "Asia/Kathmandu", "currency": "NPR",
+		}
+		for k, v := range overrides {
+			b[k] = v
+		}
+		return b
+	}
+
+	t.Run("not configured is a 404 on both routes", func(t *testing.T) {
+		for _, path := range []string{"/institution", "/admin/institution"} {
+			res := e.call(http.MethodGet, path, nil)
+			requireStatus(t, res, http.StatusNotFound, constants.InstitutionNotConfigured)
+		}
+	})
+
+	t.Run("put creates the settings", func(t *testing.T) {
+		res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
+			"short_name": "Everest", "email": "Office@Everest.test", "phone": " ",
+			"website": "https://everest.test",
+		}))
+		requireStatus(t, res, http.StatusOK)
+		got := decodeData[institution](t, res)
+		assert.Equal(t, "Everest School", got.Name)
+		require.NotNil(t, got.Email)
+		assert.Equal(t, "office@everest.test", *got.Email)
+		assert.Nil(t, got.Phone, "a blank phone is stored as none")
+	})
+
+	t.Run("both get routes return it", func(t *testing.T) {
+		for _, path := range []string{"/institution", "/admin/institution"} {
+			res := e.call(http.MethodGet, path, nil)
+			requireStatus(t, res, http.StatusOK)
+			got := decodeData[institution](t, res)
+			assert.Equal(t, "Everest School", got.Name)
+			assert.Equal(t, "NPR", got.Currency)
+		}
+	})
+
+	t.Run("put again updates the one row", func(t *testing.T) {
+		res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{
+			"name": "Everest College", "kind": "college", "currency": "USD",
+		}))
+		requireStatus(t, res, http.StatusOK)
+		got := decodeData[institution](t, res)
+		assert.Equal(t, "Everest College", got.Name)
+		assert.Nil(t, got.Email, "fields left out are cleared")
+
+		var n int
+		require.NoError(t, e.tx.QueryRow(context.Background(), "SELECT COUNT(*) FROM institution").Scan(&n))
+		assert.Equal(t, 1, n)
+	})
+
+	t.Run("invalid values are a 400", func(t *testing.T) {
+		for field, value := range map[string]any{
+			"timezone": "Mars/Olympus", "currency": "npr", "kind": "academy", "email": "nope",
+		} {
+			res := e.call(http.MethodPut, "/admin/institution", body(map[string]any{field: value}))
+			requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
+		}
+	})
+}

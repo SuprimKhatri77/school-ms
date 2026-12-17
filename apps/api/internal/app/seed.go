@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -79,11 +80,45 @@ func Seed(ctx context.Context) error {
 		}
 	}
 
+	if !cfg.IsRelease() {
+		if err := seedDemoAcademics(ctx, conn, queries, memberPassword); err != nil {
+			return err
+		}
+	}
+
 	slog.Info("seed complete",
 		"admin_email", users[0].Email,
 		"member_email", users[1].Email,
 	)
 	return nil
+}
+
+// seedDemoAcademics adds a demo teacher and student (with the member's
+// password) and a sample school and university program for them. Never in
+// release mode: a real installation starts empty.
+func seedDemoAcademics(ctx context.Context, conn *database.DB, queries *db.Queries, password string) error {
+	demo := []seedUser{
+		{Name: "Demo Teacher", Email: "teacher@example.com", Password: password, Roles: []string{constants.RoleTeacher}},
+		{Name: "Demo Student", Email: "student@example.com", Password: password, Roles: []string{constants.RoleStudent}},
+	}
+	ids := make([]pgtype.UUID, 0, len(demo))
+	for _, u := range demo {
+		if err := upsertSeedUser(ctx, queries, u); err != nil {
+			return err
+		}
+		user, err := queries.GetUserByEmail(ctx, u.Email)
+		if err != nil {
+			return fmt.Errorf("lookup %s: %w", u.Email, err)
+		}
+		// An existing account is left as it is, so it may lack the role the
+		// sample sections need it to have.
+		if !constants.HasAnyRole(user.Roles, u.Roles...) {
+			slog.Warn("demo user lacks its role, skipping the sample academic structure", "email", user.Email, "role", u.Roles[0])
+			return nil
+		}
+		ids = append(ids, user.ID)
+	}
+	return seedSampleAcademics(ctx, conn.Pool, sampleAcademics{teacherID: ids[0], studentID: ids[1]}, time.Now())
 }
 
 func upsertSeedUser(ctx context.Context, queries *db.Queries, u seedUser) error {

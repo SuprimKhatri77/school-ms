@@ -19,6 +19,8 @@ type messageRequest struct {
 	Role  string   `json:"role" binding:"omitempty,oneof=member admin"`
 	Age   int      `json:"age"`
 	Admin bool     `json:"admin"`
+	Code  string   `json:"code" binding:"omitempty,short_code"`
+	Zone  string   `json:"zone" label:"Time zone" binding:"omitempty,timezone"`
 }
 
 func TestParseMessages(t *testing.T) {
@@ -44,6 +46,12 @@ func TestParseMessages(t *testing.T) {
 			response.FieldError{Code: "INVALID_TYPE", Field: "age", Message: "Age must be a number"}},
 		{"text for true or false", `{"admin":"yes"}`,
 			response.FieldError{Code: "INVALID_TYPE", Field: "admin", Message: "Admin must be true or false"}},
+		{"code with a space", `{"code":"MATH 101"}`,
+			response.FieldError{Code: "INVALID_FORMAT", Field: "code", Message: "Code can only contain letters, numbers and hyphens (up to 20)"}},
+		{"code starting with a hyphen", `{"code":"-X"}`,
+			response.FieldError{Code: "INVALID_FORMAT", Field: "code", Message: "Code can only contain letters, numbers and hyphens (up to 20)"}},
+		{"unknown time zone", `{"zone":"Mars/Olympus"}`,
+			response.FieldError{Code: "INVALID_VALUE", Field: "zone", Message: "Time zone must be a time zone such as Asia/Kathmandu"}},
 		{"text for a list", `{"tags":"a"}`,
 			response.FieldError{Code: "INVALID_TYPE", Field: "tags", Message: "Tags must be a list"}},
 	}

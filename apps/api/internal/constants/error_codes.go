@@ -34,6 +34,24 @@ const (
 	RoleChangeForbidden = "ROLE_CHANGE_FORBIDDEN"
 	LastSuperadmin      = "LAST_SUPERADMIN"
 
+	// academic records (institution, years, programs, subjects, sections,
+	// enrollments). NOT_FOUND, ALREADY_EXISTS and IN_USE are shared by them all;
+	// the message names the record.
+	NotFound                 = "NOT_FOUND"
+	AlreadyExists            = "ALREADY_EXISTS"
+	InUse                    = "IN_USE"
+	InvalidReference         = "INVALID_REFERENCE"
+	InstitutionNotConfigured = "INSTITUTION_NOT_CONFIGURED"
+	InvalidDates             = "INVALID_DATES"
+	DatesOverlap             = "DATES_OVERLAP"
+	DatesOutsideYear         = "DATES_OUTSIDE_YEAR"
+	TermMismatch             = "TERM_MISMATCH"
+	AdvancesByLocked         = "ADVANCES_BY_LOCKED"
+	NotATeacher              = "NOT_A_TEACHER"
+	NotAStudent              = "NOT_A_STUDENT"
+	SectionFull              = "SECTION_FULL"
+	AlreadyEnrolled          = "ALREADY_ENROLLED"
+
 	// password reset
 	InvalidResetToken = "INVALID_RESET_TOKEN"
 
