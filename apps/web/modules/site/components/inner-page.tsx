@@ -60,7 +60,7 @@ export function PageHero({
           <SitePhoto
             photo={photo}
             priority
-            className="aspect-[16/9] rounded-sm sm:aspect-[21/8]"
+            className="aspect-[16/9] sm:aspect-[21/8]"
             sizes="(min-width: 1376px) 1280px, 100vw"
           />
         </div>

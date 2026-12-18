@@ -25,7 +25,12 @@ export function SitePhoto({
   priority?: boolean;
 }) {
   return (
-    <div className={cn("relative overflow-hidden bg-tint", className)}>
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-[var(--site-notch)] bg-tint",
+        className,
+      )}
+    >
       <Image
         src={photo.src}
         alt={photo.alt}

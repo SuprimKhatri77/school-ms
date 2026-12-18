@@ -29,7 +29,7 @@ export function SiteFaq({
               {item.question}
               <span
                 aria-hidden
-                className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-border-strong text-muted-foreground transition-[rotate,background-color,color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-primary group-hover:text-primary group-data-panel-open:rotate-45 group-data-panel-open:border-primary group-data-panel-open:bg-primary group-data-panel-open:text-primary-foreground motion-reduce:transition-none"
+                className="raised mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition-[rotate,background-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-primary group-data-panel-open:rotate-45 group-data-panel-open:bg-primary group-data-panel-open:text-primary-foreground motion-reduce:transition-none"
               >
                 <PlusIcon className="size-3.5" />
               </span>
