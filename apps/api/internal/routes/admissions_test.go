@@ -22,7 +22,7 @@ func admissionsRouter() *gin.Engine {
 	// The handler has no database: a request that gets past the guards panics
 	// into a 500, which the "allowed" checks rely on.
 	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { c.AbortWithStatus(http.StatusInternalServerError) }))
-	setupAdmissionRoutes(r.Group(APIPrefix), admissions.NewHandler(nil, nil, nil, nil),
+	setupAdmissionRoutes(r.Group(APIPrefix), admissions.NewHandler(nil, nil, nil, nil, nil, nil),
 		middleware.RequireAuth(&config.Config{JWTAccessSecret: testSecret}, noRevocations{}))
 	return r
 }
@@ -94,6 +94,9 @@ func TestApplicantRoutes(t *testing.T) {
 		{http.MethodDelete, "/applications/" + id},
 		{http.MethodPost, "/applications/" + id + "/submit"},
 		{http.MethodPost, "/applications/" + id + "/withdraw"},
+		{http.MethodPut, "/applications/" + id + "/documents/" + id},
+		{http.MethodDelete, "/applications/" + id + "/documents/" + id},
+		{http.MethodGet, "/applications/" + id + "/documents/" + id + "/link"},
 	}
 
 	send := func(method, path, token string) int {
@@ -114,5 +117,18 @@ func TestApplicantRoutes(t *testing.T) {
 			status := send(route.method, route.path, accessToken(t, roles...))
 			assert.NotContains(t, []int{http.StatusUnauthorized, http.StatusForbidden, http.StatusNotFound}, status, "%s as %v", name, roles)
 		}
+	}
+}
+
+// TestOwnLimitRoutesAreRoutes checks each route the global body limit and
+// timeout leave out is a real one, so a rename can't leave the upload limited
+// to the global 1 MB, or a stale entry exempt another route.
+func TestOwnLimitRoutesAreRoutes(t *testing.T) {
+	registered := map[string]bool{}
+	for _, route := range admissionsRouter().Routes() {
+		registered[route.Method+" "+route.Path] = true
+	}
+	for _, route := range OwnLimitRoutes {
+		assert.True(t, registered[route], "%s isn't a route", route)
 	}
 }

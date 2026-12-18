@@ -72,6 +72,41 @@ export const AnswerValueSchema = z.union([
 ]);
 export type AnswerValue = z.infer<typeof AnswerValueSchema>;
 
+/** The largest file an applicant can upload: 5 MB. */
+export const MAX_DOCUMENT_BYTES = 5 * 1024 * 1024;
+
+/**
+ * The formats an applicant can upload. The server checks the file's content,
+ * not its name or the type the browser gives.
+ */
+export const DOCUMENT_CONTENT_TYPES = [
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+] as const;
+export const DocumentContentTypeSchema = z.enum(DOCUMENT_CONTENT_TYPES);
+export type DocumentContentType = z.infer<typeof DocumentContentTypeSchema>;
+
+/**
+ * A file uploaded for one of the round's documents. file_name is the name it
+ * was uploaded with, made safe (no folders or control characters, an
+ * extension that fits the content).
+ */
+export const ApplicationFileSchema = z.object({
+  file_name: z.string(),
+  content_type: DocumentContentTypeSchema,
+  size_bytes: z.number().int().positive(),
+  uploaded_at: z.iso.datetime({ offset: true }),
+});
+export type ApplicationFile = z.infer<typeof ApplicationFileSchema>;
+
+/** A document the round asks for, with the file uploaded for it, if any. */
+export const ApplicationDocumentSchema = PublicDocumentSchema.extend({
+  file: ApplicationFileSchema.nullable(),
+});
+export type ApplicationDocument = z.infer<typeof ApplicationDocumentSchema>;
+
 /**
  * An application with everything the form needs. answers are keyed by field
  * id and hold only answers that still fit their question. editable: a draft
@@ -84,7 +119,7 @@ export const ApplicationDetailSchema = ApplicationSummarySchema.extend({
   address: z.string().nullable(),
   answers: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
   fields: z.array(PublicFieldSchema),
-  documents: z.array(PublicDocumentSchema),
+  documents: z.array(ApplicationDocumentSchema),
   editable: z.boolean(),
   withdrawable: z.boolean(),
   events: z.array(ApplicationEventSchema),
@@ -136,3 +171,13 @@ export const ApplicationDetailResponseSchema = okResponse(
 export type ApplicationDetailResponse = z.infer<
   typeof ApplicationDetailResponseSchema
 >;
+
+/** A link to an uploaded file. It stops working at expires_at, minutes away. */
+export const DocumentLinkSchema = z.object({
+  url: z.url(),
+  expires_at: z.iso.datetime({ offset: true }),
+});
+export type DocumentLink = z.infer<typeof DocumentLinkSchema>;
+
+export const DocumentLinkResponseSchema = okResponse(DocumentLinkSchema);
+export type DocumentLinkResponse = z.infer<typeof DocumentLinkResponseSchema>;

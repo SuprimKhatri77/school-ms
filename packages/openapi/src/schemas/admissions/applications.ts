@@ -1,8 +1,10 @@
 import {
   ApplicationDetailResponseSchema,
   ApplicationListResponseSchema,
+  DocumentLinkResponseSchema,
   SaveApplicationBodySchema as SaveApplicationBodySchemaBase,
 } from "@repo/types";
+import { z } from "zod";
 
 const ids = {
   application: "5d6e7f80-9a1b-4c2d-8e3f-4a5b6c7d8e9f",
@@ -65,6 +67,12 @@ const exampleDetail = {
       name: "Birth certificate",
       help: "A clear photo or PDF",
       required: true,
+      file: {
+        file_name: "Birth certificate.pdf",
+        content_type: "application/pdf" as const,
+        size_bytes: 482113,
+        uploaded_at: "2026-03-20T09:12:00Z",
+      },
     },
   ],
   editable: false,
@@ -103,3 +111,28 @@ export const ApplicationDetailResponse =
   ApplicationDetailResponseSchema.openapi("ApplicationDetailResponse", {
     example: { success: true, message: "Application", data: exampleDetail },
   });
+
+export const UploadDocumentBody = z
+  .object({
+    file: z.string().openapi({
+      type: "string",
+      format: "binary",
+      description:
+        "The file: a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content",
+    }),
+  })
+  .openapi("UploadDocumentBody");
+
+export const DocumentLinkResponse = DocumentLinkResponseSchema.openapi(
+  "DocumentLinkResponse",
+  {
+    example: {
+      success: true,
+      message: "Document link",
+      data: {
+        url: "https://api.cloudinary.com/v1_1/demo/image/download?public_id=...&expires_at=1774000000&signature=...",
+        expires_at: "2026-03-20T09:35:00Z",
+      },
+    },
+  },
+);

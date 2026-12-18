@@ -65,6 +65,9 @@ const (
 	RoundNotOpen      = "ROUND_NOT_OPEN"
 	ApplicationLocked = "APPLICATION_LOCKED"
 
+	// file storage
+	StorageUnavailable = "STORAGE_UNAVAILABLE"
+
 	// password reset
 	InvalidResetToken = "INVALID_RESET_TOKEN"
 

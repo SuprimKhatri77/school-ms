@@ -14,6 +14,7 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/suprimkhatri77/school-ms/api/internal/config"
 	"github.com/suprimkhatri77/school-ms/api/internal/email"
+	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
 )
 
@@ -21,7 +22,12 @@ type Handler struct {
 	Store  *Store
 	Mailer email.Mailer
 	Jobs   JobRunner
-	Config *config.Config
+	// Files keeps applicants' documents. It is nil when no storage is
+	// configured, and then uploads and links answer 503.
+	Files   FileStore
+	Limiter ratelimit.Limiter
+	Config  *config.Config
+	uploads *uploadGate
 }
 
 // JobRunner runs work after the response has been sent.
@@ -29,8 +35,10 @@ type JobRunner interface {
 	Go(name string, job func(ctx context.Context))
 }
 
-func NewHandler(store *Store, mailer email.Mailer, jobs JobRunner, cfg *config.Config) *Handler {
-	return &Handler{Store: store, Mailer: mailer, Jobs: jobs, Config: cfg}
+// NewHandler builds the handler. Pass files as a nil interface, not a nil
+// *cloudinary.Client, when there is no storage.
+func NewHandler(store *Store, mailer email.Mailer, jobs JobRunner, files FileStore, limiter ratelimit.Limiter, cfg *config.Config) *Handler {
+	return &Handler{Store: store, Mailer: mailer, Jobs: jobs, Files: files, Limiter: limiter, Config: cfg, uploads: newUploadGate()}
 }
 
 // pathID reads the :id path parameter, answering 400 if it isn't a UUID.

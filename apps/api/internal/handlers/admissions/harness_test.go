@@ -4,9 +4,11 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -38,12 +40,64 @@ func TestMain(m *testing.M) {
 
 // testEnv is one test's database transaction, with the fixtures' queries.
 type testEnv struct {
-	t      *testing.T
-	tx     pgx.Tx
-	q      *db.Queries
-	mailer *fakeMailer
-	jobs   *fakeJobs
+	t       *testing.T
+	tx      pgx.Tx
+	q       *db.Queries
+	mailer  *fakeMailer
+	jobs    *fakeJobs
+	files   *fakeFiles
+	limiter *fakeLimiter
+	// noFiles serves the routes without file storage.
+	noFiles bool
 }
+
+// fakeFiles keeps stored files in memory. put runs before each store, for a
+// test to change things while the upload is under way; putErr fails it.
+type fakeFiles struct {
+	stored map[string][]byte
+	// formats is the format each key was stored as.
+	formats map[string]string
+	put     func()
+	putErr  error
+}
+
+func (f *fakeFiles) PutPrivate(_ context.Context, key string, body io.Reader, format string) error {
+	if f.put != nil {
+		f.put()
+	}
+	if f.putErr != nil {
+		return f.putErr
+	}
+	data, err := io.ReadAll(body)
+	if err != nil {
+		return err
+	}
+	f.stored[key] = data
+	f.formats[key] = format
+	return nil
+}
+
+func (f *fakeFiles) DeletePrivate(_ context.Context, key string) error {
+	delete(f.stored, key)
+	return nil
+}
+
+func (f *fakeFiles) PrivateURL(key string, expiresAt time.Time) (string, error) {
+	return "https://files.example.test/" + key + "?expires=" + strconv.FormatInt(expiresAt.Unix(), 10), nil
+}
+
+// fakeLimiter allows everything until refuse is set.
+type fakeLimiter struct {
+	refuse bool
+	keys   []string
+}
+
+func (l *fakeLimiter) Allow(_ context.Context, key string, _ int, _ time.Duration) (bool, time.Duration, error) {
+	l.keys = append(l.keys, key)
+	return !l.refuse, time.Minute, nil
+}
+
+func (l *fakeLimiter) Clear(context.Context, string) error { return nil }
 
 // fakeMailer keeps the emails it is asked to send.
 type fakeMailer struct{ sent []email.Message }
@@ -77,12 +131,19 @@ func newTestEnv(t *testing.T) *testEnv {
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = tx.Rollback(ctx) })
 
-	return &testEnv{t: t, tx: tx, q: db.New(tx), mailer: &fakeMailer{}, jobs: &fakeJobs{}}
+	return &testEnv{
+		t: t, tx: tx, q: db.New(tx), mailer: &fakeMailer{}, jobs: &fakeJobs{},
+		files: &fakeFiles{stored: map[string][]byte{}, formats: map[string]string{}}, limiter: &fakeLimiter{},
+	}
 }
 
 // router serves the package's routes on conn.
 func (e *testEnv) router(conn Conn) *gin.Engine {
-	h := NewHandler(NewStore(conn), e.mailer, e.jobs, &config.Config{FrontendURL: testFrontendURL + "/"})
+	var files FileStore = e.files
+	if e.noFiles {
+		files = nil
+	}
+	h := NewHandler(NewStore(conn), e.mailer, e.jobs, files, e.limiter, &config.Config{FrontendURL: testFrontendURL + "/"})
 	r := gin.New()
 	// Stands in for RequireAuth: the caller comes from test headers. Role
 	// checks on whole route groups are tested in the routes package.
@@ -121,10 +182,6 @@ type result struct {
 // the test.
 func (e *testEnv) call(method, path string, body any, as ...db.User) result {
 	e.t.Helper()
-	ctx := context.Background()
-	savepoint, err := e.tx.Begin(ctx)
-	require.NoError(e.t, err)
-
 	var reader *bytes.Reader
 	if body != nil {
 		encoded, err := json.Marshal(body)
@@ -133,8 +190,18 @@ func (e *testEnv) call(method, path string, body any, as ...db.User) result {
 	} else {
 		reader = bytes.NewReader(nil)
 	}
-	req := httptest.NewRequest(method, path, reader)
-	req.Header.Set("Content-Type", "application/json")
+	return e.send(method, path, "application/json", reader, as...)
+}
+
+// send is call with a body of any type.
+func (e *testEnv) send(method, path, contentType string, body io.Reader, as ...db.User) result {
+	e.t.Helper()
+	ctx := context.Background()
+	savepoint, err := e.tx.Begin(ctx)
+	require.NoError(e.t, err)
+
+	req := httptest.NewRequest(method, path, body)
+	req.Header.Set("Content-Type", contentType)
 	if len(as) > 0 {
 		req.Header.Set(testUserHeader, utils.UUIDText(as[0].ID))
 		req.Header.Set(testRolesHeader, strings.Join(as[0].Roles, ","))

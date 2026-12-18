@@ -13,6 +13,7 @@ import (
 type fakeStore struct {
 	sessionCalls, tokenCalls, verificationCalls int
 	sessionErr                                  error
+	fakeQueue
 }
 
 func (s *fakeStore) DeleteExpiredSessions(context.Context) (pgconn.CommandTag, error) {
@@ -46,9 +47,13 @@ func TestCleanupContinuesAfterAnError(t *testing.T) {
 }
 
 func TestStartSchedulesJobs(t *testing.T) {
-	c, err := Start(&fakeStore{})
+	c, err := Start(&fakeStore{}, nil)
 	require.NoError(t, err)
 	defer c.Stop()
+	assert.Len(t, c.Entries(), 1, "without file storage, only the daily cleanup")
 
-	assert.Len(t, c.Entries(), 1)
+	withFiles, err := Start(&fakeStore{}, &fakeFiles{})
+	require.NoError(t, err)
+	defer withFiles.Stop()
+	assert.Len(t, withFiles.Entries(), 2, "with file storage, the queued file deletions too")
 }

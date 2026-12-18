@@ -1,0 +1,5 @@
+DROP TRIGGER trg_application_documents_file_replaced ON application_documents;
+DROP TRIGGER trg_application_documents_file_deleted ON application_documents;
+DROP FUNCTION queue_application_document_file();
+DROP INDEX idx_application_documents_storage_key;
+DROP TABLE stored_file_deletions;

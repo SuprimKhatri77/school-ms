@@ -9,8 +9,8 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/routes"
 )
 
-// maxRequestBodyBytes applies to every route. If you add file uploads, move
-// BodyLimit onto a route group so the upload route can have its own limit.
+// maxRequestBodyBytes applies to every route but routes.OwnLimitRoutes, which
+// set their own.
 const maxRequestBodyBytes = 1 << 20
 
 // requestTimeout bounds each request. It stays under the server's 30s
@@ -37,8 +37,8 @@ func buildRouter(deps routes.Deps) (*gin.Engine, error) {
 	}
 	r.Use(middleware.SecurityHeaders(cfg))
 	r.Use(middleware.CORS(cfg))
-	r.Use(middleware.BodyLimit(maxRequestBodyBytes))
-	r.Use(middleware.RequestTimeout(requestTimeout))
+	r.Use(middleware.Except(routes.OwnLimitRoutes, middleware.BodyLimit(maxRequestBodyBytes)))
+	r.Use(middleware.Except(routes.OwnLimitRoutes, middleware.RequestTimeout(requestTimeout)))
 
 	routes.Setup(r, deps)
 	return r, nil

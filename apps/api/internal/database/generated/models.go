@@ -237,6 +237,13 @@ type Session struct {
 	RevokedAt         pgtype.Timestamptz `json:"revoked_at"`
 }
 
+type StoredFileDeletion struct {
+	StorageKey  string             `json:"storage_key"`
+	DeleteAfter pgtype.Timestamptz `json:"delete_after"`
+	Attempts    int32              `json:"attempts"`
+	CreatedAt   pgtype.Timestamptz `json:"created_at"`
+}
+
 type Subject struct {
 	ID          pgtype.UUID        `json:"id"`
 	Code        string             `json:"code"`

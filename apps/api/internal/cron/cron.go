@@ -14,25 +14,38 @@ const cleanupTimeout = time.Minute
 
 // Store is the part of the database the jobs need.
 type Store interface {
+	ExpiringRows
+	FileQueue
+}
+
+// ExpiringRows are the tables whose expired rows the daily job deletes.
+type ExpiringRows interface {
 	DeleteExpiredSessions(ctx context.Context) (pgconn.CommandTag, error)
 	DeleteExpiredPasswordResetTokens(ctx context.Context) (pgconn.CommandTag, error)
 	DeleteExpiredEmailVerificationTokens(ctx context.Context) (pgconn.CommandTag, error)
 }
 
 // Start schedules the jobs and returns the running scheduler. Every API container
-// runs its own scheduler, so jobs must be safe to run more than once.
-func Start(store Store) (*cron.Cron, error) {
-	c := cron.New()
+// runs its own scheduler, so jobs must be safe to run more than once. files is
+// nil when no file storage is configured; queued files then wait for it.
+func Start(store Store, files FileDeleter) (*cron.Cron, error) {
+	// SkipIfStillRunning: a slow storage service mustn't stack up runs.
+	c := cron.New(cron.WithChain(cron.SkipIfStillRunning(cron.DiscardLogger)))
 
 	if _, err := c.AddFunc("@daily", func() { cleanupExpired(store) }); err != nil {
 		return nil, err
+	}
+	if files != nil {
+		if _, err := c.AddFunc("@every 5m", func() { deleteQueuedFiles(store, files) }); err != nil {
+			return nil, err
+		}
 	}
 
 	c.Start()
 	return c, nil
 }
 
-func cleanupExpired(store Store) {
+func cleanupExpired(store ExpiringRows) {
 	ctx, cancel := context.WithTimeout(context.Background(), cleanupTimeout)
 	defer cancel()
 

@@ -105,6 +105,25 @@ func (q *Queries) DeleteApplication(ctx context.Context, id pgtype.UUID) error {
 	return err
 }
 
+const deleteApplicationDocument = `-- name: DeleteApplicationDocument :execrows
+DELETE FROM application_documents
+WHERE application_id = $1 AND round_document_id = $2
+`
+
+type DeleteApplicationDocumentParams struct {
+	ApplicationID   pgtype.UUID `json:"application_id"`
+	RoundDocumentID pgtype.UUID `json:"round_document_id"`
+}
+
+// The file is queued for deletion by a trigger.
+func (q *Queries) DeleteApplicationDocument(ctx context.Context, arg DeleteApplicationDocumentParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteApplicationDocument, arg.ApplicationID, arg.RoundDocumentID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const deleteRoundDocumentsExcept = `-- name: DeleteRoundDocumentsExcept :exec
 DELETE FROM admission_round_documents
 WHERE round_id = $1 AND id <> ALL($2::UUID[])
@@ -293,6 +312,34 @@ func (q *Queries) GetAdmissionRoundView(ctx context.Context, id pgtype.UUID) (Ge
 		&i.RejectedCount,
 		&i.WithdrawnCount,
 	)
+	return i, err
+}
+
+const getApplicantApplicationDocument = `-- name: GetApplicantApplicationDocument :one
+SELECT d.storage_key, d.file_name, d.content_type
+FROM application_documents d
+JOIN applications a ON a.id = d.application_id
+WHERE d.application_id = $1
+  AND a.applicant_id = $2
+  AND d.round_document_id = $3
+`
+
+type GetApplicantApplicationDocumentParams struct {
+	ApplicationID   pgtype.UUID `json:"application_id"`
+	ApplicantID     pgtype.UUID `json:"applicant_id"`
+	RoundDocumentID pgtype.UUID `json:"round_document_id"`
+}
+
+type GetApplicantApplicationDocumentRow struct {
+	StorageKey  string `json:"storage_key"`
+	FileName    string `json:"file_name"`
+	ContentType string `json:"content_type"`
+}
+
+func (q *Queries) GetApplicantApplicationDocument(ctx context.Context, arg GetApplicantApplicationDocumentParams) (GetApplicantApplicationDocumentRow, error) {
+	row := q.db.QueryRow(ctx, getApplicantApplicationDocument, arg.ApplicationID, arg.ApplicantID, arg.RoundDocumentID)
+	var i GetApplicantApplicationDocumentRow
+	err := row.Scan(&i.StorageKey, &i.FileName, &i.ContentType)
 	return i, err
 }
 
@@ -485,6 +532,36 @@ func (q *Queries) GetPublicAdmissionRound(ctx context.Context, arg GetPublicAdmi
 		&i.LevelName,
 		&i.AcademicYearName,
 		&i.AcademicTermName,
+	)
+	return i, err
+}
+
+const getRoundDocument = `-- name: GetRoundDocument :one
+SELECT id, round_id, name, required
+FROM admission_round_documents
+WHERE id = $1 AND round_id = $2
+`
+
+type GetRoundDocumentParams struct {
+	ID      pgtype.UUID `json:"id"`
+	RoundID pgtype.UUID `json:"round_id"`
+}
+
+type GetRoundDocumentRow struct {
+	ID       pgtype.UUID `json:"id"`
+	RoundID  pgtype.UUID `json:"round_id"`
+	Name     string      `json:"name"`
+	Required bool        `json:"required"`
+}
+
+func (q *Queries) GetRoundDocument(ctx context.Context, arg GetRoundDocumentParams) (GetRoundDocumentRow, error) {
+	row := q.db.QueryRow(ctx, getRoundDocument, arg.ID, arg.RoundID)
+	var i GetRoundDocumentRow
+	err := row.Scan(
+		&i.ID,
+		&i.RoundID,
+		&i.Name,
+		&i.Required,
 	)
 	return i, err
 }
@@ -825,6 +902,47 @@ func (q *Queries) ListApplicantApplications(ctx context.Context, applicantID pgt
 			&i.LevelName,
 			&i.AcademicYearName,
 			&i.AcademicTermName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listApplicationDocuments = `-- name: ListApplicationDocuments :many
+SELECT round_document_id, file_name, content_type, size_bytes, uploaded_at
+FROM application_documents
+WHERE application_id = $1
+`
+
+type ListApplicationDocumentsRow struct {
+	RoundDocumentID pgtype.UUID        `json:"round_document_id"`
+	FileName        string             `json:"file_name"`
+	ContentType     string             `json:"content_type"`
+	SizeBytes       int32              `json:"size_bytes"`
+	UploadedAt      pgtype.Timestamptz `json:"uploaded_at"`
+}
+
+// The files uploaded to an application, by the round document they are for.
+func (q *Queries) ListApplicationDocuments(ctx context.Context, applicationID pgtype.UUID) ([]ListApplicationDocumentsRow, error) {
+	rows, err := q.db.Query(ctx, listApplicationDocuments, applicationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListApplicationDocumentsRow
+	for rows.Next() {
+		var i ListApplicationDocumentsRow
+		if err := rows.Scan(
+			&i.RoundDocumentID,
+			&i.FileName,
+			&i.ContentType,
+			&i.SizeBytes,
+			&i.UploadedAt,
 		); err != nil {
 			return nil, err
 		}
@@ -1209,6 +1327,40 @@ func (q *Queries) UpdateRoundField(ctx context.Context, arg UpdateRoundFieldPara
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const upsertApplicationDocument = `-- name: UpsertApplicationDocument :exec
+INSERT INTO application_documents (application_id, round_document_id, storage_key, file_name, content_type, size_bytes)
+VALUES ($1, $2, $3, $4, $5, $6)
+ON CONFLICT (application_id, round_document_id) DO UPDATE
+SET storage_key = EXCLUDED.storage_key,
+    file_name = EXCLUDED.file_name,
+    content_type = EXCLUDED.content_type,
+    size_bytes = EXCLUDED.size_bytes,
+    uploaded_at = NOW()
+`
+
+type UpsertApplicationDocumentParams struct {
+	ApplicationID   pgtype.UUID `json:"application_id"`
+	RoundDocumentID pgtype.UUID `json:"round_document_id"`
+	StorageKey      string      `json:"storage_key"`
+	FileName        string      `json:"file_name"`
+	ContentType     string      `json:"content_type"`
+	SizeBytes       int32       `json:"size_bytes"`
+}
+
+// Saves the file for one of the round's documents, replacing the one there.
+// The replaced file is queued for deletion by a trigger.
+func (q *Queries) UpsertApplicationDocument(ctx context.Context, arg UpsertApplicationDocumentParams) error {
+	_, err := q.db.Exec(ctx, upsertApplicationDocument,
+		arg.ApplicationID,
+		arg.RoundDocumentID,
+		arg.StorageKey,
+		arg.FileName,
+		arg.ContentType,
+		arg.SizeBytes,
+	)
+	return err
 }
 
 const withdrawApplication = `-- name: WithdrawApplication :exec

@@ -60,6 +60,10 @@ var (
 	ResendVerificationPerIP = Rule{Name: "resend-verification:ip", Limit: 10, Window: time.Hour}
 	// ResendVerificationPerEmail stops anyone flooding one inbox, from any number of IPs.
 	ResendVerificationPerEmail = Rule{Name: "resend-verification:email", Limit: 3, Window: time.Hour}
+	// UploadPerUser caps how many files one account can upload, which each
+	// cost storage and a trip to it. A family uploading every document again a
+	// few times stays well under it.
+	UploadPerUser = Rule{Name: "upload:user", Limit: 30, Window: time.Hour}
 )
 
 // ByIP returns middleware that applies rule to each client IP.
