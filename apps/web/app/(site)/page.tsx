@@ -274,7 +274,7 @@ export default async function Home() {
                 >
                   <SitePhoto
                     photo={stage.photo}
-                    className="aspect-[4/3] rounded-sm sm:aspect-[4/5]"
+                    className="aspect-[4/3] sm:aspect-[4/5]"
                     sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
                   />
                   <p className="mt-5 text-[14px] text-muted-foreground">
@@ -343,7 +343,6 @@ export default async function Home() {
                   <SitePhoto
                     photo={item.photo}
                     className={cn(
-                      "rounded-sm",
                       index === 0
                         ? "aspect-[4/3] md:aspect-auto md:min-h-0 md:flex-1"
                         : "aspect-[16/9]",
@@ -525,10 +524,10 @@ export default async function Home() {
 
       {/* Visit. */}
       <section aria-labelledby="visit" className="site-wrap pb-20 lg:pb-24">
-        <div className="site-reveal grid overflow-hidden rounded-sm bg-tint lg:grid-cols-2">
+        <div className="site-reveal grid overflow-hidden rounded-[var(--site-notch)] bg-tint lg:grid-cols-2">
           <SitePhoto
             photo={PHOTOS.terraces}
-            className="aspect-[16/10] lg:aspect-auto lg:min-h-[440px]"
+            className="aspect-[16/10] rounded-none lg:aspect-auto lg:min-h-[440px]"
             sizes="(min-width: 1024px) 640px, 100vw"
           />
           <div className="flex flex-col justify-center gap-6 p-8 sm:p-12">

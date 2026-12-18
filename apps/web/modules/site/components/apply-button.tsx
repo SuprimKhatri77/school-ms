@@ -67,7 +67,9 @@ export function ApplyButton({
   return (
     <MotionLink
       href={href}
-      style={follows ? { x, y } : undefined}
+      // Keyed on the prop only, so server and client render the same style;
+      // under reduced motion the values just never move.
+      style={magnetic ? { x, y } : undefined}
       onPointerMove={onPointerMove}
       onPointerLeave={reset}
       className={cn(
