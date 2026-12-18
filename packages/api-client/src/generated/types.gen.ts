@@ -1488,6 +1488,96 @@ export type FileLinkResponse = {
     };
 };
 
+export type StudentWorkListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'IMPERSONATION_READ_ONLY' | 'IMPERSONATION_NOT_ALLOWED' | 'NOT_IMPERSONATING' | 'PERMISSION_REQUIRES_ADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'ROUND_PERIOD_LOCKED' | 'FORM_LOCKED' | 'ROUND_NOT_OPEN' | 'APPLICATION_LOCKED' | 'ROUND_FULL' | 'SECTION_NOT_IN_ROUND' | 'SEATS_TAKEN' | 'SUBMISSION_LOCKED' | 'STORAGE_UNAVAILABLE' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        student: {
+            id: string;
+            name: string;
+            roll_number: string | null;
+            enrolled: boolean;
+        };
+        status: 'not_handed_in' | 'handed_in' | 'graded' | 'returned';
+        submitted_at: string | null;
+        late: boolean;
+        file_count: number;
+        score: number | null;
+        final_score: number | null;
+        returned_at: string | null;
+    }>;
+};
+
+export type StudentWorkResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'IMPERSONATION_READ_ONLY' | 'IMPERSONATION_NOT_ALLOWED' | 'NOT_IMPERSONATING' | 'PERMISSION_REQUIRES_ADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'ROUND_PERIOD_LOCKED' | 'FORM_LOCKED' | 'ROUND_NOT_OPEN' | 'APPLICATION_LOCKED' | 'ROUND_FULL' | 'SECTION_NOT_IN_ROUND' | 'SEATS_TAKEN' | 'SUBMISSION_LOCKED' | 'STORAGE_UNAVAILABLE' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        student: {
+            id: string;
+            name: string;
+            roll_number: string | null;
+            enrolled: boolean;
+        };
+        status: 'not_handed_in' | 'handed_in' | 'graded' | 'returned';
+        submitted_at: string | null;
+        late: boolean;
+        file_count: number;
+        score: number | null;
+        final_score: number | null;
+        returned_at: string | null;
+        body: string;
+        files: Array<{
+            id: string;
+            file_name: string;
+            content_type: 'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp';
+            size_bytes: number;
+            uploaded_at: string;
+        }>;
+        feedback: string;
+        graded_at: string | null;
+        graded_by_name: string | null;
+        can_grade: boolean;
+    };
+};
+
+export type GradeBody = {
+    score?: number;
+    feedback?: string;
+};
+
+export type ReturnedWorkResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'IMPERSONATION_READ_ONLY' | 'IMPERSONATION_NOT_ALLOWED' | 'NOT_IMPERSONATING' | 'PERMISSION_REQUIRES_ADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'ROUND_PERIOD_LOCKED' | 'FORM_LOCKED' | 'ROUND_NOT_OPEN' | 'APPLICATION_LOCKED' | 'ROUND_FULL' | 'SECTION_NOT_IN_ROUND' | 'SEATS_TAKEN' | 'SUBMISSION_LOCKED' | 'STORAGE_UNAVAILABLE' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        returned: number;
+    };
+};
+
+export type ReturnWorkBody = {
+    student_ids?: Array<string>;
+};
+
 export type StudentAssignmentListResponse = {
     success: true;
     message: string;
@@ -1517,6 +1607,7 @@ export type StudentAssignmentListResponse = {
         status: 'none' | 'draft' | 'submitted' | 'returned';
         submitted_at: string | null;
         late: boolean;
+        final_score: number | null;
     }>;
 };
 
@@ -1569,6 +1660,12 @@ export type StudentAssignmentResponse = {
             can_edit: boolean;
             can_submit: boolean;
             can_unsubmit: boolean;
+            grade: {
+                score: number | null;
+                final_score: number | null;
+                feedback: string;
+                returned_at: string;
+            } | null;
         };
     };
 };
@@ -5871,6 +5968,322 @@ export type GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses = {
 };
 
 export type GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponse = GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses[keyof GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses];
+
+export type GetApiV1TeacherAssignmentsByIdWorkData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/work';
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkErrors = {
+    /**
+     * Invalid assignment ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkError = GetApiV1TeacherAssignmentsByIdWorkErrors[keyof GetApiV1TeacherAssignmentsByIdWorkErrors];
+
+export type GetApiV1TeacherAssignmentsByIdWorkResponses = {
+    /**
+     * The students' work
+     */
+    200: StudentWorkListResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkResponse = GetApiV1TeacherAssignmentsByIdWorkResponses[keyof GetApiV1TeacherAssignmentsByIdWorkResponses];
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+        /**
+         * Student ID
+         */
+        studentId: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/work/{studentId}';
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdErrors = {
+    /**
+     * Invalid ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment (or not the teacher's), or the student has no part in it
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdError = GetApiV1TeacherAssignmentsByIdWorkByStudentIdErrors[keyof GetApiV1TeacherAssignmentsByIdWorkByStudentIdErrors];
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdResponses = {
+    /**
+     * The student's work
+     */
+    200: StudentWorkResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdResponse = GetApiV1TeacherAssignmentsByIdWorkByStudentIdResponses[keyof GetApiV1TeacherAssignmentsByIdWorkByStudentIdResponses];
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+        /**
+         * Student ID
+         */
+        studentId: string;
+        /**
+         * ID of a file in the student's work
+         */
+        fileId: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/work/{studentId}/files/{fileId}/link';
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkErrors = {
+    /**
+     * Invalid ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment or student (or not the teacher's), or file
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+    /**
+     * STORAGE_UNAVAILABLE: no file storage is set up on this server
+     */
+    503: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkError = GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkErrors[keyof GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkErrors];
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkResponses = {
+    /**
+     * The link
+     */
+    200: FileLinkResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkResponse = GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkResponses[keyof GetApiV1TeacherAssignmentsByIdWorkByStudentIdFilesByFileIdLinkResponses];
+
+export type PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeData = {
+    body?: GradeBody;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+        /**
+         * Student ID
+         */
+        studentId: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/work/{studentId}/grade';
+};
+
+export type PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeErrors = {
+    /**
+     * Invalid ID, or VALIDATION_FAILED with field errors at score (required for a scored assignment, at most its points, not allowed for an unscored one, at most 2 decimals) or feedback
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment (or not the teacher's), or the student has no part in it
+     */
+    404: ApiErrorResponse;
+    /**
+     * SUBMISSION_LOCKED: the work is missing and can still be handed in
+     */
+    409: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeError = PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeErrors[keyof PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeErrors];
+
+export type PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeResponses = {
+    /**
+     * Work graded
+     */
+    200: StudentWorkResponse;
+};
+
+export type PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeResponse = PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeResponses[keyof PutApiV1TeacherAssignmentsByIdWorkByStudentIdGradeResponses];
+
+export type PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+        /**
+         * Student ID
+         */
+        studentId: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/work/{studentId}/return';
+};
+
+export type PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnErrors = {
+    /**
+     * Invalid ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment (or not the teacher's), or the student has no part in it
+     */
+    404: ApiErrorResponse;
+    /**
+     * SUBMISSION_LOCKED: the work is not graded yet
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnError = PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnErrors[keyof PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnErrors];
+
+export type PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnResponses = {
+    /**
+     * Grade returned
+     */
+    200: StudentWorkResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnResponse = PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnResponses[keyof PostApiV1TeacherAssignmentsByIdWorkByStudentIdReturnResponses];
+
+export type PostApiV1TeacherAssignmentsByIdReturnData = {
+    body?: ReturnWorkBody;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/return';
+};
+
+export type PostApiV1TeacherAssignmentsByIdReturnErrors = {
+    /**
+     * Invalid ID, or VALIDATION_FAILED at student_ids (empty, over 500, or not IDs)
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdReturnError = PostApiV1TeacherAssignmentsByIdReturnErrors[keyof PostApiV1TeacherAssignmentsByIdReturnErrors];
+
+export type PostApiV1TeacherAssignmentsByIdReturnResponses = {
+    /**
+     * Grades returned
+     */
+    200: ReturnedWorkResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdReturnResponse = PostApiV1TeacherAssignmentsByIdReturnResponses[keyof PostApiV1TeacherAssignmentsByIdReturnResponses];
 
 export type GetApiV1StudentAssignmentsData = {
     body?: never;

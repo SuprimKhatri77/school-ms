@@ -56,6 +56,7 @@ const exampleAssignment = {
     can_edit: true,
     can_submit: true,
     can_unsubmit: false,
+    grade: null,
   },
 };
 
@@ -64,7 +65,23 @@ export const StudentAssignmentListResponse =
     example: {
       success: true,
       message: "Assignments",
-      data: [{ ...terms, status: "draft", submitted_at: null, late: false }],
+      data: [
+        {
+          ...terms,
+          status: "draft",
+          submitted_at: null,
+          late: false,
+          final_score: null,
+        },
+        {
+          ...terms,
+          title: "Decimals quiz",
+          status: "returned",
+          submitted_at: "2026-05-12T09:00:00Z",
+          late: true,
+          final_score: 16.2,
+        },
+      ],
     },
   });
 

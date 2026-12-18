@@ -9795,6 +9795,641 @@
           }
         }
       },
+      "StudentWorkListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "student": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "roll_number": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "enrolled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "roll_number",
+                    "enrolled"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "not_handed_in",
+                    "handed_in",
+                    "graded",
+                    "returned"
+                  ]
+                },
+                "submitted_at": {
+                  "type": "string",
+                  "nullable": true,
+                  "format": "date-time"
+                },
+                "late": {
+                  "type": "boolean"
+                },
+                "file_count": {
+                  "type": "integer"
+                },
+                "score": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "final_score": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "returned_at": {
+                  "type": "string",
+                  "nullable": true,
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "student",
+                "status",
+                "submitted_at",
+                "late",
+                "file_count",
+                "score",
+                "final_score",
+                "returned_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Student work",
+          "data": [
+            {
+              "student": {
+                "id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+                "name": "Anita Gurung",
+                "roll_number": "7",
+                "enrolled": true
+              },
+              "status": "graded",
+              "submitted_at": "2026-05-12T09:00:00Z",
+              "late": true,
+              "file_count": 1,
+              "score": 18,
+              "final_score": 16.2,
+              "returned_at": null
+            },
+            {
+              "student": {
+                "id": "3c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f",
+                "name": "Bikash Rai",
+                "roll_number": "8",
+                "enrolled": true
+              },
+              "status": "not_handed_in",
+              "submitted_at": null,
+              "late": false,
+              "file_count": 0,
+              "score": null,
+              "final_score": null,
+              "returned_at": null
+            }
+          ]
+        }
+      },
+      "StudentWorkResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "student": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "roll_number": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "enrolled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "roll_number",
+                  "enrolled"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "not_handed_in",
+                  "handed_in",
+                  "graded",
+                  "returned"
+                ]
+              },
+              "submitted_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "late": {
+                "type": "boolean"
+              },
+              "file_count": {
+                "type": "integer"
+              },
+              "score": {
+                "type": "number",
+                "nullable": true
+              },
+              "final_score": {
+                "type": "number",
+                "nullable": true
+              },
+              "returned_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "body": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "file_name": {
+                      "type": "string"
+                    },
+                    "content_type": {
+                      "type": "string",
+                      "enum": [
+                        "application/pdf",
+                        "image/jpeg",
+                        "image/png",
+                        "image/webp"
+                      ]
+                    },
+                    "size_bytes": {
+                      "type": "integer"
+                    },
+                    "uploaded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "file_name",
+                    "content_type",
+                    "size_bytes",
+                    "uploaded_at"
+                  ]
+                }
+              },
+              "feedback": {
+                "type": "string"
+              },
+              "graded_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "graded_by_name": {
+                "type": "string",
+                "nullable": true
+              },
+              "can_grade": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "student",
+              "status",
+              "submitted_at",
+              "late",
+              "file_count",
+              "score",
+              "final_score",
+              "returned_at",
+              "body",
+              "files",
+              "feedback",
+              "graded_at",
+              "graded_by_name",
+              "can_grade"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Student work",
+          "data": {
+            "student": {
+              "id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+              "name": "Anita Gurung",
+              "roll_number": "7",
+              "enrolled": true
+            },
+            "status": "graded",
+            "submitted_at": "2026-05-12T09:00:00Z",
+            "late": true,
+            "file_count": 1,
+            "score": 18,
+            "final_score": 16.2,
+            "returned_at": null,
+            "body": "1. 3/4  2. 5/8 ...",
+            "files": [
+              {
+                "id": "1f2a3b4c-5d6e-4f7a-8b8c-9d0e1f2a3b4c",
+                "file_name": "working.jpg",
+                "content_type": "image/jpeg",
+                "size_bytes": 512004,
+                "uploaded_at": "2026-05-12T08:55:00Z"
+              }
+            ],
+            "feedback": "Good working. Check question 7 again.",
+            "graded_at": "2026-05-14T11:00:00Z",
+            "graded_by_name": "Sita Sharma",
+            "can_grade": true
+          }
+        }
+      },
+      "GradeBody": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "feedback": {
+            "type": "string",
+            "maxLength": 5000
+          }
+        },
+        "example": {
+          "score": 18,
+          "feedback": "Good working. Check question 7 again."
+        }
+      },
+      "ReturnedWorkResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "returned": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "returned"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Grades returned",
+          "data": {
+            "returned": 1
+          }
+        }
+      },
+      "ReturnWorkBody": {
+        "type": "object",
+        "properties": {
+          "student_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "maxItems": 500
+          }
+        },
+        "example": {
+          "student_ids": [
+            "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e"
+          ]
+        }
+      },
       "StudentAssignmentListResponse": {
         "type": "object",
         "properties": {
@@ -9977,6 +10612,10 @@
                 },
                 "late": {
                   "type": "boolean"
+                },
+                "final_score": {
+                  "type": "number",
+                  "nullable": true
                 }
               },
               "required": [
@@ -9991,7 +10630,8 @@
                 "window",
                 "status",
                 "submitted_at",
-                "late"
+                "late",
+                "final_score"
               ]
             }
           }
@@ -10024,7 +10664,30 @@
               "window": "open",
               "status": "draft",
               "submitted_at": null,
-              "late": false
+              "late": false,
+              "final_score": null
+            },
+            {
+              "id": "9d0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a",
+              "title": "Decimals quiz",
+              "course": {
+                "id": "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c",
+                "subject": {
+                  "id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+                  "code": "MATH",
+                  "name": "Mathematics"
+                }
+              },
+              "due_at": "2026-05-11T18:14:00Z",
+              "points": 20,
+              "late_policy": "penalty",
+              "late_penalty_percent": 10,
+              "late_until": "2026-05-13T18:14:00Z",
+              "window": "open",
+              "status": "returned",
+              "submitted_at": "2026-05-12T09:00:00Z",
+              "late": true,
+              "final_score": 16.2
             }
           ]
         }
@@ -10303,6 +10966,33 @@
                   },
                   "can_unsubmit": {
                     "type": "boolean"
+                  },
+                  "grade": {
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "score": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "final_score": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "feedback": {
+                        "type": "string"
+                      },
+                      "returned_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "score",
+                      "final_score",
+                      "feedback",
+                      "returned_at"
+                    ]
                   }
                 },
                 "required": [
@@ -10313,7 +11003,8 @@
                   "late",
                   "can_edit",
                   "can_submit",
-                  "can_unsubmit"
+                  "can_unsubmit",
+                  "grade"
                 ]
               }
             },
@@ -10384,7 +11075,8 @@
               "late": false,
               "can_edit": true,
               "can_submit": true,
-              "can_unsubmit": false
+              "can_unsubmit": false,
+              "grade": null
             }
           }
         }
@@ -19117,6 +19809,663 @@
           },
           "503": {
             "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teacher/assignments/{id}/work": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "List the students' work on an assignment",
+        "description": "One line for every active student of the section, plus anyone who left the section but has work here (enrolled is false). status is not_handed_in, handed_in (waiting for a grade), graded (not yet returned) or returned. final_score is the score after the late penalty. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Grades are private until the work is returned. Teachers only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The students' work",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWorkListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid assignment ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a teacher",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment, or not the teacher's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teacher/assignments/{id}/work/{studentId}": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Get one student's work",
+        "description": "The student's work to grade. body and files are filled only when the work is handed in; a draft stays the student's. can_grade is true when the work is handed in or the time to hand it in is over. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Grades are private until the work is returned. Teachers only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Student ID"
+            },
+            "required": true,
+            "description": "Student ID",
+            "name": "studentId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The student's work",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWorkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a teacher",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment (or not the teacher's), or the student has no part in it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teacher/assignments/{id}/work/{studentId}/files/{fileId}/link": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Get a link to a file in a student's work",
+        "description": "A signed link to a file of handed-in work, which works for 5 minutes. Open it right away rather than storing it. Files of a draft are not available. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Grades are private until the work is returned. Teachers only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Student ID"
+            },
+            "required": true,
+            "description": "Student ID",
+            "name": "studentId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a file in the student's work"
+            },
+            "required": true,
+            "description": "ID of a file in the student's work",
+            "name": "fileId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileLinkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a teacher",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment or student (or not the teacher's), or file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teacher/assignments/{id}/work/{studentId}/grade": {
+      "put": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Grade a student's work",
+        "description": "Saves the score and feedback; what is sent replaces what was saved. The student doesn't see it until it is returned. Changing a grade that was already returned shows at once, and the student is emailed again only when the score changes. Missing work can be graded once the time to hand it in is over. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Grades are private until the work is returned. Teachers only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Student ID"
+            },
+            "required": true,
+            "description": "Student ID",
+            "name": "studentId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Work graded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWorkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, or VALIDATION_FAILED with field errors at score (required for a scored assignment, at most its points, not allowed for an unscored one, at most 2 decimals) or feedback",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a teacher",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment (or not the teacher's), or the student has no part in it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SUBMISSION_LOCKED: the work is missing and can still be handed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teacher/assignments/{id}/work/{studentId}/return": {
+      "post": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Return one student's grade",
+        "description": "Shows the grade to the student and emails them (the score, not the feedback text). Returning work that is already returned changes nothing. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Grades are private until the work is returned. Teachers only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Student ID"
+            },
+            "required": true,
+            "description": "Student ID",
+            "name": "studentId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Grade returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWorkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a teacher",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment (or not the teacher's), or the student has no part in it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SUBMISSION_LOCKED: the work is not graded yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teacher/assignments/{id}/return": {
+      "post": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Return graded work in bulk",
+        "description": "Returns the graded work of the given students, or of everyone with a graded, unreturned grade when student_ids is left out. Each student is emailed (the score, not the feedback text). returned counts the grades returned now. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Grades are private until the work is returned. Teachers only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnWorkBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Grades returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnedWorkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, or VALIDATION_FAILED at student_ids (empty, over 500, or not IDs)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a teacher",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment, or not the teacher's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {

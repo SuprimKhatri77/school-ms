@@ -21,7 +21,7 @@ func assignmentsRouter() *gin.Engine {
 	// The handler has no database: a request that gets past the guards panics
 	// into a 500, which the "allowed" check relies on.
 	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { c.AbortWithStatus(http.StatusInternalServerError) }))
-	setupAssignmentRoutes(r.Group(APIPrefix), assignments.NewHandler(nil, nil, nil),
+	setupAssignmentRoutes(r.Group(APIPrefix), assignments.NewHandler(nil, nil, nil, nil, nil, nil),
 		middleware.RequireAuth(&config.Config{JWTAccessSecret: testSecret}, noRevocations{}))
 	return r
 }
@@ -53,6 +53,7 @@ func TestAssignmentRoutesDenyOtherRoles(t *testing.T) {
 		counted++
 		path := strings.ReplaceAll(route.Path, ":id", "33333333-3333-4333-8333-333333333333")
 		path = strings.ReplaceAll(path, ":fileId", "44444444-4444-4444-8444-444444444444")
+		path = strings.ReplaceAll(path, ":studentId", "55555555-5555-4555-8555-555555555555")
 		name := route.Method + " " + route.Path
 
 		assert.Equal(t, http.StatusUnauthorized, send(route.Method, path, ""), "%s without a token", name)
@@ -64,7 +65,7 @@ func TestAssignmentRoutesDenyOtherRoles(t *testing.T) {
 	}
 
 	// Guards against the loop testing nothing, such as after a prefix change.
-	assert.Equal(t, 11, counted)
+	assert.Equal(t, 17, counted)
 }
 
 // TestAssignmentRoutesShareTeacherPrefix mounts the academics and assignments
@@ -74,7 +75,7 @@ func TestAssignmentRoutesShareTeacherPrefix(t *testing.T) {
 	assert.NotPanics(t, func() {
 		r := gin.New()
 		setupAcademicRoutes(r.Group(APIPrefix), nil, noopAuth)
-		setupAssignmentRoutes(r.Group(APIPrefix), assignments.NewHandler(nil, nil, nil), noopAuth)
+		setupAssignmentRoutes(r.Group(APIPrefix), assignments.NewHandler(nil, nil, nil, nil, nil, nil), noopAuth)
 	})
 }
 
@@ -107,6 +108,7 @@ func TestStudentAssignmentRoutesDenyOtherRoles(t *testing.T) {
 		counted++
 		path := strings.ReplaceAll(route.Path, ":id", "33333333-3333-4333-8333-333333333333")
 		path = strings.ReplaceAll(path, ":fileId", "44444444-4444-4444-8444-444444444444")
+		path = strings.ReplaceAll(path, ":studentId", "55555555-5555-4555-8555-555555555555")
 		name := route.Method + " " + route.Path
 
 		assert.Equal(t, http.StatusUnauthorized, send(route.Method, path, ""), "%s without a token", name)

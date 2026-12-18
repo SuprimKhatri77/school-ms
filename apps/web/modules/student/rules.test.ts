@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
 import type { StudentAssignmentSummary } from "@repo/types";
 import {
+  beforePenaltyText,
   groupAssignments,
   groupOf,
   lateText,
   lateWarning,
+  returnedText,
   statusLabel,
   todoAssignments,
   unsubmitBlockedReason,
@@ -26,6 +28,7 @@ const base: StudentAssignmentSummary = {
   status: "none",
   submitted_at: null,
   late: false,
+  final_score: null,
 };
 const make = (over: Partial<StudentAssignmentSummary>) => ({
   ...base,
@@ -87,4 +90,17 @@ test("statusLabel and unsubmitBlockedReason", () => {
   expect(unsubmitBlockedReason("late")).toBe(
     "The due time has passed, so it can't be taken back.",
   );
+});
+
+test("beforePenaltyText names what a late penalty took off", () => {
+  expect(beforePenaltyText({ score: 18, final_score: 16.2 }, 10)).toBe(
+    "18 before the 10% late penalty",
+  );
+  expect(beforePenaltyText({ score: 18, final_score: 18 }, 10)).toBeNull();
+  expect(beforePenaltyText({ score: null, final_score: null }, 10)).toBeNull();
+});
+
+test("returnedText shows the score once there is one", () => {
+  expect(returnedText(16.2, 20)).toBe("16.2 / 20");
+  expect(returnedText(null, null)).toBe("Returned");
 });

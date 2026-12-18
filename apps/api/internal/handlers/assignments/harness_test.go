@@ -19,8 +19,10 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
+	"github.com/suprimkhatri77/school-ms/api/internal/config"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
+	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/response"
 	"github.com/suprimkhatri77/school-ms/api/internal/uploads"
 	"github.com/suprimkhatri77/school-ms/api/internal/utils"
@@ -44,6 +46,7 @@ type testEnv struct {
 	q       *db.Queries
 	files   *fakeFiles
 	limiter *fakeLimiter
+	mailer  *fakeMailer
 	// noFiles serves the routes without file storage.
 	noFiles bool
 }
@@ -75,6 +78,19 @@ func (f *fakeFiles) PrivateURL(key string, expiresAt time.Time) (string, error) 
 	return "https://files.example.test/" + key + "?expires=" + strconv.FormatInt(expiresAt.Unix(), 10), nil
 }
 
+// fakeMailer keeps the emails it is asked to send.
+type fakeMailer struct{ sent []email.Message }
+
+func (m *fakeMailer) Send(_ context.Context, msg email.Message) error {
+	m.sent = append(m.sent, msg)
+	return nil
+}
+
+// fakeJobs runs background jobs at once.
+type fakeJobs struct{}
+
+func (fakeJobs) Go(_ string, job func(ctx context.Context)) { job(context.Background()) }
+
 // fakeLimiter allows everything until refuse is set.
 type fakeLimiter struct {
 	refuse bool
@@ -102,7 +118,7 @@ func newTestEnv(t *testing.T) *testEnv {
 
 	return &testEnv{
 		t: t, tx: tx, q: db.New(tx),
-		files: &fakeFiles{stored: map[string][]byte{}}, limiter: &fakeLimiter{},
+		files: &fakeFiles{stored: map[string][]byte{}}, limiter: &fakeLimiter{}, mailer: &fakeMailer{},
 	}
 }
 
@@ -117,7 +133,7 @@ func (e *testEnv) router(conn Conn) *gin.Engine {
 	if e.noFiles {
 		files = nil
 	}
-	h := NewHandler(NewStore(conn), files, e.limiter)
+	h := NewHandler(NewStore(conn), files, e.limiter, e.mailer, fakeJobs{}, &config.Config{FrontendURL: "https://school.example.test"})
 	r := gin.New()
 	// Stands in for RequireAuth: the caller comes from test headers. Role
 	// checks on the route group are tested in the routes package.

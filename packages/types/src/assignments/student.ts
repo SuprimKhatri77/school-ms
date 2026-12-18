@@ -44,12 +44,26 @@ const AssignmentTermsSchema = z.object({
   window: WorkWindowSchema,
 });
 
+/**
+ * A returned grade. final_score is the score after the late penalty (the same
+ * as score when there is none); both are null for an unscored assignment.
+ */
+export const ReturnedGradeSchema = z.object({
+  score: z.number().nullable(),
+  final_score: z.number().nullable(),
+  feedback: z.string(),
+  returned_at: InstantSchema,
+});
+export type ReturnedGrade = z.infer<typeof ReturnedGradeSchema>;
+
 /** One of the student's assignments in their list. */
 export const StudentAssignmentSummarySchema = AssignmentTermsSchema.extend({
   status: SubmissionStatusSchema,
   submitted_at: InstantSchema.nullable(),
   /** Handed in after the due time. */
   late: z.boolean(),
+  /** The score after any late penalty, once returned. */
+  final_score: z.number().nullable(),
 });
 export type StudentAssignmentSummary = z.infer<
   typeof StudentAssignmentSummarySchema
@@ -71,6 +85,8 @@ export const StudentSubmissionSchema = z.object({
   can_edit: z.boolean(),
   can_submit: z.boolean(),
   can_unsubmit: z.boolean(),
+  /** Only once the teacher has returned it. */
+  grade: ReturnedGradeSchema.nullable(),
 });
 export type StudentSubmission = z.infer<typeof StudentSubmissionSchema>;
 

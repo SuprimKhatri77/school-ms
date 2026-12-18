@@ -11,8 +11,12 @@
 package assignments
 
 import (
+	"context"
+
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/suprimkhatri77/school-ms/api/internal/config"
+	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
 	"github.com/suprimkhatri77/school-ms/api/internal/uploads"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
@@ -25,12 +29,21 @@ type Handler struct {
 	// configured, and then uploads and links answer 503.
 	Files   uploads.FileStore
 	Limiter ratelimit.Limiter
+	// Mailer and Jobs tell students their work is returned, after the response.
+	Mailer email.Mailer
+	Jobs   JobRunner
+	Config *config.Config
+}
+
+// JobRunner runs work after the response has been sent.
+type JobRunner interface {
+	Go(name string, job func(ctx context.Context))
 }
 
 // NewHandler builds the handler. Pass files as a nil interface, not a nil
 // *cloudinary.Client, when there is no storage.
-func NewHandler(store *Store, files uploads.FileStore, limiter ratelimit.Limiter) *Handler {
-	return &Handler{Store: store, Files: files, Limiter: limiter}
+func NewHandler(store *Store, files uploads.FileStore, limiter ratelimit.Limiter, mailer email.Mailer, jobs JobRunner, cfg *config.Config) *Handler {
+	return &Handler{Store: store, Files: files, Limiter: limiter, Mailer: mailer, Jobs: jobs, Config: cfg}
 }
 
 // pathID reads the :id path parameter, answering 400 if it isn't a UUID.

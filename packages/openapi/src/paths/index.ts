@@ -13,6 +13,7 @@ import { registerHealthPath } from "./health.ts";
 import { registerPublicAdmissionPaths } from "./public/admissions.ts";
 import { registerStudentAssignmentPaths } from "./student/assignments.ts";
 import { registerTeacherAssignmentPaths } from "./teacher/assignments.ts";
+import { registerTeacherGradingPaths } from "./teacher/grading.ts";
 
 export function registerPaths() {
   registerHealthPath();
@@ -29,5 +30,6 @@ export function registerPaths() {
   registerPublicAdmissionPaths();
   registerApplicantAdmissionPaths();
   registerTeacherAssignmentPaths();
+  registerTeacherGradingPaths();
   registerStudentAssignmentPaths();
 }

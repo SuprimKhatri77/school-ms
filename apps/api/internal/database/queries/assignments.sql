@@ -73,7 +73,13 @@ WHERE a.id = $1;
 -- submissions yet, the scores given) holds until the change commits. A
 -- student handing work in locks it FOR SHARE.
 -- name: LockAssignment :one
-SELECT id, course_id, points, published_at, due_at, late_policy, late_until
+SELECT
+  id, course_id, points, published_at, due_at, late_policy, late_penalty_percent, late_until, title,
+  (CASE
+    WHEN NOW() <= due_at THEN 'open'
+    WHEN late_policy <> 'none' AND (late_until IS NULL OR NOW() <= late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window
 FROM assignments
 WHERE id = $1
 FOR UPDATE;
@@ -170,7 +176,10 @@ SELECT
   END)::TEXT AS work_window,
   sm.id AS submission_id,
   sm.submitted_at,
-  sm.returned_at
+  sm.returned_at,
+  sm.score,
+  -- Text or a file: a row with neither (graded missing work) isn't a draft.
+  COALESCE(sm.body <> '' OR EXISTS (SELECT 1 FROM submission_files f WHERE f.submission_id = sm.id), FALSE)::BOOLEAN AS has_work
 FROM enrollments e
 JOIN courses c ON c.section_id = e.section_id
 JOIN subjects sub ON sub.id = c.subject_id
@@ -234,7 +243,7 @@ FOR SHARE OF a;
 
 -- The student's work on the assignment.
 -- name: GetSubmission :one
-SELECT id, body, submitted_at, graded_at, returned_at, created_at, updated_at
+SELECT id, body, submitted_at, graded_at, returned_at, score, feedback, created_at, updated_at
 FROM assignment_submissions
 WHERE assignment_id = @assignment_id AND student_id = @student_id;
 
@@ -279,3 +288,86 @@ SELECT id, storage_key FROM submission_files WHERE id = @id AND submission_id = 
 
 -- name: DeleteSubmissionFile :execrows
 DELETE FROM submission_files WHERE id = @id AND submission_id = @submission_id;
+
+-- Grading. A teacher sees every active student of the course's section, and
+-- anyone else who has work on the assignment (a student who has since left).
+
+-- name: ListAssignmentWork :many
+WITH a AS (
+  SELECT a.id, c.section_id FROM assignments a JOIN courses c ON c.id = a.course_id WHERE a.id = @assignment_id
+),
+who AS (
+  SELECT e.student_id FROM a JOIN enrollments e ON e.section_id = a.section_id AND e.status = 'active'
+  UNION
+  SELECT s.student_id FROM a JOIN assignment_submissions s ON s.assignment_id = a.id
+)
+SELECT
+  u.id AS student_id,
+  u.name AS student_name,
+  e.roll_number,
+  (e.id IS NOT NULL)::BOOLEAN AS enrolled,
+  sm.id AS submission_id,
+  sm.submitted_at,
+  sm.score,
+  sm.graded_at,
+  sm.returned_at,
+  sm.returned_score,
+  (SELECT COUNT(*) FROM submission_files f WHERE f.submission_id = sm.id)::INT AS file_count
+FROM who
+CROSS JOIN a
+JOIN users u ON u.id = who.student_id
+LEFT JOIN enrollments e ON e.section_id = a.section_id AND e.student_id = u.id AND e.status = 'active'
+LEFT JOIN assignment_submissions sm ON sm.assignment_id = a.id AND sm.student_id = u.id
+ORDER BY e.roll_number NULLS LAST, u.name, u.id;
+
+-- One student's work for the teacher, if they are (or were, with work) one of
+-- the assignment's students.
+-- name: GetStudentWork :one
+SELECT
+  u.id AS student_id,
+  u.name AS student_name,
+  e.roll_number,
+  (e.id IS NOT NULL)::BOOLEAN AS enrolled,
+  sm.id AS submission_id,
+  sm.body,
+  sm.submitted_at,
+  sm.score,
+  sm.feedback,
+  sm.graded_at,
+  g.name AS graded_by_name,
+  sm.returned_at,
+  sm.returned_score
+FROM assignments a
+JOIN courses c ON c.id = a.course_id
+JOIN users u ON u.id = @student_id
+LEFT JOIN enrollments e ON e.section_id = c.section_id AND e.student_id = u.id AND e.status = 'active'
+LEFT JOIN assignment_submissions sm ON sm.assignment_id = a.id AND sm.student_id = u.id
+LEFT JOIN users g ON g.id = sm.graded_by
+WHERE a.id = @assignment_id
+  AND (e.id IS NOT NULL OR sm.id IS NOT NULL);
+
+-- Saves a grade. One already returned stays returned with the new score (the
+-- student sees it at once); returned_score is updated by the caller's choice.
+-- name: GradeSubmission :exec
+UPDATE assignment_submissions
+SET score = sqlc.narg('score')::NUMERIC,
+    feedback = @feedback,
+    graded_at = NOW(),
+    graded_by = @graded_by,
+    returned_score = CASE WHEN returned_at IS NOT NULL THEN sqlc.narg('score')::NUMERIC ELSE returned_score END
+WHERE id = @id;
+
+-- Returns graded work: the students can see it. Only the given students, or
+-- every graded one when student_ids is NULL.
+-- name: ReturnGradedWork :many
+UPDATE assignment_submissions
+SET returned_at = NOW(), returned_score = score
+WHERE assignment_id = @assignment_id
+  AND graded_at IS NOT NULL
+  AND returned_at IS NULL
+  AND (sqlc.narg('student_ids')::UUID[] IS NULL OR student_id = ANY (sqlc.narg('student_ids')::UUID[]))
+RETURNING student_id, score;
+
+-- The names and emails of the students to tell about their grades.
+-- name: ListGradeRecipients :many
+SELECT id, name, email FROM users WHERE id = ANY (@ids::UUID[]);
