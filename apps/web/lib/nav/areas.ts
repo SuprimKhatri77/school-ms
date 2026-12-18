@@ -25,6 +25,12 @@ export type NavItem = {
   icon: NavIcon;
   /** A heading the navigation sets this item under; items without one lead. */
   group?: string;
+  /**
+   * Pages below other paths that belong to this item, for an area's home
+   * item, which otherwise only matches its own path: a course page is under
+   * My courses.
+   */
+  pages?: readonly string[];
 };
 
 /**
@@ -95,7 +101,14 @@ export const AREAS: readonly Area[] = [
     label: "Teaching",
     href: "/teacher",
     rule: ROLE_RULES["/teacher"]!,
-    items: [{ label: "My courses", href: "/teacher", icon: "courses" }],
+    items: [
+      {
+        label: "My courses",
+        href: "/teacher",
+        icon: "courses",
+        pages: ["/teacher/courses", "/teacher/assignments"],
+      },
+    ],
   },
   {
     key: "student",
@@ -131,13 +144,15 @@ export function areasForRoles(roles: readonly UserRole[]): Area[] {
 
 /**
  * Whether a nav item is the current page. An area's first item (its
- * overview) only matches exactly, so it isn't lit on every page below it.
+ * overview) only matches exactly, so it isn't lit on every page below it,
+ * apart from the pages it lists.
  */
 export function isCurrentItem(
   pathname: string,
   item: NavItem,
   area: Area,
 ): boolean {
+  if (item.pages?.some((page) => matchesRoute(pathname, page))) return true;
   return item.href === area.href
     ? pathname === item.href
     : matchesRoute(pathname, item.href);

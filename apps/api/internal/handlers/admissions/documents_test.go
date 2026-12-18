@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/suprimkhatri77/school-ms/api/internal/cloudinary"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
+	"github.com/suprimkhatri77/school-ms/api/internal/uploads"
 	"github.com/suprimkhatri77/school-ms/api/internal/utils"
 )
 
@@ -125,7 +125,7 @@ func TestUploadDocument(t *testing.T) {
 		e.files.stored = map[string][]byte{}
 		user := e.user()
 		app := e.start(user, round.ID)
-		big := append(append([]byte{}, samplePDF...), bytes.Repeat([]byte{' '}, MaxDocumentBytes)...)
+		big := append(append([]byte{}, samplePDF...), bytes.Repeat([]byte{' '}, uploads.MaxFileBytes)...)
 		for _, tc := range []struct {
 			name, fileName string
 			data           []byte
@@ -170,7 +170,7 @@ func TestUploadDocument(t *testing.T) {
 		user := e.user()
 		app := e.start(user, round.ID)
 		req := httptest.NewRequest(http.MethodPut, documentPath(app.ID, documentID), strings.NewReader("x"))
-		req.ContentLength = MaxUploadBodyBytes + 1
+		req.ContentLength = uploads.MaxBodyBytes + 1
 		req.Header.Set("Content-Type", "multipart/form-data; boundary=x")
 		req.Header.Set(testUserHeader, utils.UUIDText(user.ID))
 		w := httptest.NewRecorder()
@@ -286,9 +286,9 @@ func TestDocumentLink(t *testing.T) {
 
 	res := e.call(http.MethodGet, documentPath(app.ID, documentID)+"/link", nil, user)
 	requireStatus(t, res, http.StatusOK)
-	link := decodeData[documentLink](t, res)
+	link := decodeData[uploads.Link](t, res)
 	assert.True(t, strings.HasPrefix(link.URL, "https://files.example.test/"+key+"?"), link.URL)
-	assert.WithinDuration(t, time.Now().Add(downloadLinkTTL), link.ExpiresAt, 2*time.Second)
+	assert.WithinDuration(t, time.Now().Add(uploads.LinkTTL), link.ExpiresAt, 2*time.Second)
 
 	requireStatus(t, e.call(http.MethodGet, documentPath(app.ID, documentID)+"/link", nil, e.user()), http.StatusNotFound)
 	requireStatus(t, e.call(http.MethodGet, documentPath(app.ID, missingID)+"/link", nil, user), http.StatusNotFound)
@@ -376,50 +376,6 @@ func TestDeletionQueueSparesFilesInUse(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotContains(t, claimed, key)
 	assert.Contains(t, claimed, "admissions/applications/unsaved")
-}
-
-func TestUploadGate(t *testing.T) {
-	g := newUploadGate()
-	c, _ := gin.CreateTestContext(httptest.NewRecorder())
-	for range maxUploadsPerUser {
-		require.True(t, g.enter(c, "a"))
-	}
-	w := httptest.NewRecorder()
-	c, _ = gin.CreateTestContext(w)
-	assert.False(t, g.enter(c, "a"), "one account's uploads are capped")
-	assert.Equal(t, http.StatusTooManyRequests, w.Code)
-	g.leave("a")
-	c, _ = gin.CreateTestContext(httptest.NewRecorder())
-	assert.True(t, g.enter(c, "a"), "a finished upload frees its place")
-
-	for i := maxUploadsPerUser; i < maxUploadsInFlight; i++ {
-		c, _ = gin.CreateTestContext(httptest.NewRecorder())
-		require.True(t, g.enter(c, fmt.Sprintf("user-%d", i)))
-	}
-	w = httptest.NewRecorder()
-	c, _ = gin.CreateTestContext(w)
-	assert.False(t, g.enter(c, "someone else"), "and so are all of the process's")
-	assert.Equal(t, http.StatusServiceUnavailable, w.Code)
-}
-
-func TestCleanFileName(t *testing.T) {
-	long := strings.Repeat("a", 300) + ".pdf"
-	for _, tc := range []struct{ name, contentType, want string }{
-		{"Birth certificate.pdf", "application/pdf", "Birth certificate.pdf"},
-		{`C:\Users\sam\Desktop\scan.PDF`, "application/pdf", "scan.PDF"},
-		{"../../etc/passwd", "application/pdf", "passwd.pdf"},
-		{"photo.pdf", "image/png", "photo.png"},
-		{"photo.jpeg", "image/jpeg", "photo.jpeg"},
-		{"report.exe", "application/pdf", "report.exe.pdf"},
-		{"invoice\u202Efdp.exe", "application/pdf", "invoicefdp.exe.pdf"},
-		{"tab\tand\nnewline.pdf", "application/pdf", "tab and newline.pdf"},
-		{"", "image/webp", "document.webp"},
-		{"   .pdf", "application/pdf", "document.pdf"},
-		{"bad\xffutf8.png", "image/png", "badutf8.png"},
-		{long, "application/pdf", strings.Repeat("a", 196) + ".pdf"},
-	} {
-		assert.Equal(t, tc.want, cleanFileName(tc.name, tc.contentType), "%q", tc.name)
-	}
 }
 
 // userByID is the applicant of an application.

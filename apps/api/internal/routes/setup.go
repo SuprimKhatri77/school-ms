@@ -9,6 +9,7 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/academics"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/admissions"
+	"github.com/suprimkhatri77/school-ms/api/internal/handlers/assignments"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/impersonation"
 	"github.com/suprimkhatri77/school-ms/api/internal/handlers/users"
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
@@ -27,7 +28,10 @@ const HealthPath = APIPrefix + "/health"
 // OwnLimitRoutes are the routes ("METHOD path") that set their own body limit
 // and timeout, in place of the global BodyLimit and RequestTimeout (see
 // middleware.Except).
-var OwnLimitRoutes = []string{"PUT " + APIPrefix + admissions.DocumentPath}
+var OwnLimitRoutes = []string{
+	"PUT " + APIPrefix + admissions.DocumentPath,
+	"POST " + APIPrefix + "/teacher" + assignments.FilesPath,
+}
 
 func Setup(r *gin.Engine, deps Deps) {
 	router := r.Group(APIPrefix)
@@ -55,6 +59,10 @@ func Setup(r *gin.Engine, deps Deps) {
 	)
 	setupAdmissionRoutes(router,
 		admissions.NewHandler(admissions.NewStore(deps.Pool), deps.Mailer, deps.Jobs, deps.fileStore(), deps.Redis, deps.Redis, deps.Config),
+		middleware.RequireAuth(deps.Config, deps.Redis),
+	)
+	setupAssignmentRoutes(router,
+		assignments.NewHandler(assignments.NewStore(deps.Pool), deps.fileStore(), deps.Redis),
 		middleware.RequireAuth(deps.Config, deps.Redis),
 	)
 	setupImpersonationRoutes(router,

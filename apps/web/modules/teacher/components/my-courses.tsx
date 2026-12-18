@@ -1,6 +1,7 @@
 import { ChalkboardTeacherIcon } from "@phosphor-icons/react/ssr";
 import { getApiV1TeacherCourses } from "@repo/api-client/server";
 import type { TeacherCourse } from "@repo/types";
+import Link from "next/link";
 import { EmptyState } from "@/components/states/empty-state";
 import {
   LoadingRegion,
@@ -87,7 +88,7 @@ function YearCourses({
         {courses.map((course) => (
           <li
             key={course.id}
-            className="flex flex-col gap-3 border border-border bg-card p-5"
+            className="relative flex flex-col gap-3 border border-border bg-card p-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring hover:border-border-strong"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -95,7 +96,13 @@ function YearCourses({
                   {course.subject.code}
                 </p>
                 <h3 className="text-base font-semibold">
-                  {course.subject.name}
+                  {/* The link covers the whole card (after:inset-0). */}
+                  <Link
+                    href={`/teacher/courses/${course.id}`}
+                    className="outline-none after:absolute after:inset-0 after:content-['']"
+                  >
+                    {course.subject.name}
+                  </Link>
                 </h3>
               </div>
               <span className="shrink-0 border border-border px-2 py-0.5 text-[13px] font-medium text-muted-foreground">

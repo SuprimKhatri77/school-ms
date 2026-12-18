@@ -356,7 +356,11 @@ func (h *Handler) DeleteSection(c *gin.Context) {
 	}
 	n, err := h.Store.DeleteSection(c.Request.Context(), id)
 	if err != nil {
-		writeDeleteError(c, err, "This section has enrollments; it can't be deleted")
+		inUse := "This section has enrollments; it can't be deleted"
+		if database.ViolatedConstraint(err) == "assignments_course_id_fkey" {
+			inUse = "This section's courses have assignments; it can't be deleted"
+		}
+		writeDeleteError(c, err, inUse)
 		return
 	}
 	if n == 0 {

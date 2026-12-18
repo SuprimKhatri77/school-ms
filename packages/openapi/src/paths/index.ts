@@ -11,6 +11,7 @@ import { registerAdminUserPaths } from "./admin/users.ts";
 import { registerAuthPaths } from "./auth/index.ts";
 import { registerHealthPath } from "./health.ts";
 import { registerPublicAdmissionPaths } from "./public/admissions.ts";
+import { registerTeacherAssignmentPaths } from "./teacher/assignments.ts";
 
 export function registerPaths() {
   registerHealthPath();
@@ -26,4 +27,5 @@ export function registerPaths() {
   registerAdmissionPaths();
   registerPublicAdmissionPaths();
   registerApplicantAdmissionPaths();
+  registerTeacherAssignmentPaths();
 }

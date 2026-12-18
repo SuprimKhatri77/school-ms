@@ -126,8 +126,10 @@ func TestApplicantRoutes(t *testing.T) {
 // to the global 1 MB, or a stale entry exempt another route.
 func TestOwnLimitRoutesAreRoutes(t *testing.T) {
 	registered := map[string]bool{}
-	for _, route := range admissionsRouter().Routes() {
-		registered[route.Method+" "+route.Path] = true
+	for _, router := range []*gin.Engine{admissionsRouter(), assignmentsRouter()} {
+		for _, route := range router.Routes() {
+			registered[route.Method+" "+route.Path] = true
+		}
 	}
 	for _, route := range OwnLimitRoutes {
 		assert.True(t, registered[route], "%s isn't a route", route)

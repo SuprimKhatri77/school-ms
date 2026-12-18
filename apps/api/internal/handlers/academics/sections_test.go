@@ -1,6 +1,7 @@
 package academics
 
 import (
+	"context"
 	"net/http"
 	"testing"
 
@@ -182,6 +183,16 @@ func TestSections(t *testing.T) {
 
 	t.Run("delete", func(t *testing.T) {
 		requireStatus(t, e.call(http.MethodDelete, sectionPath(created.ID), nil), http.StatusConflict, constants.InUse)
+
+		// No enrollments, but a course with an assignment: refused, saying why.
+		withWork := e.section(levels[1], year, db.AcademicTerm{})
+		course, err := e.q.CreateCourse(context.Background(), db.CreateCourseParams{SectionID: withWork.ID, SubjectID: e.subject().ID})
+		require.NoError(t, err)
+		_, err = e.tx.Exec(context.Background(), "INSERT INTO assignments (course_id, title, due_at) VALUES ($1, 'Homework', NOW())", course.ID)
+		require.NoError(t, err)
+		res := e.call(http.MethodDelete, sectionPath(utils.UUIDText(withWork.ID)), nil)
+		requireStatus(t, res, http.StatusConflict, constants.InUse)
+		assert.Equal(t, "This section's courses have assignments; it can't be deleted", res.Body.Message)
 
 		empty := e.section(levels[1], year, db.AcademicTerm{})
 		requireStatus(t, e.call(http.MethodDelete, sectionPath(utils.UUIDText(empty.ID)), nil), http.StatusOK)

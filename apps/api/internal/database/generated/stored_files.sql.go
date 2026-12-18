@@ -16,7 +16,7 @@ SET attempts = d.attempts + 1,
 FROM (
   SELECT q.storage_key FROM stored_file_deletions q
   WHERE q.delete_after <= NOW()
-    AND NOT EXISTS (SELECT 1 FROM application_documents a WHERE a.storage_key = q.storage_key)
+    AND NOT EXISTS (SELECT 1 FROM stored_files_in_use u WHERE u.storage_key = q.storage_key)
   ORDER BY q.delete_after
   LIMIT $1
   FOR UPDATE OF q SKIP LOCKED
@@ -82,9 +82,9 @@ func (q *Queries) QueueStoredFileDeletion(ctx context.Context, arg QueueStoredFi
 const queueUnsavedUploadDeletion = `-- name: QueueUnsavedUploadDeletion :exec
 INSERT INTO stored_file_deletions (storage_key)
 SELECT $1::TEXT
-WHERE NOT EXISTS (SELECT 1 FROM application_documents WHERE storage_key = $1::TEXT)
+WHERE NOT EXISTS (SELECT 1 FROM stored_files_in_use WHERE storage_key = $1::TEXT)
 ON CONFLICT (storage_key) DO UPDATE SET delete_after = NOW()
-WHERE NOT EXISTS (SELECT 1 FROM application_documents WHERE storage_key = EXCLUDED.storage_key)
+WHERE NOT EXISTS (SELECT 1 FROM stored_files_in_use WHERE storage_key = EXCLUDED.storage_key)
 `
 
 // Makes an upload whose row may not have been saved due now, unless a row does

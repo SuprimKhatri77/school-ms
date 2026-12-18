@@ -19,6 +19,7 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/response"
 	"github.com/suprimkhatri77/school-ms/api/internal/rlog"
 	"github.com/suprimkhatri77/school-ms/api/internal/session"
+	"github.com/suprimkhatri77/school-ms/api/internal/uploads"
 	"github.com/suprimkhatri77/school-ms/api/internal/utils"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
 )
@@ -252,7 +253,7 @@ func (h *Handler) GetStaffApplication(c *gin.Context) {
 // application.
 func (h *Handler) GetStaffDocumentLink(c *gin.Context) {
 	id, documentID, ok := documentPathIDs(c)
-	if !ok || !h.filesAvailable(c) {
+	if !ok || !uploads.Available(c, h.Files) {
 		return
 	}
 	key, err := h.Store.GetStaffApplicationDocument(c.Request.Context(), db.GetStaffApplicationDocumentParams{
@@ -262,7 +263,7 @@ func (h *Handler) GetStaffDocumentLink(c *gin.Context) {
 		writeError(c, err, "No file is uploaded for this document")
 		return
 	}
-	h.writeDocumentLink(c, key)
+	uploads.WriteLink(c, h.Files, key)
 }
 
 // optionalNote trims a note; a blank one is no note.

@@ -53,6 +53,11 @@ const tags = [
     description: "What a teacher sees: their courses and the students in them.",
   },
   {
+    name: "Assignments",
+    description:
+      "Write, publish and attach files to a course's assignments, as its teachers.",
+  },
+  {
     name: "Student",
     description: "What a student sees: their own enrollments.",
   },
@@ -73,7 +78,7 @@ const tagGroups: { name: string; tags: string[] }[] = [
   },
   { name: "Admissions", tags: ["Admissions"] },
   { name: "People", tags: ["Users and access"] },
-  { name: "Classroom", tags: ["Teaching", "Student"] },
+  { name: "Classroom", tags: ["Teaching", "Assignments", "Student"] },
   { name: "System", tags: ["Health"] },
 ];
 
