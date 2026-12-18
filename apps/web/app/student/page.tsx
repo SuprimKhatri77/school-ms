@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { SectionBoundary } from "@/components/states/section-boundary";
 import { requireUser } from "@/lib/auth/require-user";
 import { ROLE_RULES } from "@/lib/auth/routes";
+import { DueSoon } from "@/modules/student/components/due-soon";
 import {
   MyEnrollments,
   MyEnrollmentsSkeleton,
@@ -27,6 +28,9 @@ export default async function StudentPage() {
           <MyEnrollments />
         </Suspense>
       </SectionBoundary>
+      <Suspense fallback={null}>
+        <DueSoon />
+      </Suspense>
     </>
   );
 }

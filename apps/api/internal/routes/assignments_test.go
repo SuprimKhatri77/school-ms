@@ -79,3 +79,43 @@ func TestAssignmentRoutesShareTeacherPrefix(t *testing.T) {
 }
 
 func noopAuth(*gin.Context) {}
+
+// TestStudentAssignmentRoutesDenyOtherRoles sends every student assignment
+// route without a token (401), as each role that isn't a student (403), and as
+// a student, who gets past the guards to the handler.
+func TestStudentAssignmentRoutesDenyOtherRoles(t *testing.T) {
+	r := assignmentsRouter()
+	denied := [][]string{{}, {constants.RoleAdmin, constants.RoleSuperAdmin}, {constants.RoleTeacher},
+		{constants.RoleGuardian}, {constants.RoleApplicant}}
+
+	send := func(method, path, token string) int {
+		req := httptest.NewRequest(method, path, strings.NewReader("{}"))
+		req.Header.Set("Content-Type", "application/json")
+		if token != "" {
+			req.AddCookie(&http.Cookie{Name: session.AccessTokenCookie, Value: token})
+		}
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w.Code
+	}
+
+	counted := 0
+	for _, route := range r.Routes() {
+		if !strings.HasPrefix(route.Path, APIPrefix+"/student/") {
+			continue
+		}
+		counted++
+		path := strings.ReplaceAll(route.Path, ":id", "33333333-3333-4333-8333-333333333333")
+		path = strings.ReplaceAll(path, ":fileId", "44444444-4444-4444-8444-444444444444")
+		name := route.Method + " " + route.Path
+
+		assert.Equal(t, http.StatusUnauthorized, send(route.Method, path, ""), "%s without a token", name)
+		for _, roles := range denied {
+			assert.Equal(t, http.StatusForbidden, send(route.Method, path, accessToken(t, roles...)), "%s as %v", name, roles)
+		}
+		status := send(route.Method, path, accessToken(t, constants.RoleStudent))
+		assert.NotContains(t, []int{http.StatusUnauthorized, http.StatusForbidden, http.StatusNotFound}, status, "%s as a student", name)
+	}
+
+	assert.Equal(t, 9, counted)
+}

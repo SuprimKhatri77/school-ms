@@ -8,6 +8,7 @@ import {
   ClipboardTextIcon,
   GraduationCapIcon,
   type Icon,
+  NotePencilIcon,
   SquaresFourIcon,
   StackIcon,
   UserCircleIcon,
@@ -25,6 +26,7 @@ const ICONS: Record<NavIconName, Icon> = {
   admissions: ClipboardTextIcon,
   users: UsersThreeIcon,
   courses: ChalkboardTeacherIcon,
+  assignments: NotePencilIcon,
   account: UserCircleIcon,
 };
 

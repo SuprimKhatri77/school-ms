@@ -143,3 +143,139 @@ WHERE id = @id AND assignment_id = @assignment_id;
 
 -- name: DeleteAssignmentFile :execrows
 DELETE FROM assignment_files WHERE id = @id AND assignment_id = @assignment_id;
+
+-- Students. A student sees a course's published assignments while actively
+-- enrolled in its section. window is when work can be handed in, by the
+-- database's clock: 'open' until the due time, then 'late' while late work is
+-- taken, then 'closed'.
+
+-- The published assignments of the student's active enrollments, soonest due
+-- first, with the state of their work on each.
+-- name: ListStudentAssignments :many
+SELECT
+  a.id,
+  a.title,
+  a.due_at,
+  a.points,
+  a.late_policy,
+  a.late_penalty_percent,
+  a.late_until,
+  c.id AS course_id,
+  sub.code AS subject_code,
+  sub.name AS subject_name,
+  (CASE
+    WHEN NOW() <= a.due_at THEN 'open'
+    WHEN a.late_policy <> 'none' AND (a.late_until IS NULL OR NOW() <= a.late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window,
+  sm.id AS submission_id,
+  sm.submitted_at,
+  sm.returned_at
+FROM enrollments e
+JOIN courses c ON c.section_id = e.section_id
+JOIN subjects sub ON sub.id = c.subject_id
+JOIN assignments a ON a.course_id = c.id AND a.published_at IS NOT NULL
+LEFT JOIN assignment_submissions sm ON sm.assignment_id = a.id AND sm.student_id = e.student_id
+WHERE e.student_id = @student_id AND e.status = 'active'
+ORDER BY a.due_at, a.id;
+
+-- One published assignment of a course the student is actively enrolled in.
+-- name: GetStudentAssignment :one
+SELECT
+  a.id,
+  a.title,
+  a.instructions,
+  a.due_at,
+  a.points,
+  a.late_policy,
+  a.late_penalty_percent,
+  a.late_until,
+  a.published_at,
+  c.id AS course_id,
+  sub.code AS subject_code,
+  sub.name AS subject_name,
+  (CASE
+    WHEN NOW() <= a.due_at THEN 'open'
+    WHEN a.late_policy <> 'none' AND (a.late_until IS NULL OR NOW() <= a.late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window
+FROM assignments a
+JOIN courses c ON c.id = a.course_id
+JOIN subjects sub ON sub.id = c.subject_id
+WHERE a.id = @id
+  AND a.published_at IS NOT NULL
+  AND EXISTS (
+    SELECT 1 FROM enrollments e
+    WHERE e.section_id = c.section_id AND e.student_id = @student_id AND e.status = 'active'
+  );
+
+-- GetStudentAssignment for a change to the student's work: the assignment is
+-- locked FOR SHARE, so a teacher can't unpublish it, delete it or move its due
+-- time until the change commits (they lock it FOR UPDATE). The window is by
+-- the transaction's clock, the one submitted_at = NOW() uses.
+-- name: LockStudentAssignment :one
+SELECT
+  a.id,
+  a.due_at,
+  (CASE
+    WHEN NOW() <= a.due_at THEN 'open'
+    WHEN a.late_policy <> 'none' AND (a.late_until IS NULL OR NOW() <= a.late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window
+FROM assignments a
+JOIN courses c ON c.id = a.course_id
+WHERE a.id = @id
+  AND a.published_at IS NOT NULL
+  AND EXISTS (
+    SELECT 1 FROM enrollments e
+    WHERE e.section_id = c.section_id AND e.student_id = @student_id AND e.status = 'active'
+  )
+FOR SHARE OF a;
+
+-- The student's work on the assignment.
+-- name: GetSubmission :one
+SELECT id, body, submitted_at, graded_at, returned_at, created_at, updated_at
+FROM assignment_submissions
+WHERE assignment_id = @assignment_id AND student_id = @student_id;
+
+-- Creates the student's work on the assignment if it isn't there yet, and
+-- locks it.
+-- name: EnsureSubmission :exec
+INSERT INTO assignment_submissions (assignment_id, student_id)
+VALUES (@assignment_id, @student_id)
+ON CONFLICT (assignment_id, student_id) DO NOTHING;
+
+-- name: LockSubmission :one
+SELECT id, body, submitted_at, graded_at, returned_at
+FROM assignment_submissions
+WHERE assignment_id = @assignment_id AND student_id = @student_id
+FOR UPDATE;
+
+-- name: SetSubmissionBody :exec
+UPDATE assignment_submissions SET body = @body WHERE id = @id;
+
+-- Hands the work in (now) or takes it back.
+-- name: SetSubmitted :exec
+UPDATE assignment_submissions
+SET submitted_at = CASE WHEN @submitted::BOOLEAN THEN NOW() END
+WHERE id = @id;
+
+-- name: ListSubmissionFiles :many
+SELECT id, file_name, content_type, size_bytes, uploaded_at
+FROM submission_files
+WHERE submission_id = $1
+ORDER BY uploaded_at, id;
+
+-- name: CountSubmissionFiles :one
+SELECT COUNT(*)::INT FROM submission_files WHERE submission_id = $1;
+
+-- name: InsertSubmissionFile :one
+INSERT INTO submission_files (submission_id, storage_key, file_name, content_type, size_bytes)
+VALUES (@submission_id, @storage_key, @file_name, @content_type, @size_bytes)
+RETURNING id;
+
+-- name: GetSubmissionFile :one
+SELECT id, storage_key FROM submission_files WHERE id = @id AND submission_id = @submission_id;
+
+-- name: DeleteSubmissionFile :execrows
+DELETE FROM submission_files WHERE id = @id AND submission_id = @submission_id;

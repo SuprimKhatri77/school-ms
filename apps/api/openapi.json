@@ -306,6 +306,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -408,6 +409,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -559,6 +561,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -710,6 +713,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -919,6 +923,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1129,6 +1134,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1404,6 +1410,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1647,6 +1654,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1905,6 +1913,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2148,6 +2157,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2311,6 +2321,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2556,6 +2567,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2658,6 +2670,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2839,6 +2852,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -3008,6 +3022,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -3429,6 +3444,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -3618,6 +3634,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -3805,6 +3822,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4094,6 +4112,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4547,6 +4566,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4718,6 +4738,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4938,6 +4959,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5184,6 +5206,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5322,6 +5345,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5644,6 +5668,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5942,6 +5967,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -6556,6 +6582,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -6785,6 +6812,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -7359,6 +7387,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -7547,6 +7576,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -7767,6 +7797,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -8088,6 +8119,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -8585,6 +8617,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -8923,6 +8956,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -9162,6 +9196,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -9339,6 +9374,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -9696,6 +9732,7 @@
               "ROUND_FULL",
               "SECTION_NOT_IN_ROUND",
               "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -9757,6 +9794,628 @@
             "expires_at": "2026-05-04T08:35:00Z"
           }
         }
+      },
+      "StudentAssignmentListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "subject": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "name"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "subject"
+                  ]
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "points": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "late_policy": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "accept",
+                    "penalty"
+                  ]
+                },
+                "late_penalty_percent": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "late_until": {
+                  "type": "string",
+                  "nullable": true,
+                  "format": "date-time"
+                },
+                "window": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "late",
+                    "closed"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "draft",
+                    "submitted",
+                    "returned"
+                  ]
+                },
+                "submitted_at": {
+                  "type": "string",
+                  "nullable": true,
+                  "format": "date-time"
+                },
+                "late": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "course",
+                "due_at",
+                "points",
+                "late_policy",
+                "late_penalty_percent",
+                "late_until",
+                "window",
+                "status",
+                "submitted_at",
+                "late"
+              ]
+            }
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Assignments",
+          "data": [
+            {
+              "id": "9d0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a",
+              "title": "Fractions worksheet",
+              "course": {
+                "id": "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c",
+                "subject": {
+                  "id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+                  "code": "MATH",
+                  "name": "Mathematics"
+                }
+              },
+              "due_at": "2026-05-11T18:14:00Z",
+              "points": 20,
+              "late_policy": "penalty",
+              "late_penalty_percent": 10,
+              "late_until": "2026-05-13T18:14:00Z",
+              "window": "open",
+              "status": "draft",
+              "submitted_at": null,
+              "late": false
+            }
+          ]
+        }
+      },
+      "StudentAssignmentResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "SUBMISSION_LOCKED",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "title": {
+                "type": "string"
+              },
+              "course": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "subject": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "subject"
+                ]
+              },
+              "due_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "points": {
+                "type": "integer",
+                "nullable": true
+              },
+              "late_policy": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "accept",
+                  "penalty"
+                ]
+              },
+              "late_penalty_percent": {
+                "type": "integer",
+                "nullable": true
+              },
+              "late_until": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "window": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "late",
+                  "closed"
+                ]
+              },
+              "instructions": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "file_name": {
+                      "type": "string"
+                    },
+                    "content_type": {
+                      "type": "string",
+                      "enum": [
+                        "application/pdf",
+                        "image/jpeg",
+                        "image/png",
+                        "image/webp"
+                      ]
+                    },
+                    "size_bytes": {
+                      "type": "integer"
+                    },
+                    "uploaded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "file_name",
+                    "content_type",
+                    "size_bytes",
+                    "uploaded_at"
+                  ]
+                }
+              },
+              "submission": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "draft",
+                      "submitted",
+                      "returned"
+                    ]
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "file_name": {
+                          "type": "string"
+                        },
+                        "content_type": {
+                          "type": "string",
+                          "enum": [
+                            "application/pdf",
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp"
+                          ]
+                        },
+                        "size_bytes": {
+                          "type": "integer"
+                        },
+                        "uploaded_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "file_name",
+                        "content_type",
+                        "size_bytes",
+                        "uploaded_at"
+                      ]
+                    }
+                  },
+                  "submitted_at": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "date-time"
+                  },
+                  "late": {
+                    "type": "boolean"
+                  },
+                  "can_edit": {
+                    "type": "boolean"
+                  },
+                  "can_submit": {
+                    "type": "boolean"
+                  },
+                  "can_unsubmit": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "status",
+                  "body",
+                  "files",
+                  "submitted_at",
+                  "late",
+                  "can_edit",
+                  "can_submit",
+                  "can_unsubmit"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "course",
+              "due_at",
+              "points",
+              "late_policy",
+              "late_penalty_percent",
+              "late_until",
+              "window",
+              "instructions",
+              "files",
+              "submission"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Assignment",
+          "data": {
+            "id": "9d0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a",
+            "title": "Fractions worksheet",
+            "course": {
+              "id": "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c",
+              "subject": {
+                "id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+                "code": "MATH",
+                "name": "Mathematics"
+              }
+            },
+            "due_at": "2026-05-11T18:14:00Z",
+            "points": 20,
+            "late_policy": "penalty",
+            "late_penalty_percent": 10,
+            "late_until": "2026-05-13T18:14:00Z",
+            "window": "open",
+            "instructions": "Solve questions 1 to 12 and show your working.",
+            "files": [
+              {
+                "id": "0e1f2a3b-4c5d-4e6f-9a7b-8c9d0e1f2a3b",
+                "file_name": "Worksheet 4.pdf",
+                "content_type": "application/pdf",
+                "size_bytes": 248113,
+                "uploaded_at": "2026-05-04T08:10:00Z"
+              }
+            ],
+            "submission": {
+              "status": "draft",
+              "body": "1. 3/4  2. 5/8 ...",
+              "files": [
+                {
+                  "id": "1f2a3b4c-5d6e-4f7a-8b8c-9d0e1f2a3b4c",
+                  "file_name": "working.jpg",
+                  "content_type": "image/jpeg",
+                  "size_bytes": 512004,
+                  "uploaded_at": "2026-05-05T09:30:00Z"
+                }
+              ],
+              "submitted_at": null,
+              "late": false,
+              "can_edit": true,
+              "can_submit": true,
+              "can_unsubmit": false
+            }
+          }
+        }
+      },
+      "SaveSubmissionBody": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "example": {
+          "body": "1. 3/4  2. 5/8 ..."
+        }
+      },
+      "UploadSubmissionFileBody": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "description": "The file: a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content"
+          }
+        },
+        "required": [
+          "file"
+        ]
       }
     },
     "parameters": {}
@@ -18458,6 +19117,955 @@
           },
           "503": {
             "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "List my assignments",
+        "description": "The published assignments of the courses the student is actively enrolled in, soonest due first, each with the state of their work. status is none (not started), draft (saved, not handed in), submitted (handed in, being marked) or returned (the teacher returned the grade). A grade shows only once the work is returned. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The assignments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAssignmentListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Get an assignment",
+        "description": "The assignment with the teacher's files and the student's own work, including what they can do with it now (can_edit, can_submit, can_unsubmit). status is none (not started), draft (saved, not handed in), submitted (handed in, being marked) or returned (the teacher returned the grade). A grade shows only once the work is returned. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The assignment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAssignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid assignment ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment, a draft, or not enrolled in its section",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}/files/{fileId}/link": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Get a link to the teacher's file",
+        "description": "A signed link to a file the teacher attached to the assignment, which works for 5 minutes. Open it right away rather than storing it. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a file"
+            },
+            "required": true,
+            "description": "ID of a file",
+            "name": "fileId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileLinkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment (as above), or file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}/submission": {
+      "put": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Save my work",
+        "description": "Saves the text of the student's work as a draft; what is sent replaces what was saved. It doesn't hand it in. The work window comes from the server clock: open until the due time, late after it while late work is taken (late_policy other than none, before late_until), closed after that. The text and files can change only while the work is not handed in, isn't being marked and the window isn't closed (can_edit). Handing in locks it. To hand in again, take it back (unsubmit, only before the due time) then submit again. One late submission is allowed when late work is taken, and it can't be taken back after the due time. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSubmissionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Work saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAssignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, or VALIDATION_FAILED at body (over 20000 characters)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment, a draft, or not enrolled in its section",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SUBMISSION_LOCKED: handed in (take it back first), being marked, or the window is closed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}/submission/files": {
+      "post": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Attach a file to my work",
+        "description": "Uploads one file as multipart/form-data in a field named file. It must be a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content whatever its name says. The file is kept privately; its name is kept for showing, made safe. At most 5 files per submission. At most 30 uploads an hour per account. The request may take up to 2 minutes. The work window comes from the server clock: open until the due time, late after it while late work is taken (late_policy other than none, before late_until), closed after that. The text and files can change only while the work is not handed in, isn't being marked and the window isn't closed (can_edit). Handing in locks it. To hand in again, take it back (unsubmit, only before the due time) then submit again. One late submission is allowed when late work is taken, and it can't be taken back after the due time. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadSubmissionFileBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "File attached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAssignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, or VALIDATION_FAILED at file: none sent, empty, over 5 MB, not a PDF/JPEG/PNG/WebP, unreadable, or the submission already has 5 files",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment, a draft, or not enrolled in its section",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SUBMISSION_LOCKED: handed in (take it back first), being marked, or the window is closed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE: the request is far over 5 MB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: too many uploads this hour",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "STORAGE_UNAVAILABLE: the file storage failed; try again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}/submission/files/{fileId}": {
+      "delete": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Remove a file from my work",
+        "description": "Removes one file the student attached to their work. The work window comes from the server clock: open until the due time, late after it while late work is taken (late_policy other than none, before late_until), closed after that. The text and files can change only while the work is not handed in, isn't being marked and the window isn't closed (can_edit). Handing in locks it. To hand in again, take it back (unsubmit, only before the due time) then submit again. One late submission is allowed when late work is taken, and it can't be taken back after the due time. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a file"
+            },
+            "required": true,
+            "description": "ID of a file",
+            "name": "fileId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAssignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment (as above), or file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SUBMISSION_LOCKED: handed in (take it back first), being marked, or the window is closed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}/submission/files/{fileId}/link": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Get a link to a file of my work",
+        "description": "A signed link to a file the student attached to their work, which works for 5 minutes. Open it right away rather than storing it. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a file"
+            },
+            "required": true,
+            "description": "ID of a file",
+            "name": "fileId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileLinkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment (as above), or file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}/submission/submit": {
+      "post": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Hand in my work",
+        "description": "Hands in the saved work; it needs text or at least one file. It then can't be changed until it is taken back. Handing in after the due time, while late work is taken, marks it late. The work window comes from the server clock: open until the due time, late after it while late work is taken (late_policy other than none, before late_until), closed after that. The text and files can change only while the work is not handed in, isn't being marked and the window isn't closed (can_edit). Handing in locks it. To hand in again, take it back (unsubmit, only before the due time) then submit again. One late submission is allowed when late work is taken, and it can't be taken back after the due time. status is none (not started), draft (saved, not handed in), submitted (handed in, being marked) or returned (the teacher returned the grade). A grade shows only once the work is returned. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Work handed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAssignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, or VALIDATION_FAILED at body: neither text nor a file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment, a draft, or not enrolled in its section",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SUBMISSION_LOCKED: handed in (take it back first), being marked, or the window is closed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/student/assignments/{id}/submission/unsubmit": {
+      "post": {
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "Take my work back",
+        "description": "Takes handed-in work back to a draft so it can be changed. Only before the due time and while it isn't being marked; after the due time it can't be taken back. The work window comes from the server clock: open until the due time, late after it while late work is taken (late_policy other than none, before late_until), closed after that. The text and files can change only while the work is not handed in, isn't being marked and the window isn't closed (can_edit). Handing in locks it. To hand in again, take it back (unsubmit, only before the due time) then submit again. One late submission is allowed when late work is taken, and it can't be taken back after the due time. Students only. A student sees an assignment only when it is published and they are actively enrolled in its course's section; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Assignment ID"
+            },
+            "required": true,
+            "description": "Assignment ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Work taken back",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAssignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid assignment ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a student",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such assignment, a draft, or not enrolled in its section",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SUBMISSION_LOCKED: not handed in, being marked, or the due time has passed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {

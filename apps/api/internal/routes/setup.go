@@ -31,6 +31,7 @@ const HealthPath = APIPrefix + "/health"
 var OwnLimitRoutes = []string{
 	"PUT " + APIPrefix + admissions.DocumentPath,
 	"POST " + APIPrefix + "/teacher" + assignments.FilesPath,
+	"POST " + APIPrefix + "/student" + assignments.SubmissionFilesPath,
 }
 
 func Setup(r *gin.Engine, deps Deps) {

@@ -68,6 +68,9 @@ const (
 	SectionNotInRound = "SECTION_NOT_IN_ROUND"
 	SeatsTaken        = "SEATS_TAKEN"
 
+	// assignments
+	SubmissionLocked = "SUBMISSION_LOCKED"
+
 	// file storage
 	StorageUnavailable = "STORAGE_UNAVAILABLE"
 
