@@ -11,6 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/suprimkhatri77/school-ms/api/internal/constants"
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
+	"github.com/suprimkhatri77/school-ms/api/internal/uploads"
 	"github.com/suprimkhatri77/school-ms/api/internal/utils"
 )
 
@@ -156,7 +157,7 @@ func TestStaffDocumentLink(t *testing.T) {
 
 	res := e.call(http.MethodGet, path, nil, s.admin)
 	requireStatus(t, res, http.StatusOK)
-	link := decodeData[documentLink](t, res)
+	link := decodeData[uploads.Link](t, res)
 	assert.Contains(t, link.URL, e.storageKey(s.app.ID, documentID))
 
 	draft := e.start(e.user(), s.round.ID)

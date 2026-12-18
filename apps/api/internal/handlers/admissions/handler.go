@@ -16,6 +16,7 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
 	"github.com/suprimkhatri77/school-ms/api/internal/session"
+	"github.com/suprimkhatri77/school-ms/api/internal/uploads"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
 )
 
@@ -31,8 +32,10 @@ type Handler struct {
 	// applies at once.
 	Revoker session.TokenRevoker
 	Config  *config.Config
-	uploads *uploadGate
 }
+
+// FileStore keeps applicants' documents privately (see uploads.FileStore).
+type FileStore = uploads.FileStore
 
 // JobRunner runs work after the response has been sent.
 type JobRunner interface {
@@ -44,7 +47,6 @@ type JobRunner interface {
 func NewHandler(store *Store, mailer email.Mailer, jobs JobRunner, files FileStore, limiter ratelimit.Limiter, revoker session.TokenRevoker, cfg *config.Config) *Handler {
 	return &Handler{
 		Store: store, Mailer: mailer, Jobs: jobs, Files: files, Limiter: limiter, Revoker: revoker, Config: cfg,
-		uploads: newUploadGate(),
 	}
 }
 
