@@ -21,12 +21,15 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-start gap-3 rounded-lg border border-dashed border-border-strong px-5 py-6",
+        "inset-well flex flex-col items-start gap-3 rounded-[18px] px-5 py-6",
         className,
       )}
     >
       {icon ? (
-        <div className="text-muted-foreground [&_svg]:size-5" aria-hidden>
+        <div
+          className="raised grid size-9 place-items-center rounded-[10px] text-muted-foreground [&_svg]:size-[18px]"
+          aria-hidden
+        >
           {icon}
         </div>
       ) : null}

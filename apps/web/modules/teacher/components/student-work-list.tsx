@@ -93,7 +93,7 @@ export function StudentWorkList({
           No students in the class yet.
         </p>
       ) : (
-        <div className="relative rounded-lg border border-border">
+        <div className="relative overflow-clip table-frame">
           <table className="block w-full border-collapse text-sm md:table">
             <caption className="sr-only">Students&apos; work</caption>
             <thead className="sr-only bg-tint text-left text-[12.5px] font-medium text-muted-foreground md:not-sr-only md:table-header-group">

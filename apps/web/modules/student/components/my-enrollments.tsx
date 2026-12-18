@@ -52,7 +52,7 @@ export async function MyEnrollments() {
       {current ? (
         <section
           aria-labelledby="current-class"
-          className="border border-border bg-card"
+          className="overflow-clip table-frame"
         >
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border p-5 sm:p-6">
             <div className="space-y-1">
@@ -131,7 +131,7 @@ export async function MyEnrollments() {
           <h2 id="past-classes" className="text-lg font-semibold">
             {current ? "Earlier classes" : "Your classes"}
           </h2>
-          <ul className="divide-y divide-border border border-border bg-card">
+          <ul className="divide-y divide-border overflow-clip table-frame">
             {others.map((enrollment) => (
               <li
                 key={enrollment.id}
@@ -162,7 +162,7 @@ export async function MyEnrollments() {
 export function MyEnrollmentsSkeleton() {
   return (
     <LoadingRegion label="your class">
-      <div className="border border-border bg-card">
+      <div className="overflow-clip table-frame">
         <div className="space-y-2.5 border-b border-border p-5 sm:p-6">
           <SkeletonText className="h-3 w-32" />
           <Skeleton className="h-7 w-44" />

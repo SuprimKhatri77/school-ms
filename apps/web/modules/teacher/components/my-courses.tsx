@@ -88,7 +88,7 @@ function YearCourses({
         {courses.map((course) => (
           <li
             key={course.id}
-            className="relative flex flex-col gap-3 border border-border bg-card p-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring hover:border-border-strong"
+            className="relative flex flex-col gap-3 rounded-[22px] bg-background p-5 shadow-(--shadow-raised) transition-[translate,box-shadow] duration-300 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring hover:-translate-y-0.5 hover:shadow-[var(--shadow-raised),0_12px_28px_-12px_rgb(39_49_59/0.3)] motion-reduce:transition-none"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -105,7 +105,7 @@ function YearCourses({
                   </Link>
                 </h3>
               </div>
-              <span className="shrink-0 border border-border px-2 py-0.5 text-[13px] font-medium text-muted-foreground">
+              <span className="shrink-0 text-[13px] font-medium text-muted-foreground">
                 {course.is_lead ? "Lead" : "Co-teacher"}
               </span>
             </div>
@@ -139,7 +139,7 @@ export function MyCoursesSkeleton() {
         {[0, 1, 2].map((index) => (
           <div
             key={index}
-            className="space-y-3 border border-border bg-card p-5"
+            className="space-y-3 rounded-[22px] bg-background p-5 shadow-(--shadow-raised)"
           >
             <SkeletonText className="h-3 w-14" />
             <Skeleton className="h-5 w-40" />
