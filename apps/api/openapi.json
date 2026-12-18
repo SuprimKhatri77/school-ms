@@ -299,6 +299,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -397,6 +398,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -544,6 +546,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -691,6 +694,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -896,6 +900,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -1102,6 +1107,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -1373,6 +1379,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -1612,6 +1619,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -1866,6 +1874,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -2105,6 +2114,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -2264,6 +2274,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -2505,6 +2516,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -2603,6 +2615,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -2780,6 +2793,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -2945,6 +2959,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -3362,6 +3377,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -3547,6 +3563,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -3730,6 +3747,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -4015,6 +4033,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -4464,6 +4483,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -4631,6 +4651,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -4847,6 +4868,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -5089,6 +5111,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -5223,6 +5246,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -5541,6 +5565,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -5835,6 +5860,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -6445,6 +6471,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -6661,6 +6688,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -6978,6 +7006,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -7227,13 +7256,47 @@
                     },
                     "required": {
                       "type": "boolean"
+                    },
+                    "file": {
+                      "type": "object",
+                      "nullable": true,
+                      "properties": {
+                        "file_name": {
+                          "type": "string"
+                        },
+                        "content_type": {
+                          "type": "string",
+                          "enum": [
+                            "application/pdf",
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp"
+                          ]
+                        },
+                        "size_bytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true
+                        },
+                        "uploaded_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "file_name",
+                        "content_type",
+                        "size_bytes",
+                        "uploaded_at"
+                      ]
                     }
                   },
                   "required": [
                     "id",
                     "name",
                     "help",
-                    "required"
+                    "required",
+                    "file"
                   ]
                 }
               },
@@ -7358,7 +7421,13 @@
                 "id": "c2d3e4f5-a6b7-4c8d-8e9f-0a1b2c3d4e5f",
                 "name": "Birth certificate",
                 "help": "A clear photo or PDF",
-                "required": true
+                "required": true,
+                "file": {
+                  "file_name": "Birth certificate.pdf",
+                  "content_type": "application/pdf",
+                  "size_bytes": 482113,
+                  "uploaded_at": "2026-03-20T09:12:00Z"
+                }
               }
             ],
             "editable": false,
@@ -7431,6 +7500,7 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
               "INVALID_VERIFICATION_TOKEN"
@@ -7690,6 +7760,140 @@
           "answers": {
             "a0b1c2d3-e4f5-4a6b-8c7d-8e9f0a1b2c3d": "Sunrise School",
             "b1c2d3e4-f5a6-4b7c-9d8e-9f0a1b2c3d4e": "Day"
+          }
+        }
+      },
+      "UploadDocumentBody": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "description": "The file: a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
+      "DocumentLinkResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "url",
+              "expires_at"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Document link",
+          "data": {
+            "url": "https://api.cloudinary.com/v1_1/demo/image/download?public_id=...&expires_at=1774000000&signature=...",
+            "expires_at": "2026-03-20T09:35:00Z"
           }
         }
       }
@@ -14097,7 +14301,7 @@
           "Admissions"
         ],
         "summary": "Submit my application",
-        "description": "Sends the draft in for a decision, once the round is open and the student name, date of birth, guardian name and phone, address and every required answer are filled in; otherwise VALIDATION_FAILED lists each missing one in errors (student_name, answers.<id>, ...). Answers to questions removed from the form since saving are dropped, and ones that no longer fit their question count as unanswered. A confirmation email is sent. Required documents aren't checked yet.",
+        "description": "Sends the draft in for a decision, once the round is open and the student name, date of birth, guardian name and phone, address, every required answer and a file for every required document are there; otherwise VALIDATION_FAILED lists each missing one in errors (student_name, answers.<id>, documents.<id>, ...). Answers to questions removed from the form since saving are dropped, and ones that no longer fit their question count as unanswered. A confirmation email is sent.",
         "security": [
           {
             "accessTokenCookie": []
@@ -14128,7 +14332,7 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: required details or answers are missing (field errors)",
+            "description": "VALIDATION_FAILED: required details, answers or documents are missing (field errors)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14258,6 +14462,363 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/applications/{id}/documents/{documentId}": {
+      "put": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Upload a document",
+        "description": "Uploads the file for one of the round's documents as multipart/form-data in a field named file, replacing the one there. It must be a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content whatever its name says. The file is kept privately; its name is kept for showing, made safe. Only a draft of a round that is open today. At most 30 uploads an hour per account. The request may take up to 2 minutes.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a document on the round's form"
+            },
+            "required": true,
+            "description": "ID of a document on the round's form",
+            "name": "documentId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadDocumentBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Document uploaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, or VALIDATION_FAILED at file: none sent, empty, over 5 MB, not a PDF/JPEG/PNG/WebP, or unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such application (or someone else's), or the document isn't on its round's form",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "APPLICATION_LOCKED: it was submitted or withdrawn, or the round isn't open",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE: the request is far over 5 MB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: too many uploads this hour",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "STORAGE_UNAVAILABLE: the file storage failed; try again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Remove an uploaded document",
+        "description": "Removes the file uploaded for one of the round's documents. Only a draft of a round that is open today.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a document on the round's form"
+            },
+            "required": true,
+            "description": "ID of a document on the round's form",
+            "name": "documentId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Document removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such application (or someone else's), or the document isn't on its round's form, or no file is uploaded for it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "APPLICATION_LOCKED: it was submitted or withdrawn, or the round isn't open",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/applications/{id}/documents/{documentId}/link": {
+      "get": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Get a link to an uploaded document",
+        "description": "A signed link to the file uploaded for the document, which works for 5 minutes. Open it right away rather than storing it. Allowed at any stage of the application.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a document on the round's form"
+            },
+            "required": true,
+            "description": "ID of a document on the round's form",
+            "name": "documentId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentLinkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such application (or someone else's), or no file is uploaded for the document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
             "content": {
               "application/json": {
                 "schema": {

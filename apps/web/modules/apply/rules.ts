@@ -1,9 +1,11 @@
-import type {
-  ApplicationDetail,
-  ApplicationEvent,
-  ApplicationStatus,
-  PublicField,
-  SaveApplicationBody,
+import {
+  DOCUMENT_CONTENT_TYPES,
+  MAX_DOCUMENT_BYTES,
+  type ApplicationDetail,
+  type ApplicationEvent,
+  type ApplicationStatus,
+  type PublicField,
+  type SaveApplicationBody,
 } from "@repo/types";
 
 export const APPLICATION_STATUS_LABEL: Record<
@@ -156,4 +158,39 @@ export function answerText(
     return value === "yes" ? "Yes" : value === "no" ? "No" : "";
   }
   return String(value);
+}
+
+/** What the file picker offers: by extension, since some browsers give no type. */
+export const DOCUMENT_ACCEPT =
+  ".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp";
+
+const DOCUMENT_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".webp"];
+
+/** A file's size for people: "820 B", "48 KB", "1.2 MB". */
+export function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/**
+ * A quick check of a chosen file before it is sent, so an obvious mistake
+ * doesn't cost an upload. The server checks the content again; this only
+ * goes by size, type and name.
+ */
+export function checkDocumentFile(file: {
+  size: number;
+  type: string;
+  name: string;
+}): string | null {
+  if (file.size === 0) return "The file is empty";
+  if (file.size > MAX_DOCUMENT_BYTES) return "The file is over 5 MB";
+  const name = file.name.toLowerCase();
+  const knownType = (DOCUMENT_CONTENT_TYPES as readonly string[]).includes(
+    file.type,
+  );
+  const knownName = DOCUMENT_EXTENSIONS.some((ext) => name.endsWith(ext));
+  // Some browsers give no type, so the name decides then.
+  const ok = file.type === "" ? knownName : knownType || knownName;
+  return ok ? null : "Upload a PDF, JPEG, PNG or WebP file";
 }

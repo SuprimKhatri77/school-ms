@@ -66,7 +66,12 @@ func New(ctx context.Context) (_ *App, err error) {
 	a.Queries = db.New(a.DB.Pool)
 	validator.Init()
 
-	if a.Scheduler, err = cron.Start(a.Queries); err != nil {
+	// A nil interface, not one holding a nil client, when there's no storage.
+	var files cron.FileDeleter
+	if a.CldClient != nil {
+		files = a.CldClient
+	}
+	if a.Scheduler, err = cron.Start(a.Queries, files); err != nil {
 		return nil, fmt.Errorf("cron: %w", err)
 	}
 

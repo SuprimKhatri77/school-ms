@@ -1,9 +1,12 @@
 import { registry } from "../../registry.ts";
 import { DeletedResponse } from "../../schemas/academics/common.ts";
+import { z } from "zod";
 import {
   ApplicationDetailResponse,
   ApplicationListResponse,
+  DocumentLinkResponse,
   SaveApplicationBody,
+  UploadDocumentBody,
 } from "../../schemas/admissions/applications.ts";
 import { errorResponse } from "../shared.ts";
 import { idParam, jsonBody, jsonResponse, security } from "../admin/shared.ts";
@@ -17,6 +20,15 @@ const signedInErrors = {
 };
 
 const applicationParams = idParam("Application");
+const documentParams = z.object({
+  id: z.uuid().openapi({ description: "Application ID" }),
+  documentId: z
+    .uuid()
+    .openapi({ description: "ID of a document on the round's form" }),
+});
+const documentPath = "/api/v1/applications/{id}/documents/{documentId}";
+const notOnForm =
+  "NOT_FOUND: no such application (or someone else's), or the document isn't on its round's form";
 const notYours =
   "NOT_FOUND: no such application, or it is someone else's (never 403)";
 
@@ -129,13 +141,13 @@ export function registerApplicantAdmissionPaths() {
     tags,
     summary: "Submit my application",
     description:
-      "Sends the draft in for a decision, once the round is open and the student name, date of birth, guardian name and phone, address and every required answer are filled in; otherwise VALIDATION_FAILED lists each missing one in errors (student_name, answers.<id>, ...). Answers to questions removed from the form since saving are dropped, and ones that no longer fit their question count as unanswered. A confirmation email is sent. Required documents aren't checked yet.",
+      "Sends the draft in for a decision, once the round is open and the student name, date of birth, guardian name and phone, address, every required answer and a file for every required document are there; otherwise VALIDATION_FAILED lists each missing one in errors (student_name, answers.<id>, documents.<id>, ...). Answers to questions removed from the form since saving are dropped, and ones that no longer fit their question count as unanswered. A confirmation email is sent.",
     security,
     request: { params: applicationParams },
     responses: {
       200: jsonResponse(ApplicationDetailResponse, "Application submitted"),
       400: errorResponse(
-        "VALIDATION_FAILED: required details or answers are missing (field errors)",
+        "VALIDATION_FAILED: required details, answers or documents are missing (field errors)",
       ),
       404: errorResponse(notYours),
       409: errorResponse(
@@ -160,6 +172,83 @@ export function registerApplicantAdmissionPaths() {
       404: errorResponse(notYours),
       409: errorResponse(
         "APPLICATION_LOCKED: only an application waiting for a decision can be withdrawn",
+      ),
+      ...signedInErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "put",
+    path: documentPath,
+    tags,
+    summary: "Upload a document",
+    description:
+      "Uploads the file for one of the round's documents as multipart/form-data in a field named file, replacing the one there. It must be a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content whatever its name says. The file is kept privately; its name is kept for showing, made safe. Only a draft of a round that is open today. At most 30 uploads an hour per account. The request may take up to 2 minutes.",
+    security,
+    request: {
+      params: documentParams,
+      body: {
+        content: { "multipart/form-data": { schema: UploadDocumentBody } },
+      },
+    },
+    responses: {
+      200: jsonResponse(ApplicationDetailResponse, "Document uploaded"),
+      400: errorResponse(
+        "Invalid ID, or VALIDATION_FAILED at file: none sent, empty, over 5 MB, not a PDF/JPEG/PNG/WebP, or unreadable",
+      ),
+      404: errorResponse(notOnForm),
+      409: errorResponse(
+        "APPLICATION_LOCKED: it was submitted or withdrawn, or the round isn't open",
+      ),
+      413: errorResponse("PAYLOAD_TOO_LARGE: the request is far over 5 MB"),
+      429: errorResponse("RATE_LIMITED: too many uploads this hour"),
+      502: errorResponse(
+        "STORAGE_UNAVAILABLE: the file storage failed; try again",
+      ),
+      503: errorResponse(
+        "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+      ),
+      ...signedInErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "delete",
+    path: documentPath,
+    tags,
+    summary: "Remove an uploaded document",
+    description:
+      "Removes the file uploaded for one of the round's documents. Only a draft of a round that is open today.",
+    security,
+    request: { params: documentParams },
+    responses: {
+      200: jsonResponse(ApplicationDetailResponse, "Document removed"),
+      400: errorResponse("Invalid ID"),
+      404: errorResponse(`${notOnForm}, or no file is uploaded for it`),
+      409: errorResponse(
+        "APPLICATION_LOCKED: it was submitted or withdrawn, or the round isn't open",
+      ),
+      ...signedInErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "get",
+    path: `${documentPath}/link`,
+    tags,
+    summary: "Get a link to an uploaded document",
+    description:
+      "A signed link to the file uploaded for the document, which works for 5 minutes. Open it right away rather than storing it. Allowed at any stage of the application.",
+    security,
+    request: { params: documentParams },
+    responses: {
+      200: jsonResponse(DocumentLinkResponse, "The link"),
+      400: errorResponse("Invalid ID"),
+      404: errorResponse(
+        "NOT_FOUND: no such application (or someone else's), or no file is uploaded for the document",
+      ),
+      503: errorResponse(
+        "STORAGE_UNAVAILABLE: no file storage is set up on this server",
       ),
       ...signedInErrors,
     },

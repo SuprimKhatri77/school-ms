@@ -24,6 +24,11 @@ const APIPrefix = "/api/v1"
 // HealthPath is the liveness endpoint load balancers poll.
 const HealthPath = APIPrefix + "/health"
 
+// OwnLimitRoutes are the routes ("METHOD path") that set their own body limit
+// and timeout, in place of the global BodyLimit and RequestTimeout (see
+// middleware.Except).
+var OwnLimitRoutes = []string{"PUT " + APIPrefix + admissions.DocumentPath}
+
 func Setup(r *gin.Engine, deps Deps) {
 	router := r.Group(APIPrefix)
 
@@ -49,7 +54,7 @@ func Setup(r *gin.Engine, deps Deps) {
 		middleware.RequireAuth(deps.Config, deps.Redis),
 	)
 	setupAdmissionRoutes(router,
-		admissions.NewHandler(admissions.NewStore(deps.Pool), deps.Mailer, deps.Jobs, deps.Config),
+		admissions.NewHandler(admissions.NewStore(deps.Pool), deps.Mailer, deps.Jobs, deps.fileStore(), deps.Redis, deps.Config),
 		middleware.RequireAuth(deps.Config, deps.Redis),
 	)
 	setupImpersonationRoutes(router,

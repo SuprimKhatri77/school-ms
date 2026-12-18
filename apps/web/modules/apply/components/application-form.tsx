@@ -27,6 +27,7 @@ import {
   isDirty,
   type ApplicationDraft,
 } from "../rules";
+import { DocumentsSection } from "./application-documents";
 
 type Intent = "save" | "submit";
 
@@ -63,7 +64,9 @@ export function ApplicationForm({
 }) {
   const { timeZone } = useDateSettings();
   const { fields } = application;
-  const [saved] = useState(() => draftFromApplication(application));
+  // What the server has, to tell unsaved edits apart. It follows each save
+  // here rather than a remount, since the page also refreshes for uploads.
+  const [saved, setSaved] = useState(() => draftFromApplication(application));
   const [draft, setDraft] = useState<ApplicationDraft>(saved);
   // The button pressed, read when the form submits. The state is for showing
   // which button is busy.
@@ -77,6 +80,10 @@ export function ApplicationForm({
       body,
       throwOnError: true,
     });
+    // Saved, even if submitting fails below. The form's own values stay, so
+    // nothing typed while this ran is lost; they compare as saved since both
+    // are trimmed the same way.
+    setSaved(draftFromApplication(data.data as ApplicationDetail));
     if (intent.current === "submit") {
       const { data: submitted } = await postApiV1ApplicationsByIdSubmit({
         client: apiClient,
@@ -298,6 +305,17 @@ export function ApplicationForm({
             ))}
           </div>
         </section>
+      ) : null}
+
+      {application.documents.length > 0 ? (
+        <div className="max-w-3xl">
+          <DocumentsSection
+            applicationId={application.id}
+            documents={application.documents}
+            error={(id) => form.fieldErrors[`documents.${id}`]}
+            onUploaded={(id) => form.clearFieldError(`documents.${id}`)}
+          />
+        </div>
       ) : null}
 
       <div className="space-y-2">

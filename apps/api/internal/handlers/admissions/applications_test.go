@@ -107,6 +107,7 @@ func (e *testEnv) submitted(user db.User, round roundDetail) applicationDetail {
 	e.t.Helper()
 	app := e.start(user, round.ID)
 	requireStatus(e.t, e.save(user, app.ID, basics(answersFor(round))), http.StatusOK)
+	requireStatus(e.t, e.upload(user, app.ID, round.Documents[0].ID, "birth.pdf", samplePDF), http.StatusOK)
 	res := e.submit(user, app.ID)
 	requireStatus(e.t, res, http.StatusOK)
 	return decodeData[applicationDetail](e.t, res)
@@ -465,10 +466,11 @@ func TestSubmitApplication(t *testing.T) {
 
 		res := e.submit(user, app.ID)
 		requireStatus(t, res, http.StatusBadRequest, constants.ValidationFailed)
-		assert.Equal(t, "Fill in the required answers first", res.Body.Message)
+		assert.Equal(t, "Fill in the required answers and documents first", res.Body.Message)
 		paths := fieldErrorPaths(res)
-		assert.Len(t, paths, 6)
-		for _, p := range []string{"student_name", "date_of_birth", "guardian_name", "guardian_phone", "address", "answers." + fieldID(round, "Previous school")} {
+		assert.Len(t, paths, 7)
+		for _, p := range []string{"student_name", "date_of_birth", "guardian_name", "guardian_phone", "address",
+			"answers." + fieldID(round, "Previous school"), "documents." + round.Documents[0].ID} {
 			assert.Contains(t, paths, p)
 		}
 		assert.Empty(t, e.mailer.sent)
@@ -476,7 +478,7 @@ func TestSubmitApplication(t *testing.T) {
 		// Some of them filled in: only the rest are listed.
 		requireStatus(t, e.save(user, app.ID, map[string]any{"student_name": "Sam", "address": "Kathmandu", "answers": map[string]any{}}), http.StatusOK)
 		paths = fieldErrorPaths(e.submit(user, app.ID))
-		assert.Len(t, paths, 4)
+		assert.Len(t, paths, 5)
 		assert.NotContains(t, paths, "student_name")
 		assert.NotContains(t, paths, "address")
 	})
@@ -486,6 +488,7 @@ func TestSubmitApplication(t *testing.T) {
 		user := e.user()
 		app := e.start(user, round.ID)
 		requireStatus(t, e.save(user, app.ID, basics(answersFor(round))), http.StatusOK)
+		requireStatus(t, e.upload(user, app.ID, round.Documents[0].ID, "birth.pdf", samplePDF), http.StatusOK)
 
 		res := e.submit(user, app.ID)
 		requireStatus(t, res, http.StatusOK)

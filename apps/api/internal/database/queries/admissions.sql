@@ -351,3 +351,39 @@ DELETE FROM applications WHERE id = $1;
 -- name: InsertApplicationEvent :exec
 INSERT INTO application_events (application_id, actor_id, action)
 VALUES (@application_id, @actor_id, @action);
+
+-- name: GetRoundDocument :one
+SELECT id, round_id, name, required
+FROM admission_round_documents
+WHERE id = @id AND round_id = @round_id;
+
+-- The files uploaded to an application, by the round document they are for.
+-- name: ListApplicationDocuments :many
+SELECT round_document_id, file_name, content_type, size_bytes, uploaded_at
+FROM application_documents
+WHERE application_id = $1;
+
+-- name: GetApplicantApplicationDocument :one
+SELECT d.storage_key, d.file_name, d.content_type
+FROM application_documents d
+JOIN applications a ON a.id = d.application_id
+WHERE d.application_id = @application_id
+  AND a.applicant_id = @applicant_id
+  AND d.round_document_id = @round_document_id;
+
+-- Saves the file for one of the round's documents, replacing the one there.
+-- The replaced file is queued for deletion by a trigger.
+-- name: UpsertApplicationDocument :exec
+INSERT INTO application_documents (application_id, round_document_id, storage_key, file_name, content_type, size_bytes)
+VALUES (@application_id, @round_document_id, @storage_key, @file_name, @content_type, @size_bytes)
+ON CONFLICT (application_id, round_document_id) DO UPDATE
+SET storage_key = EXCLUDED.storage_key,
+    file_name = EXCLUDED.file_name,
+    content_type = EXCLUDED.content_type,
+    size_bytes = EXCLUDED.size_bytes,
+    uploaded_at = NOW();
+
+-- The file is queued for deletion by a trigger.
+-- name: DeleteApplicationDocument :execrows
+DELETE FROM application_documents
+WHERE application_id = @application_id AND round_document_id = @round_document_id;

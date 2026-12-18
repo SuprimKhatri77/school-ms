@@ -68,16 +68,16 @@ type applicationEvent struct {
 // applicationDetail matches ApplicationDetailSchema in @repo/types.
 type applicationDetail struct {
 	applicationSummary
-	DateOfBirth   *string            `json:"date_of_birth"`
-	GuardianName  *string            `json:"guardian_name"`
-	GuardianPhone *string            `json:"guardian_phone"`
-	Address       *string            `json:"address"`
-	Answers       map[string]any     `json:"answers"`
-	Fields        []publicField      `json:"fields"`
-	Documents     []publicDocument   `json:"documents"`
-	Editable      bool               `json:"editable"`
-	Withdrawable  bool               `json:"withdrawable"`
-	Events        []applicationEvent `json:"events"`
+	DateOfBirth   *string               `json:"date_of_birth"`
+	GuardianName  *string               `json:"guardian_name"`
+	GuardianPhone *string               `json:"guardian_phone"`
+	Address       *string               `json:"address"`
+	Answers       map[string]any        `json:"answers"`
+	Fields        []publicField         `json:"fields"`
+	Documents     []applicationDocument `json:"documents"`
+	Editable      bool                  `json:"editable"`
+	Withdrawable  bool                  `json:"withdrawable"`
+	Events        []applicationEvent    `json:"events"`
 }
 
 func timePtr(t pgtype.Timestamptz) *time.Time {
@@ -132,6 +132,10 @@ func (s *Store) applicationDetail(ctx context.Context, id, applicantID pgtype.UU
 	if err != nil {
 		return applicationDetail{}, err
 	}
+	files, err := s.ListApplicationDocuments(ctx, id)
+	if err != nil {
+		return applicationDetail{}, err
+	}
 	events, err := s.ListApplicantApplicationEvents(ctx, id)
 	if err != nil {
 		return applicationDetail{}, err
@@ -159,7 +163,7 @@ func (s *Store) applicationDetail(ctx context.Context, id, applicantID pgtype.UU
 		// Only answers that still fit the form, as submit would keep them.
 		Answers:      keepFittingAnswers(fields, stored),
 		Fields:       make([]publicField, 0, len(fields)),
-		Documents:    make([]publicDocument, 0, len(documents)),
+		Documents:    make([]applicationDocument, 0, len(documents)),
 		Editable:     row.Status == statusDraft && summary.Round.State == stateOpen,
 		Withdrawable: withdrawable(row.Status),
 		Events:       make([]applicationEvent, 0, len(events)),
@@ -169,8 +173,17 @@ func (s *Store) applicationDetail(ctx context.Context, id, applicantID pgtype.UU
 			ID: f.ID, Label: f.Label, Help: f.Help, Kind: f.Kind, Options: f.Options, Required: f.Required,
 		})
 	}
+	uploaded := make(map[string]*applicationFile, len(files))
+	for _, f := range files {
+		uploaded[utils.UUIDText(f.RoundDocumentID)] = &applicationFile{
+			FileName: f.FileName, ContentType: f.ContentType, SizeBytes: f.SizeBytes, UploadedAt: f.UploadedAt.Time,
+		}
+	}
 	for _, d := range newRoundDocuments(documents) {
-		detail.Documents = append(detail.Documents, publicDocument{ID: d.ID, Name: d.Name, Help: d.Help, Required: d.Required})
+		detail.Documents = append(detail.Documents, applicationDocument{
+			publicDocument: publicDocument{ID: d.ID, Name: d.Name, Help: d.Help, Required: d.Required},
+			File:           uploaded[d.ID],
+		})
 	}
 	for _, e := range events {
 		detail.Events = append(detail.Events, applicationEvent{Action: e.Action, CreatedAt: e.CreatedAt.Time})
@@ -552,10 +565,26 @@ func (s *Store) SubmitApplication(ctx context.Context, id, applicantID pgtype.UU
 				errs.add("answers."+fieldID, f.Label+" is required")
 			}
 		}
-		if len(errs) > 0 {
-			return &fieldErrors{message: "Fill in the required answers first", errs: errs}
+		documents, err := q.ListRoundDocuments(ctx, draft.round.ID)
+		if err != nil {
+			return err
 		}
-		// The required documents are checked by the change that adds uploads.
+		files, err := q.ListApplicationDocuments(ctx, id)
+		if err != nil {
+			return err
+		}
+		uploaded := make(map[[16]byte]bool, len(files))
+		for _, f := range files {
+			uploaded[f.RoundDocumentID.Bytes] = true
+		}
+		for _, d := range documents {
+			if d.Required && !uploaded[d.ID.Bytes] {
+				errs.add("documents."+utils.UUIDText(d.ID), d.Name+" is required")
+			}
+		}
+		if len(errs) > 0 {
+			return &fieldErrors{message: "Fill in the required answers and documents first", errs: errs}
+		}
 
 		encoded, err := json.Marshal(answers)
 		if err != nil {

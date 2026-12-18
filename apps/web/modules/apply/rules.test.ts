@@ -3,8 +3,10 @@ import type { PublicField } from "@repo/types";
 import {
   answerText,
   APPLICATION_STATUS_LABEL,
+  checkDocumentFile,
   draftFromApplication,
   draftToBody,
+  formatFileSize,
   isDirty,
 } from "./rules";
 
@@ -118,4 +120,31 @@ test("answerText", () => {
   expect(answerText({ kind: "number" }, 12)).toBe("12");
   expect(answerText({ kind: "text" }, undefined)).toBe("");
   expect(answerText({ kind: "date" }, "2020-01-02")).toBe("2020-01-02");
+});
+
+test("formatFileSize uses 1024 steps", () => {
+  expect(formatFileSize(820)).toBe("820 B");
+  expect(formatFileSize(48 * 1024)).toBe("48 KB");
+  expect(formatFileSize(1.2 * 1024 * 1024)).toBe("1.2 MB");
+  expect(formatFileSize(5 * 1024 * 1024)).toBe("5.0 MB");
+});
+
+test("checkDocumentFile refuses empty, big and unknown files", () => {
+  const pdf = { size: 100, type: "application/pdf", name: "a.pdf" };
+  expect(checkDocumentFile(pdf)).toBeNull();
+  expect(checkDocumentFile({ ...pdf, size: 0 })).toBe("The file is empty");
+  expect(checkDocumentFile({ ...pdf, size: 5 * 1024 * 1024 + 1 })).toBe(
+    "The file is over 5 MB",
+  );
+  expect(checkDocumentFile({ ...pdf, size: 5 * 1024 * 1024 })).toBeNull();
+  expect(
+    checkDocumentFile({ size: 5, type: "text/plain", name: "a.txt" }),
+  ).toBe("Upload a PDF, JPEG, PNG or WebP file");
+});
+
+test("checkDocumentFile goes by the extension when the type is missing", () => {
+  expect(checkDocumentFile({ size: 5, type: "", name: "Scan.JPG" })).toBeNull();
+  expect(checkDocumentFile({ size: 5, type: "", name: "scan" })).toBe(
+    "Upload a PDF, JPEG, PNG or WebP file",
+  );
 });
