@@ -1,114 +1,154 @@
+import { EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
-import { siteContent } from "@/content/site";
+import { PHOTOS } from "@/content/site/photos";
+import { SCHOOL } from "@/content/site/school";
 import { getPublicInstitution } from "@/lib/institution";
-import { PageHeader } from "@/modules/site/components/page-header";
+import { ArrowLink } from "@/modules/site/components/blocks";
+import { PageHero } from "@/modules/site/components/inner-page";
+import { TextAction } from "@/modules/site/components/text-action";
 import { mapUrl } from "@/modules/site/content";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Phone numbers, email, office hours and how to find the school.",
+};
 
-const linkClass =
-  "rounded-sm text-link underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring";
+const link =
+  "rounded-sm underline-offset-4 outline-none hover:text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/** How to reach the office: details from the institution settings, hours from the content file. */
+function Group({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="grid gap-4 border-t border-border py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10">
+      <h2 className="font-serif text-[24px] leading-tight">{title}</h2>
+      <div className="min-w-0">{children}</div>
+    </section>
+  );
+}
+
+/**
+ * How to reach the school: the main office from the institution settings,
+ * the offices people ask for by name, the hours and the way there.
+ */
 export default async function ContactPage() {
   const institution = await getPublicInstitution();
-  const { officeHours, mapQuery } = siteContent.contact;
-  const query = mapQuery || institution?.address || "";
-
-  const details = [
-    { label: "Address", value: institution?.address, href: undefined },
-    {
-      label: "Phone",
-      value: institution?.phone,
-      href: institution?.phone
-        ? `tel:${institution.phone.replace(/\s/g, "")}`
-        : undefined,
-    },
-    {
-      label: "Email",
-      value: institution?.email,
-      href: institution?.email ? `mailto:${institution.email}` : undefined,
-    },
-  ].filter((item) => item.value);
+  const query = SCHOOL.contact.mapQuery || institution?.address || "";
+  const phone = institution?.phone;
+  const email = institution?.email;
 
   return (
     <>
-      <PageHeader
+      <PageHero
         title="Contact"
-        lead="Call or visit the school office during office hours. We reply to emails within two working days."
+        lead="Call or visit the school office during office hours. We answer emails within two working days."
+        photo={PHOTOS.terraces}
       />
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <section aria-labelledby="details" className="space-y-3">
-          <h2 id="details" className="text-[15px] font-semibold">
-            School office
-          </h2>
-          {details.length > 0 ? (
-            <dl className="divide-y divide-border border-y border-border text-sm">
-              {details.map((item) => (
-                <div
-                  key={item.label}
-                  className="grid grid-cols-[88px_minmax(0,1fr)] gap-3 py-2.5"
-                >
-                  <dt className="text-[12.5px] text-muted-foreground">
-                    {item.label}
-                  </dt>
-                  <dd className="break-words">
-                    {item.href ? (
-                      <a className={linkClass} href={item.href}>
-                        {item.value}
-                      </a>
-                    ) : (
-                      item.value
-                    )}
+      <div className="site-wrap grid gap-12 py-14 lg:grid-cols-[minmax(200px,1fr)_minmax(0,4fr)] lg:gap-16 lg:py-16">
+        <div className="hidden lg:block" />
+        <div className="max-w-[1100px]">
+          <Group title="School office">
+            <dl className="grid gap-x-8 gap-y-3 text-[17px] sm:grid-cols-[8rem_minmax(0,1fr)]">
+              {institution?.address ? (
+                <>
+                  <dt className="text-muted-foreground">Address</dt>
+                  <dd>{institution.address}</dd>
+                </>
+              ) : null}
+              {phone ? (
+                <>
+                  <dt className="text-muted-foreground">Phone</dt>
+                  <dd className="tabular-nums">
+                    <a
+                      className={link}
+                      href={`tel:${phone.replace(/\s/g, "")}`}
+                    >
+                      {phone}
+                    </a>
                   </dd>
+                </>
+              ) : null}
+              {email ? (
+                <>
+                  <dt className="text-muted-foreground">Email</dt>
+                  <dd>
+                    <a className={link} href={`mailto:${email}`}>
+                      {email}
+                    </a>
+                  </dd>
+                </>
+              ) : null}
+            </dl>
+            {query ? (
+              <ArrowLink href={mapUrl(query)} className="mt-6">
+                Open the map
+              </ArrowLink>
+            ) : null}
+          </Group>
+
+          <Group title="Office hours">
+            <dl className="grid gap-x-8 gap-y-3 text-[17px] sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+              {SCHOOL.contact.officeHours.map((row) => (
+                <div key={row.days} className="contents">
+                  <dt className="text-muted-foreground">{row.days}</dt>
+                  <dd>{row.hours}</dd>
                 </div>
               ))}
             </dl>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              The school has not added its contact details yet.
-            </p>
-          )}
-          {query ? (
-            <p>
-              <a
-                className={`text-sm ${linkClass}`}
-                href={mapUrl(query)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open in map
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </p>
-          ) : null}
-        </section>
+          </Group>
 
-        <section aria-labelledby="hours" className="space-y-3">
-          <h2 id="hours" className="text-[15px] font-semibold">
-            Office hours
-          </h2>
-          <table className="w-full text-left text-sm">
-            <thead className="sr-only">
-              <tr>
-                <th scope="col">Days</th>
-                <th scope="col">Hours</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border border-y border-border">
-              {officeHours.map((row) => (
-                <tr key={row.days}>
-                  <th scope="row" className="py-2.5 pr-4 font-normal">
-                    {row.days}
-                  </th>
-                  <td className="py-2.5 text-muted-foreground tabular-nums">
-                    {row.hours}
-                  </td>
-                </tr>
+          <Group title="Offices">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {SCHOOL.contact.offices.map((office) => (
+                <li key={office.name} className="rounded-[28px] bg-tint p-1.5">
+                  <div className="flex h-full flex-col gap-3 rounded-[22px] bg-background p-5 shadow-(--shadow-raised)">
+                    <span className="grid size-11 place-items-center rounded-2xl bg-tint text-primary shadow-(--shadow-well)">
+                      <PhoneIcon aria-hidden className="size-5" />
+                    </span>
+                    <h3 className="font-serif text-[20px] leading-snug">
+                      {office.name}
+                    </h3>
+                    <p className="tabular-nums text-muted-foreground">
+                      {office.phone}
+                    </p>
+                    {office.email ? (
+                      <TextAction
+                        href={`mailto:${office.email}`}
+                        icon={EnvelopeSimpleIcon}
+                        className="mt-auto self-start"
+                      >
+                        {office.email}
+                      </TextAction>
+                    ) : (
+                      <TextAction
+                        href={`tel:${office.phone.replace(/[\s-]/g, "")}`}
+                        icon={PhoneIcon}
+                        className="mt-auto self-start"
+                      >
+                        Call
+                      </TextAction>
+                    )}
+                  </div>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </section>
+            </ul>
+          </Group>
+
+          <Group title="Visiting">
+            <div className="max-w-[68ch] space-y-4 text-[17px]">
+              <p>
+                Visitors sign in at the gate and wait at the office. To see
+                classes, the labs or the library, arrange a time with the
+                admissions office first.
+              </p>
+              <ArrowLink href="/admissions/visit">Arrange a visit</ArrowLink>
+            </div>
+          </Group>
+        </div>
       </div>
     </>
   );

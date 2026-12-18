@@ -1,12 +1,16 @@
 import { getApiV1AdmissionRounds } from "@repo/api-client/server";
 import type { PublicAdmissionRound } from "@repo/types";
+import { cache } from "react";
 import { createServerApiClient } from "@/lib/api/server-client";
 
 /**
  * The rounds visitors can see: published and not yet closed. Empty when the
- * API can't be reached, so the page around it still renders.
+ * API can't be reached, so the page around it still renders. Read once per
+ * request: the header and the page may both ask.
  */
-export async function getPublicRounds(): Promise<PublicAdmissionRound[]> {
+export const getPublicRounds = cache(async function getPublicRounds(): Promise<
+  PublicAdmissionRound[]
+> {
   try {
     const client = await createServerApiClient();
     const { data, error } = await getApiV1AdmissionRounds({
@@ -23,4 +27,4 @@ export async function getPublicRounds(): Promise<PublicAdmissionRound[]> {
     console.error("Couldn't load the admission rounds", error);
     return [];
   }
-}
+});

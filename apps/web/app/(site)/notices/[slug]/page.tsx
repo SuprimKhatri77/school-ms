@@ -1,11 +1,10 @@
-import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { siteContent } from "@/content/site";
-import { todayIso } from "@/lib/dates/dates";
+import { NOTICES } from "@/content/site/notices";
+import { formatDate, todayIso } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
-import { DateText } from "@/modules/site/components/date-text";
+import { ArrowLink } from "@/modules/site/components/blocks";
+import { InnerBody, PageHero } from "@/modules/site/components/inner-page";
 import { findNotice, isUpcoming } from "@/modules/site/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,12 +14,14 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return siteContent.notices.map((notice) => ({ slug: notice.slug }));
+  return NOTICES.map((notice) => ({ slug: notice.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const notice = findNotice((await params).slug);
-  return { title: notice?.title ?? "Notice" };
+  return notice
+    ? { title: notice.title, description: notice.body[0] }
+    : { title: "Notice" };
 }
 
 /** One notice or event in full. Unknown addresses are a 404. */
@@ -28,67 +29,61 @@ export default async function NoticePage({ params }: Props) {
   const notice = findNotice((await params).slug);
   if (!notice) notFound();
   const settings = await getDateSettings();
+  const date = (iso: string) => formatDate(iso, settings.calendar, "long");
   const upcoming = isUpcoming(notice, todayIso(settings.timeZone));
+  const details = notice.eventDate
+    ? [
+        {
+          label: "When",
+          value: [date(notice.eventDate), notice.time]
+            .filter(Boolean)
+            .join(", "),
+        },
+        ...(notice.place ? [{ label: "Where", value: notice.place }] : []),
+      ]
+    : [];
 
   return (
-    <article className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
-      <div className="space-y-4">
-        <Link
-          href="/notices"
-          className="inline-flex items-center gap-1.5 rounded-sm text-sm text-link underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeftIcon aria-hidden className="size-3.5" />
-          All notices
-        </Link>
-        <header className="space-y-2 border-b border-border pb-6">
-          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-            {upcoming ? (
-              <span aria-hidden className="size-1.5 rounded-full bg-hi" />
-            ) : null}
-            {notice.category}
-            {upcoming ? <span className="sr-only"> (upcoming)</span> : null}
-          </p>
-          <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em] sm:text-[32px]">
-            {notice.title}
-          </h1>
-          <p className="text-sm">
-            Posted <DateText iso={notice.date} />
-          </p>
-        </header>
-        <div className="max-w-prose space-y-3">
-          {notice.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </div>
-
-      {notice.eventDate ? (
-        <aside
-          aria-label="Event details"
-          className="self-start rounded-lg border border-border bg-tint p-5"
-        >
-          <dl className="space-y-3 text-sm">
-            <div>
-              <dt className="text-[12.5px] text-muted-foreground">Date</dt>
-              <dd>
-                <DateText iso={notice.eventDate} />
-              </dd>
-            </div>
-            {notice.time ? (
-              <div>
-                <dt className="text-[12.5px] text-muted-foreground">Time</dt>
-                <dd className="tabular-nums">{notice.time}</dd>
-              </div>
-            ) : null}
-            {notice.place ? (
-              <div>
-                <dt className="text-[12.5px] text-muted-foreground">Place</dt>
-                <dd>{notice.place}</dd>
-              </div>
-            ) : null}
-          </dl>
-        </aside>
-      ) : null}
-    </article>
+    <>
+      <PageHero title={notice.title} path={`/notices/${notice.slug}`}>
+        <p className="flex flex-wrap gap-x-4 text-[15px] text-muted-foreground tabular-nums">
+          <span>{notice.category}</span>
+          <span>
+            Posted <time dateTime={notice.date}>{date(notice.date)}</time>
+          </span>
+          {notice.important ? (
+            <span className="font-medium text-hi-fg">Important</span>
+          ) : null}
+        </p>
+      </PageHero>
+      <InnerBody path="/notices">
+        <article className="space-y-10">
+          {details.length > 0 ? (
+            <dl className="grid max-w-[68ch] gap-x-8 gap-y-2 border-y border-border py-5 sm:grid-cols-[6rem_minmax(0,1fr)]">
+              {details.map((item) => (
+                <div key={item.label} className="contents">
+                  <dt className="text-muted-foreground">{item.label}</dt>
+                  <dd
+                    className={
+                      item.label === "When" && upcoming
+                        ? "text-hi-fg"
+                        : undefined
+                    }
+                  >
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          <div className="max-w-[68ch] space-y-4 text-[17px]">
+            {notice.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <ArrowLink href="/notices">All notices and events</ArrowLink>
+        </article>
+      </InnerBody>
+    </>
   );
 }

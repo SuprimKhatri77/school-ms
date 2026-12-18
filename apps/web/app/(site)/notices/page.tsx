@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { todayIso } from "@/lib/dates/dates";
+import { formatDate, todayIso } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
-import { cn } from "@/lib/utils";
-import { NoticeRow } from "@/modules/site/components/notice-row";
-import { PageHeader } from "@/modules/site/components/page-header";
+import { InnerBody, PageHero } from "@/modules/site/components/inner-page";
+import {
+  NoticeBrowser,
+  type NoticeFilter,
+  type NoticeRow,
+} from "@/modules/site/components/notice-browser";
 import {
   allNotices,
   categoryFromParam,
   isUpcoming,
 } from "@/modules/site/content";
 
-export const metadata: Metadata = { title: "Notices and events" };
+export const metadata: Metadata = {
+  title: "Notices and events",
+  description: "Notices from the school office, and the events coming up.",
+};
 
-const FILTERS = [
-  { label: "All", href: "/notices", value: undefined },
-  { label: "Notices", href: "/notices?type=notice", value: "Notice" },
-  { label: "Events", href: "/notices?type=event", value: "Event" },
-] as const;
-
-/** Every notice and event, newest first, filtered by category with ?type=. */
+/** Every notice and event, important first then newest; ?type= picks the tab. */
 export default async function NoticesPage({
   searchParams,
 }: {
@@ -29,52 +28,35 @@ export default async function NoticesPage({
   const category = categoryFromParam(Array.isArray(type) ? type[0] : type);
   const settings = await getDateSettings();
   const today = todayIso(settings.timeZone);
-  const notices = allNotices().filter(
-    (notice) => !category || notice.category === category,
-  );
+  const date = (iso: string) => formatDate(iso, settings.calendar, "long");
+  const rows: NoticeRow[] = allNotices().map((notice) => {
+    const upcoming = isUpcoming(notice, today);
+    return {
+      slug: notice.slug,
+      title: notice.title,
+      category: notice.category,
+      important: Boolean(notice.important),
+      date: notice.date,
+      dateLabel: date(notice.date),
+      eventLabel: notice.eventDate
+        ? `${upcoming ? "On" : "Held on"} ${date(notice.eventDate)}`
+        : undefined,
+      upcoming,
+      excerpt: notice.body[0] ?? "",
+    };
+  });
+  const initial: NoticeFilter =
+    category === "Notice" ? "notice" : category === "Event" ? "event" : "all";
 
   return (
     <>
-      <PageHeader
+      <PageHero
         title="Notices and events"
-        lead="News for students and families. A coral dot marks an event that has not happened yet."
+        lead="What the school office has posted for students and families, newest first."
       />
-      <nav aria-label="Filter by type">
-        <ul className="flex gap-1">
-          {FILTERS.map((filter) => {
-            const current = filter.value === category;
-            return (
-              <li key={filter.label}>
-                <Link
-                  href={filter.href}
-                  aria-current={current ? "page" : undefined}
-                  className={cn(
-                    "rounded-md px-2.5 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    current
-                      ? "font-medium text-link underline underline-offset-8"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {filter.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-      {notices.length > 0 ? (
-        <ul className="divide-y divide-border border-y border-border">
-          {notices.map((notice) => (
-            <NoticeRow
-              key={notice.slug}
-              notice={notice}
-              upcoming={isUpcoming(notice, today)}
-            />
-          ))}
-        </ul>
-      ) : (
-        <p className="text-sm text-muted-foreground">Nothing posted yet.</p>
-      )}
+      <InnerBody path="/notices">
+        <NoticeBrowser rows={rows} initial={initial} />
+      </InnerBody>
     </>
   );
 }
