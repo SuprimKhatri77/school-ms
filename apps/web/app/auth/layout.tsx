@@ -23,7 +23,7 @@ export default async function AuthLayout({
           href="/"
           className="flex min-w-0 items-center gap-2.5 self-start rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring lg:self-start"
         >
-          <SchoolMark name={name} />
+          <SchoolMark name={name} className="size-7" />
           <span className="truncate text-sm font-semibold">{name}</span>
         </Link>
         {/* What each kind of account finds here; wide screens only. */}

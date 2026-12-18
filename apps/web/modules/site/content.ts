@@ -1,13 +1,18 @@
-import { type Notice, type NoticeCategory, siteContent } from "@/content/site";
+import { NOTICES } from "@/content/site/notices";
+import type { Notice } from "@/content/site/types";
 
-/** Notices and events, newest published first. */
+/** Notices and events, important ones first, then newest published first. */
 export function allNotices(): Notice[] {
-  return [...siteContent.notices].sort((a, b) => b.date.localeCompare(a.date));
+  return [...NOTICES].sort(
+    (a, b) =>
+      Number(Boolean(b.important)) - Number(Boolean(a.important)) ||
+      b.date.localeCompare(a.date),
+  );
 }
 
 /** One notice by its address slug, or undefined. */
 export function findNotice(slug: string): Notice | undefined {
-  return siteContent.notices.find((notice) => notice.slug === slug);
+  return NOTICES.find((notice) => notice.slug === slug);
 }
 
 /** Whether an event still lies ahead (today counts). ISO dates compare as text. */
@@ -17,14 +22,21 @@ export function isUpcoming(notice: Notice, today: string): boolean {
 
 /** Upcoming events, soonest first. */
 export function upcomingEvents(today: string): Notice[] {
-  return siteContent.notices
-    .filter((notice) => isUpcoming(notice, today))
-    .sort((a, b) => (a.eventDate ?? "").localeCompare(b.eventDate ?? ""));
+  return NOTICES.filter((notice) => isUpcoming(notice, today)).sort((a, b) =>
+    (a.eventDate ?? "").localeCompare(b.eventDate ?? ""),
+  );
+}
+
+/** Every event, soonest first, for the calendar. */
+export function allEvents(): Notice[] {
+  return NOTICES.filter((notice) => notice.eventDate).sort((a, b) =>
+    (a.eventDate ?? "").localeCompare(b.eventDate ?? ""),
+  );
 }
 
 /** The ?type= filter value as a category, or undefined for "all". */
 export function categoryFromParam(value: string | undefined) {
-  const map: Record<string, NoticeCategory> = {
+  const map: Record<string, Notice["category"]> = {
     notice: "Notice",
     event: "Event",
   };
@@ -35,13 +47,3 @@ export function categoryFromParam(value: string | undefined) {
 export function mapUrl(query: string): string {
   return `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
 }
-
-/** The pages in the header, footer and phone menu. */
-export const NAV_ITEMS = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/academics", label: "Academics" },
-  { href: "/admissions", label: "Admissions" },
-  { href: "/notices", label: "Notices" },
-  { href: "/contact", label: "Contact" },
-] as const;

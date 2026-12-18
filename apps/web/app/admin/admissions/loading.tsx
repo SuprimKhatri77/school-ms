@@ -11,7 +11,7 @@ export default function Loading() {
       </div>
       <LoadingRegion label="admission rounds" className="flex flex-col gap-4">
         <Skeleton className="h-[34px] w-full sm:w-56" />
-        <div className="overflow-hidden rounded-lg border border-border">
+        <div className="overflow-hidden table-frame">
           <Skeleton className="h-9 w-full rounded-none" />
           {[0, 1, 2, 3, 4].map((row) => (
             <div

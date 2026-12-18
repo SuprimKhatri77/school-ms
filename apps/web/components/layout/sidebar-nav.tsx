@@ -19,7 +19,7 @@ function sections(items: readonly NavItem[]) {
 
 /**
  * The current area's pages, under group headings when the items have them.
- * The current one is tinted and marked for screen readers too.
+ * The current one is a raised chip and marked for screen readers too.
  */
 export function SidebarNav({ area }: { area: Area }) {
   const pathname = usePathname();
@@ -42,9 +42,9 @@ export function SidebarNav({ area }: { area: Area }) {
                     href={item.href}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "flex h-8 items-center gap-2.5 rounded-md px-2 text-sm text-sidebar-muted transition-colors outline-none hover:bg-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+                      "flex h-8 items-center gap-2.5 rounded-[10px] px-2 text-sm text-sidebar-muted transition-[background-color,color,box-shadow] outline-none hover:bg-foreground/[0.045] hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring",
                       current &&
-                        "bg-selected font-medium text-foreground hover:bg-selected hover:text-foreground",
+                        "raised font-medium text-foreground hover:bg-sidebar-accent hover:text-foreground",
                     )}
                   >
                     <NavIcon

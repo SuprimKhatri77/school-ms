@@ -2,6 +2,7 @@ import {
   IBM_Plex_Mono,
   IBM_Plex_Sans,
   IBM_Plex_Sans_Devanagari,
+  IBM_Plex_Serif,
 } from "next/font/google";
 
 // next/font downloads these at build time and serves them from the app, so
@@ -33,6 +34,17 @@ export const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-plex-mono",
   preload: false,
+});
+
+/**
+ * The public website's headings and large statements (decided 2026-12-18).
+ * Only the site's layout adds its variable, so the dashboard never loads it.
+ */
+export const plexSerif = IBM_Plex_Serif({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-plex-serif",
 });
 
 export const fontVariables = [

@@ -4,6 +4,7 @@ import type { StaffApplicationStatus } from "@repo/types";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { SelectField } from "@/components/form/select-field";
+import { SegmentedLinks } from "@/components/ui/segmented-links";
 import { APPLICATION_STATUS_LABEL } from "@/modules/apply/rules";
 import { applicationsHref } from "../rules";
 
@@ -33,7 +34,7 @@ export function ApplicationFilters({
 
   return (
     <div
-      className="flex flex-col gap-3 sm:flex-row"
+      className="flex flex-wrap items-end gap-3"
       aria-busy={pending || undefined}
     >
       <SelectField
@@ -52,24 +53,23 @@ export function ApplicationFilters({
         ]}
         searchPlaceholder="Search rounds"
       />
-      <SelectField
+      <SegmentedLinks
         id="applications-status"
         label="Status"
-        className="sm:w-56"
-        value={status}
-        onChange={(value) =>
-          startTransition(() =>
-            router.push(applicationsHref(roundId || undefined, value)),
-          )
-        }
-        options={[
-          { value: "", label: "All statuses" },
+        items={[
+          {
+            key: "all",
+            label: "All",
+            href: applicationsHref(roundId || undefined, ""),
+            current: status === "",
+          },
           ...STATUSES.map((key) => ({
-            value: key,
+            key,
             label: APPLICATION_STATUS_LABEL[key].label,
+            href: applicationsHref(roundId || undefined, key),
+            current: status === key,
           })),
         ]}
-        searchPlaceholder="Search statuses"
       />
     </div>
   );

@@ -6,12 +6,12 @@ import { z } from "zod";
 import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/states/empty-state";
 import { buttonVariants } from "@/components/ui/button";
+import { Pager } from "@/components/ui/pager";
 import { Status } from "@/components/ui/status";
 import { requireUser } from "@/lib/auth/require-user";
 import { ROLE_RULES } from "@/lib/auth/routes";
 import { formatDate } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
-import { cn } from "@/lib/utils";
 import { NewRoundButton } from "@/modules/admin/admissions/components/round-actions";
 import { RoundFilters } from "@/modules/admin/admissions/components/round-filters";
 import { getRoundsPage } from "@/modules/admin/admissions/data";
@@ -125,7 +125,7 @@ export default async function AdmissionsPage({
             >
               Review applications
             </Link>
-            {add(rounds.length > 0 ? "outline" : "default")}
+            {add(rounds.length > 0 ? "default" : "outline")}
           </>
         }
       />
@@ -144,7 +144,7 @@ export default async function AdmissionsPage({
         </EmptyState>
       ) : (
         <section aria-label="Admission rounds" className="space-y-3">
-          <div className="relative overflow-x-auto rounded-lg border border-border">
+          <div className="relative overflow-x-auto table-frame">
             <table className="w-full min-w-[800px] border-collapse text-sm">
               <caption className="sr-only">Admission rounds</caption>
               <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">
@@ -227,58 +227,17 @@ export default async function AdmissionsPage({
           </div>
 
           {meta.total_pages > 1 ? (
-            <nav
-              aria-label="Pagination"
-              className="flex items-center justify-between gap-3"
-            >
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-[13px] text-muted-foreground tabular-nums">
                 {meta.offset + 1}–{meta.offset + rounds.length} of {meta.total}
               </p>
-              <div className="flex gap-2">
-                {meta.page > 1 ? (
-                  <Link
-                    href={href(year?.id, meta.page - 1)}
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "sm",
-                    })}
-                  >
-                    Previous
-                  </Link>
-                ) : (
-                  <span
-                    aria-disabled="true"
-                    className={cn(
-                      buttonVariants({ variant: "outline", size: "sm" }),
-                      "opacity-50",
-                    )}
-                  >
-                    Previous
-                  </span>
-                )}
-                {meta.page < meta.total_pages ? (
-                  <Link
-                    href={href(year?.id, meta.page + 1)}
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "sm",
-                    })}
-                  >
-                    Next
-                  </Link>
-                ) : (
-                  <span
-                    aria-disabled="true"
-                    className={cn(
-                      buttonVariants({ variant: "outline", size: "sm" }),
-                      "opacity-50",
-                    )}
-                  >
-                    Next
-                  </span>
-                )}
-              </div>
-            </nav>
+              <Pager
+                page={meta.page}
+                totalPages={meta.total_pages}
+                href={(p) => href(year?.id, p)}
+                label="Round pages"
+              />
+            </div>
           ) : null}
         </section>
       )}

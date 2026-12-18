@@ -5,9 +5,9 @@ import { redirect } from "next/navigation";
 import { SearchField } from "@/components/form/search-field";
 import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/states/empty-state";
-import { buttonVariants } from "@/components/ui/button";
 import { Hint } from "@/components/ui/hint";
 import { Status } from "@/components/ui/status";
+import { Pager } from "@/components/ui/pager";
 import { requireUser } from "@/lib/auth/require-user";
 import { ROLE_RULES } from "@/lib/auth/routes";
 import { cn } from "@/lib/utils";
@@ -131,7 +131,7 @@ export default async function SubjectsPage({
             </p>
           ) : (
             <section aria-label="Subjects" className="space-y-3">
-              <div className="relative overflow-x-auto rounded-lg border border-border">
+              <div className="relative overflow-x-auto table-frame">
                 <table className="w-full min-w-[640px] border-collapse text-sm">
                   <caption className="sr-only">Subjects</caption>
                   <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">
@@ -214,59 +214,18 @@ export default async function SubjectsPage({
               </div>
 
               {meta.total_pages > 1 ? (
-                <nav
-                  aria-label="Pagination"
-                  className="flex items-center justify-between gap-3"
-                >
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-[13px] text-muted-foreground tabular-nums">
                     {meta.offset + 1}–{meta.offset + subjects.length} of{" "}
                     {meta.total}
                   </p>
-                  <div className="flex gap-2">
-                    {meta.page > 1 ? (
-                      <Link
-                        href={href(q, status, meta.page - 1)}
-                        className={buttonVariants({
-                          variant: "outline",
-                          size: "sm",
-                        })}
-                      >
-                        Previous
-                      </Link>
-                    ) : (
-                      <span
-                        aria-disabled="true"
-                        className={cn(
-                          buttonVariants({ variant: "outline", size: "sm" }),
-                          "opacity-50",
-                        )}
-                      >
-                        Previous
-                      </span>
-                    )}
-                    {meta.page < meta.total_pages ? (
-                      <Link
-                        href={href(q, status, meta.page + 1)}
-                        className={buttonVariants({
-                          variant: "outline",
-                          size: "sm",
-                        })}
-                      >
-                        Next
-                      </Link>
-                    ) : (
-                      <span
-                        aria-disabled="true"
-                        className={cn(
-                          buttonVariants({ variant: "outline", size: "sm" }),
-                          "opacity-50",
-                        )}
-                      >
-                        Next
-                      </span>
-                    )}
-                  </div>
-                </nav>
+                  <Pager
+                    page={meta.page}
+                    totalPages={meta.total_pages}
+                    href={(p) => href(q, status, p)}
+                    label="Subject pages"
+                  />
+                </div>
               ) : null}
             </section>
           )}

@@ -260,7 +260,7 @@ export function SectionDetailView({
             {enrollButton}
           </div>
         ) : (
-          <div className="relative overflow-x-auto rounded-lg border border-border">
+          <div className="relative overflow-x-auto table-frame">
             <table className="w-full min-w-[560px] border-collapse text-sm">
               <caption className="sr-only">Students</caption>
               <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">

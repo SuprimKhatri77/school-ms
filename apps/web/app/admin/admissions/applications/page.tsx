@@ -6,13 +6,13 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/states/empty-state";
-import { buttonVariants } from "@/components/ui/button";
 import { Status } from "@/components/ui/status";
+import { buttonVariants } from "@/components/ui/button";
+import { Pager } from "@/components/ui/pager";
 import { requireUser } from "@/lib/auth/require-user";
 import { ROLE_RULES } from "@/lib/auth/routes";
 import { formatDate, todayIso } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
-import { cn } from "@/lib/utils";
 import { ApplicationFilters } from "@/modules/admin/admissions/components/application-filters";
 import {
   getApplicationsPage,
@@ -118,7 +118,7 @@ export default async function ApplicationsPage({
         </EmptyState>
       ) : (
         <section aria-label="Applications" className="space-y-3">
-          <div className="relative overflow-x-auto rounded-lg border border-border">
+          <div className="relative overflow-x-auto table-frame">
             <table className="w-full min-w-[800px] border-collapse text-sm">
               <caption className="sr-only">Applications</caption>
               <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">
@@ -184,59 +184,18 @@ export default async function ApplicationsPage({
           </div>
 
           {meta.total_pages > 1 ? (
-            <nav
-              aria-label="Pagination"
-              className="flex items-center justify-between gap-3"
-            >
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-[13px] text-muted-foreground tabular-nums">
                 {meta.offset + 1}–{meta.offset + applications.length} of{" "}
                 {meta.total}
               </p>
-              <div className="flex gap-2">
-                {meta.page > 1 ? (
-                  <Link
-                    href={applicationsHref(roundId, status, meta.page - 1)}
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "sm",
-                    })}
-                  >
-                    Previous
-                  </Link>
-                ) : (
-                  <span
-                    aria-disabled="true"
-                    className={cn(
-                      buttonVariants({ variant: "outline", size: "sm" }),
-                      "opacity-50",
-                    )}
-                  >
-                    Previous
-                  </span>
-                )}
-                {meta.page < meta.total_pages ? (
-                  <Link
-                    href={applicationsHref(roundId, status, meta.page + 1)}
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "sm",
-                    })}
-                  >
-                    Next
-                  </Link>
-                ) : (
-                  <span
-                    aria-disabled="true"
-                    className={cn(
-                      buttonVariants({ variant: "outline", size: "sm" }),
-                      "opacity-50",
-                    )}
-                  >
-                    Next
-                  </span>
-                )}
-              </div>
-            </nav>
+              <Pager
+                page={meta.page}
+                totalPages={meta.total_pages}
+                href={(p) => applicationsHref(roundId, status, p)}
+                label="Application pages"
+              />
+            </div>
           ) : null}
         </section>
       )}

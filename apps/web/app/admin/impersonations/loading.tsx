@@ -7,7 +7,7 @@ export default function Loading() {
     <>
       <PageHeaderSkeleton />
       <LoadingRegion label="view-as history" className="flex flex-col gap-4">
-        <div className="overflow-hidden rounded-lg border border-border">
+        <div className="overflow-hidden table-frame">
           <Skeleton className="h-9 w-full rounded-none" />
           {[0, 1, 2, 3, 4, 5].map((row) => (
             <div

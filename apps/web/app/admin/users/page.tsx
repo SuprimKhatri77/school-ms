@@ -7,8 +7,9 @@ import { z } from "zod";
 import { SearchField } from "@/components/form/search-field";
 import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/states/empty-state";
-import { buttonVariants } from "@/components/ui/button";
 import { Status } from "@/components/ui/status";
+import { buttonVariants } from "@/components/ui/button";
+import { Pager } from "@/components/ui/pager";
 import { requireUser } from "@/lib/auth/require-user";
 import { ROLE_RULES } from "@/lib/auth/routes";
 import { formatDateTime } from "@/lib/dates/dates";
@@ -131,7 +132,7 @@ export default async function UsersPage({
                 {meta.total} {meta.total === 1 ? "user" : "users"}
                 {q || role ? " match" : ""}
               </p>
-              <div className="relative overflow-x-auto rounded-lg border border-border">
+              <div className="relative overflow-x-auto table-frame">
                 <table className="w-full border-collapse text-sm">
                   <caption className="sr-only">Users</caption>
                   <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">
@@ -207,59 +208,18 @@ export default async function UsersPage({
               </div>
 
               {meta.total_pages > 1 ? (
-                <nav
-                  aria-label="Pagination"
-                  className="flex items-center justify-between gap-3"
-                >
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-[13px] text-muted-foreground tabular-nums">
                     {meta.offset + 1}–{meta.offset + users.length} of{" "}
                     {meta.total}
                   </p>
-                  <div className="flex gap-2">
-                    {meta.page > 1 ? (
-                      <Link
-                        href={href(q, role, meta.page - 1)}
-                        className={buttonVariants({
-                          variant: "outline",
-                          size: "sm",
-                        })}
-                      >
-                        Previous
-                      </Link>
-                    ) : (
-                      <span
-                        aria-disabled="true"
-                        className={cn(
-                          buttonVariants({ variant: "outline", size: "sm" }),
-                          "opacity-50",
-                        )}
-                      >
-                        Previous
-                      </span>
-                    )}
-                    {meta.page < meta.total_pages ? (
-                      <Link
-                        href={href(q, role, meta.page + 1)}
-                        className={buttonVariants({
-                          variant: "outline",
-                          size: "sm",
-                        })}
-                      >
-                        Next
-                      </Link>
-                    ) : (
-                      <span
-                        aria-disabled="true"
-                        className={cn(
-                          buttonVariants({ variant: "outline", size: "sm" }),
-                          "opacity-50",
-                        )}
-                      >
-                        Next
-                      </span>
-                    )}
-                  </div>
-                </nav>
+                  <Pager
+                    page={meta.page}
+                    totalPages={meta.total_pages}
+                    href={(p) => href(q, role, p)}
+                    label="User pages"
+                  />
+                </div>
               ) : null}
             </section>
           )}

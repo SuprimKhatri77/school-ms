@@ -11,6 +11,10 @@
   --font-sans:
     var(--font-plex-sans), var(--font-plex-devanagari), ui-sans-serif,
     system-ui, sans-serif;
+  /* The public website's headings only (the variable is set in its layout). */
+  --font-serif:
+    var(--font-plex-serif), var(--font-plex-devanagari), ui-serif, Georgia,
+    serif;
   /* Codes and identifiers only, never as a look. */
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -36,6 +40,9 @@
   --color-tint: var(--tint);
   --color-panel: var(--panel);
   --color-link: var(--link);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted: var(--deep-muted);
   --color-hi: var(--hi);
   --color-hi-bg: var(--hi-bg);
   --color-hi-fg: var(--hi-fg);
@@ -71,36 +78,39 @@
 }
 
 /*
- * Deep teal and coral (the design direction in .claude/design/direction.md).
- * Teal does the work: buttons, links, focus, selection. Coral only marks
- * "now": today, the current year, an unsaved change. Dark mode uses neutral
- * greys, never blue-tinted ones. Status colours (ok, warn, bad) are reserved
- * for state and always come with a word or an icon.
+ * Stone blue and sand, with a Watermelon UI finish (ui.watermelon.sh): neutral
+ * greys, the sidebar's grey as a frame around the page, pillowy buttons and
+ * inset wells. The same stone blue and sand as the public site, so the app and
+ * the website match. Stone blue does the work: buttons, links, focus,
+ * selection. Sand only marks "now": today, the current year, an unsaved
+ * change. Dark mode uses neutral greys, never blue-tinted ones, and a light
+ * stone blue with dark text on it. Status colours (ok, warn, bad) are
+ * reserved for state and always come with a word or an icon.
  */
 :root {
   --background: #ffffff;
-  --foreground: #10201f;
+  --foreground: #16191d;
   --card: #ffffff;
-  --card-foreground: #10201f;
+  --card-foreground: #16191d;
   --popover: #ffffff;
-  --popover-foreground: #10201f;
-  --primary: #0c5e5b;
+  --popover-foreground: #16191d;
+  --primary: #4f667c;
   --primary-foreground: #ffffff;
-  --secondary: #eaf2f1;
-  --secondary-foreground: #10201f;
-  --muted: #f1f6f6;
-  --muted-foreground: #526665;
-  --accent: #eaf2f1;
-  --accent-foreground: #10201f;
-  --hover: #eaf2f1;
-  --selected: #dff0ee;
-  --tint: #f1f6f6;
+  --secondary: #eef1f4;
+  --secondary-foreground: #16191d;
+  --muted: #f4f5f6;
+  --muted-foreground: #5d646c;
+  --accent: #eef1f4;
+  --accent-foreground: #16191d;
+  --hover: #f0f2f4;
+  --selected: #e6ebf0;
+  --tint: #f4f5f6;
   /* Settings sections: quieter than tint, so white fields still read. */
-  --panel: #f8fafa;
-  --link: #0c6b67;
-  --hi: #d4553c;
-  --hi-bg: #fde9e4;
-  --hi-fg: #9c3522;
+  --panel: #f8f9fa;
+  --link: #46607a;
+  --hi: #c9a27c;
+  --hi-bg: #f6efe6;
+  --hi-fg: #8a6845;
   --destructive: #b1241c;
   --ok: #11663a;
   --ok-bg: #e3f4e9;
@@ -111,52 +121,75 @@
   --bad: #b1241c;
   --bad-bg: #fcebea;
   --bad-mark: #d2453b;
-  --border: #e0e8e8;
-  --border-strong: #c9d6d6;
-  --input: #c9d6d6;
+  --border: #e6e8ea;
+  --border-strong: #d0d4d8;
+  --input: #d0d4d8;
   --field: #ffffff;
-  --ring: #0c6b67;
+  --ring: #46607a;
   /* Chart series, in this order, never cycled (checked for colour blindness). */
   --chart-1: #00918a;
   --chart-2: #b8860b;
   --chart-3: #3b6fc4;
   --chart-4: #e0674f;
-  --sidebar: #f3f7f7;
-  --sidebar-foreground: #10201f;
-  --sidebar-muted: #526665;
-  --sidebar-primary: #0c5e5b;
+  /* The frame around the page, and the raised chip for the current page. */
+  --sidebar: #f4f5f6;
+  --sidebar-foreground: #16191d;
+  --sidebar-muted: #5d646c;
+  --sidebar-primary: #4f667c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #dff0ee;
-  --sidebar-accent-foreground: #10201f;
-  --sidebar-border: #e0e8e8;
-  --sidebar-ring: #0c6b67;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #16191d;
+  --sidebar-border: #e6e8ea;
+  --sidebar-ring: #46607a;
+  /* The public site's footer and its one dark band. */
+  --deep: #27313b;
+  --deep-foreground: #ffffff;
+  --deep-muted: #bcc5cf;
   --skeleton: #ececee;
   --shimmer: #f7f7f8;
+  /*
+   * Watermelon's shadows. Pillow: light from the top, shade from the bottom,
+   * a soft lift. Raised: a hairline ring with a white top edge (quiet
+   * buttons, the current page, cards). Well: pressed into the surface
+   * (search, segmented tracks).
+   */
+  --shadow-pillow:
+    inset 0 2px 4px 0 rgb(255 255 255 / 0.4),
+    inset 0 -2px 4px 0 rgb(0 0 0 / 0.2), 0 4px 16px -2px rgb(0 0 0 / 0.14),
+    0 2px 8px -2px rgb(0 0 0 / 0.12);
+  --shadow-raised:
+    inset 0 1px 0 0 rgb(255 255 255), 0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
+  --shadow-well:
+    inset 0 1px 2px rgb(0 0 0 / 0.07), inset 0 -1px 0 rgb(255 255 255 / 0.9);
+  --shadow-sheet:
+    0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06),
+    0 2px 6px 0 rgb(0 0 0 / 0.04);
 }
 
 .dark {
-  --background: #111414;
-  --foreground: #e3eceb;
-  --card: #111414;
-  --card-foreground: #e3eceb;
-  --popover: #171b1b;
-  --popover-foreground: #e3eceb;
-  --primary: #2fb0a8;
-  --primary-foreground: #031917;
-  --secondary: #1b2121;
-  --secondary-foreground: #e3eceb;
-  --muted: #181d1d;
-  --muted-foreground: #95a6a5;
-  --accent: #1b2121;
-  --accent-foreground: #e3eceb;
-  --hover: #1b2121;
-  --selected: #133331;
-  --tint: #181d1d;
-  --panel: #161a1a;
-  --link: #55c9c1;
-  --hi: #ec7a60;
-  --hi-bg: #36190f;
-  --hi-fg: #f59a84;
+  --background: #121212;
+  --foreground: #ececec;
+  --card: #121212;
+  --card-foreground: #ececec;
+  --popover: #1a1a1a;
+  --popover-foreground: #ececec;
+  --primary: #9db0c3;
+  --primary-foreground: #10161c;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #ececec;
+  --muted: #191919;
+  --muted-foreground: #a0a0a0;
+  --accent: #1f1f1f;
+  --accent-foreground: #ececec;
+  --hover: #1e1e1e;
+  --selected: #232a31;
+  --tint: #181818;
+  --panel: #161616;
+  --link: #a9bccf;
+  --hi: #d4b08c;
+  --hi-bg: #2e2418;
+  --hi-fg: #e0c2a2;
   --destructive: #ff8f86;
   --ok: #6ad49a;
   --ok-bg: #0f2a1b;
@@ -167,26 +200,38 @@
   --bad: #ff8f86;
   --bad-bg: #351715;
   --bad-mark: #e5584d;
-  --border: #232a2a;
-  --border-strong: #323c3c;
-  --input: #323c3c;
-  --field: #131717;
-  --ring: #55c9c1;
+  --border: #262626;
+  --border-strong: #363636;
+  --input: #363636;
+  --field: #161616;
+  --ring: #a9bccf;
   --chart-1: #13a097;
   --chart-2: #b8861a;
   --chart-3: #4f85d6;
   --chart-4: #d86a55;
-  --sidebar: #151919;
-  --sidebar-foreground: #e3eceb;
-  --sidebar-muted: #95a6a5;
-  --sidebar-primary: #2fb0a8;
-  --sidebar-primary-foreground: #031917;
-  --sidebar-accent: #133331;
-  --sidebar-accent-foreground: #e3eceb;
-  --sidebar-border: #232a2a;
-  --sidebar-ring: #55c9c1;
+  --sidebar: #0b0b0b;
+  --sidebar-foreground: #ececec;
+  --sidebar-muted: #a0a0a0;
+  --sidebar-primary: #9db0c3;
+  --sidebar-primary-foreground: #10161c;
+  --sidebar-accent: #1c1c1c;
+  --sidebar-accent-foreground: #ececec;
+  --sidebar-border: #1f1f1f;
+  --sidebar-ring: #a9bccf;
+  --deep: #0e1114;
+  --deep-foreground: #ececec;
+  --deep-muted: #a3adb8;
   --skeleton: #1c1d1e;
   --shimmer: #28292b;
+  --shadow-pillow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.45),
+    inset 0 -2px 4px 0 rgb(0 0 0 / 0.25), 0 4px 14px -2px rgb(0 0 0 / 0.5);
+  --shadow-raised:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 2px 4px 0 rgb(0 0 0 / 0.4);
+  --shadow-well:
+    inset 0 1px 2px rgb(0 0 0 / 0.6), inset 0 -1px 0 rgb(255 255 255 / 0.04);
+  --shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.06), 0 2px 8px rgb(0 0 0 / 0.4);
 }
 
 @layer base {
@@ -246,6 +291,15 @@
 @keyframes shimmer {
   to {
     transform: translateX(100%);
+  }
+}
+
+/* A label that changes (delete → "Delete?") blurs in from slightly smaller. */
+@keyframes label-swap {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    scale: 0.85;
   }
 }
 
@@ -323,63 +377,263 @@
 }
 
 /*
- * Glossy buttons: a soft top-to-bottom sheen, a light line along the top
- * edge and a darker rim, so a button reads as something to press. Pressing
- * flattens it. Kept subtle: no glow, no bright gradient.
+ * Pillow buttons (Watermelon UI): light from the top, shade from the bottom
+ * and a soft lift, so a button reads as something to press. Pressing pushes
+ * it in. The quiet one is a raised white chip with a hairline ring.
  */
 @utility gloss-primary {
-  background-image: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--primary) 84%, white) 0%,
-    var(--primary) 60%,
-    color-mix(in oklab, var(--primary) 92%, black) 100%
-  );
-  /* The rim is the border itself, so no page colour shows between the two. */
-  border-color: color-mix(in oklab, var(--primary) 78%, black);
-  background-clip: border-box;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.24),
-    inset 0 -1px 0 rgb(0 0 0 / 0.1),
-    0 1px 2px rgb(0 0 0 / 0.16);
+  border-color: transparent;
+  box-shadow: var(--shadow-pillow);
 
   &:hover {
-    filter: brightness(1.06);
+    filter: brightness(1.07);
   }
   &:active {
     filter: none;
-    background-image: linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--primary) 92%, black),
-      var(--primary)
-    );
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.28);
   }
 }
 
 @utility gloss-quiet {
+  border-color: transparent;
   background-image: linear-gradient(
     to bottom,
     var(--field),
-    color-mix(in oklab, var(--field) 95%, var(--foreground))
+    color-mix(in oklab, var(--field) 96%, var(--foreground))
   );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 1px 2px rgb(0 0 0 / 0.06);
+  box-shadow: var(--shadow-raised);
 
-  .dark & {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.05),
-      0 1px 2px rgb(0 0 0 / 0.3);
-  }
   &:hover {
     background-image: linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--field) 97%, var(--foreground)),
-      color-mix(in oklab, var(--field) 92%, var(--foreground))
+      color-mix(in oklab, var(--field) 98%, var(--foreground)),
+      color-mix(in oklab, var(--field) 93%, var(--foreground))
     );
   }
   &:active {
     background-image: none;
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+    box-shadow:
+      inset 0 1px 2px rgb(0 0 0 / 0.1),
+      0 0 0 1px rgb(0 0 0 / 0.06);
   }
+}
+
+/* Raised: the current page in the sidebar, cards that sit on a grey frame. */
+@utility raised {
+  background-color: var(--sidebar-accent);
+  box-shadow: var(--shadow-raised);
+}
+
+/* Pressed into the surface: search fields, the track of segmented tabs. */
+@utility inset-well {
+  background-color: var(--muted);
+  box-shadow: var(--shadow-well);
+}
+
+/*
+ * A table (or any list) in a frame: a grey rim around a white sheet, with a
+ * hairline where the two meet. One element, so a table's scroll wrapper can
+ * take it as it is. The sheet's corners follow from the rim (18 - 5 = 13px).
+ */
+@utility table-frame {
+  border: 5px solid var(--muted);
+  border-radius: 18px;
+  background-color: var(--card);
+  box-shadow:
+    0 0 0 1px var(--border),
+    inset 0 0 0 1px var(--border);
+}
+
+/*
+ * The public website. Its content sits in a centred column (bands of colour
+ * and photos may run the full width behind it); the header's height is
+ * shared with the menu panel that opens under it.
+ */
+:root {
+  --site-header-height: 72px;
+  --site-max: 1280px;
+}
+
+@utility site-wrap {
+  width: 100%;
+  max-width: calc(var(--site-max) + 2 * clamp(20px, 4vw, 48px));
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/*
+ * A tile cut into a photo's bottom-left corner (the home page hero). The
+ * photo keeps rounded corners where it meets the tile: concave corners drawn
+ * in the page colour above the tile and to its right. The photo's own radius
+ * must match --site-notch.
+ */
+:root {
+  --site-notch: 16px;
+}
+
+/* In the components layer so utilities (md:absolute) can override it. */
+@layer components {
+  .site-notch {
+    position: relative;
+    background: var(--background);
+    border-top-right-radius: var(--site-notch);
+  }
+
+  .site-notch::before,
+  .site-notch::after {
+    content: "";
+    position: absolute;
+    width: var(--site-notch);
+    height: var(--site-notch);
+    background: radial-gradient(
+      circle at 100% 0,
+      transparent calc(var(--site-notch) - 0.5px),
+      var(--background) var(--site-notch)
+    );
+    pointer-events: none;
+  }
+
+  .site-notch::before {
+    left: 0;
+    bottom: 100%;
+  }
+
+  .site-notch::after {
+    left: 100%;
+    bottom: 0;
+  }
+
+  /* Rises in once, e.g. list items after a tab switch (stagger with animation-delay). */
+  .site-rise {
+    animation: site-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /*
+   * Rises in as it scrolls into view, driven by the scroll itself (no
+   * JavaScript, so nothing waits on hydration). Browsers without scroll-driven
+   * animations show it as is.
+   */
+  @supports (animation-timeline: view()) {
+    .site-reveal {
+      animation: site-reveal linear both;
+      animation-timeline: view();
+      /* A fixed distance, so tall blocks (long tables) don't stay faded. */
+      animation-range: entry 0% entry 180px;
+    }
+  }
+
+  /*
+   * A short sand light that runs round the rim of a button, for the header's
+   * Apply while admissions are open. The ring is a spinning conic gradient
+   * masked down to the border's width, so the button's own fill stays as is.
+   */
+  .site-beam {
+    position: relative;
+  }
+  .site-beam::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--site-beam-angle),
+      transparent 0deg 230deg,
+      color-mix(in oklab, var(--hi) 60%, transparent) 285deg,
+      #fff4e6 318deg,
+      var(--hi) 334deg,
+      transparent 360deg
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: site-beam 3.2s linear infinite;
+    pointer-events: none;
+  }
+
+  /* A small dot that breathes, for "open now". */
+  .site-live {
+    animation: site-live 2.4s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce), print {
+    .site-rise,
+    .site-reveal,
+    .site-beam::before,
+    .site-live {
+      animation: none;
+    }
+  }
+}
+
+@property --site-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes site-beam {
+  to {
+    --site-beam-angle: 360deg;
+  }
+}
+
+@keyframes site-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes site-live {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@keyframes site-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes site-reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+/*
+ * The public website's palette, "stone blue and sand" (chosen 2026-12-18):
+ * a dusty blue-grey for actions, links and the footer, sand for the one
+ * highlight (dates, "Important"). Always light. The dashboard keeps teal and
+ * coral. Set on the site's layout, and on <body> while a site page is open so
+ * menus and dialogs, which render outside the layout, match.
+ */
+.site-theme {
+  --background: #ffffff;
+  --foreground: #1c2127;
+  --muted-foreground: #5b6168;
+  --primary: #4f667c;
+  --primary-foreground: #ffffff;
+  --link: #46607a;
+  --ring: #46607a;
+  --hover: #eef1f4;
+  --selected: #e4eaf0;
+  --tint: #f2f3f2;
+  --border: #e1e3e2;
+  --border-strong: #cdd2d1;
+  --input: #cdd2d1;
+  --hi: #c9a27c;
+  --hi-bg: #f6efe6;
+  --hi-fg: #8a6845;
+  --deep: #27313b;
+  --deep-foreground: #ffffff;
+  --deep-muted: #bcc5cf;
 }
