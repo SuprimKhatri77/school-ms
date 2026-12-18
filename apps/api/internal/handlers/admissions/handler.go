@@ -15,6 +15,7 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/config"
 	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/ratelimit"
+	"github.com/suprimkhatri77/school-ms/api/internal/session"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
 )
 
@@ -26,6 +27,9 @@ type Handler struct {
 	// configured, and then uploads and links answer 503.
 	Files   FileStore
 	Limiter ratelimit.Limiter
+	// Revoker signs an accepted applicant's tokens out, so the student role
+	// applies at once.
+	Revoker session.TokenRevoker
 	Config  *config.Config
 	uploads *uploadGate
 }
@@ -37,8 +41,11 @@ type JobRunner interface {
 
 // NewHandler builds the handler. Pass files as a nil interface, not a nil
 // *cloudinary.Client, when there is no storage.
-func NewHandler(store *Store, mailer email.Mailer, jobs JobRunner, files FileStore, limiter ratelimit.Limiter, cfg *config.Config) *Handler {
-	return &Handler{Store: store, Mailer: mailer, Jobs: jobs, Files: files, Limiter: limiter, Config: cfg, uploads: newUploadGate()}
+func NewHandler(store *Store, mailer email.Mailer, jobs JobRunner, files FileStore, limiter ratelimit.Limiter, revoker session.TokenRevoker, cfg *config.Config) *Handler {
+	return &Handler{
+		Store: store, Mailer: mailer, Jobs: jobs, Files: files, Limiter: limiter, Revoker: revoker, Config: cfg,
+		uploads: newUploadGate(),
+	}
 }
 
 // pathID reads the :id path parameter, answering 400 if it isn't a UUID.

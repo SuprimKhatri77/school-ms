@@ -7,6 +7,14 @@ import {
   AdmissionRoundListResponse,
   SetRoundFormBody,
 } from "../../schemas/admissions/rounds.ts";
+import {
+  AcceptApplicationBody,
+  AddApplicationNoteBody,
+  DecideApplicationBody,
+  StaffApplicationDetailResponse,
+  StaffApplicationListResponse,
+} from "../../schemas/admissions/review.ts";
+import { DocumentLinkResponse } from "../../schemas/admissions/applications.ts";
 import { errorResponse } from "../shared.ts";
 import {
   adminErrors,
@@ -83,13 +91,13 @@ export function registerAdmissionPaths() {
     tags,
     summary: "Update an admission round",
     description:
-      "Replaces the round's details; description and seats left out are cleared. Once people have applied, the level, year and term can't change. The form has its own endpoint. Admins only.",
+      "Replaces the round's details; description and seats left out are cleared. Once people have applied, the level, year and term can't change, and seats can't be fewer than the applicants already accepted (a field error on seats, code SEATS_TAKEN). The form has its own endpoint. Admins only.",
     security,
     request: { params: roundParams, body: jsonBody(AdmissionRoundBody) },
     responses: {
       200: jsonResponse(AdmissionRoundDetailResponse, "Round updated"),
       400: errorResponse(
-        "Invalid ID or body; INVALID_DATES; TERM_MISMATCH; INVALID_REFERENCE",
+        "Invalid ID or body; INVALID_DATES; TERM_MISMATCH; INVALID_REFERENCE; seats below the accepted count",
       ),
       404: errorResponse("NOT_FOUND"),
       409: errorResponse(
@@ -169,6 +177,159 @@ export function registerAdmissionPaths() {
       404: errorResponse("NOT_FOUND"),
       409: errorResponse(
         "FORM_LOCKED: someone has applied, so the form can't change any more",
+      ),
+      ...adminErrors,
+    },
+  });
+
+  registerReviewPaths();
+}
+
+const applicationParams = idParam("Application");
+const staffDocumentParams = z.object({
+  id: z.uuid().openapi({ description: "Application ID" }),
+  documentId: z
+    .uuid()
+    .openapi({ description: "ID of a document on the round's form" }),
+});
+const notSubmitted =
+  "NOT_FOUND: no such application, or it is still a draft (drafts are the applicant's own)";
+
+function registerReviewPaths() {
+  registry.registerPath({
+    method: "get",
+    path: "/api/v1/admin/applications",
+    tags,
+    summary: "List applications to review",
+    description:
+      "A page of submitted applications, the longest waiting first. Drafts are never listed. round_id and status are optional. Admins only.",
+    security,
+    request: {
+      query: z.object({
+        round_id: z.uuid().optional(),
+        status: z
+          .enum([
+            "submitted",
+            "shortlisted",
+            "waitlisted",
+            "accepted",
+            "rejected",
+            "withdrawn",
+          ])
+          .optional(),
+        page: z.coerce.number().int().min(1).max(1000).optional(),
+        limit: z.coerce.number().int().min(1).max(100).optional(),
+      }),
+    },
+    responses: {
+      200: jsonResponse(StaffApplicationListResponse, "A page of applications"),
+      400: errorResponse("Invalid query parameters"),
+      ...adminErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "get",
+    path: "/api/v1/admin/applications/{id}",
+    tags,
+    summary: "Get an application to review",
+    description:
+      "The application with its answers, documents, every step and staff note, the enrollment once accepted, and the decisions open to it now. Admins only.",
+    security,
+    request: { params: applicationParams },
+    responses: {
+      200: jsonResponse(StaffApplicationDetailResponse, "The application"),
+      400: errorResponse("Invalid application ID"),
+      404: errorResponse(notSubmitted),
+      ...adminErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "get",
+    path: "/api/v1/admin/applications/{id}/documents/{documentId}/link",
+    tags,
+    summary: "Get a link to an applicant's document",
+    description:
+      "A signed link to the file uploaded for the document, which works for 5 minutes. Open it right away rather than storing it. Admins only.",
+    security,
+    request: { params: staffDocumentParams },
+    responses: {
+      200: jsonResponse(DocumentLinkResponse, "The link"),
+      400: errorResponse("Invalid ID"),
+      404: errorResponse(
+        "NOT_FOUND: no such submitted application, or no file is uploaded for the document",
+      ),
+      503: errorResponse(
+        "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+      ),
+      ...adminErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "post",
+    path: "/api/v1/admin/applications/{id}/notes",
+    tags,
+    summary: "Add a staff note to an application",
+    description:
+      "Records a note in the application's history. Applicants never see notes, in the app or in emails. Admins only.",
+    security,
+    request: {
+      params: applicationParams,
+      body: jsonBody(AddApplicationNoteBody),
+    },
+    responses: {
+      201: jsonResponse(StaffApplicationDetailResponse, "Note added"),
+      400: errorResponse("Invalid ID or body; a blank note"),
+      404: errorResponse(notSubmitted),
+      ...adminErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "post",
+    path: "/api/v1/admin/applications/{id}/decision",
+    tags,
+    summary: "Shortlist, waitlist or reject an application",
+    description:
+      "A submitted application can be shortlisted, waitlisted or rejected; a shortlisted one waitlisted or rejected; a waitlisted one shortlisted or rejected. Rejecting is final. The note, if any, is for staff only. The applicant is emailed. Admins only.",
+    security,
+    request: {
+      params: applicationParams,
+      body: jsonBody(DecideApplicationBody),
+    },
+    responses: {
+      200: jsonResponse(StaffApplicationDetailResponse, "Decision recorded"),
+      400: errorResponse("Invalid ID or body"),
+      404: errorResponse(notSubmitted),
+      409: errorResponse(
+        "APPLICATION_LOCKED: the decision isn't open to it (already in that status, a final decision, or withdrawn)",
+      ),
+      ...adminErrors,
+    },
+  });
+
+  registry.registerPath({
+    method: "post",
+    path: "/api/v1/admin/applications/{id}/accept",
+    tags,
+    summary: "Accept an application into a section",
+    description:
+      "In one step: checks the round has a free seat and the section has room, makes the applicant's account a student, and enrolls it in the section (a section of the round's level, year and term), from today or from the first day of the section's term or year if that is later. The applicant's current sign-ins pick up the new role on their next request, and they are emailed. Submitted, shortlisted and waitlisted applications can be accepted. Admins only.",
+    security,
+    request: {
+      params: applicationParams,
+      body: jsonBody(AcceptApplicationBody),
+    },
+    responses: {
+      200: jsonResponse(StaffApplicationDetailResponse, "Application accepted"),
+      400: errorResponse(
+        "Invalid ID or body; a section that doesn't exist (field section_id); SECTION_NOT_IN_ROUND",
+      ),
+      404: errorResponse(notSubmitted),
+      409: errorResponse(
+        "APPLICATION_LOCKED; ROUND_FULL: every seat is taken; SECTION_FULL; ALREADY_ENROLLED: the student is already in a section of the program for the period; ALREADY_EXISTS: the roll number is taken in the section",
       ),
       ...adminErrors,
     },

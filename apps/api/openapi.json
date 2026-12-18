@@ -299,6 +299,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -398,6 +401,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -546,6 +552,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -694,6 +703,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -900,6 +912,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1107,6 +1122,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1379,6 +1397,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1619,6 +1640,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -1874,6 +1898,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2114,6 +2141,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2274,6 +2304,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2516,6 +2549,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2615,6 +2651,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2793,6 +2832,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -2959,6 +3001,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -3377,6 +3422,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -3563,6 +3611,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -3747,6 +3798,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4033,6 +4087,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4483,6 +4540,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4651,6 +4711,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -4868,6 +4931,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5111,6 +5177,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5246,6 +5315,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5565,6 +5637,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -5860,6 +5935,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -6412,6 +6490,997 @@
           ]
         }
       },
+      "StaffApplicationListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "number"
+              },
+              "page": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "total_pages": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "total",
+              "page",
+              "limit",
+              "total_pages",
+              "offset"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "submitted",
+                    "shortlisted",
+                    "waitlisted",
+                    "accepted",
+                    "rejected",
+                    "withdrawn"
+                  ]
+                },
+                "student_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "applicant": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "email"
+                  ]
+                },
+                "round": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "submitted_at": {
+                  "type": "string",
+                  "nullable": true,
+                  "format": "date-time"
+                },
+                "decided_at": {
+                  "type": "string",
+                  "nullable": true,
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "status",
+                "student_name",
+                "applicant",
+                "round",
+                "submitted_at",
+                "decided_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "meta",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Applications",
+          "data": [
+            {
+              "id": "5d6e7f80-9a1b-4c2d-8e3f-4a5b6c7d8e9f",
+              "status": "submitted",
+              "student_name": "Sam Lovelace",
+              "applicant": {
+                "name": "Ada Lovelace",
+                "email": "ada@example.com"
+              },
+              "round": {
+                "id": "9c0d1e2f-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+                "name": "Grade 1 intake 2026/27"
+              },
+              "submitted_at": "2026-03-20T09:30:00Z",
+              "decided_at": null
+            }
+          ],
+          "meta": {
+            "page": 1,
+            "limit": 20,
+            "total": 1,
+            "total_pages": 1,
+            "offset": 0
+          }
+        }
+      },
+      "StaffApplicationDetailResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "submitted",
+                  "shortlisted",
+                  "waitlisted",
+                  "accepted",
+                  "rejected",
+                  "withdrawn"
+                ]
+              },
+              "student_name": {
+                "type": "string",
+                "nullable": true
+              },
+              "date_of_birth": {
+                "type": "string",
+                "nullable": true,
+                "format": "date"
+              },
+              "guardian_name": {
+                "type": "string",
+                "nullable": true
+              },
+              "guardian_phone": {
+                "type": "string",
+                "nullable": true
+              },
+              "address": {
+                "type": "string",
+                "nullable": true
+              },
+              "answers": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "help": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "long_text",
+                        "number",
+                        "date",
+                        "choice",
+                        "yes_no"
+                      ]
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "required": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "help",
+                    "kind",
+                    "options",
+                    "required"
+                  ]
+                }
+              },
+              "documents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "help": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "file": {
+                      "type": "object",
+                      "nullable": true,
+                      "properties": {
+                        "file_name": {
+                          "type": "string"
+                        },
+                        "content_type": {
+                          "type": "string",
+                          "enum": [
+                            "application/pdf",
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp"
+                          ]
+                        },
+                        "size_bytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true
+                        },
+                        "uploaded_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "file_name",
+                        "content_type",
+                        "size_bytes",
+                        "uploaded_at"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "help",
+                    "required",
+                    "file"
+                  ]
+                }
+              },
+              "submitted_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "decided_at": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "applicant": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email"
+                ]
+              },
+              "round": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "program": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  },
+                  "level": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  },
+                  "year": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  },
+                  "term": {
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  },
+                  "seats": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "accepted": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "program",
+                  "level",
+                  "year",
+                  "term",
+                  "seats",
+                  "accepted"
+                ]
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "submitted",
+                        "shortlisted",
+                        "waitlisted",
+                        "accepted",
+                        "rejected",
+                        "withdrawn",
+                        "note"
+                      ]
+                    },
+                    "note": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "actor_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "note",
+                    "actor_name",
+                    "created_at"
+                  ]
+                }
+              },
+              "enrollment": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "section": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "section"
+                ]
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "shortlisted",
+                    "waitlisted",
+                    "rejected",
+                    "accepted"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "student_name",
+              "date_of_birth",
+              "guardian_name",
+              "guardian_phone",
+              "address",
+              "answers",
+              "fields",
+              "documents",
+              "submitted_at",
+              "decided_at",
+              "updated_at",
+              "applicant",
+              "round",
+              "events",
+              "enrollment",
+              "decisions"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Application",
+          "data": {
+            "id": "5d6e7f80-9a1b-4c2d-8e3f-4a5b6c7d8e9f",
+            "status": "shortlisted",
+            "student_name": "Sam Lovelace",
+            "date_of_birth": "2019-05-05",
+            "guardian_name": "Ada Lovelace",
+            "guardian_phone": "+977 1 555 1234",
+            "address": "Kathmandu",
+            "answers": {
+              "a0b1c2d3-e4f5-4a6b-8c7d-8e9f0a1b2c3d": "Sunrise School"
+            },
+            "fields": [
+              {
+                "id": "a0b1c2d3-e4f5-4a6b-8c7d-8e9f0a1b2c3d",
+                "label": "Previous school",
+                "help": null,
+                "kind": "text",
+                "options": [],
+                "required": true
+              }
+            ],
+            "documents": [
+              {
+                "id": "c2d3e4f5-a6b7-4c8d-8e9f-0a1b2c3d4e5f",
+                "name": "Birth certificate",
+                "help": null,
+                "required": true,
+                "file": {
+                  "file_name": "Birth certificate.pdf",
+                  "content_type": "application/pdf",
+                  "size_bytes": 482113,
+                  "uploaded_at": "2026-03-20T09:12:00Z"
+                }
+              }
+            ],
+            "submitted_at": "2026-03-20T09:30:00Z",
+            "decided_at": null,
+            "updated_at": "2026-03-22T10:00:00Z",
+            "applicant": {
+              "name": "Ada Lovelace",
+              "email": "ada@example.com"
+            },
+            "round": {
+              "id": "9c0d1e2f-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+              "title": "Grade 1 intake 2026/27",
+              "program": {
+                "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+                "name": "School (Nursery–Grade 12)"
+              },
+              "level": {
+                "id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+                "name": "Grade 1"
+              },
+              "year": {
+                "id": "3c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f",
+                "name": "2026/27"
+              },
+              "term": null,
+              "seats": 40,
+              "accepted": 12
+            },
+            "events": [
+              {
+                "action": "submitted",
+                "note": null,
+                "actor_name": "Ada Lovelace",
+                "created_at": "2026-03-20T09:30:00Z"
+              },
+              {
+                "action": "shortlisted",
+                "note": "Strong interview",
+                "actor_name": "Office admin",
+                "created_at": "2026-03-22T10:00:00Z"
+              }
+            ],
+            "enrollment": null,
+            "decisions": [
+              "waitlisted",
+              "rejected",
+              "accepted"
+            ]
+          }
+        }
+      },
+      "DocumentLinkResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "VALIDATION_FAILED",
+              "UNAUTHORIZED",
+              "INVALID_PAGE_PARAMETER",
+              "INVALID_ID_FORMAT",
+              "INVALID_QUERY_PARAM",
+              "PAGE_NOT_FOUND",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "PAYLOAD_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "INVALID_CREDENTIALS",
+              "INVALID_EMAIL",
+              "INVALID_PASSWORD",
+              "INVALID_TOKEN",
+              "TOKEN_EXPIRED",
+              "TOKEN_NOT_PROVIDED",
+              "FORBIDDEN",
+              "USER_NOT_FOUND",
+              "USER_ALREADY_EXISTS",
+              "ROLE_CHANGE_FORBIDDEN",
+              "LAST_SUPERADMIN",
+              "IMPERSONATION_READ_ONLY",
+              "IMPERSONATION_NOT_ALLOWED",
+              "NOT_IMPERSONATING",
+              "PERMISSION_REQUIRES_ADMIN",
+              "NOT_FOUND",
+              "ALREADY_EXISTS",
+              "IN_USE",
+              "INVALID_REFERENCE",
+              "INSTITUTION_NOT_CONFIGURED",
+              "INVALID_DATES",
+              "DATES_OVERLAP",
+              "DATES_OUTSIDE_YEAR",
+              "TERM_MISMATCH",
+              "ADVANCES_BY_LOCKED",
+              "NOT_A_TEACHER",
+              "NOT_A_STUDENT",
+              "SECTION_FULL",
+              "ALREADY_ENROLLED",
+              "ROUND_PERIOD_LOCKED",
+              "FORM_LOCKED",
+              "ROUND_NOT_OPEN",
+              "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
+              "STORAGE_UNAVAILABLE",
+              "INVALID_RESET_TOKEN",
+              "EMAIL_NOT_VERIFIED",
+              "INVALID_VERIFICATION_TOKEN"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "meta": {
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "url",
+              "expires_at"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "example": {
+          "success": true,
+          "message": "Document link",
+          "data": {
+            "url": "https://api.cloudinary.com/v1_1/demo/image/download?public_id=...&expires_at=1774000000&signature=...",
+            "expires_at": "2026-03-20T09:35:00Z"
+          }
+        }
+      },
+      "AddApplicationNoteBody": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "example": {
+          "note": "Called the guardian about the birth certificate."
+        }
+      },
+      "DecideApplicationBody": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "shortlisted",
+              "waitlisted",
+              "rejected"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "example": {
+          "decision": "shortlisted",
+          "note": "Strong interview"
+        }
+      },
+      "AcceptApplicationBody": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "roll_number": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "section_id"
+        ],
+        "example": {
+          "section_id": "4d5e6f7a-8b9c-4d0e-9f1a-3b4c5d6e7f8a",
+          "roll_number": "12"
+        }
+      },
       "PublicAdmissionRoundListResponse": {
         "type": "object",
         "properties": {
@@ -6471,6 +7540,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -6688,6 +7760,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -7006,6 +8081,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -7500,6 +8578,9 @@
               "FORM_LOCKED",
               "ROUND_NOT_OPEN",
               "APPLICATION_LOCKED",
+              "ROUND_FULL",
+              "SECTION_NOT_IN_ROUND",
+              "SEATS_TAKEN",
               "STORAGE_UNAVAILABLE",
               "INVALID_RESET_TOKEN",
               "EMAIL_NOT_VERIFIED",
@@ -7775,127 +8856,6 @@
         "required": [
           "file"
         ]
-      },
-      "DocumentLinkResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "message": {
-            "type": "string"
-          },
-          "code": {
-            "type": "string",
-            "enum": [
-              "INTERNAL_SERVER_ERROR",
-              "VALIDATION_FAILED",
-              "UNAUTHORIZED",
-              "INVALID_PAGE_PARAMETER",
-              "INVALID_ID_FORMAT",
-              "INVALID_QUERY_PARAM",
-              "PAGE_NOT_FOUND",
-              "RATE_LIMITED",
-              "SERVICE_UNAVAILABLE",
-              "PAYLOAD_TOO_LARGE",
-              "UNSUPPORTED_MEDIA_TYPE",
-              "INVALID_CREDENTIALS",
-              "INVALID_EMAIL",
-              "INVALID_PASSWORD",
-              "INVALID_TOKEN",
-              "TOKEN_EXPIRED",
-              "TOKEN_NOT_PROVIDED",
-              "FORBIDDEN",
-              "USER_NOT_FOUND",
-              "USER_ALREADY_EXISTS",
-              "ROLE_CHANGE_FORBIDDEN",
-              "LAST_SUPERADMIN",
-              "IMPERSONATION_READ_ONLY",
-              "IMPERSONATION_NOT_ALLOWED",
-              "NOT_IMPERSONATING",
-              "PERMISSION_REQUIRES_ADMIN",
-              "NOT_FOUND",
-              "ALREADY_EXISTS",
-              "IN_USE",
-              "INVALID_REFERENCE",
-              "INSTITUTION_NOT_CONFIGURED",
-              "INVALID_DATES",
-              "DATES_OVERLAP",
-              "DATES_OUTSIDE_YEAR",
-              "TERM_MISMATCH",
-              "ADVANCES_BY_LOCKED",
-              "NOT_A_TEACHER",
-              "NOT_A_STUDENT",
-              "SECTION_FULL",
-              "ALREADY_ENROLLED",
-              "ROUND_PERIOD_LOCKED",
-              "FORM_LOCKED",
-              "ROUND_NOT_OPEN",
-              "APPLICATION_LOCKED",
-              "STORAGE_UNAVAILABLE",
-              "INVALID_RESET_TOKEN",
-              "EMAIL_NOT_VERIFIED",
-              "INVALID_VERIFICATION_TOKEN"
-            ]
-          },
-          "errors": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "code": {
-                  "type": "string"
-                },
-                "field": {
-                  "type": "string"
-                },
-                "message": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "code",
-                "message"
-              ]
-            }
-          },
-          "meta": {
-            "nullable": true
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "url": {
-                "type": "string",
-                "format": "uri"
-              },
-              "expires_at": {
-                "type": "string",
-                "format": "date-time"
-              }
-            },
-            "required": [
-              "url",
-              "expires_at"
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "message",
-          "data"
-        ],
-        "example": {
-          "success": true,
-          "message": "Document link",
-          "data": {
-            "url": "https://api.cloudinary.com/v1_1/demo/image/download?public_id=...&expires_at=1774000000&signature=...",
-            "expires_at": "2026-03-20T09:35:00Z"
-          }
-        }
       }
     },
     "parameters": {}
@@ -13268,7 +14228,7 @@
           "Admissions"
         ],
         "summary": "Update an admission round",
-        "description": "Replaces the round's details; description and seats left out are cleared. Once people have applied, the level, year and term can't change. The form has its own endpoint. Admins only.",
+        "description": "Replaces the round's details; description and seats left out are cleared. Once people have applied, the level, year and term can't change, and seats can't be fewer than the applicants already accepted (a field error on seats, code SEATS_TAKEN). The form has its own endpoint. Admins only.",
         "security": [
           {
             "accessTokenCookie": []
@@ -13308,7 +14268,7 @@
             }
           },
           "400": {
-            "description": "Invalid ID or body; INVALID_DATES; TERM_MISMATCH; INVALID_REFERENCE",
+            "description": "Invalid ID or body; INVALID_DATES; TERM_MISMATCH; INVALID_REFERENCE; seats below the accepted count",
             "content": {
               "application/json": {
                 "schema": {
@@ -13752,6 +14712,662 @@
           },
           "409": {
             "description": "FORM_LOCKED: someone has applied, so the form can't change any more",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/applications": {
+      "get": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "List applications to review",
+        "description": "A page of submitted applications, the longest waiting first. Drafts are never listed. round_id and status are optional. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "round_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "submitted",
+                "shortlisted",
+                "waitlisted",
+                "accepted",
+                "rejected",
+                "withdrawn"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of applications",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffApplicationListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/applications/{id}": {
+      "get": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Get an application to review",
+        "description": "The application with its answers, documents, every step and staff note, the enrollment once accepted, and the decisions open to it now. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The application",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffApplicationDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid application ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such application, or it is still a draft (drafts are the applicant's own)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/applications/{id}/documents/{documentId}/link": {
+      "get": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Get a link to an applicant's document",
+        "description": "A signed link to the file uploaded for the document, which works for 5 minutes. Open it right away rather than storing it. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of a document on the round's form"
+            },
+            "required": true,
+            "description": "ID of a document on the round's form",
+            "name": "documentId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentLinkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such submitted application, or no file is uploaded for the document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "STORAGE_UNAVAILABLE: no file storage is set up on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/applications/{id}/notes": {
+      "post": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Add a staff note to an application",
+        "description": "Records a note in the application's history. Applicants never see notes, in the app or in emails. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddApplicationNoteBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Note added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffApplicationDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID or body; a blank note",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such application, or it is still a draft (drafts are the applicant's own)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/applications/{id}/decision": {
+      "post": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Shortlist, waitlist or reject an application",
+        "description": "A submitted application can be shortlisted, waitlisted or rejected; a shortlisted one waitlisted or rejected; a waitlisted one shortlisted or rejected. Rejecting is final. The note, if any, is for staff only. The applicant is emailed. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideApplicationBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Decision recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffApplicationDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID or body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such application, or it is still a draft (drafts are the applicant's own)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "APPLICATION_LOCKED: the decision isn't open to it (already in that status, a final decision, or withdrawn)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/applications/{id}/accept": {
+      "post": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Accept an application into a section",
+        "description": "In one step: checks the round has a free seat and the section has room, makes the applicant's account a student, and enrolls it in the section (a section of the round's level, year and term), from today or from the first day of the section's term or year if that is later. The applicant's current sign-ins pick up the new role on their next request, and they are emailed. Submitted, shortlisted and waitlisted applications can be accepted. Admins only.",
+        "security": [
+          {
+            "accessTokenCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Application ID"
+            },
+            "required": true,
+            "description": "Application ID",
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptApplicationBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Application accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffApplicationDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID or body; a section that doesn't exist (field section_id); SECTION_NOT_IN_ROUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no such application, or it is still a draft (drafts are the applicant's own)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "APPLICATION_LOCKED; ROUND_FULL: every seat is taken; SECTION_FULL; ALREADY_ENROLLED: the student is already in a section of the program for the period; ALREADY_EXISTS: the roll number is taken in the section",
             "content": {
               "application/json": {
                 "schema": {

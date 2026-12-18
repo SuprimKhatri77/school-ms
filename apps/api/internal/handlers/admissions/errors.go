@@ -47,6 +47,10 @@ var constraintErrors = map[string]*ruleError{
 	"admission_rounds_academic_year_id_fkey": newRuleError(http.StatusBadRequest, constants.InvalidReference, "The academic year doesn't exist"),
 	"admission_round_fields_position":        newRuleError(http.StatusConflict, constants.AlreadyExists, "The form was changed at the same time by someone else; reload and try again"),
 	"admission_round_documents_position":     newRuleError(http.StatusConflict, constants.AlreadyExists, "The form was changed at the same time by someone else; reload and try again"),
+	// Accepting enrolls the student (see Store.accept).
+	"enrollments_student_section": newRuleError(http.StatusConflict, constants.AlreadyEnrolled, "The student is already enrolled in this section"),
+	"idx_enrollments_one_active":  newRuleError(http.StatusConflict, constants.AlreadyEnrolled, "The student is already in a section of this program for the same period"),
+	"idx_enrollments_roll_number": newRuleError(http.StatusConflict, constants.AlreadyExists, "Another student in the section has this roll number"),
 	// Fallback for a delete that raced an application being created.
 	"applications_round_id_fkey": newRuleError(http.StatusConflict, constants.InUse, "People have applied to this round; it can't be deleted"),
 }

@@ -117,7 +117,17 @@ export default async function AdmissionsPage({
       <PageHeader
         title="Admissions"
         description={DESCRIPTION}
-        actions={add(rounds.length > 0 ? "outline" : "default")}
+        actions={
+          <>
+            <Link
+              href="/admin/admissions/applications"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Review applications
+            </Link>
+            {add(rounds.length > 0 ? "outline" : "default")}
+          </>
+        }
       />
       <RoundFilters years={years} yearId={year?.id ?? ""} />
 

@@ -64,6 +64,9 @@ const (
 	FormLocked        = "FORM_LOCKED"
 	RoundNotOpen      = "ROUND_NOT_OPEN"
 	ApplicationLocked = "APPLICATION_LOCKED"
+	RoundFull         = "ROUND_FULL"
+	SectionNotInRound = "SECTION_NOT_IN_ROUND"
+	SeatsTaken        = "SEATS_TAKEN"
 
 	// file storage
 	StorageUnavailable = "STORAGE_UNAVAILABLE"

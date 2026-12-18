@@ -124,25 +124,12 @@ func (s *Store) applicationDetail(ctx context.Context, id, applicantID pgtype.UU
 	if err != nil {
 		return applicationDetail{}, err
 	}
-	fields, err := s.ListRoundFields(ctx, row.RoundID)
-	if err != nil {
-		return applicationDetail{}, err
-	}
-	documents, err := s.ListRoundDocuments(ctx, row.RoundID)
-	if err != nil {
-		return applicationDetail{}, err
-	}
-	files, err := s.ListApplicationDocuments(ctx, id)
+	form, err := s.applicationForm(ctx, row.RoundID, id, row.Answers)
 	if err != nil {
 		return applicationDetail{}, err
 	}
 	events, err := s.ListApplicantApplicationEvents(ctx, id)
 	if err != nil {
-		return applicationDetail{}, err
-	}
-
-	var stored map[string]any
-	if err := json.Unmarshal(row.Answers, &stored); err != nil {
 		return applicationDetail{}, err
 	}
 
@@ -160,16 +147,55 @@ func (s *Store) applicationDetail(ctx context.Context, id, applicantID pgtype.UU
 		GuardianName:       utils.TextPtr(row.GuardianName),
 		GuardianPhone:      utils.TextPtr(row.GuardianPhone),
 		Address:            utils.TextPtr(row.Address),
+		Answers:            form.answers,
+		Fields:             form.fields,
+		Documents:          form.documents,
+		Editable:           row.Status == statusDraft && summary.Round.State == stateOpen,
+		Withdrawable:       withdrawable(row.Status),
+		Events:             make([]applicationEvent, 0, len(events)),
+	}
+	for _, e := range events {
+		detail.Events = append(detail.Events, applicationEvent{Action: e.Action, CreatedAt: e.CreatedAt.Time})
+	}
+	return detail, nil
+}
+
+// filledForm is an application's answers, the round's questions and the
+// documents it asks for, each with the file uploaded for it.
+type filledForm struct {
+	answers   map[string]any
+	fields    []publicField
+	documents []applicationDocument
+}
+
+// applicationForm reads the form of the round and the application's answers
+// and files, for the applicant's and the staff's views alike.
+func (s *Store) applicationForm(ctx context.Context, roundID, id pgtype.UUID, answers []byte) (filledForm, error) {
+	fields, err := s.ListRoundFields(ctx, roundID)
+	if err != nil {
+		return filledForm{}, err
+	}
+	documents, err := s.ListRoundDocuments(ctx, roundID)
+	if err != nil {
+		return filledForm{}, err
+	}
+	files, err := s.ListApplicationDocuments(ctx, id)
+	if err != nil {
+		return filledForm{}, err
+	}
+	var stored map[string]any
+	if err := json.Unmarshal(answers, &stored); err != nil {
+		return filledForm{}, err
+	}
+
+	form := filledForm{
 		// Only answers that still fit the form, as submit would keep them.
-		Answers:      keepFittingAnswers(fields, stored),
-		Fields:       make([]publicField, 0, len(fields)),
-		Documents:    make([]applicationDocument, 0, len(documents)),
-		Editable:     row.Status == statusDraft && summary.Round.State == stateOpen,
-		Withdrawable: withdrawable(row.Status),
-		Events:       make([]applicationEvent, 0, len(events)),
+		answers:   keepFittingAnswers(fields, stored),
+		fields:    make([]publicField, 0, len(fields)),
+		documents: make([]applicationDocument, 0, len(documents)),
 	}
 	for _, f := range newRoundFields(fields) {
-		detail.Fields = append(detail.Fields, publicField{
+		form.fields = append(form.fields, publicField{
 			ID: f.ID, Label: f.Label, Help: f.Help, Kind: f.Kind, Options: f.Options, Required: f.Required,
 		})
 	}
@@ -180,15 +206,12 @@ func (s *Store) applicationDetail(ctx context.Context, id, applicantID pgtype.UU
 		}
 	}
 	for _, d := range newRoundDocuments(documents) {
-		detail.Documents = append(detail.Documents, applicationDocument{
+		form.documents = append(form.documents, applicationDocument{
 			publicDocument: publicDocument{ID: d.ID, Name: d.Name, Help: d.Help, Required: d.Required},
 			File:           uploaded[d.ID],
 		})
 	}
-	for _, e := range events {
-		detail.Events = append(detail.Events, applicationEvent{Action: e.Action, CreatedAt: e.CreatedAt.Time})
-	}
-	return detail, nil
+	return form, nil
 }
 
 // withdrawable is whether an application is waiting for a decision.
@@ -275,38 +298,37 @@ func (s *Store) StartApplication(ctx context.Context, roundID, userID pgtype.UUI
 			return err
 		}
 		created = true
-		return grantApplicantRole(ctx, q, userID)
+		_, err = grantRole(ctx, q, userID, constants.RoleApplicant, userID)
+		return err
 	})
 	return app, created, err
 }
 
-// grantApplicantRole adds the applicant role the way the admin area changes
-// roles: under the same lock, with an event naming who did it, here the user.
-func grantApplicantRole(ctx context.Context, q *db.Queries, userID pgtype.UUID) error {
-	user, err := q.GetUserByID(ctx, userID)
-	if err != nil {
-		return err
-	}
-	if constants.HasAnyRole(user.Roles, constants.RoleApplicant) {
-		return nil
-	}
+// grantRole adds a role the way the admin area changes roles: under the same
+// lock, with the user locked and an event naming who did it. It reports
+// whether the user didn't have the role yet.
+//
+// The roles are read only once the user is locked: a role an admin is taking
+// away at the same time is then seen as gone, not skipped as already there.
+func grantRole(ctx context.Context, q *db.Queries, userID pgtype.UUID, role string, actorID pgtype.UUID) (bool, error) {
 	if err := q.AcquireRoleChangeLock(ctx); err != nil {
-		return err
+		return false, err
 	}
-	user, err = q.GetUserByIDForUpdate(ctx, userID)
+	user, err := q.GetUserByIDForUpdate(ctx, userID)
 	if err != nil {
-		return err
+		return false, err
 	}
-	if constants.HasAnyRole(user.Roles, constants.RoleApplicant) {
-		return nil
+	if constants.HasAnyRole(user.Roles, role) {
+		return false, nil
 	}
-	roles := constants.NormalizeRoles(append(slices.Clone(user.Roles), constants.RoleApplicant))
+	roles := constants.NormalizeRoles(append(slices.Clone(user.Roles), role))
 	if _, err := q.SetUserRoles(ctx, db.SetUserRolesParams{ID: userID, Roles: roles}); err != nil {
-		return err
+		return false, err
 	}
-	return q.InsertUserRoleEvents(ctx, db.InsertUserRoleEventsParams{
-		UserID: userID, Action: "granted", ActorID: userID, Roles: []string{constants.RoleApplicant},
+	err = q.InsertUserRoleEvents(ctx, db.InsertUserRoleEventsParams{
+		UserID: userID, Action: "granted", ActorID: actorID, Roles: []string{role},
 	})
+	return err == nil, err
 }
 
 // ListApplications returns the caller's applications, newest first. It isn't

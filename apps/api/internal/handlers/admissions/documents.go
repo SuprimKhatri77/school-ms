@@ -164,8 +164,13 @@ type upload struct {
 var errUploadTooLarge = errors.New("upload too large")
 
 func fileError(message string) *fieldErrors {
+	return fieldError("file", message)
+}
+
+// fieldError is a request refused for one field.
+func fieldError(field, message string) *fieldErrors {
 	var errs formErrors
-	errs.add("file", message)
+	errs.add(field, message)
 	return &fieldErrors{message: message, errs: errs}
 }
 
@@ -493,8 +498,13 @@ func (h *Handler) GetDocumentLink(c *gin.Context) {
 		writeError(c, err, "No file is uploaded for this document")
 		return
 	}
+	h.writeDocumentLink(c, row.StorageKey)
+}
+
+// writeDocumentLink answers with a short-lived link to the stored file.
+func (h *Handler) writeDocumentLink(c *gin.Context, storageKey string) {
 	expiresAt := time.Now().Add(downloadLinkTTL)
-	url, err := h.Files.PrivateURL(row.StorageKey, expiresAt)
+	url, err := h.Files.PrivateURL(storageKey, expiresAt)
 	if err != nil {
 		writeError(c, err, "")
 		return

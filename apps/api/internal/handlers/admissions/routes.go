@@ -16,6 +16,14 @@ func (h *Handler) AdminRoutes(r gin.IRoutes) {
 	r.POST("/admission-rounds/:id/publish", h.PublishRound)
 	r.POST("/admission-rounds/:id/unpublish", h.UnpublishRound)
 	r.PUT("/admission-rounds/:id/form", h.SetRoundForm)
+
+	// Review: the queue, one application, its files, notes and decisions.
+	r.GET("/applications", h.ListStaffApplications)
+	r.GET("/applications/:id", h.GetStaffApplication)
+	r.GET(DocumentPath+"/link", h.GetStaffDocumentLink)
+	r.POST("/applications/:id/notes", h.AddNote)
+	r.POST("/applications/:id/decision", h.DecideApplication)
+	r.POST("/applications/:id/accept", h.AcceptApplication)
 }
 
 // PublicRoutes mounts the endpoints anyone may call: the published rounds that

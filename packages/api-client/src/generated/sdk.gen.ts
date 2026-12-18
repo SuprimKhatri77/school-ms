@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteApiV1AdminAcademicTermsByIdData, DeleteApiV1AdminAcademicTermsByIdErrors, DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicYearsByIdData, DeleteApiV1AdminAcademicYearsByIdErrors, DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminAdmissionRoundsByIdData, DeleteApiV1AdminAdmissionRoundsByIdErrors, DeleteApiV1AdminAdmissionRoundsByIdResponses, DeleteApiV1AdminCoursesByIdData, DeleteApiV1AdminCoursesByIdErrors, DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminProgramsByIdData, DeleteApiV1AdminProgramsByIdErrors, DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminSectionsByIdData, DeleteApiV1AdminSectionsByIdErrors, DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1ApplicationsByIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdErrors, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdResponses, DeleteApiV1ApplicationsByIdErrors, DeleteApiV1ApplicationsByIdResponses, GetApiV1AdminAcademicYearsByIdData, GetApiV1AdminAcademicYearsByIdErrors, GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsData, GetApiV1AdminAcademicYearsErrors, GetApiV1AdminAcademicYearsResponses, GetApiV1AdminAdmissionRoundsByIdData, GetApiV1AdminAdmissionRoundsByIdErrors, GetApiV1AdminAdmissionRoundsByIdResponses, GetApiV1AdminAdmissionRoundsData, GetApiV1AdminAdmissionRoundsErrors, GetApiV1AdminAdmissionRoundsResponses, GetApiV1AdminImpersonationsData, GetApiV1AdminImpersonationsErrors, GetApiV1AdminImpersonationsResponses, GetApiV1AdminInstitutionData, GetApiV1AdminInstitutionErrors, GetApiV1AdminInstitutionResponses, GetApiV1AdminProgramsByIdData, GetApiV1AdminProgramsByIdErrors, GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsData, GetApiV1AdminProgramsErrors, GetApiV1AdminProgramsResponses, GetApiV1AdminSectionsByIdData, GetApiV1AdminSectionsByIdEnrollmentsData, GetApiV1AdminSectionsByIdEnrollmentsErrors, GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdErrors, GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsData, GetApiV1AdminSectionsErrors, GetApiV1AdminSectionsResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AdmissionRoundsByIdData, GetApiV1AdmissionRoundsByIdErrors, GetApiV1AdmissionRoundsByIdResponses, GetApiV1AdmissionRoundsData, GetApiV1AdmissionRoundsErrors, GetApiV1AdmissionRoundsResponses, GetApiV1ApplicationsByIdData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkErrors, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1ApplicationsByIdErrors, GetApiV1ApplicationsByIdResponses, GetApiV1ApplicationsData, GetApiV1ApplicationsErrors, GetApiV1ApplicationsResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1InstitutionData, GetApiV1InstitutionErrors, GetApiV1InstitutionResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, GetApiV1StudentEnrollmentsData, GetApiV1StudentEnrollmentsErrors, GetApiV1StudentEnrollmentsResponses, GetApiV1TeacherCoursesByIdStudentsData, GetApiV1TeacherCoursesByIdStudentsErrors, GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesData, GetApiV1TeacherCoursesErrors, GetApiV1TeacherCoursesResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentData, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdTermsData, PostApiV1AdminAcademicYearsByIdTermsErrors, PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsData, PostApiV1AdminAcademicYearsErrors, PostApiV1AdminAcademicYearsResponses, PostApiV1AdminAdmissionRoundsByIdPublishData, PostApiV1AdminAdmissionRoundsByIdPublishErrors, PostApiV1AdminAdmissionRoundsByIdPublishResponses, PostApiV1AdminAdmissionRoundsByIdUnpublishData, PostApiV1AdminAdmissionRoundsByIdUnpublishErrors, PostApiV1AdminAdmissionRoundsByIdUnpublishResponses, PostApiV1AdminAdmissionRoundsData, PostApiV1AdminAdmissionRoundsErrors, PostApiV1AdminAdmissionRoundsResponses, PostApiV1AdminImpersonationsData, PostApiV1AdminImpersonationsErrors, PostApiV1AdminImpersonationsResponses, PostApiV1AdminProgramsData, PostApiV1AdminProgramsErrors, PostApiV1AdminProgramsResponses, PostApiV1AdminSectionsByIdCoursesData, PostApiV1AdminSectionsByIdCoursesErrors, PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdEnrollmentsData, PostApiV1AdminSectionsByIdEnrollmentsErrors, PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsData, PostApiV1AdminSectionsErrors, PostApiV1AdminSectionsResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AdmissionRoundsByIdApplicationsData, PostApiV1AdmissionRoundsByIdApplicationsErrors, PostApiV1AdmissionRoundsByIdApplicationsResponses, PostApiV1ApplicationsByIdSubmitData, PostApiV1ApplicationsByIdSubmitErrors, PostApiV1ApplicationsByIdSubmitResponses, PostApiV1ApplicationsByIdWithdrawData, PostApiV1ApplicationsByIdWithdrawErrors, PostApiV1ApplicationsByIdWithdrawResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PostApiV1ImpersonationStopData, PostApiV1ImpersonationStopErrors, PostApiV1ImpersonationStopResponses, PutApiV1AdminAcademicTermsByIdData, PutApiV1AdminAcademicTermsByIdErrors, PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicYearsByIdData, PutApiV1AdminAcademicYearsByIdErrors, PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminAdmissionRoundsByIdData, PutApiV1AdminAdmissionRoundsByIdErrors, PutApiV1AdminAdmissionRoundsByIdFormData, PutApiV1AdminAdmissionRoundsByIdFormErrors, PutApiV1AdminAdmissionRoundsByIdFormResponses, PutApiV1AdminAdmissionRoundsByIdResponses, PutApiV1AdminCoursesByIdTeachersData, PutApiV1AdminCoursesByIdTeachersErrors, PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminEnrollmentsByIdData, PutApiV1AdminEnrollmentsByIdErrors, PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminInstitutionData, PutApiV1AdminInstitutionErrors, PutApiV1AdminInstitutionResponses, PutApiV1AdminProgramLevelsByIdSubjectsData, PutApiV1AdminProgramLevelsByIdSubjectsErrors, PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramsByIdData, PutApiV1AdminProgramsByIdErrors, PutApiV1AdminProgramsByIdLevelsData, PutApiV1AdminProgramsByIdLevelsErrors, PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdResponses, PutApiV1AdminSectionsByIdData, PutApiV1AdminSectionsByIdErrors, PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdPermissionsData, PutApiV1AdminUsersByIdPermissionsErrors, PutApiV1AdminUsersByIdPermissionsResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses, PutApiV1ApplicationsByIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdErrors, PutApiV1ApplicationsByIdDocumentsByDocumentIdResponses, PutApiV1ApplicationsByIdErrors, PutApiV1ApplicationsByIdResponses } from './types.gen';
+import type { DeleteApiV1AdminAcademicTermsByIdData, DeleteApiV1AdminAcademicTermsByIdErrors, DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicYearsByIdData, DeleteApiV1AdminAcademicYearsByIdErrors, DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminAdmissionRoundsByIdData, DeleteApiV1AdminAdmissionRoundsByIdErrors, DeleteApiV1AdminAdmissionRoundsByIdResponses, DeleteApiV1AdminCoursesByIdData, DeleteApiV1AdminCoursesByIdErrors, DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminProgramsByIdData, DeleteApiV1AdminProgramsByIdErrors, DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminSectionsByIdData, DeleteApiV1AdminSectionsByIdErrors, DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1ApplicationsByIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdErrors, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdResponses, DeleteApiV1ApplicationsByIdErrors, DeleteApiV1ApplicationsByIdResponses, GetApiV1AdminAcademicYearsByIdData, GetApiV1AdminAcademicYearsByIdErrors, GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsData, GetApiV1AdminAcademicYearsErrors, GetApiV1AdminAcademicYearsResponses, GetApiV1AdminAdmissionRoundsByIdData, GetApiV1AdminAdmissionRoundsByIdErrors, GetApiV1AdminAdmissionRoundsByIdResponses, GetApiV1AdminAdmissionRoundsData, GetApiV1AdminAdmissionRoundsErrors, GetApiV1AdminAdmissionRoundsResponses, GetApiV1AdminApplicationsByIdData, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkData, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkErrors, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1AdminApplicationsByIdErrors, GetApiV1AdminApplicationsByIdResponses, GetApiV1AdminApplicationsData, GetApiV1AdminApplicationsErrors, GetApiV1AdminApplicationsResponses, GetApiV1AdminImpersonationsData, GetApiV1AdminImpersonationsErrors, GetApiV1AdminImpersonationsResponses, GetApiV1AdminInstitutionData, GetApiV1AdminInstitutionErrors, GetApiV1AdminInstitutionResponses, GetApiV1AdminProgramsByIdData, GetApiV1AdminProgramsByIdErrors, GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsData, GetApiV1AdminProgramsErrors, GetApiV1AdminProgramsResponses, GetApiV1AdminSectionsByIdData, GetApiV1AdminSectionsByIdEnrollmentsData, GetApiV1AdminSectionsByIdEnrollmentsErrors, GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdErrors, GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsData, GetApiV1AdminSectionsErrors, GetApiV1AdminSectionsResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AdmissionRoundsByIdData, GetApiV1AdmissionRoundsByIdErrors, GetApiV1AdmissionRoundsByIdResponses, GetApiV1AdmissionRoundsData, GetApiV1AdmissionRoundsErrors, GetApiV1AdmissionRoundsResponses, GetApiV1ApplicationsByIdData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkErrors, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1ApplicationsByIdErrors, GetApiV1ApplicationsByIdResponses, GetApiV1ApplicationsData, GetApiV1ApplicationsErrors, GetApiV1ApplicationsResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1InstitutionData, GetApiV1InstitutionErrors, GetApiV1InstitutionResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, GetApiV1StudentEnrollmentsData, GetApiV1StudentEnrollmentsErrors, GetApiV1StudentEnrollmentsResponses, GetApiV1TeacherCoursesByIdStudentsData, GetApiV1TeacherCoursesByIdStudentsErrors, GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesData, GetApiV1TeacherCoursesErrors, GetApiV1TeacherCoursesResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentData, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdTermsData, PostApiV1AdminAcademicYearsByIdTermsErrors, PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsData, PostApiV1AdminAcademicYearsErrors, PostApiV1AdminAcademicYearsResponses, PostApiV1AdminAdmissionRoundsByIdPublishData, PostApiV1AdminAdmissionRoundsByIdPublishErrors, PostApiV1AdminAdmissionRoundsByIdPublishResponses, PostApiV1AdminAdmissionRoundsByIdUnpublishData, PostApiV1AdminAdmissionRoundsByIdUnpublishErrors, PostApiV1AdminAdmissionRoundsByIdUnpublishResponses, PostApiV1AdminAdmissionRoundsData, PostApiV1AdminAdmissionRoundsErrors, PostApiV1AdminAdmissionRoundsResponses, PostApiV1AdminApplicationsByIdAcceptData, PostApiV1AdminApplicationsByIdAcceptErrors, PostApiV1AdminApplicationsByIdAcceptResponses, PostApiV1AdminApplicationsByIdDecisionData, PostApiV1AdminApplicationsByIdDecisionErrors, PostApiV1AdminApplicationsByIdDecisionResponses, PostApiV1AdminApplicationsByIdNotesData, PostApiV1AdminApplicationsByIdNotesErrors, PostApiV1AdminApplicationsByIdNotesResponses, PostApiV1AdminImpersonationsData, PostApiV1AdminImpersonationsErrors, PostApiV1AdminImpersonationsResponses, PostApiV1AdminProgramsData, PostApiV1AdminProgramsErrors, PostApiV1AdminProgramsResponses, PostApiV1AdminSectionsByIdCoursesData, PostApiV1AdminSectionsByIdCoursesErrors, PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdEnrollmentsData, PostApiV1AdminSectionsByIdEnrollmentsErrors, PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsData, PostApiV1AdminSectionsErrors, PostApiV1AdminSectionsResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AdmissionRoundsByIdApplicationsData, PostApiV1AdmissionRoundsByIdApplicationsErrors, PostApiV1AdmissionRoundsByIdApplicationsResponses, PostApiV1ApplicationsByIdSubmitData, PostApiV1ApplicationsByIdSubmitErrors, PostApiV1ApplicationsByIdSubmitResponses, PostApiV1ApplicationsByIdWithdrawData, PostApiV1ApplicationsByIdWithdrawErrors, PostApiV1ApplicationsByIdWithdrawResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PostApiV1ImpersonationStopData, PostApiV1ImpersonationStopErrors, PostApiV1ImpersonationStopResponses, PutApiV1AdminAcademicTermsByIdData, PutApiV1AdminAcademicTermsByIdErrors, PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicYearsByIdData, PutApiV1AdminAcademicYearsByIdErrors, PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminAdmissionRoundsByIdData, PutApiV1AdminAdmissionRoundsByIdErrors, PutApiV1AdminAdmissionRoundsByIdFormData, PutApiV1AdminAdmissionRoundsByIdFormErrors, PutApiV1AdminAdmissionRoundsByIdFormResponses, PutApiV1AdminAdmissionRoundsByIdResponses, PutApiV1AdminCoursesByIdTeachersData, PutApiV1AdminCoursesByIdTeachersErrors, PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminEnrollmentsByIdData, PutApiV1AdminEnrollmentsByIdErrors, PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminInstitutionData, PutApiV1AdminInstitutionErrors, PutApiV1AdminInstitutionResponses, PutApiV1AdminProgramLevelsByIdSubjectsData, PutApiV1AdminProgramLevelsByIdSubjectsErrors, PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramsByIdData, PutApiV1AdminProgramsByIdErrors, PutApiV1AdminProgramsByIdLevelsData, PutApiV1AdminProgramsByIdLevelsErrors, PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdResponses, PutApiV1AdminSectionsByIdData, PutApiV1AdminSectionsByIdErrors, PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdPermissionsData, PutApiV1AdminUsersByIdPermissionsErrors, PutApiV1AdminUsersByIdPermissionsResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses, PutApiV1ApplicationsByIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdErrors, PutApiV1ApplicationsByIdDocumentsByDocumentIdResponses, PutApiV1ApplicationsByIdErrors, PutApiV1ApplicationsByIdResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -1056,7 +1056,7 @@ export const getApiV1AdminAdmissionRoundsById = <ThrowOnError extends boolean = 
 /**
  * Update an admission round
  *
- * Replaces the round's details; description and seats left out are cleared. Once people have applied, the level, year and term can't change. The form has its own endpoint. Admins only.
+ * Replaces the round's details; description and seats left out are cleared. Once people have applied, the level, year and term can't change, and seats can't be fewer than the applicants already accepted (a field error on seats, code SEATS_TAKEN). The form has its own endpoint. Admins only.
  */
 export const putApiV1AdminAdmissionRoundsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1AdminAdmissionRoundsByIdData, ThrowOnError>): RequestResult<PutApiV1AdminAdmissionRoundsByIdResponses, PutApiV1AdminAdmissionRoundsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1AdminAdmissionRoundsByIdResponses, PutApiV1AdminAdmissionRoundsByIdErrors, ThrowOnError>({
     responseType: 'json',
@@ -1118,6 +1118,114 @@ export const putApiV1AdminAdmissionRoundsByIdForm = <ThrowOnError extends boolea
             type: 'apiKey'
         }],
     url: '/api/v1/admin/admission-rounds/{id}/form',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List applications to review
+ *
+ * A page of submitted applications, the longest waiting first. Drafts are never listed. round_id and status are optional. Admins only.
+ */
+export const getApiV1AdminApplications = <ThrowOnError extends boolean = false>(options?: Options<GetApiV1AdminApplicationsData, ThrowOnError>): RequestResult<GetApiV1AdminApplicationsResponses, GetApiV1AdminApplicationsErrors, ThrowOnError> => (options?.client ?? client).get<GetApiV1AdminApplicationsResponses, GetApiV1AdminApplicationsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/applications',
+    ...options
+});
+
+/**
+ * Get an application to review
+ *
+ * The application with its answers, documents, every step and staff note, the enrollment once accepted, and the decisions open to it now. Admins only.
+ */
+export const getApiV1AdminApplicationsById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminApplicationsByIdData, ThrowOnError>): RequestResult<GetApiV1AdminApplicationsByIdResponses, GetApiV1AdminApplicationsByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminApplicationsByIdResponses, GetApiV1AdminApplicationsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/applications/{id}',
+    ...options
+});
+
+/**
+ * Get a link to an applicant's document
+ *
+ * A signed link to the file uploaded for the document, which works for 5 minutes. Open it right away rather than storing it. Admins only.
+ */
+export const getApiV1AdminApplicationsByIdDocumentsByDocumentIdLink = <ThrowOnError extends boolean = false>(options: Options<GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkData, ThrowOnError>): RequestResult<GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/applications/{id}/documents/{documentId}/link',
+    ...options
+});
+
+/**
+ * Add a staff note to an application
+ *
+ * Records a note in the application's history. Applicants never see notes, in the app or in emails. Admins only.
+ */
+export const postApiV1AdminApplicationsByIdNotes = <ThrowOnError extends boolean = false>(options: Options<PostApiV1AdminApplicationsByIdNotesData, ThrowOnError>): RequestResult<PostApiV1AdminApplicationsByIdNotesResponses, PostApiV1AdminApplicationsByIdNotesErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1AdminApplicationsByIdNotesResponses, PostApiV1AdminApplicationsByIdNotesErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/applications/{id}/notes',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Shortlist, waitlist or reject an application
+ *
+ * A submitted application can be shortlisted, waitlisted or rejected; a shortlisted one waitlisted or rejected; a waitlisted one shortlisted or rejected. Rejecting is final. The note, if any, is for staff only. The applicant is emailed. Admins only.
+ */
+export const postApiV1AdminApplicationsByIdDecision = <ThrowOnError extends boolean = false>(options: Options<PostApiV1AdminApplicationsByIdDecisionData, ThrowOnError>): RequestResult<PostApiV1AdminApplicationsByIdDecisionResponses, PostApiV1AdminApplicationsByIdDecisionErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1AdminApplicationsByIdDecisionResponses, PostApiV1AdminApplicationsByIdDecisionErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/applications/{id}/decision',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Accept an application into a section
+ *
+ * In one step: checks the round has a free seat and the section has room, makes the applicant's account a student, and enrolls it in the section (a section of the round's level, year and term), from today or from the first day of the section's term or year if that is later. The applicant's current sign-ins pick up the new role on their next request, and they are emailed. Submitted, shortlisted and waitlisted applications can be accepted. Admins only.
+ */
+export const postApiV1AdminApplicationsByIdAccept = <ThrowOnError extends boolean = false>(options: Options<PostApiV1AdminApplicationsByIdAcceptData, ThrowOnError>): RequestResult<PostApiV1AdminApplicationsByIdAcceptResponses, PostApiV1AdminApplicationsByIdAcceptErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1AdminApplicationsByIdAcceptResponses, PostApiV1AdminApplicationsByIdAcceptErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/admin/applications/{id}/accept',
     ...options,
     headers: {
         'Content-Type': 'application/json',

@@ -24,6 +24,7 @@ import (
 	db "github.com/suprimkhatri77/school-ms/api/internal/database/generated"
 	"github.com/suprimkhatri77/school-ms/api/internal/email"
 	"github.com/suprimkhatri77/school-ms/api/internal/response"
+	"github.com/suprimkhatri77/school-ms/api/internal/session"
 	"github.com/suprimkhatri77/school-ms/api/internal/utils"
 	"github.com/suprimkhatri77/school-ms/api/internal/validator"
 )
@@ -47,6 +48,7 @@ type testEnv struct {
 	jobs    *fakeJobs
 	files   *fakeFiles
 	limiter *fakeLimiter
+	revoker *fakeRevoker
 	// noFiles serves the routes without file storage.
 	noFiles bool
 }
@@ -99,6 +101,23 @@ func (l *fakeLimiter) Allow(_ context.Context, key string, _ int, _ time.Duratio
 
 func (l *fakeLimiter) Clear(context.Context, string) error { return nil }
 
+// fakeRevoker keeps the users whose tokens were revoked, and the sessions.
+type fakeRevoker struct{ users, sessions []string }
+
+func (r *fakeRevoker) RevokeTokensBefore(_ context.Context, userID string, _ time.Time, _ time.Duration) error {
+	r.users = append(r.users, userID)
+	return nil
+}
+
+func (r *fakeRevoker) RevokeSession(_ context.Context, sessionID string, _ time.Duration) error {
+	r.sessions = append(r.sessions, sessionID)
+	return nil
+}
+
+func (r *fakeRevoker) Revocations(context.Context, string, string) (session.Revocations, error) {
+	return session.Revocations{}, nil
+}
+
 // fakeMailer keeps the emails it is asked to send.
 type fakeMailer struct{ sent []email.Message }
 
@@ -134,6 +153,7 @@ func newTestEnv(t *testing.T) *testEnv {
 	return &testEnv{
 		t: t, tx: tx, q: db.New(tx), mailer: &fakeMailer{}, jobs: &fakeJobs{},
 		files: &fakeFiles{stored: map[string][]byte{}, formats: map[string]string{}}, limiter: &fakeLimiter{},
+		revoker: &fakeRevoker{},
 	}
 }
 
@@ -143,7 +163,7 @@ func (e *testEnv) router(conn Conn) *gin.Engine {
 	if e.noFiles {
 		files = nil
 	}
-	h := NewHandler(NewStore(conn), e.mailer, e.jobs, files, e.limiter, &config.Config{FrontendURL: testFrontendURL + "/"})
+	h := NewHandler(NewStore(conn), e.mailer, e.jobs, files, e.limiter, e.revoker, &config.Config{FrontendURL: testFrontendURL + "/"})
 	r := gin.New()
 	// Stands in for RequireAuth: the caller comes from test headers. Role
 	// checks on whole route groups are tested in the routes package.

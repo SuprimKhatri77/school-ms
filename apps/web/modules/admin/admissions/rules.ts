@@ -197,3 +197,19 @@ export function generalErrors(errors: Record<string, string>): string[] {
     .filter(([key]) => !ROW_ERROR.test(key))
     .map(([, message]) => message);
 }
+
+/** The review queue's address for a round, a status and a page (all optional). */
+export function applicationsHref(
+  roundId?: string,
+  status?: string,
+  page = 1,
+): string {
+  const params = new URLSearchParams();
+  if (roundId) params.set("round", roundId);
+  if (status) params.set("status", status);
+  if (page > 1) params.set("page", String(page));
+  const query = params.toString();
+  return query
+    ? `/admin/admissions/applications?${query}`
+    : "/admin/admissions/applications";
+}
