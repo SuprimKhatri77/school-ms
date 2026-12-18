@@ -53,6 +53,13 @@ var applicationDecisionHTML = template.Must(template.New("application_decision")
 <p>{{.Next}} <a href="{{.URL}}">See your application</a>.</p>
 `))
 
+// The grade emails say the work was returned or the grade changed, give the
+// score and link to the assignment. Feedback text is never part of them.
+var gradeReturnedHTML = template.Must(template.New("grade_returned").Parse(`<p>Hi {{.Name}},</p>
+<p>{{.Lead}}</p>
+<p>{{.Next}} <a href="{{.URL}}">See your grade</a>.</p>
+`))
+
 type templateData struct {
 	AppName  string
 	Name     string
@@ -223,6 +230,30 @@ func ApplicationDecisionEmail(to, name, decision, roundTitle, studentName, secti
 		To:      to,
 		Subject: fmt.Sprintf("%s: %s", AppName, subject),
 		Text:    fmt.Sprintf("Hi %s,\n\n%s\n\n%s See your application:\n\n%s\n", name, lead, next, applicationURL),
+		HTML:    html,
+	}, nil
+}
+
+// GradeReturnedEmail tells a student their teacher returned their work on an
+// assignment, or changed the grade after returning it (updated). scoreLine is
+// a short sentence about the score. As in ApplicationDecisionEmail, the subject
+// is fixed and the names typed by people stay in the body. The feedback text is
+// never part of it: the student reads it on the assignment page.
+func GradeReturnedEmail(to, name, assignmentTitle, subjectName, scoreLine, assignmentURL string, updated bool) (Message, error) {
+	subject := "your work on an assignment is returned"
+	lead := fmt.Sprintf("Your work on %s (%s) has been returned.", assignmentTitle, subjectName)
+	if updated {
+		subject = "your grade was updated"
+		lead = fmt.Sprintf("Your grade for %s (%s) was updated.", assignmentTitle, subjectName)
+	}
+	html, err := render(gradeReturnedHTML, templateData{Name: name, URL: assignmentURL, Lead: lead, Next: scoreLine})
+	if err != nil {
+		return Message{}, err
+	}
+	return Message{
+		To:      to,
+		Subject: fmt.Sprintf("%s: %s", AppName, subject),
+		Text:    fmt.Sprintf("Hi %s,\n\n%s\n\n%s See your grade:\n\n%s\n", name, lead, scoreLine, assignmentURL),
 		HTML:    html,
 	}, nil
 }

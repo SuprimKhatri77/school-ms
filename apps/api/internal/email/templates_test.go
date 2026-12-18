@@ -123,3 +123,27 @@ func TestApplicationDecisionEmail(t *testing.T) {
 	_, err = ApplicationDecisionEmail("a@example.com", "Ada", "submitted", "Grade 1", "Sam", "", url)
 	require.Error(t, err)
 }
+
+func TestGradeReturnedEmail(t *testing.T) {
+	url := "https://app.example.com/student/assignments/123"
+	line := "Score: 16.2 out of 20 (18 before the late penalty)."
+
+	returned, err := GradeReturnedEmail("ada@example.com", "Ada <b>", "Essay <1>", `Maths & "Co"`, line, url, false)
+	require.NoError(t, err)
+	assert.Equal(t, "ada@example.com", returned.To)
+	assert.Equal(t, "School MS: your work on an assignment is returned", returned.Subject)
+	assert.Contains(t, returned.Text, "Your work on Essay <1> (Maths & \"Co\") has been returned.")
+	assert.Contains(t, returned.Text, line)
+	assert.Contains(t, returned.Text, url)
+	assert.Contains(t, returned.HTML, `href="https://app.example.com/student/assignments/123"`)
+	assert.NotContains(t, returned.HTML, "<b>", "names are escaped in HTML")
+	assert.Contains(t, returned.HTML, "Essay &lt;1&gt;")
+	assert.Contains(t, returned.HTML, "Maths &amp;")
+
+	updated, err := GradeReturnedEmail("ada@example.com", "Ada", "Essay", "Maths", "Your teacher left feedback.", url, true)
+	require.NoError(t, err)
+	assert.Equal(t, "School MS: your grade was updated", updated.Subject)
+	assert.Contains(t, updated.Text, "Your grade for Essay (Maths) was updated.")
+	assert.Contains(t, updated.HTML, "Your teacher left feedback.")
+	assert.NotContains(t, updated.Subject, "Essay", "people's text stays out of the subject")
+}

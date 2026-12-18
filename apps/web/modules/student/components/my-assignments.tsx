@@ -12,7 +12,13 @@ import { formatDateTime, type DateSettings } from "@/lib/dates/dates";
 import { getDateSettings } from "@/lib/dates/settings";
 import { pointsLabel } from "@/modules/assignments/rules";
 import { getStudentAssignments } from "../data";
-import { groupAssignments, groupOf, lateText, statusLabel } from "../rules";
+import {
+  groupAssignments,
+  groupOf,
+  lateText,
+  returnedText,
+  statusLabel,
+} from "../rules";
 
 /** The short line under a row: where the work stands. */
 function StateLine({
@@ -36,7 +42,18 @@ function StateLine({
         </>
       );
     case "returned":
-      return <Status tone="ok">Returned</Status>;
+      return (
+        <Status tone="ok" className="tabular">
+          {assignment.final_score === null ? (
+            "Returned"
+          ) : (
+            <>
+              <span className="sr-only">Returned, score </span>
+              {returnedText(assignment.final_score, assignment.points)}
+            </>
+          )}
+        </Status>
+      );
     case "missed":
       return (
         <Status tone="bad">

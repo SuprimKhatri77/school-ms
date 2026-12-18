@@ -6,6 +6,7 @@ import { ROLE_RULES } from "@/lib/auth/routes";
 import { getDateSettings } from "@/lib/dates/settings";
 import { AssignmentDetailView } from "@/modules/teacher/components/assignment-detail";
 import {
+  getAssignmentWork,
   getCourseOverview,
   getTeacherAssignment,
 } from "@/modules/teacher/data";
@@ -28,15 +29,18 @@ export default async function AssignmentPage({ params }: Props) {
   await requireUser(ROLE_RULES["/teacher"]);
   const assignment = await loadAssignment(params);
   if (!assignment) notFound();
-  const [course, settings] = await Promise.all([
+  const [course, settings, work] = await Promise.all([
     getCourseOverview(assignment.course_id),
     getDateSettings(),
+    // A draft has no work: students can't see it.
+    assignment.published_at ? getAssignmentWork(assignment.id) : null,
   ]);
   if (!course) notFound();
   return (
     <AssignmentDetailView
       assignment={assignment}
       courseName={course.subject.name}
+      work={work}
       settings={settings}
     />
   );

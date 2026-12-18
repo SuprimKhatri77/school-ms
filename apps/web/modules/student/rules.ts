@@ -1,4 +1,5 @@
-import type { StudentAssignmentSummary } from "@repo/types";
+import type { ReturnedGrade, StudentAssignmentSummary } from "@repo/types";
+import { roundScore, scoreText } from "@/modules/assignments/rules";
 
 export type AssignmentGroupKey = "todo" | "handed_in" | "returned" | "missed";
 
@@ -123,3 +124,30 @@ export function unsubmitBlockedReason(
 }
 
 export const MAX_SUBMISSION_FILES = 5;
+
+/**
+ * The muted line under a returned score when a late penalty changed it:
+ * "18 before the 10% late penalty". Null when nothing was taken off.
+ */
+export function beforePenaltyText(
+  grade: Pick<ReturnedGrade, "score" | "final_score">,
+  penaltyPercent: number | null,
+): string | null {
+  if (
+    grade.score === null ||
+    grade.final_score === null ||
+    grade.score === grade.final_score
+  ) {
+    return null;
+  }
+  const penalty = penaltyPercent ? `${penaltyPercent}% late` : "late";
+  return `${roundScore(grade.score)} before the ${penalty} penalty`;
+}
+
+/** What a returned row in the list says: the score, or "Returned" without one. */
+export function returnedText(
+  finalScore: number | null,
+  points: number | null,
+): string {
+  return finalScore === null ? "Returned" : scoreText(finalScore, points);
+}

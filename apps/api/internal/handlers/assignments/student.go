@@ -75,11 +75,21 @@ type studentSummary struct {
 	Status             string        `json:"status"`
 	SubmittedAt        *time.Time    `json:"submitted_at"`
 	Late               bool          `json:"late"`
+	// FinalScore is the score after any late penalty, once returned.
+	FinalScore *float64 `json:"final_score"`
 }
 
-// studentSubmission matches StudentSubmissionSchema. graded_at, the score and
-// the feedback are never part of it: a student sees a grade only once it's
-// returned (not served yet).
+// returnedGrade matches ReturnedGradeSchema.
+type returnedGrade struct {
+	Score      *float64  `json:"score"`
+	FinalScore *float64  `json:"final_score"`
+	Feedback   string    `json:"feedback"`
+	ReturnedAt time.Time `json:"returned_at"`
+}
+
+// studentSubmission matches StudentSubmissionSchema. Grade is set only once
+// the work is returned: until then graded_at, the score and the feedback are
+// never part of it.
 type studentSubmission struct {
 	Status      string           `json:"status"`
 	Body        string           `json:"body"`
@@ -89,6 +99,7 @@ type studentSubmission struct {
 	CanEdit     bool             `json:"can_edit"`
 	CanSubmit   bool             `json:"can_submit"`
 	CanUnsubmit bool             `json:"can_unsubmit"`
+	Grade       *returnedGrade   `json:"grade"`
 }
 
 // studentAssignment matches StudentAssignmentSchema.
@@ -114,17 +125,19 @@ func newStudentCourse(id pgtype.UUID, code, name string) studentCourse {
 }
 
 // statusOf is where the work is. A graded submission that isn't returned is
-// still "submitted" to the student.
-func statusOf(exists bool, submittedAt, returnedAt pgtype.Timestamptz) string {
+// still "submitted" to the student. A row with no text or file isn't a draft
+// (hasWork false): grading missing work creates one, and the student must not
+// see that before the grade is returned.
+func statusOf(hasWork bool, submittedAt, returnedAt pgtype.Timestamptz) string {
 	switch {
-	case !exists:
-		return statusNone
 	case returnedAt.Valid:
 		return statusReturned
 	case submittedAt.Valid:
 		return statusSubmitted
-	default:
+	case hasWork:
 		return statusDraft
+	default:
+		return statusNone
 	}
 }
 
@@ -196,13 +209,22 @@ func (s *Store) readStudentAssignment(ctx context.Context, id, studentID pgtype.
 			SizeBytes: f.SizeBytes, UploadedAt: f.UploadedAt.Time.UTC(),
 		})
 	}
-	out.Submission.Status = statusOf(exists, sub.SubmittedAt, sub.ReturnedAt)
+	hasWork := exists && (strings.TrimSpace(sub.Body) != "" || len(subFiles) > 0)
+	out.Submission.Status = statusOf(hasWork, sub.SubmittedAt, sub.ReturnedAt)
 	out.Submission.Body = sub.Body
 	out.Submission.SubmittedAt = instant(sub.SubmittedAt)
 	out.Submission.Late = isLate(sub.SubmittedAt, row.DueAt)
 	out.Submission.CanEdit = row.WorkWindow != windowClosed && !sub.SubmittedAt.Valid && !sub.GradedAt.Valid
 	out.Submission.CanSubmit = out.Submission.CanEdit && (strings.TrimSpace(sub.Body) != "" || len(subFiles) > 0)
 	out.Submission.CanUnsubmit = sub.SubmittedAt.Valid && !sub.GradedAt.Valid && row.WorkWindow == windowOpen
+	if sub.ReturnedAt.Valid {
+		out.Submission.Grade = &returnedGrade{
+			Score:      utils.NumericPtr(sub.Score),
+			FinalScore: finalScore(sub.Score, out.Submission.Late, row.LatePolicy, row.LatePenaltyPercent),
+			Feedback:   sub.Feedback,
+			ReturnedAt: sub.ReturnedAt.Time.UTC(),
+		}
+	}
 	return out, nil
 }
 
@@ -230,13 +252,18 @@ func (h *Handler) ListMyAssignments(c *gin.Context) {
 	}
 	items := make([]studentSummary, 0, len(rows))
 	for _, r := range rows {
+		var final *float64
+		if r.ReturnedAt.Valid {
+			final = finalScore(r.Score, isLate(r.SubmittedAt, r.DueAt), r.LatePolicy, r.LatePenaltyPercent)
+		}
 		items = append(items, studentSummary{
 			ID: utils.UUIDText(r.ID), Title: r.Title,
 			Course: newStudentCourse(r.CourseID, r.SubjectCode, r.SubjectName),
 			DueAt:  r.DueAt.Time.UTC(), Points: int4Ptr(r.Points), LatePolicy: r.LatePolicy,
 			LatePenaltyPercent: int4Ptr(r.LatePenaltyPercent), LateUntil: instant(r.LateUntil),
-			Window: r.WorkWindow, Status: statusOf(r.SubmissionID.Valid, r.SubmittedAt, r.ReturnedAt),
+			Window: r.WorkWindow, Status: statusOf(r.SubmissionID.Valid && r.HasWork, r.SubmittedAt, r.ReturnedAt),
 			SubmittedAt: instant(r.SubmittedAt), Late: isLate(r.SubmittedAt, r.DueAt),
+			FinalScore: final,
 		})
 	}
 	response.OK(c, http.StatusOK, "Assignments", items)

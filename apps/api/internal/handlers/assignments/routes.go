@@ -33,6 +33,14 @@ func (h *Handler) TeacherRoutes(r gin.IRoutes) {
 	r.POST(FilesPath, middleware.BodyLimit(uploads.MaxBodyBytes), middleware.LongRequest(uploads.Timeout), h.UploadFile)
 	r.DELETE(FilesPath+"/:fileId", h.RemoveFile)
 	r.GET(FilesPath+"/:fileId/link", h.GetFileLink)
+
+	// Grading. Grades stay private until returned.
+	r.GET("/assignments/:id/work", h.ListWork)
+	r.GET("/assignments/:id/work/:studentId", h.GetWork)
+	r.GET("/assignments/:id/work/:studentId/files/:fileId/link", h.GetWorkFileLink)
+	r.PUT("/assignments/:id/work/:studentId/grade", h.GradeWork)
+	r.POST("/assignments/:id/work/:studentId/return", h.ReturnOne)
+	r.POST("/assignments/:id/return", h.ReturnWork)
 }
 
 // StudentRoutes mounts the students' endpoints on r, which the caller has

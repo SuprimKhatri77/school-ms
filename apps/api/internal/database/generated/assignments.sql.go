@@ -398,8 +398,77 @@ func (q *Queries) GetStudentAssignment(ctx context.Context, arg GetStudentAssign
 	return i, err
 }
 
+const getStudentWork = `-- name: GetStudentWork :one
+SELECT
+  u.id AS student_id,
+  u.name AS student_name,
+  e.roll_number,
+  (e.id IS NOT NULL)::BOOLEAN AS enrolled,
+  sm.id AS submission_id,
+  sm.body,
+  sm.submitted_at,
+  sm.score,
+  sm.feedback,
+  sm.graded_at,
+  g.name AS graded_by_name,
+  sm.returned_at,
+  sm.returned_score
+FROM assignments a
+JOIN courses c ON c.id = a.course_id
+JOIN users u ON u.id = $1
+LEFT JOIN enrollments e ON e.section_id = c.section_id AND e.student_id = u.id AND e.status = 'active'
+LEFT JOIN assignment_submissions sm ON sm.assignment_id = a.id AND sm.student_id = u.id
+LEFT JOIN users g ON g.id = sm.graded_by
+WHERE a.id = $2
+  AND (e.id IS NOT NULL OR sm.id IS NOT NULL)
+`
+
+type GetStudentWorkParams struct {
+	StudentID    pgtype.UUID `json:"student_id"`
+	AssignmentID pgtype.UUID `json:"assignment_id"`
+}
+
+type GetStudentWorkRow struct {
+	StudentID     pgtype.UUID        `json:"student_id"`
+	StudentName   string             `json:"student_name"`
+	RollNumber    pgtype.Text        `json:"roll_number"`
+	Enrolled      bool               `json:"enrolled"`
+	SubmissionID  pgtype.UUID        `json:"submission_id"`
+	Body          pgtype.Text        `json:"body"`
+	SubmittedAt   pgtype.Timestamptz `json:"submitted_at"`
+	Score         pgtype.Numeric     `json:"score"`
+	Feedback      pgtype.Text        `json:"feedback"`
+	GradedAt      pgtype.Timestamptz `json:"graded_at"`
+	GradedByName  pgtype.Text        `json:"graded_by_name"`
+	ReturnedAt    pgtype.Timestamptz `json:"returned_at"`
+	ReturnedScore pgtype.Numeric     `json:"returned_score"`
+}
+
+// One student's work for the teacher, if they are (or were, with work) one of
+// the assignment's students.
+func (q *Queries) GetStudentWork(ctx context.Context, arg GetStudentWorkParams) (GetStudentWorkRow, error) {
+	row := q.db.QueryRow(ctx, getStudentWork, arg.StudentID, arg.AssignmentID)
+	var i GetStudentWorkRow
+	err := row.Scan(
+		&i.StudentID,
+		&i.StudentName,
+		&i.RollNumber,
+		&i.Enrolled,
+		&i.SubmissionID,
+		&i.Body,
+		&i.SubmittedAt,
+		&i.Score,
+		&i.Feedback,
+		&i.GradedAt,
+		&i.GradedByName,
+		&i.ReturnedAt,
+		&i.ReturnedScore,
+	)
+	return i, err
+}
+
 const getSubmission = `-- name: GetSubmission :one
-SELECT id, body, submitted_at, graded_at, returned_at, created_at, updated_at
+SELECT id, body, submitted_at, graded_at, returned_at, score, feedback, created_at, updated_at
 FROM assignment_submissions
 WHERE assignment_id = $1 AND student_id = $2
 `
@@ -415,6 +484,8 @@ type GetSubmissionRow struct {
 	SubmittedAt pgtype.Timestamptz `json:"submitted_at"`
 	GradedAt    pgtype.Timestamptz `json:"graded_at"`
 	ReturnedAt  pgtype.Timestamptz `json:"returned_at"`
+	Score       pgtype.Numeric     `json:"score"`
+	Feedback    string             `json:"feedback"`
 	CreatedAt   pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
 }
@@ -429,6 +500,8 @@ func (q *Queries) GetSubmission(ctx context.Context, arg GetSubmissionParams) (G
 		&i.SubmittedAt,
 		&i.GradedAt,
 		&i.ReturnedAt,
+		&i.Score,
+		&i.Feedback,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
@@ -454,6 +527,35 @@ func (q *Queries) GetSubmissionFile(ctx context.Context, arg GetSubmissionFilePa
 	var i GetSubmissionFileRow
 	err := row.Scan(&i.ID, &i.StorageKey)
 	return i, err
+}
+
+const gradeSubmission = `-- name: GradeSubmission :exec
+UPDATE assignment_submissions
+SET score = $1::NUMERIC,
+    feedback = $2,
+    graded_at = NOW(),
+    graded_by = $3,
+    returned_score = CASE WHEN returned_at IS NOT NULL THEN $1::NUMERIC ELSE returned_score END
+WHERE id = $4
+`
+
+type GradeSubmissionParams struct {
+	Score    pgtype.Numeric `json:"score"`
+	Feedback string         `json:"feedback"`
+	GradedBy pgtype.UUID    `json:"graded_by"`
+	ID       pgtype.UUID    `json:"id"`
+}
+
+// Saves a grade. One already returned stays returned with the new score (the
+// student sees it at once); returned_score is updated by the caller's choice.
+func (q *Queries) GradeSubmission(ctx context.Context, arg GradeSubmissionParams) error {
+	_, err := q.db.Exec(ctx, gradeSubmission,
+		arg.Score,
+		arg.Feedback,
+		arg.GradedBy,
+		arg.ID,
+	)
+	return err
 }
 
 const insertAssignmentFile = `-- name: InsertAssignmentFile :one
@@ -553,6 +655,84 @@ func (q *Queries) ListAssignmentFiles(ctx context.Context, assignmentID pgtype.U
 	return items, nil
 }
 
+const listAssignmentWork = `-- name: ListAssignmentWork :many
+
+WITH a AS (
+  SELECT a.id, c.section_id FROM assignments a JOIN courses c ON c.id = a.course_id WHERE a.id = $1
+),
+who AS (
+  SELECT e.student_id FROM a JOIN enrollments e ON e.section_id = a.section_id AND e.status = 'active'
+  UNION
+  SELECT s.student_id FROM a JOIN assignment_submissions s ON s.assignment_id = a.id
+)
+SELECT
+  u.id AS student_id,
+  u.name AS student_name,
+  e.roll_number,
+  (e.id IS NOT NULL)::BOOLEAN AS enrolled,
+  sm.id AS submission_id,
+  sm.submitted_at,
+  sm.score,
+  sm.graded_at,
+  sm.returned_at,
+  sm.returned_score,
+  (SELECT COUNT(*) FROM submission_files f WHERE f.submission_id = sm.id)::INT AS file_count
+FROM who
+CROSS JOIN a
+JOIN users u ON u.id = who.student_id
+LEFT JOIN enrollments e ON e.section_id = a.section_id AND e.student_id = u.id AND e.status = 'active'
+LEFT JOIN assignment_submissions sm ON sm.assignment_id = a.id AND sm.student_id = u.id
+ORDER BY e.roll_number NULLS LAST, u.name, u.id
+`
+
+type ListAssignmentWorkRow struct {
+	StudentID     pgtype.UUID        `json:"student_id"`
+	StudentName   string             `json:"student_name"`
+	RollNumber    pgtype.Text        `json:"roll_number"`
+	Enrolled      bool               `json:"enrolled"`
+	SubmissionID  pgtype.UUID        `json:"submission_id"`
+	SubmittedAt   pgtype.Timestamptz `json:"submitted_at"`
+	Score         pgtype.Numeric     `json:"score"`
+	GradedAt      pgtype.Timestamptz `json:"graded_at"`
+	ReturnedAt    pgtype.Timestamptz `json:"returned_at"`
+	ReturnedScore pgtype.Numeric     `json:"returned_score"`
+	FileCount     int32              `json:"file_count"`
+}
+
+// Grading. A teacher sees every active student of the course's section, and
+// anyone else who has work on the assignment (a student who has since left).
+func (q *Queries) ListAssignmentWork(ctx context.Context, assignmentID pgtype.UUID) ([]ListAssignmentWorkRow, error) {
+	rows, err := q.db.Query(ctx, listAssignmentWork, assignmentID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAssignmentWorkRow
+	for rows.Next() {
+		var i ListAssignmentWorkRow
+		if err := rows.Scan(
+			&i.StudentID,
+			&i.StudentName,
+			&i.RollNumber,
+			&i.Enrolled,
+			&i.SubmissionID,
+			&i.SubmittedAt,
+			&i.Score,
+			&i.GradedAt,
+			&i.ReturnedAt,
+			&i.ReturnedScore,
+			&i.FileCount,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listCourseAssignments = `-- name: ListCourseAssignments :many
 SELECT
   a.id,
@@ -616,6 +796,37 @@ func (q *Queries) ListCourseAssignments(ctx context.Context, courseID pgtype.UUI
 	return items, nil
 }
 
+const listGradeRecipients = `-- name: ListGradeRecipients :many
+SELECT id, name, email FROM users WHERE id = ANY ($1::UUID[])
+`
+
+type ListGradeRecipientsRow struct {
+	ID    pgtype.UUID `json:"id"`
+	Name  string      `json:"name"`
+	Email string      `json:"email"`
+}
+
+// The names and emails of the students to tell about their grades.
+func (q *Queries) ListGradeRecipients(ctx context.Context, ids []pgtype.UUID) ([]ListGradeRecipientsRow, error) {
+	rows, err := q.db.Query(ctx, listGradeRecipients, ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListGradeRecipientsRow
+	for rows.Next() {
+		var i ListGradeRecipientsRow
+		if err := rows.Scan(&i.ID, &i.Name, &i.Email); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listStudentAssignments = `-- name: ListStudentAssignments :many
 
 SELECT
@@ -636,7 +847,10 @@ SELECT
   END)::TEXT AS work_window,
   sm.id AS submission_id,
   sm.submitted_at,
-  sm.returned_at
+  sm.returned_at,
+  sm.score,
+  -- Text or a file: a row with neither (graded missing work) isn't a draft.
+  COALESCE(sm.body <> '' OR EXISTS (SELECT 1 FROM submission_files f WHERE f.submission_id = sm.id), FALSE)::BOOLEAN AS has_work
 FROM enrollments e
 JOIN courses c ON c.section_id = e.section_id
 JOIN subjects sub ON sub.id = c.subject_id
@@ -661,6 +875,8 @@ type ListStudentAssignmentsRow struct {
 	SubmissionID       pgtype.UUID        `json:"submission_id"`
 	SubmittedAt        pgtype.Timestamptz `json:"submitted_at"`
 	ReturnedAt         pgtype.Timestamptz `json:"returned_at"`
+	Score              pgtype.Numeric     `json:"score"`
+	HasWork            bool               `json:"has_work"`
 }
 
 // Students. A student sees a course's published assignments while actively
@@ -693,6 +909,8 @@ func (q *Queries) ListStudentAssignments(ctx context.Context, studentID pgtype.U
 			&i.SubmissionID,
 			&i.SubmittedAt,
 			&i.ReturnedAt,
+			&i.Score,
+			&i.HasWork,
 		); err != nil {
 			return nil, err
 		}
@@ -746,20 +964,29 @@ func (q *Queries) ListSubmissionFiles(ctx context.Context, submissionID pgtype.U
 }
 
 const lockAssignment = `-- name: LockAssignment :one
-SELECT id, course_id, points, published_at, due_at, late_policy, late_until
+SELECT
+  id, course_id, points, published_at, due_at, late_policy, late_penalty_percent, late_until, title,
+  (CASE
+    WHEN NOW() <= due_at THEN 'open'
+    WHEN late_policy <> 'none' AND (late_until IS NULL OR NOW() <= late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window
 FROM assignments
 WHERE id = $1
 FOR UPDATE
 `
 
 type LockAssignmentRow struct {
-	ID          pgtype.UUID        `json:"id"`
-	CourseID    pgtype.UUID        `json:"course_id"`
-	Points      pgtype.Int4        `json:"points"`
-	PublishedAt pgtype.Timestamptz `json:"published_at"`
-	DueAt       pgtype.Timestamptz `json:"due_at"`
-	LatePolicy  string             `json:"late_policy"`
-	LateUntil   pgtype.Timestamptz `json:"late_until"`
+	ID                 pgtype.UUID        `json:"id"`
+	CourseID           pgtype.UUID        `json:"course_id"`
+	Points             pgtype.Int4        `json:"points"`
+	PublishedAt        pgtype.Timestamptz `json:"published_at"`
+	DueAt              pgtype.Timestamptz `json:"due_at"`
+	LatePolicy         string             `json:"late_policy"`
+	LatePenaltyPercent pgtype.Int4        `json:"late_penalty_percent"`
+	LateUntil          pgtype.Timestamptz `json:"late_until"`
+	Title              string             `json:"title"`
+	WorkWindow         string             `json:"work_window"`
 }
 
 // Locks the assignment for a change, so a check made under the lock (no
@@ -775,7 +1002,10 @@ func (q *Queries) LockAssignment(ctx context.Context, id pgtype.UUID) (LockAssig
 		&i.PublishedAt,
 		&i.DueAt,
 		&i.LatePolicy,
+		&i.LatePenaltyPercent,
 		&i.LateUntil,
+		&i.Title,
+		&i.WorkWindow,
 	)
 	return i, err
 }
@@ -865,6 +1095,48 @@ func (q *Queries) MaxAssignmentScore(ctx context.Context, assignmentID pgtype.UU
 	var max_score pgtype.Numeric
 	err := row.Scan(&max_score)
 	return max_score, err
+}
+
+const returnGradedWork = `-- name: ReturnGradedWork :many
+UPDATE assignment_submissions
+SET returned_at = NOW(), returned_score = score
+WHERE assignment_id = $1
+  AND graded_at IS NOT NULL
+  AND returned_at IS NULL
+  AND ($2::UUID[] IS NULL OR student_id = ANY ($2::UUID[]))
+RETURNING student_id, score
+`
+
+type ReturnGradedWorkParams struct {
+	AssignmentID pgtype.UUID   `json:"assignment_id"`
+	StudentIds   []pgtype.UUID `json:"student_ids"`
+}
+
+type ReturnGradedWorkRow struct {
+	StudentID pgtype.UUID    `json:"student_id"`
+	Score     pgtype.Numeric `json:"score"`
+}
+
+// Returns graded work: the students can see it. Only the given students, or
+// every graded one when student_ids is NULL.
+func (q *Queries) ReturnGradedWork(ctx context.Context, arg ReturnGradedWorkParams) ([]ReturnGradedWorkRow, error) {
+	rows, err := q.db.Query(ctx, returnGradedWork, arg.AssignmentID, arg.StudentIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ReturnGradedWorkRow
+	for rows.Next() {
+		var i ReturnGradedWorkRow
+		if err := rows.Scan(&i.StudentID, &i.Score); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const setAssignmentPublished = `-- name: SetAssignmentPublished :exec

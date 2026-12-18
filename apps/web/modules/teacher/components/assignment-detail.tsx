@@ -1,4 +1,4 @@
-import type { TeacherAssignment } from "@repo/types";
+import type { StudentWorkSummary, TeacherAssignment } from "@repo/types";
 import {
   LoadingRegion,
   Skeleton,
@@ -16,15 +16,19 @@ import {
 } from "./assignment-actions";
 import { AssignmentFiles } from "./assignment-files";
 import { BackLink } from "@/components/layout/back-link";
+import { StudentWorkList } from "./student-work-list";
 
 /** One assignment as its own page: its details, instructions and files. */
 export function AssignmentDetailView({
   assignment,
   courseName,
+  work,
   settings,
 }: {
   assignment: TeacherAssignment;
   courseName: string;
+  /** Every student's work; null for a draft, which students can't see. */
+  work: StudentWorkSummary[] | null;
   settings: DateSettings;
 }) {
   const status = assignmentStatus(assignment.published_at);
@@ -110,9 +114,19 @@ export function AssignmentDetailView({
 
       <AssignmentFiles assignmentId={assignment.id} files={assignment.files} />
 
-      <p className="text-[13px] text-muted-foreground">
-        Students&apos; work will appear here once they hand it in.
-      </p>
+      {work ? (
+        <StudentWorkList
+          assignmentId={assignment.id}
+          work={work}
+          points={assignment.points}
+          settings={settings}
+        />
+      ) : (
+        <p className="text-[13px] text-muted-foreground">
+          Students can&apos;t see this draft yet. Their work will appear here
+          once you publish it.
+        </p>
+      )}
     </div>
   );
 }
@@ -145,6 +159,13 @@ export function AssignmentDetailSkeleton() {
       <div className="space-y-3">
         <SkeletonText className="h-4 w-16" />
         <Skeleton className="h-24 w-full max-w-3xl rounded-lg" />
+      </div>
+      <div className="space-y-3">
+        <Skeleton className="h-5 w-32" />
+        <Skeleton className="h-9 w-full rounded-lg" />
+        {[0, 1, 2].map((row) => (
+          <Skeleton key={row} className="h-[42px] w-full rounded-lg" />
+        ))}
       </div>
     </LoadingRegion>
   );

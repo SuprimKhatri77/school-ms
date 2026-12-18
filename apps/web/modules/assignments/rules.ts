@@ -30,3 +30,29 @@ export function latePolicySentence(
       return `Accepted with ${penaltyPercent ?? 0}% off the score${end}`;
   }
 }
+
+/** A score rounded to two decimals, so 16.200000000000003 reads 16.2. */
+export function roundScore(score: number): number {
+  return Math.round(score * 100) / 100;
+}
+
+/** "16.2 / 20", or just "16.2" when the work has no points to be out of. */
+export function scoreText(score: number, points: number | null): string {
+  const shown = roundScore(score);
+  return points === null ? `${shown}` : `${shown} / ${points}`;
+}
+
+/**
+ * A score after the late penalty: "18" with 10% off is 16.2. A missing or
+ * zero penalty leaves the score as it is. Worked in whole hundredths,
+ * rounding half up, exactly as the API does (finalScore in grading.go), so the
+ * preview matches what the student is shown: 8.5 with 5% off is 8.08.
+ */
+export function penalisedScore(
+  score: number,
+  penaltyPercent: number | null,
+): number {
+  if (!penaltyPercent) return roundScore(score);
+  const cents = Math.round(score * 100);
+  return Math.floor((cents * (100 - penaltyPercent) + 50) / 100) / 100;
+}

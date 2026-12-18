@@ -63,7 +63,7 @@ func Setup(r *gin.Engine, deps Deps) {
 		middleware.RequireAuth(deps.Config, deps.Redis),
 	)
 	setupAssignmentRoutes(router,
-		assignments.NewHandler(assignments.NewStore(deps.Pool), deps.fileStore(), deps.Redis),
+		assignments.NewHandler(assignments.NewStore(deps.Pool), deps.fileStore(), deps.Redis, deps.Mailer, deps.Jobs, deps.Config),
 		middleware.RequireAuth(deps.Config, deps.Redis),
 	)
 	setupImpersonationRoutes(router,
