@@ -17,6 +17,7 @@ export type NavIcon =
   | "admissions"
   | "users"
   | "courses"
+  | "assignments"
   | "account";
 
 export type NavItem = {
@@ -115,7 +116,14 @@ export const AREAS: readonly Area[] = [
     label: "My classes",
     href: "/student",
     rule: ROLE_RULES["/student"]!,
-    items: [{ label: "Overview", href: "/student", icon: "overview" }],
+    items: [
+      { label: "Overview", href: "/student", icon: "overview" },
+      {
+        label: "Assignments",
+        href: "/student/assignments",
+        icon: "assignments",
+      },
+    ],
   },
   {
     key: "account",

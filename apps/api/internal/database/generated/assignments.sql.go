@@ -34,6 +34,17 @@ func (q *Queries) CountAssignmentFiles(ctx context.Context, assignmentID pgtype.
 	return column_1, err
 }
 
+const countSubmissionFiles = `-- name: CountSubmissionFiles :one
+SELECT COUNT(*)::INT FROM submission_files WHERE submission_id = $1
+`
+
+func (q *Queries) CountSubmissionFiles(ctx context.Context, submissionID pgtype.UUID) (int32, error) {
+	row := q.db.QueryRow(ctx, countSubmissionFiles, submissionID)
+	var column_1 int32
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const createAssignment = `-- name: CreateAssignment :one
 INSERT INTO assignments (
   course_id, title, instructions, due_at, points, late_policy, late_penalty_percent, late_until, created_by
@@ -108,6 +119,41 @@ func (q *Queries) DeleteAssignmentFile(ctx context.Context, arg DeleteAssignment
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const deleteSubmissionFile = `-- name: DeleteSubmissionFile :execrows
+DELETE FROM submission_files WHERE id = $1 AND submission_id = $2
+`
+
+type DeleteSubmissionFileParams struct {
+	ID           pgtype.UUID `json:"id"`
+	SubmissionID pgtype.UUID `json:"submission_id"`
+}
+
+func (q *Queries) DeleteSubmissionFile(ctx context.Context, arg DeleteSubmissionFileParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteSubmissionFile, arg.ID, arg.SubmissionID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const ensureSubmission = `-- name: EnsureSubmission :exec
+INSERT INTO assignment_submissions (assignment_id, student_id)
+VALUES ($1, $2)
+ON CONFLICT (assignment_id, student_id) DO NOTHING
+`
+
+type EnsureSubmissionParams struct {
+	AssignmentID pgtype.UUID `json:"assignment_id"`
+	StudentID    pgtype.UUID `json:"student_id"`
+}
+
+// Creates the student's work on the assignment if it isn't there yet, and
+// locks it.
+func (q *Queries) EnsureSubmission(ctx context.Context, arg EnsureSubmissionParams) error {
+	_, err := q.db.Exec(ctx, ensureSubmission, arg.AssignmentID, arg.StudentID)
+	return err
 }
 
 const getAssignment = `-- name: GetAssignment :one
@@ -279,6 +325,137 @@ func (q *Queries) GetCourseOverview(ctx context.Context, id pgtype.UUID) (GetCou
 	return i, err
 }
 
+const getStudentAssignment = `-- name: GetStudentAssignment :one
+SELECT
+  a.id,
+  a.title,
+  a.instructions,
+  a.due_at,
+  a.points,
+  a.late_policy,
+  a.late_penalty_percent,
+  a.late_until,
+  a.published_at,
+  c.id AS course_id,
+  sub.code AS subject_code,
+  sub.name AS subject_name,
+  (CASE
+    WHEN NOW() <= a.due_at THEN 'open'
+    WHEN a.late_policy <> 'none' AND (a.late_until IS NULL OR NOW() <= a.late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window
+FROM assignments a
+JOIN courses c ON c.id = a.course_id
+JOIN subjects sub ON sub.id = c.subject_id
+WHERE a.id = $1
+  AND a.published_at IS NOT NULL
+  AND EXISTS (
+    SELECT 1 FROM enrollments e
+    WHERE e.section_id = c.section_id AND e.student_id = $2 AND e.status = 'active'
+  )
+`
+
+type GetStudentAssignmentParams struct {
+	ID        pgtype.UUID `json:"id"`
+	StudentID pgtype.UUID `json:"student_id"`
+}
+
+type GetStudentAssignmentRow struct {
+	ID                 pgtype.UUID        `json:"id"`
+	Title              string             `json:"title"`
+	Instructions       string             `json:"instructions"`
+	DueAt              pgtype.Timestamptz `json:"due_at"`
+	Points             pgtype.Int4        `json:"points"`
+	LatePolicy         string             `json:"late_policy"`
+	LatePenaltyPercent pgtype.Int4        `json:"late_penalty_percent"`
+	LateUntil          pgtype.Timestamptz `json:"late_until"`
+	PublishedAt        pgtype.Timestamptz `json:"published_at"`
+	CourseID           pgtype.UUID        `json:"course_id"`
+	SubjectCode        string             `json:"subject_code"`
+	SubjectName        string             `json:"subject_name"`
+	WorkWindow         string             `json:"work_window"`
+}
+
+// One published assignment of a course the student is actively enrolled in.
+func (q *Queries) GetStudentAssignment(ctx context.Context, arg GetStudentAssignmentParams) (GetStudentAssignmentRow, error) {
+	row := q.db.QueryRow(ctx, getStudentAssignment, arg.ID, arg.StudentID)
+	var i GetStudentAssignmentRow
+	err := row.Scan(
+		&i.ID,
+		&i.Title,
+		&i.Instructions,
+		&i.DueAt,
+		&i.Points,
+		&i.LatePolicy,
+		&i.LatePenaltyPercent,
+		&i.LateUntil,
+		&i.PublishedAt,
+		&i.CourseID,
+		&i.SubjectCode,
+		&i.SubjectName,
+		&i.WorkWindow,
+	)
+	return i, err
+}
+
+const getSubmission = `-- name: GetSubmission :one
+SELECT id, body, submitted_at, graded_at, returned_at, created_at, updated_at
+FROM assignment_submissions
+WHERE assignment_id = $1 AND student_id = $2
+`
+
+type GetSubmissionParams struct {
+	AssignmentID pgtype.UUID `json:"assignment_id"`
+	StudentID    pgtype.UUID `json:"student_id"`
+}
+
+type GetSubmissionRow struct {
+	ID          pgtype.UUID        `json:"id"`
+	Body        string             `json:"body"`
+	SubmittedAt pgtype.Timestamptz `json:"submitted_at"`
+	GradedAt    pgtype.Timestamptz `json:"graded_at"`
+	ReturnedAt  pgtype.Timestamptz `json:"returned_at"`
+	CreatedAt   pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
+}
+
+// The student's work on the assignment.
+func (q *Queries) GetSubmission(ctx context.Context, arg GetSubmissionParams) (GetSubmissionRow, error) {
+	row := q.db.QueryRow(ctx, getSubmission, arg.AssignmentID, arg.StudentID)
+	var i GetSubmissionRow
+	err := row.Scan(
+		&i.ID,
+		&i.Body,
+		&i.SubmittedAt,
+		&i.GradedAt,
+		&i.ReturnedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const getSubmissionFile = `-- name: GetSubmissionFile :one
+SELECT id, storage_key FROM submission_files WHERE id = $1 AND submission_id = $2
+`
+
+type GetSubmissionFileParams struct {
+	ID           pgtype.UUID `json:"id"`
+	SubmissionID pgtype.UUID `json:"submission_id"`
+}
+
+type GetSubmissionFileRow struct {
+	ID         pgtype.UUID `json:"id"`
+	StorageKey string      `json:"storage_key"`
+}
+
+func (q *Queries) GetSubmissionFile(ctx context.Context, arg GetSubmissionFileParams) (GetSubmissionFileRow, error) {
+	row := q.db.QueryRow(ctx, getSubmissionFile, arg.ID, arg.SubmissionID)
+	var i GetSubmissionFileRow
+	err := row.Scan(&i.ID, &i.StorageKey)
+	return i, err
+}
+
 const insertAssignmentFile = `-- name: InsertAssignmentFile :one
 INSERT INTO assignment_files (assignment_id, storage_key, file_name, content_type, size_bytes, uploaded_by)
 VALUES ($1, $2, $3, $4, $5, $6)
@@ -302,6 +479,33 @@ func (q *Queries) InsertAssignmentFile(ctx context.Context, arg InsertAssignment
 		arg.ContentType,
 		arg.SizeBytes,
 		arg.UploadedBy,
+	)
+	var id pgtype.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const insertSubmissionFile = `-- name: InsertSubmissionFile :one
+INSERT INTO submission_files (submission_id, storage_key, file_name, content_type, size_bytes)
+VALUES ($1, $2, $3, $4, $5)
+RETURNING id
+`
+
+type InsertSubmissionFileParams struct {
+	SubmissionID pgtype.UUID `json:"submission_id"`
+	StorageKey   string      `json:"storage_key"`
+	FileName     string      `json:"file_name"`
+	ContentType  string      `json:"content_type"`
+	SizeBytes    int32       `json:"size_bytes"`
+}
+
+func (q *Queries) InsertSubmissionFile(ctx context.Context, arg InsertSubmissionFileParams) (pgtype.UUID, error) {
+	row := q.db.QueryRow(ctx, insertSubmissionFile,
+		arg.SubmissionID,
+		arg.StorageKey,
+		arg.FileName,
+		arg.ContentType,
+		arg.SizeBytes,
 	)
 	var id pgtype.UUID
 	err := row.Scan(&id)
@@ -412,6 +616,135 @@ func (q *Queries) ListCourseAssignments(ctx context.Context, courseID pgtype.UUI
 	return items, nil
 }
 
+const listStudentAssignments = `-- name: ListStudentAssignments :many
+
+SELECT
+  a.id,
+  a.title,
+  a.due_at,
+  a.points,
+  a.late_policy,
+  a.late_penalty_percent,
+  a.late_until,
+  c.id AS course_id,
+  sub.code AS subject_code,
+  sub.name AS subject_name,
+  (CASE
+    WHEN NOW() <= a.due_at THEN 'open'
+    WHEN a.late_policy <> 'none' AND (a.late_until IS NULL OR NOW() <= a.late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window,
+  sm.id AS submission_id,
+  sm.submitted_at,
+  sm.returned_at
+FROM enrollments e
+JOIN courses c ON c.section_id = e.section_id
+JOIN subjects sub ON sub.id = c.subject_id
+JOIN assignments a ON a.course_id = c.id AND a.published_at IS NOT NULL
+LEFT JOIN assignment_submissions sm ON sm.assignment_id = a.id AND sm.student_id = e.student_id
+WHERE e.student_id = $1 AND e.status = 'active'
+ORDER BY a.due_at, a.id
+`
+
+type ListStudentAssignmentsRow struct {
+	ID                 pgtype.UUID        `json:"id"`
+	Title              string             `json:"title"`
+	DueAt              pgtype.Timestamptz `json:"due_at"`
+	Points             pgtype.Int4        `json:"points"`
+	LatePolicy         string             `json:"late_policy"`
+	LatePenaltyPercent pgtype.Int4        `json:"late_penalty_percent"`
+	LateUntil          pgtype.Timestamptz `json:"late_until"`
+	CourseID           pgtype.UUID        `json:"course_id"`
+	SubjectCode        string             `json:"subject_code"`
+	SubjectName        string             `json:"subject_name"`
+	WorkWindow         string             `json:"work_window"`
+	SubmissionID       pgtype.UUID        `json:"submission_id"`
+	SubmittedAt        pgtype.Timestamptz `json:"submitted_at"`
+	ReturnedAt         pgtype.Timestamptz `json:"returned_at"`
+}
+
+// Students. A student sees a course's published assignments while actively
+// enrolled in its section. window is when work can be handed in, by the
+// database's clock: 'open' until the due time, then 'late' while late work is
+// taken, then 'closed'.
+// The published assignments of the student's active enrollments, soonest due
+// first, with the state of their work on each.
+func (q *Queries) ListStudentAssignments(ctx context.Context, studentID pgtype.UUID) ([]ListStudentAssignmentsRow, error) {
+	rows, err := q.db.Query(ctx, listStudentAssignments, studentID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListStudentAssignmentsRow
+	for rows.Next() {
+		var i ListStudentAssignmentsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Title,
+			&i.DueAt,
+			&i.Points,
+			&i.LatePolicy,
+			&i.LatePenaltyPercent,
+			&i.LateUntil,
+			&i.CourseID,
+			&i.SubjectCode,
+			&i.SubjectName,
+			&i.WorkWindow,
+			&i.SubmissionID,
+			&i.SubmittedAt,
+			&i.ReturnedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listSubmissionFiles = `-- name: ListSubmissionFiles :many
+SELECT id, file_name, content_type, size_bytes, uploaded_at
+FROM submission_files
+WHERE submission_id = $1
+ORDER BY uploaded_at, id
+`
+
+type ListSubmissionFilesRow struct {
+	ID          pgtype.UUID        `json:"id"`
+	FileName    string             `json:"file_name"`
+	ContentType string             `json:"content_type"`
+	SizeBytes   int32              `json:"size_bytes"`
+	UploadedAt  pgtype.Timestamptz `json:"uploaded_at"`
+}
+
+func (q *Queries) ListSubmissionFiles(ctx context.Context, submissionID pgtype.UUID) ([]ListSubmissionFilesRow, error) {
+	rows, err := q.db.Query(ctx, listSubmissionFiles, submissionID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListSubmissionFilesRow
+	for rows.Next() {
+		var i ListSubmissionFilesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.FileName,
+			&i.ContentType,
+			&i.SizeBytes,
+			&i.UploadedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockAssignment = `-- name: LockAssignment :one
 SELECT id, course_id, points, published_at, due_at, late_policy, late_until
 FROM assignments
@@ -447,6 +780,81 @@ func (q *Queries) LockAssignment(ctx context.Context, id pgtype.UUID) (LockAssig
 	return i, err
 }
 
+const lockStudentAssignment = `-- name: LockStudentAssignment :one
+SELECT
+  a.id,
+  a.due_at,
+  (CASE
+    WHEN NOW() <= a.due_at THEN 'open'
+    WHEN a.late_policy <> 'none' AND (a.late_until IS NULL OR NOW() <= a.late_until) THEN 'late'
+    ELSE 'closed'
+  END)::TEXT AS work_window
+FROM assignments a
+JOIN courses c ON c.id = a.course_id
+WHERE a.id = $1
+  AND a.published_at IS NOT NULL
+  AND EXISTS (
+    SELECT 1 FROM enrollments e
+    WHERE e.section_id = c.section_id AND e.student_id = $2 AND e.status = 'active'
+  )
+FOR SHARE OF a
+`
+
+type LockStudentAssignmentParams struct {
+	ID        pgtype.UUID `json:"id"`
+	StudentID pgtype.UUID `json:"student_id"`
+}
+
+type LockStudentAssignmentRow struct {
+	ID         pgtype.UUID        `json:"id"`
+	DueAt      pgtype.Timestamptz `json:"due_at"`
+	WorkWindow string             `json:"work_window"`
+}
+
+// GetStudentAssignment for a change to the student's work: the assignment is
+// locked FOR SHARE, so a teacher can't unpublish it, delete it or move its due
+// time until the change commits (they lock it FOR UPDATE). The window is by
+// the transaction's clock, the one submitted_at = NOW() uses.
+func (q *Queries) LockStudentAssignment(ctx context.Context, arg LockStudentAssignmentParams) (LockStudentAssignmentRow, error) {
+	row := q.db.QueryRow(ctx, lockStudentAssignment, arg.ID, arg.StudentID)
+	var i LockStudentAssignmentRow
+	err := row.Scan(&i.ID, &i.DueAt, &i.WorkWindow)
+	return i, err
+}
+
+const lockSubmission = `-- name: LockSubmission :one
+SELECT id, body, submitted_at, graded_at, returned_at
+FROM assignment_submissions
+WHERE assignment_id = $1 AND student_id = $2
+FOR UPDATE
+`
+
+type LockSubmissionParams struct {
+	AssignmentID pgtype.UUID `json:"assignment_id"`
+	StudentID    pgtype.UUID `json:"student_id"`
+}
+
+type LockSubmissionRow struct {
+	ID          pgtype.UUID        `json:"id"`
+	Body        string             `json:"body"`
+	SubmittedAt pgtype.Timestamptz `json:"submitted_at"`
+	GradedAt    pgtype.Timestamptz `json:"graded_at"`
+	ReturnedAt  pgtype.Timestamptz `json:"returned_at"`
+}
+
+func (q *Queries) LockSubmission(ctx context.Context, arg LockSubmissionParams) (LockSubmissionRow, error) {
+	row := q.db.QueryRow(ctx, lockSubmission, arg.AssignmentID, arg.StudentID)
+	var i LockSubmissionRow
+	err := row.Scan(
+		&i.ID,
+		&i.Body,
+		&i.SubmittedAt,
+		&i.GradedAt,
+		&i.ReturnedAt,
+	)
+	return i, err
+}
+
 const maxAssignmentScore = `-- name: MaxAssignmentScore :one
 SELECT MAX(score)::NUMERIC AS max_score FROM assignment_submissions WHERE assignment_id = $1
 `
@@ -472,6 +880,37 @@ type SetAssignmentPublishedParams struct {
 
 func (q *Queries) SetAssignmentPublished(ctx context.Context, arg SetAssignmentPublishedParams) error {
 	_, err := q.db.Exec(ctx, setAssignmentPublished, arg.Published, arg.ID)
+	return err
+}
+
+const setSubmissionBody = `-- name: SetSubmissionBody :exec
+UPDATE assignment_submissions SET body = $1 WHERE id = $2
+`
+
+type SetSubmissionBodyParams struct {
+	Body string      `json:"body"`
+	ID   pgtype.UUID `json:"id"`
+}
+
+func (q *Queries) SetSubmissionBody(ctx context.Context, arg SetSubmissionBodyParams) error {
+	_, err := q.db.Exec(ctx, setSubmissionBody, arg.Body, arg.ID)
+	return err
+}
+
+const setSubmitted = `-- name: SetSubmitted :exec
+UPDATE assignment_submissions
+SET submitted_at = CASE WHEN $1::BOOLEAN THEN NOW() END
+WHERE id = $2
+`
+
+type SetSubmittedParams struct {
+	Submitted bool        `json:"submitted"`
+	ID        pgtype.UUID `json:"id"`
+}
+
+// Hands the work in (now) or takes it back.
+func (q *Queries) SetSubmitted(ctx context.Context, arg SetSubmittedParams) error {
+	_, err := q.db.Exec(ctx, setSubmitted, arg.Submitted, arg.ID)
 	return err
 }
 

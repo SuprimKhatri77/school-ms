@@ -128,6 +128,7 @@ func (e *testEnv) router(conn Conn) *gin.Engine {
 		}
 	})
 	h.TeacherRoutes(r.Group("/teacher"))
+	h.StudentRoutes(r.Group("/student"))
 	return r
 }
 

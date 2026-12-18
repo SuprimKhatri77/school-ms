@@ -7,9 +7,10 @@ import (
 	"github.com/suprimkhatri77/school-ms/api/internal/middleware"
 )
 
-// setupAssignmentRoutes mounts the teachers' assignment endpoints under
-// /teacher. requireAuth is middleware.RequireAuth; tests pass one with a fake
+// setupAssignmentRoutes mounts the assignment endpoints under /teacher and
+// /student. requireAuth is middleware.RequireAuth; tests pass one with a fake
 // token revoker.
 func setupAssignmentRoutes(router *gin.RouterGroup, h *assignments.Handler, requireAuth gin.HandlerFunc) {
 	h.TeacherRoutes(router.Group("/teacher", requireAuth, middleware.RequireRole(constants.RoleTeacher)))
+	h.StudentRoutes(router.Group("/student", requireAuth, middleware.RequireRole(constants.RoleStudent)))
 }

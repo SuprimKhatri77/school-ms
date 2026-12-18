@@ -7,14 +7,15 @@ import {
 import { Hint } from "@/components/ui/hint";
 import { Status } from "@/components/ui/status";
 import { formatDateTime, type DateSettings } from "@/lib/dates/dates";
-import { assignmentStatus, latePolicySentence } from "../rules";
+import { latePolicySentence } from "@/modules/assignments/rules";
+import { assignmentStatus } from "../rules";
 import {
   DeleteAssignmentButton,
   EditAssignmentButton,
   PublishAssignmentButton,
 } from "./assignment-actions";
 import { AssignmentFiles } from "./assignment-files";
-import { BackLink } from "./teacher-links";
+import { BackLink } from "@/components/layout/back-link";
 
 /** One assignment as its own page: its details, instructions and files. */
 export function AssignmentDetailView({

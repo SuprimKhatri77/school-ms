@@ -6,8 +6,6 @@ import {
   courseDescription,
   EMPTY_ASSIGNMENT_VALUES,
   handedInText,
-  latePolicySentence,
-  pointsText,
   type AssignmentValues,
 } from "./rules";
 
@@ -32,27 +30,7 @@ test("courseDescription joins class, program, year and the term if any", () => {
   ).toBe("Grade 5 A · Basic · 2083 · Term 1");
 });
 
-test("latePolicySentence", () => {
-  expect(latePolicySentence("none", null, null)).toBe(
-    "Not accepted after the due time",
-  );
-  expect(latePolicySentence("accept", null, null)).toBe(
-    "Accepted and marked late",
-  );
-  expect(latePolicySentence("accept", null, "5 Poush 2083, 10:00")).toBe(
-    "Accepted and marked late, until 5 Poush 2083, 10:00",
-  );
-  expect(latePolicySentence("penalty", 10, null)).toBe(
-    "Accepted with 10% off the score",
-  );
-  expect(latePolicySentence("penalty", 10, "x")).toBe(
-    "Accepted with 10% off the score, until x",
-  );
-});
-
-test("pointsText, assignmentStatus and handedInText", () => {
-  expect(pointsText(null)).toBe("Not scored");
-  expect(pointsText(20)).toBe("20");
+test("assignmentStatus and handedInText", () => {
   expect(assignmentStatus(null).label).toBe("Draft");
   expect(assignmentStatus("2026-12-01T00:00:00Z").label).toBe("Published");
   expect(handedInText(3, 28, true)).toBe("3 of 28");

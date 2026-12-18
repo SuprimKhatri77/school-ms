@@ -10,6 +10,10 @@ import (
 // upload (POST) sets its own body limit and timeout.
 const FilesPath = "/assignments/:id/files"
 
+// SubmissionFilesPath is the route a student's file is uploaded to, relative
+// to /student. Its upload (POST) sets its own body limit and timeout.
+const SubmissionFilesPath = "/assignments/:id/submission/files"
+
 // TeacherRoutes mounts the endpoints on r, which the caller has already put
 // behind RequireAuth and RequireRole(RoleTeacher).
 func (h *Handler) TeacherRoutes(r gin.IRoutes) {
@@ -29,4 +33,20 @@ func (h *Handler) TeacherRoutes(r gin.IRoutes) {
 	r.POST(FilesPath, middleware.BodyLimit(uploads.MaxBodyBytes), middleware.LongRequest(uploads.Timeout), h.UploadFile)
 	r.DELETE(FilesPath+"/:fileId", h.RemoveFile)
 	r.GET(FilesPath+"/:fileId/link", h.GetFileLink)
+}
+
+// StudentRoutes mounts the students' endpoints on r, which the caller has
+// already put behind RequireAuth and RequireRole(RoleStudent).
+func (h *Handler) StudentRoutes(r gin.IRoutes) {
+	r.GET("/assignments", h.ListMyAssignments)
+	r.GET("/assignments/:id", h.GetMyAssignment)
+	r.GET("/assignments/:id/files/:fileId/link", h.GetMyAssignmentFileLink)
+
+	r.PUT("/assignments/:id/submission", h.SaveSubmission)
+	r.POST("/assignments/:id/submission/submit", h.SubmitWork)
+	r.POST("/assignments/:id/submission/unsubmit", h.UnsubmitWork)
+	// Like the teacher's upload, this one has its own body limit and timeout.
+	r.POST(SubmissionFilesPath, middleware.BodyLimit(uploads.MaxBodyBytes), middleware.LongRequest(uploads.Timeout), h.UploadSubmissionFile)
+	r.DELETE(SubmissionFilesPath+"/:fileId", h.RemoveSubmissionFile)
+	r.GET(SubmissionFilesPath+"/:fileId/link", h.GetMySubmissionFileLink)
 }

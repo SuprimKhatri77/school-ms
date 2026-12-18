@@ -41,31 +41,6 @@ export function assignmentStatus(publishedAt: string | null): {
     : { label: "Draft", tone: "neutral" };
 }
 
-/** "Not scored" or the points, for the list and the details. */
-export function pointsText(points: number | null): string {
-  return points === null ? "Not scored" : `${points}`;
-}
-
-/**
- * The late-work rule as a sentence. `until` is the cutoff already shown as a
- * date and time (null for no cutoff).
- */
-export function latePolicySentence(
-  policy: LatePolicy,
-  penaltyPercent: number | null,
-  until: string | null,
-): string {
-  const end = until ? `, until ${until}` : "";
-  switch (policy) {
-    case "none":
-      return "Not accepted after the due time";
-    case "accept":
-      return `Accepted and marked late${end}`;
-    case "penalty":
-      return `Accepted with ${penaltyPercent ?? 0}% off the score${end}`;
-  }
-}
-
 /** Why an assignment can't be unpublished or deleted, or null if it can. */
 export function lockedReason(
   assignment: Pick<TeacherAssignment, "has_submissions">,

@@ -15,14 +15,10 @@ import {
 } from "@/components/ui/skeleton";
 import { Status } from "@/components/ui/status";
 import { formatDateTime, type DateSettings } from "@/lib/dates/dates";
-import {
-  assignmentStatus,
-  courseDescription,
-  handedInText,
-  pointsText,
-} from "../rules";
+import { assignmentStatus, courseDescription, handedInText } from "../rules";
+import { pointsText } from "@/modules/assignments/rules";
 import { NewAssignmentButton } from "./assignment-actions";
-import { BackLink } from "./teacher-links";
+import { BackLink } from "@/components/layout/back-link";
 
 const dash = (what: string) => (
   <>
