@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuthStore } from "@/store/auth";
-import { AuthCard, AuthCardLink } from "./auth-card";
+import { AuthCard, AuthCardLink, AuthHeading } from "./auth-card";
 import { ResendVerification } from "./resend-verification";
 
 /** Shown after registering, and when an unverified user tries to sign in. */
@@ -10,10 +10,7 @@ export function CheckEmail() {
 
   return (
     <AuthCard>
-      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-        Verify your email
-      </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <AuthHeading title="Verify your email">
         {email ? (
           <>
             We sent a link to <span className="text-foreground">{email}</span>.
@@ -23,10 +20,10 @@ export function CheckEmail() {
         )}{" "}
         Open it to finish setting up your account, then sign in. It expires in
         24 hours.
-      </p>
+      </AuthHeading>
 
-      <div className="mt-6 space-y-3">
-        <p className="text-sm font-medium">Didn&apos;t get it?</p>
+      <div className="grid gap-3">
+        <p className="text-[13.5px] font-medium">Didn&apos;t get it?</p>
         <ResendVerification email={email} />
       </div>
 

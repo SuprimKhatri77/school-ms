@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
 import { getApiError } from "@/lib/api/errors";
-import { AuthCard, AuthCardLink } from "./auth-card";
+import { AuthCard, AuthCardLink, AuthHeading } from "./auth-card";
+import { AuthSubmit } from "./auth-fields";
 import { ResendVerification } from "./resend-verification";
 import { useVerifyEmail } from "../hooks/mutations/use-verify-email";
 import { useFragmentToken } from "../hooks/use-fragment-token";
@@ -11,16 +11,11 @@ import { useFragmentToken } from "../hooks/use-fragment-token";
 function InvalidLink() {
   return (
     <AuthCard>
-      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-        This link doesn&apos;t work
-      </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <AuthHeading title="This link doesn't work">
         It may have expired, already been used, or been replaced by a newer
         link. Enter your email to get a new one.
-      </p>
-      <div className="mt-6">
-        <ResendVerification />
-      </div>
+      </AuthHeading>
+      <ResendVerification />
     </AuthCard>
   );
 }
@@ -53,19 +48,16 @@ export function VerifyEmailStatus() {
     }
     return (
       <AuthCard>
-        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-          Something went wrong
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <AuthHeading title="Something went wrong">
           We couldn&apos;t verify your email just now. Your link still works.
-        </p>
-        <Button
-          className="mt-6 w-full"
+        </AuthHeading>
+        <AuthSubmit
+          type="button"
           onClick={() => verify.mutate({ token })}
           disabled={verify.isPending}
         >
           Try again
-        </Button>
+        </AuthSubmit>
       </AuthCard>
     );
   }
@@ -73,12 +65,9 @@ export function VerifyEmailStatus() {
   if (verify.isSuccess) {
     return (
       <AuthCard>
-        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-          Email verified
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <AuthHeading title="Email verified">
           Your account is ready. Sign in to continue.
-        </p>
+        </AuthHeading>
         <AuthCardLink href="/auth/login">Sign in</AuthCardLink>
       </AuthCard>
     );
@@ -86,9 +75,7 @@ export function VerifyEmailStatus() {
 
   return (
     <AuthCard role="status">
-      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-        Verifying your email…
-      </h1>
+      <AuthHeading title="Verifying your email…" />
     </AuthCard>
   );
 }
