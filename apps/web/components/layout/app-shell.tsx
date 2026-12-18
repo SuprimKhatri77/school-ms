@@ -4,6 +4,7 @@ import { homePathForRoles } from "@/lib/auth/routes";
 import { getPublicInstitution } from "@/lib/institution";
 import { type Area, AREAS, areasForRoles } from "@/lib/nav/areas";
 import { ImpersonationBanner } from "@/modules/impersonation/components/impersonation-banner";
+import { ReadOnlyProvider } from "@/components/layout/read-only";
 import { Breadcrumbs } from "./breadcrumbs";
 import { MobileNav } from "./mobile-nav";
 import { SchoolMark, SidebarContent } from "./sidebar";
@@ -75,7 +76,9 @@ export async function AppShell({
           tabIndex={-1}
           className="flex w-full flex-1 flex-col gap-5 px-4 py-4 outline-none sm:px-5 sm:py-5"
         >
-          {children}
+          <ReadOnlyProvider readOnly={impersonation !== null}>
+            {children}
+          </ReadOnlyProvider>
         </main>
       </div>
     </div>

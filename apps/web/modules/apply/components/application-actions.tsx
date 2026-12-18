@@ -8,6 +8,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { toast } from "sonner";
+import { useReadOnly } from "@/components/layout/read-only";
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
 import { apiClient } from "@/lib/api/client";
@@ -51,8 +52,15 @@ export function StartApplicationButton({
     });
   }
 
+  const readOnly = useReadOnly();
   return (
-    <Button variant="outline" size="sm" pending={pending} onClick={start}>
+    <Button
+      variant="outline"
+      size="sm"
+      pending={pending}
+      disabled={readOnly}
+      onClick={start}
+    >
       Start application
       <span className="sr-only"> to {title}</span>
     </Button>
@@ -62,11 +70,13 @@ export function StartApplicationButton({
 /** Deletes a draft, then goes back to the list. */
 export function DeleteDraftButton({ id }: { id: string }) {
   const action = useApiAction();
+  const readOnly = useReadOnly();
   return (
     <HoldButton
       size="sm"
       variant="destructive"
       confirmText="Press again to delete"
+      disabled={readOnly}
       pending={action.pending}
       pendingText="Deleting the draft…"
       onConfirm={() =>
@@ -91,11 +101,13 @@ export function DeleteDraftButton({ id }: { id: string }) {
 /** Withdraws an application that is waiting for a decision. */
 export function WithdrawButton({ id }: { id: string }) {
   const action = useApiAction();
+  const readOnly = useReadOnly();
   return (
     <HoldButton
       size="sm"
       variant="destructive"
       confirmText="Press again to withdraw"
+      disabled={readOnly}
       pending={action.pending}
       pendingText="Withdrawing the application…"
       onConfirm={() =>

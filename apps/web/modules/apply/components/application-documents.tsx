@@ -9,6 +9,7 @@ import type { ApplicationDocument } from "@repo/types";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { useReadOnly } from "@/components/layout/read-only";
 import { FieldError } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/lib/api/client";
@@ -168,7 +169,8 @@ export function DocumentRow({
     });
   }
 
-  const busy = uploading || remove.pending;
+  const readOnly = useReadOnly();
+  const busy = readOnly || uploading || remove.pending;
 
   return (
     <li className="flex flex-col gap-2 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">

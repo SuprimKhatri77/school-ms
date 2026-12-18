@@ -7,6 +7,7 @@ import {
   postApiV1TeacherAssignmentsByIdUnpublish,
 } from "@repo/api-client";
 import type { TeacherAssignment } from "@repo/types";
+import { READ_ONLY_REASON, useReadOnly } from "@/components/layout/read-only";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@/components/ui/hint";
 import { HoldButton } from "@/components/ui/hold-button";
@@ -65,9 +66,14 @@ export function PublishAssignmentButton({
 }: {
   assignment: TeacherAssignment;
 }) {
+  const readOnly = useReadOnly();
   const action = useApiAction();
   const published = assignment.published_at !== null;
-  const reason = published ? lockedReason(assignment, "unpublished") : null;
+  const reason = readOnly
+    ? READ_ONLY_REASON
+    : published
+      ? lockedReason(assignment, "unpublished")
+      : null;
 
   const button = (
     <Button
@@ -104,8 +110,11 @@ export function DeleteAssignmentButton({
   /** Where to go once it's gone: the course's page. */
   courseHref: string;
 }) {
+  const readOnly = useReadOnly();
   const action = useApiAction();
-  const reason = lockedReason(assignment, "deleted");
+  const reason = readOnly
+    ? READ_ONLY_REASON
+    : lockedReason(assignment, "deleted");
   const button = (
     <HoldButton
       size="action"
