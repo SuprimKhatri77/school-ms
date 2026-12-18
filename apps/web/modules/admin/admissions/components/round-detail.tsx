@@ -6,6 +6,7 @@ import type {
   ProgramListItem,
 } from "@repo/types";
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 import { Hint } from "@/components/ui/hint";
 import {
   LoadingRegion,
@@ -19,7 +20,7 @@ import {
   type DateSettings,
 } from "@/lib/dates/dates";
 import { cn } from "@/lib/utils";
-import { formKey, STATE_LABEL } from "../rules";
+import { applicationsHref, formKey, STATE_LABEL } from "../rules";
 import {
   DeleteRoundButton,
   EditRoundButton,
@@ -134,9 +135,17 @@ export function RoundDetailView({
       </dl>
 
       <section aria-labelledby="applications-heading" className="space-y-3">
-        <h2 id="applications-heading" className="text-[15px] font-semibold">
-          Applications
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="applications-heading" className="text-[15px] font-semibold">
+            Applications
+          </h2>
+          <Link
+            href={applicationsHref(round.id)}
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            Review applications
+          </Link>
+        </div>
         <dl className="flex flex-wrap gap-x-7 gap-y-2">
           {STATUS_COUNTS.map(({ key, label }) => {
             const count = round.status_counts[key];
@@ -149,7 +158,17 @@ export function RoundDetailView({
                     count === 0 && "font-normal text-muted-foreground",
                   )}
                 >
-                  {count}
+                  {count > 0 && key !== "draft" ? (
+                    <Link
+                      href={applicationsHref(round.id, key)}
+                      className="underline-offset-2 hover:underline"
+                    >
+                      {count}
+                      <span className="sr-only"> {label} applications</span>
+                    </Link>
+                  ) : (
+                    count
+                  )}
                 </dd>
               </div>
             );

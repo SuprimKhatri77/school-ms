@@ -35,7 +35,7 @@ export function BackToApplications() {
 }
 
 /** One answer for the read-only view; dates are shown in the school's calendar. */
-function shown(
+export function shown(
   field: Pick<PublicField, "kind">,
   value: string | number | boolean | null | undefined,
   settings: DateSettings,
@@ -45,7 +45,7 @@ function shown(
   return field.kind === "date" ? formatDate(text, settings.calendar) : text;
 }
 
-function Details({
+export function Details({
   items,
 }: {
   items: { label: string; value: string; wide?: boolean }[];

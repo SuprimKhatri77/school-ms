@@ -164,11 +164,13 @@ func (q *Queries) GetUserByID(ctx context.Context, id pgtype.UUID) (User, error)
 const getUserByIDForUpdate = `-- name: GetUserByIDForUpdate :one
 SELECT id, name, email, password_hash, image_url, created_at, updated_at, email_verified_at, roles, permissions FROM users
 WHERE id = $1
-FOR UPDATE
+FOR NO KEY UPDATE
 `
 
 // Locks the user for the rest of the transaction, so two role changes to the
-// same user apply one after the other.
+// same user apply one after the other. NO KEY UPDATE: roles and permissions
+// aren't keys, and this way the lock doesn't wait on (or deadlock with) a
+// transaction that has inserted a row referencing the user.
 func (q *Queries) GetUserByIDForUpdate(ctx context.Context, id pgtype.UUID) (User, error) {
 	row := q.db.QueryRow(ctx, getUserByIDForUpdate, id)
 	var i User

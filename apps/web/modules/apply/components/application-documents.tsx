@@ -26,19 +26,16 @@ const UNREACHABLE =
  * Opens a document's file in a new tab. The tab opens at once, in the click,
  * because browsers block a tab opened after the wait for the signed link.
  */
-export function useOpenDocument(applicationId: string) {
+export function useOpenDocument(
+  getLink: (documentId: string) => Promise<string | undefined>,
+) {
   const [openingId, setOpeningId] = useState<string | null>(null);
 
   async function open(documentId: string) {
     const tab = window.open("", "_blank");
     setOpeningId(documentId);
     try {
-      const { data } = await getApiV1ApplicationsByIdDocumentsByDocumentIdLink({
-        client: apiClient,
-        path: { id: applicationId, documentId },
-        throwOnError: true,
-      });
-      const url = data.data?.url;
+      const url = await getLink(documentId);
       if (!url) throw new Error("No link in the answer");
       if (tab) {
         // The file's host gets no handle back to this page.
@@ -56,6 +53,18 @@ export function useOpenDocument(applicationId: string) {
   }
 
   return { openingId, open };
+}
+
+/** Fetches the applicant's own link to one of their application's files. */
+function applicantLink(applicationId: string) {
+  return async (documentId: string) => {
+    const { data } = await getApiV1ApplicationsByIdDocumentsByDocumentIdLink({
+      client: apiClient,
+      path: { id: applicationId, documentId },
+      throwOnError: true,
+    });
+    return data.data?.url;
+  };
 }
 
 /** What went wrong with an upload, as one line for the row. */
@@ -253,7 +262,7 @@ export function DocumentsSection({
   error: (documentId: string) => string | undefined;
   onUploaded: (documentId: string) => void;
 }) {
-  const viewer = useOpenDocument(applicationId);
+  const viewer = useOpenDocument(applicantLink(applicationId));
   return (
     <section aria-labelledby="documents-heading" className="space-y-3">
       <div className="space-y-1">
@@ -285,11 +294,14 @@ export function DocumentsSection({
 export function DocumentsList({
   applicationId,
   documents,
+  getLink,
 }: {
   applicationId: string;
   documents: ApplicationDocument[];
+  /** Fetches a signed link; the applicant's own endpoint when left out. */
+  getLink?: (documentId: string) => Promise<string | undefined>;
 }) {
-  const viewer = useOpenDocument(applicationId);
+  const viewer = useOpenDocument(getLink ?? applicantLink(applicationId));
   return (
     <section aria-labelledby="documents-heading" className="space-y-3">
       <h2 id="documents-heading" className="text-[15px] font-semibold">

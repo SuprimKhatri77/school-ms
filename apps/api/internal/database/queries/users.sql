@@ -76,10 +76,12 @@ WHERE id = $1;
 
 -- name: GetUserByIDForUpdate :one
 -- Locks the user for the rest of the transaction, so two role changes to the
--- same user apply one after the other.
+-- same user apply one after the other. NO KEY UPDATE: roles and permissions
+-- aren't keys, and this way the lock doesn't wait on (or deadlock with) a
+-- transaction that has inserted a row referencing the user.
 SELECT * FROM users
 WHERE id = $1
-FOR UPDATE;
+FOR NO KEY UPDATE;
 
 -- name: AcquireRoleChangeLock :exec
 -- Role changes from the admin area run one at a time, so two superadmins

@@ -2,6 +2,7 @@ package admissions
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"time"
 
@@ -377,7 +378,8 @@ func (h *Handler) UpdateRound(c *gin.Context) {
 }
 
 // UpdateRoundChecked updates a round unless it has applications and the change
-// moves it to another level, year or term. The round is locked, so an
+// moves it to another level, year or term, or the seats would be fewer than
+// the applicants accepted. The round is locked, so an
 // application can't be created between the check and the update.
 func (s *Store) UpdateRoundChecked(ctx context.Context, params db.UpdateAdmissionRoundParams) error {
 	return database.InTx(ctx, s.conn, func(q *db.Queries) error {
@@ -396,6 +398,22 @@ func (s *Store) UpdateRoundChecked(ctx context.Context, params db.UpdateAdmissio
 			if counts.Total > 0 {
 				return newRuleError(http.StatusConflict, constants.RoundPeriodLocked,
 					"People have applied to this round, so its level, year and term can't change")
+			}
+		}
+		// Accepting locks the round too (see Store.accept), so the count holds.
+		if params.Seats.Valid && (!current.Seats.Valid || params.Seats.Int32 < current.Seats.Int32) {
+			accepted, err := q.CountAcceptedApplications(ctx, params.ID)
+			if err != nil {
+				return err
+			}
+			if params.Seats.Int32 < accepted {
+				return &fieldErrors{
+					message: "Seats can't be fewer than the applicants already accepted",
+					errs: formErrors{{
+						Code: constants.SeatsTaken, Field: "seats",
+						Message: fmt.Sprintf("%d applicants are accepted already, so the round needs at least %d seats", accepted, accepted),
+					}},
+				}
 			}
 		}
 		return q.UpdateAdmissionRound(ctx, params)

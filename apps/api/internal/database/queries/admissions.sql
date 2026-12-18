@@ -348,9 +348,11 @@ WHERE id = $1;
 -- name: DeleteApplication :exec
 DELETE FROM applications WHERE id = $1;
 
+-- clock_timestamp, not NOW(): two steps in one transaction still come out in
+-- the order they happened.
 -- name: InsertApplicationEvent :exec
-INSERT INTO application_events (application_id, actor_id, action)
-VALUES (@application_id, @actor_id, @action);
+INSERT INTO application_events (application_id, actor_id, action, created_at)
+VALUES (@application_id, @actor_id, @action, clock_timestamp());
 
 -- name: GetRoundDocument :one
 SELECT id, round_id, name, required
@@ -387,3 +389,125 @@ SET storage_key = EXCLUDED.storage_key,
 -- name: DeleteApplicationDocument :execrows
 DELETE FROM application_documents
 WHERE application_id = @application_id AND round_document_id = @round_document_id;
+
+-- Staff review. Drafts are the applicant's own until submitted, so none of
+-- these return them.
+
+-- name: ListStaffApplications :many
+SELECT
+  a.id,
+  a.status,
+  a.student_name,
+  a.submitted_at,
+  a.decided_at,
+  u.name AS applicant_name,
+  u.email AS applicant_email,
+  r.id AS round_id,
+  r.title AS round_title
+FROM applications a
+JOIN users u ON u.id = a.applicant_id
+JOIN admission_rounds r ON r.id = a.round_id
+WHERE a.status <> 'draft'
+  AND (sqlc.narg('round_id')::UUID IS NULL OR a.round_id = sqlc.narg('round_id')::UUID)
+  AND (sqlc.narg('status')::TEXT IS NULL OR a.status = sqlc.narg('status')::TEXT)
+ORDER BY a.submitted_at, a.id
+LIMIT  sqlc.narg('limit')::INT
+OFFSET sqlc.narg('offset')::INT;
+
+-- name: CountStaffApplications :one
+SELECT COUNT(*)
+FROM applications a
+WHERE a.status <> 'draft'
+  AND (sqlc.narg('round_id')::UUID IS NULL OR a.round_id = sqlc.narg('round_id')::UUID)
+  AND (sqlc.narg('status')::TEXT IS NULL OR a.status = sqlc.narg('status')::TEXT);
+
+-- name: GetStaffApplicationView :one
+SELECT
+  a.id,
+  a.status,
+  a.student_name,
+  a.date_of_birth,
+  a.guardian_name,
+  a.guardian_phone,
+  a.address,
+  a.answers,
+  a.submitted_at,
+  a.decided_at,
+  a.updated_at,
+  u.id AS applicant_id,
+  u.name AS applicant_name,
+  u.email AS applicant_email,
+  r.id AS round_id,
+  r.title AS round_title,
+  r.seats AS round_seats,
+  r.program_level_id,
+  r.academic_year_id,
+  r.academic_term_id,
+  p.id AS program_id,
+  p.name AS program_name,
+  l.name AS level_name,
+  y.name AS academic_year_name,
+  t.name AS academic_term_name,
+  (SELECT COUNT(*) FROM applications x WHERE x.round_id = r.id AND x.status = 'accepted')::INT AS round_accepted,
+  e.id AS enrollment_id,
+  s.id AS section_id,
+  s.name AS section_name
+FROM applications a
+JOIN users u ON u.id = a.applicant_id
+JOIN admission_rounds r ON r.id = a.round_id
+JOIN program_levels l ON l.id = r.program_level_id
+JOIN programs p ON p.id = l.program_id
+JOIN academic_years y ON y.id = r.academic_year_id
+LEFT JOIN academic_terms t ON t.id = r.academic_term_id
+LEFT JOIN enrollments e ON e.id = a.enrollment_id
+LEFT JOIN sections s ON s.id = e.section_id
+WHERE a.id = $1 AND a.status <> 'draft';
+
+-- Every step and note, with who did it; a deleted actor's name is null.
+-- name: ListStaffApplicationEvents :many
+SELECT ev.action, ev.note, ev.created_at, u.name AS actor_name
+FROM application_events ev
+LEFT JOIN users u ON u.id = ev.actor_id
+WHERE ev.application_id = $1
+ORDER BY ev.created_at, ev.id;
+
+-- name: GetApplicationRoundID :one
+SELECT round_id FROM applications
+WHERE id = $1 AND status <> 'draft';
+
+-- name: LockApplication :one
+SELECT * FROM applications
+WHERE id = $1
+FOR UPDATE;
+
+-- name: CountAcceptedApplications :one
+SELECT COUNT(*)::INT FROM applications
+WHERE round_id = $1 AND status = 'accepted';
+
+-- decided_at is set by the final decisions only (applications_decided).
+-- name: DecideApplication :exec
+UPDATE applications SET
+  status        = @status::TEXT,
+  decided_at    = CASE WHEN @status::TEXT IN ('accepted', 'rejected') THEN NOW() END,
+  enrollment_id = sqlc.narg('enrollment_id')::UUID
+WHERE id = @id;
+
+-- name: InsertStaffApplicationEvent :exec
+INSERT INTO application_events (application_id, actor_id, action, note, created_at)
+VALUES (@application_id, @actor_id, @action, sqlc.narg('note')::TEXT, clock_timestamp());
+
+-- name: GetStaffApplicationDocument :one
+SELECT d.storage_key
+FROM application_documents d
+JOIN applications a ON a.id = d.application_id
+WHERE d.application_id = @application_id
+  AND a.status <> 'draft'
+  AND d.round_document_id = @round_document_id;
+
+-- The first day of a section's period: its term's start, else its year's.
+-- name: GetSectionStartsOn :one
+SELECT COALESCE(t.starts_on, y.starts_on)::DATE AS starts_on
+FROM sections s
+JOIN academic_years y ON y.id = s.academic_year_id
+LEFT JOIN academic_terms t ON t.id = s.academic_term_id
+WHERE s.id = $1;

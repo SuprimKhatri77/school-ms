@@ -102,3 +102,24 @@ func TestApplicationSubmittedEmail(t *testing.T) {
 	assert.NotContains(t, hostile.HTML, "<b>Round</b>")
 	assert.NotContains(t, hostile.Subject, "Round")
 }
+
+func TestApplicationDecisionEmail(t *testing.T) {
+	url := "https://app.example.com/apply/123"
+	for _, decision := range []string{DecisionShortlisted, DecisionWaitlisted, DecisionRejected, DecisionAccepted} {
+		msg, err := ApplicationDecisionEmail("ada@example.com", "Ada", decision, "Grade 1 <2026>", `Sam "<b>"`, "A & B", url)
+		require.NoError(t, err, decision)
+		assert.Equal(t, "ada@example.com", msg.To)
+		assert.NotContains(t, msg.Subject, "Grade 1", "people's text stays out of the subject")
+		assert.Contains(t, msg.Text, url, decision)
+		assert.Contains(t, msg.Text, "Grade 1 <2026>", decision)
+		assert.Contains(t, msg.HTML, `href="https://app.example.com/apply/123"`, decision)
+		assert.NotContains(t, msg.HTML, "<b>", "names are escaped in HTML")
+		assert.Contains(t, msg.HTML, "Grade 1 &lt;2026&gt;", decision)
+	}
+	accepted, err := ApplicationDecisionEmail("a@example.com", "Ada", DecisionAccepted, "Grade 1", "Sam", "Blue", url)
+	require.NoError(t, err)
+	assert.Contains(t, accepted.Text, "section Blue")
+
+	_, err = ApplicationDecisionEmail("a@example.com", "Ada", "submitted", "Grade 1", "Sam", "", url)
+	require.Error(t, err)
+}

@@ -27,7 +27,7 @@ export const APPLICATION_STATUS_TEXT: Record<ApplicationStatus, string> = {
   submitted: "The school is reviewing it.",
   shortlisted: "You're on the shortlist. The school will be in touch.",
   waitlisted: "You're on the waiting list.",
-  accepted: "Accepted. The school will be in touch about the next steps.",
+  accepted: "Accepted and enrolled. The class is under My classes.",
   rejected: "The school couldn't offer a place this time.",
   withdrawn: "You withdrew this application.",
 };

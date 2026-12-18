@@ -22,7 +22,7 @@ func admissionsRouter() *gin.Engine {
 	// The handler has no database: a request that gets past the guards panics
 	// into a 500, which the "allowed" checks rely on.
 	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { c.AbortWithStatus(http.StatusInternalServerError) }))
-	setupAdmissionRoutes(r.Group(APIPrefix), admissions.NewHandler(nil, nil, nil, nil, nil, nil),
+	setupAdmissionRoutes(r.Group(APIPrefix), admissions.NewHandler(nil, nil, nil, nil, nil, nil, nil),
 		middleware.RequireAuth(&config.Config{JWTAccessSecret: testSecret}, noRevocations{}))
 	return r
 }
@@ -54,6 +54,7 @@ func TestAdmissionAdminRoutesDenyOtherRoles(t *testing.T) {
 		}
 		counted++
 		path := strings.ReplaceAll(route.Path, ":id", "33333333-3333-4333-8333-333333333333")
+		path = strings.ReplaceAll(path, ":documentId", "33333333-3333-4333-8333-333333333333")
 		name := route.Method + " " + route.Path
 
 		assert.Equal(t, http.StatusUnauthorized, send(route.Method, path, ""), "%s without a token", name)
@@ -65,7 +66,7 @@ func TestAdmissionAdminRoutesDenyOtherRoles(t *testing.T) {
 			assert.NotContains(t, []int{http.StatusUnauthorized, http.StatusForbidden}, status, "%s as %v", name, roles)
 		}
 	}
-	assert.Equal(t, 8, counted)
+	assert.Equal(t, 14, counted)
 }
 
 // TestPublicAdmissionRoutes checks the public list and detail need no sign-in.

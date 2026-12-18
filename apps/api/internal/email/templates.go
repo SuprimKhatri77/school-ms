@@ -46,6 +46,13 @@ var applicationSubmittedHTML = template.Must(template.New("application_submitted
 <p>The school will review it and get in touch. You can follow it, and withdraw it before a decision, <a href="{{.URL}}">on your application page</a>.</p>
 `))
 
+// The decision emails share one template: the opening line says the decision,
+// and the link leads to the application page.
+var applicationDecisionHTML = template.Must(template.New("application_decision").Parse(`<p>Hi {{.Name}},</p>
+<p>{{.Lead}}</p>
+<p>{{.Next}} <a href="{{.URL}}">See your application</a>.</p>
+`))
+
 type templateData struct {
 	AppName  string
 	Name     string
@@ -55,6 +62,8 @@ type templateData struct {
 	Hours    int
 	Student  string
 	Round    string
+	Lead     string
+	Next     string
 }
 
 // PasswordResetEmail builds the email containing a reset link.
@@ -169,6 +178,52 @@ func ApplicationSubmittedEmail(to, name, roundTitle, studentName, applicationURL
 			name, studentName, roundTitle, applicationURL,
 		),
 		HTML: html,
+	}, nil
+}
+
+// Decisions an applicant is told about.
+const (
+	DecisionShortlisted = "shortlisted"
+	DecisionWaitlisted  = "waitlisted"
+	DecisionRejected    = "rejected"
+	DecisionAccepted    = "accepted"
+)
+
+// ApplicationDecisionEmail tells the applicant what the school decided. As in
+// ApplicationSubmittedEmail, the subject is fixed and the names typed by people
+// stay in the body. section is the section the student was enrolled in, for an
+// acceptance. Staff notes are never part of it.
+func ApplicationDecisionEmail(to, name, decision, roundTitle, studentName, section, applicationURL string) (Message, error) {
+	var subject, lead, next string
+	switch decision {
+	case DecisionShortlisted:
+		subject = "your application is shortlisted"
+		lead = fmt.Sprintf("The application for %s to %s is on the shortlist.", studentName, roundTitle)
+		next = "The school will get in touch about the next steps."
+	case DecisionWaitlisted:
+		subject = "your application is on the waiting list"
+		lead = fmt.Sprintf("The application for %s to %s is on the waiting list.", studentName, roundTitle)
+		next = "We'll let you know if a place opens."
+	case DecisionRejected:
+		subject = "a decision on your application"
+		lead = fmt.Sprintf("We're sorry: the school can't offer %s a place in %s.", studentName, roundTitle)
+		next = "Thank you for applying."
+	case DecisionAccepted:
+		subject = "your application is accepted"
+		lead = fmt.Sprintf("%s has a place in %s and is enrolled in section %s.", studentName, roundTitle, section)
+		next = "Sign in with this account to find the details."
+	default:
+		return Message{}, fmt.Errorf("application decision email: unknown decision %q", decision)
+	}
+	html, err := render(applicationDecisionHTML, templateData{Name: name, URL: applicationURL, Lead: lead, Next: next})
+	if err != nil {
+		return Message{}, err
+	}
+	return Message{
+		To:      to,
+		Subject: fmt.Sprintf("%s: %s", AppName, subject),
+		Text:    fmt.Sprintf("Hi %s,\n\n%s\n\n%s See your application:\n\n%s\n", name, lead, next, applicationURL),
+		HTML:    html,
 	}, nil
 }
 
