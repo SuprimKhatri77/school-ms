@@ -46,6 +46,9 @@ export function HoldButton({
 } & VariantProps<typeof buttonVariants>) {
   const [holding, setHolding] = useState(false);
   const [armed, setArmed] = useState(false);
+  // Once it has been armed, its label blurs in on each swap; not before, so
+  // a page of these buttons doesn't animate on load.
+  const [swapped, setSwapped] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const armTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // A pointer hold that completed still ends in a click; that click is not a
@@ -91,6 +94,7 @@ export function HoldButton({
       return;
     }
     setArmed(true);
+    setSwapped(true);
     armTimer.current = setTimeout(disarm, ARMED_MS);
   }
 
@@ -165,7 +169,14 @@ export function HoldButton({
           )}
           style={holding ? { transitionDuration: `${HOLD_MS}ms` } : undefined}
         />
-        <span className="relative">
+        <span
+          key={armed ? "armed" : "idle"}
+          className={cn(
+            "relative",
+            swapped &&
+              "animate-[label-swap_0.32s_cubic-bezier(0.2,1,0.4,1)] motion-reduce:animate-none",
+          )}
+        >
           {armed ? (armedLabel ?? confirmText) : children}
         </span>
       </Button>

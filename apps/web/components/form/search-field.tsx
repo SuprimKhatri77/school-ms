@@ -1,11 +1,11 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
-import { inputClassName } from "./input-class";
 
 /**
  * A search box for a list page: a plain GET form, so the search lands in the
  * address (?q=) and the server renders the filtered list. Pressing Enter
- * searches; other filters on the page travel along as hidden fields.
+ * searches; other filters on the page travel along as hidden fields. It is
+ * drawn as a well pressed into the page, unlike the underlined form fields.
  */
 export function SearchField({
   label,
@@ -34,7 +34,7 @@ export function SearchField({
       )}
       <MagnifyingGlassIcon
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
       />
       <input
         type="search"
@@ -43,10 +43,7 @@ export function SearchField({
         aria-label={label}
         placeholder={label}
         maxLength={100}
-        className={cn(
-          inputClassName,
-          "pl-6 [&::-webkit-search-cancel-button]:hidden",
-        )}
+        className="inset-well h-[34px] w-full rounded-full border-0 pr-3 pl-9 text-sm outline-none transition-shadow duration-150 placeholder:text-muted-foreground/80 focus-visible:shadow-[var(--shadow-well),0_0_0_2px_var(--ring)] [&::-webkit-search-cancel-button]:hidden"
       />
     </form>
   );

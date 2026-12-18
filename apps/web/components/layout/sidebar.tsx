@@ -8,7 +8,7 @@ import { SidebarNav } from "./sidebar-nav";
 import { UserMenu } from "./user-menu";
 
 /**
- * The school's crest: its initial on a teal square, beside its name. It
+ * The school's crest: its initial on a stone-blue square, beside its name. It
  * leads to the user's home page.
  */
 export function SchoolMark({ name, href }: { name: string; href: string }) {
@@ -19,7 +19,7 @@ export function SchoolMark({ name, href }: { name: string; href: string }) {
     >
       <span
         aria-hidden
-        className="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-[13px] font-semibold text-primary-foreground"
+        className="gloss-primary grid size-7 shrink-0 place-items-center rounded-[9px] bg-primary text-[13px] font-semibold text-primary-foreground"
       >
         {Array.from(name.trim())[0]?.toUpperCase() ?? "S"}
       </span>

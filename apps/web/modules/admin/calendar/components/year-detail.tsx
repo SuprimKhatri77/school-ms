@@ -158,7 +158,7 @@ export async function YearDetail({ year }: { year: AcademicYearDetail }) {
               startLabel={show(year.starts_on)}
               endLabel={show(year.ends_on)}
             />
-            <div className="relative overflow-x-auto rounded-lg border border-border">
+            <div className="relative overflow-x-auto table-frame">
               <table className="w-full min-w-[640px] border-collapse text-sm">
                 <caption className="sr-only">Terms of {year.name}</caption>
                 <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">
