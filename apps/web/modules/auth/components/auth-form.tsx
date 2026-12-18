@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
-import Link from "next/link";
 import {
   LoginBodySchema,
   RegisterBodySchema,
@@ -11,10 +10,13 @@ import {
 
 import { getApiError } from "@/lib/api/errors";
 import { mapFieldErrors, toFieldErrors } from "@/lib/forms/form-errors";
-import { TextField } from "@/components/form/text-field";
-import { AuthCardForm } from "./auth-card";
-import { Button } from "@/components/ui/button";
-import { FieldGroup } from "@/components/ui/field";
+import {
+  EnvelopeSimpleIcon,
+  LockSimpleIcon,
+  UserIcon,
+} from "@phosphor-icons/react";
+import { AuthCardForm, AuthHeading, AuthLink, AuthSwitch } from "./auth-card";
+import { AuthSubmit, WellField } from "./auth-fields";
 
 type AuthFormProps =
   | {
@@ -93,71 +95,73 @@ export function AuthForm(props: AuthFormProps) {
 
   return (
     <AuthCardForm onSubmit={handleSubmit}>
-      <div className="mb-6 space-y-1">
-        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-          {isRegister ? "Create your account" : "Welcome back"}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {isRegister ? "Register to get access." : "Sign in to continue."}
-        </p>
-      </div>
+      <AuthHeading
+        title={isRegister ? "Create an account to apply" : "Sign in"}
+      >
+        {isRegister
+          ? "For parents and guardians. Students and staff get their sign-in from the school office."
+          : "To follow an application, your classes or the school office."}
+      </AuthHeading>
 
-      <FieldGroup>
-        {isRegister && (
-          <TextField
-            id="name"
-            label="Name"
-            autoComplete="name"
-            value={values.name}
-            onChange={(value) => updateField("name", value)}
-            error={fieldErrors.name}
-          />
-        )}
-
-        <TextField
-          id="email"
-          label="Email"
-          type="email"
-          autoComplete="email"
-          value={values.email}
-          onChange={(value) => updateField("email", value)}
-          error={fieldErrors.email}
+      {isRegister && (
+        <WellField
+          id="name"
+          label="Your name"
+          icon={UserIcon}
+          autoComplete="name"
+          placeholder="As on your citizenship"
+          value={values.name}
+          onChange={(value) => updateField("name", value)}
+          error={fieldErrors.name}
         />
+      )}
 
-        <TextField
-          id="password"
-          label="Password"
-          type="password"
-          autoComplete={isRegister ? "new-password" : "current-password"}
-          value={values.password}
-          onChange={(value) => updateField("password", value)}
-          error={fieldErrors.password}
-          labelAside={
-            isRegister ? undefined : (
-              <Link
-                className="rounded-sm text-[12.5px] text-link underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-                href="/auth/forgot-password"
-              >
-                Forgot password?
-              </Link>
-            )
-          }
-        />
+      <WellField
+        id="email"
+        label="Email"
+        type="email"
+        icon={EnvelopeSimpleIcon}
+        autoComplete="email"
+        placeholder={
+          isRegister ? "We send the confirmation here" : "name@example.com"
+        }
+        value={values.email}
+        onChange={(value) => updateField("email", value)}
+        error={fieldErrors.email}
+      />
 
-        <Button className="w-full" type="submit" disabled={props.isPending}>
-          {submitLabel[props.mode][props.isPending ? "pending" : "idle"]}
-        </Button>
-      </FieldGroup>
+      <WellField
+        id="password"
+        label="Password"
+        type="password"
+        icon={LockSimpleIcon}
+        autoComplete={isRegister ? "new-password" : "current-password"}
+        placeholder={isRegister ? "At least 8 characters" : undefined}
+        value={values.password}
+        onChange={(value) => updateField("password", value)}
+        error={fieldErrors.password}
+        labelAside={
+          isRegister ? undefined : (
+            <AuthLink
+              href="/auth/forgot-password"
+              className="text-[13px] font-normal"
+            >
+              Forgot it?
+            </AuthLink>
+          )
+        }
+      />
 
-      <p className="mt-5 text-sm text-muted-foreground">
-        {isRegister ? "Already have an account?" : "No account yet?"}{" "}
-        <Link
-          className="rounded-sm font-medium text-link underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-          href={isRegister ? "/auth/login" : "/auth/register"}
-        >
+      <AuthSubmit disabled={props.isPending}>
+        {submitLabel[props.mode][props.isPending ? "pending" : "idle"]}
+      </AuthSubmit>
+
+      <AuthSwitch>
+        {isRegister ? "Already have one?" : "Applying for a child?"}{" "}
+        <AuthLink href={isRegister ? "/auth/login" : "/auth/register"}>
           {isRegister ? "Sign in" : "Create an account"}
-        </Link>
-      </p>
+        </AuthLink>
+      </AuthSwitch>
     </AuthCardForm>
   );
 }

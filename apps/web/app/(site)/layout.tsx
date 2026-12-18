@@ -3,6 +3,7 @@ import { plexSerif } from "@/lib/fonts";
 import { getPublicInstitution } from "@/lib/institution";
 import { schoolName } from "@/modules/auth/components/school-brand";
 import { SiteFooter } from "@/modules/site/components/site-footer";
+import { NoticeStrip } from "@/modules/site/components/notice-strip";
 import { SiteHeader } from "@/modules/site/components/site-header";
 import { SiteTheme } from "@/modules/site/components/site-theme";
 
@@ -32,6 +33,7 @@ export default function SiteLayout({
       className={`${plexSerif.variable} site-theme flex min-h-screen flex-1 flex-col text-[16px] leading-relaxed`}
     >
       <SiteTheme fontClass={plexSerif.variable} />
+      <NoticeStrip />
       <SiteHeader />
       <main id="main" className="flex flex-1 flex-col">
         {children}

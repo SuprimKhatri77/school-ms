@@ -1,9 +1,15 @@
 import Link from "next/link";
 import type { Photo } from "@/content/site/types";
 import { cn } from "@/lib/utils";
-import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
-import { crumbFor, navSections, nextInSection } from "../navigation";
-import { ArrowLink, SitePhoto } from "./blocks";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import {
+  crumbFor,
+  navSections,
+  nextInSection,
+  prevInSection,
+  type NavLink,
+} from "../navigation";
+import { SitePhoto } from "./blocks";
 
 /**
  * The top of an inner page: the title set large in the serif, the lead beside
@@ -112,8 +118,50 @@ export function SideNav({ path }: { path: string }) {
 }
 
 /**
+ * The card for the page before or after this one: a tinted card that rises
+ * to white on hover, its arrow nudging the way it goes.
+ */
+function PagerCard({ link, dir }: { link: NavLink; dir: "prev" | "next" }) {
+  const Arrow = dir === "prev" ? ArrowLeftIcon : ArrowRightIcon;
+  return (
+    <Link
+      href={link.href}
+      rel={dir}
+      className={cn(
+        "group grid gap-1 rounded-[20px] bg-tint p-5 outline-none transition-[background-color,box-shadow] duration-300 hover:bg-background hover:shadow-(--shadow-raised) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+        dir === "next" && "text-right sm:col-start-2",
+      )}
+    >
+      <span
+        className={cn(
+          "flex items-center gap-1.5 text-[13.5px] text-muted-foreground",
+          dir === "next" && "justify-end",
+        )}
+      >
+        {dir === "prev" ? (
+          <Arrow
+            aria-hidden
+            className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transition-none"
+          />
+        ) : null}
+        {dir === "prev" ? "Previous" : "Next"}
+        {dir === "next" ? (
+          <Arrow
+            aria-hidden
+            className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        ) : null}
+      </span>
+      <span className="font-serif text-[22px] leading-snug group-hover:text-link">
+        {link.label}
+      </span>
+    </Link>
+  );
+}
+
+/**
  * An inner page's body: the section's pages on the left, the content on the
- * right, and a link to the section's next page at the foot.
+ * right, and cards for the previous and next pages of the section at the foot.
  */
 export function InnerBody({
   path,
@@ -122,6 +170,7 @@ export function InnerBody({
   path: string;
   children: React.ReactNode;
 }) {
+  const prev = prevInSection(path);
   const next = nextInSection(path);
   return (
     <div className="site-wrap grid gap-12 py-14 lg:grid-cols-[minmax(200px,1fr)_minmax(0,4fr)] lg:gap-16 lg:py-16">
@@ -130,16 +179,14 @@ export function InnerBody({
       </aside>
       <div className="min-w-0 max-w-[1100px] space-y-16">
         {children}
-        {next ? (
-          <div className="border-t border-border-strong pt-6">
-            <p className="text-[14px] text-muted-foreground">Next</p>
-            <ArrowLink
-              href={next.href}
-              className="mt-1 font-serif text-[26px] font-normal"
-            >
-              {next.label}
-            </ArrowLink>
-          </div>
+        {prev || next ? (
+          <nav
+            aria-label="More in this section"
+            className="grid gap-2.5 sm:grid-cols-2"
+          >
+            {prev ? <PagerCard link={prev} dir="prev" /> : null}
+            {next ? <PagerCard link={next} dir="next" /> : null}
+          </nav>
         ) : null}
       </div>
     </div>

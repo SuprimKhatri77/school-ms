@@ -19,6 +19,56 @@ export type Photo = {
 
 export type SiteLink = { href: string; label: string };
 
+/** Icons a block can show; mapped to Phosphor icons in modules/site/icons. */
+export type IconName =
+  | "users"
+  | "chalkboard"
+  | "graduation"
+  | "calendar"
+  | "lightbulb"
+  | "heart"
+  | "report"
+  | "handshake"
+  | "book"
+  | "building"
+  | "coins"
+  | "bus"
+  | "flask"
+  | "trophy"
+  | "palette"
+  | "first-aid"
+  | "bowl"
+  | "clock"
+  | "chats"
+  | "compass";
+
+/** One item of a points, steps or cards list. */
+export type ListItem = {
+  title: string;
+  text?: string;
+  /** Makes the item a card that opens this page. */
+  href?: string;
+  icon?: IconName;
+  /** A short fact in a chip under the text, e.g. "Each term". */
+  meta?: string;
+  /** Cards only: the card's photo and the small label above the title. */
+  photo?: Photo;
+  tag?: string;
+};
+
+/** A floating card in a stage block's tray. */
+export type StageCard = {
+  label: string;
+  /** A figure set large, with its unit in small type after it. */
+  value?: string;
+  unit?: string;
+  /** Short labels shown as chips, e.g. the subjects. */
+  tags?: string[];
+  /** 0 to 1: a bar showing this share of the whole. */
+  share?: number;
+  note?: string;
+};
+
 /** The building blocks of an inner page, rendered top to bottom. */
 export type Block =
   /** Running text, with an optional heading. */
@@ -32,13 +82,23 @@ export type Block =
       link?: SiteLink;
     }
   | { kind: "photo"; photo: Photo; caption?: string }
-  /** Points or steps. Steps are numbered because their order matters. */
+  /**
+   * Points, steps or photo cards. Points are tinted cards (a tall card on the
+   * right when there is an aside); steps are a numbered timeline because
+   * their order matters; cards have a photo and open a page.
+   */
   | {
       kind: "list";
       heading?: string;
       intro?: string;
-      style: "points" | "steps";
-      items: { title: string; text?: string }[];
+      style: "points" | "steps" | "cards";
+      items: ListItem[];
+      /** Points only: a tall card beside them, e.g. the mission. */
+      aside?: {
+        title: string;
+        text: string;
+        facts?: { label: string; value: string }[];
+      };
     }
   /** Plain bullet list, e.g. documents to bring. */
   | { kind: "bullets"; heading?: string; intro?: string; items: string[] }
@@ -63,10 +123,60 @@ export type Block =
       intro?: string;
       people: { name: string; role: string; photo?: Photo; text?: string }[];
     }
+  /**
+   * Figure cards with a glow that follows the pointer. With `text` or
+   * `links`, a headline column sits beside a two-by-two grid.
+   */
   | {
       kind: "figures";
       heading?: string;
-      items: { value: string; label: string }[];
+      /** A short line in a chip above the heading. */
+      chip?: string;
+      text?: string;
+      /** The first is a button, the rest are text links. */
+      links?: SiteLink[];
+      items: { value: string; label: string; text?: string; icon?: IconName }[];
+    }
+  /** Exam results with a badge and the last few years as small bars. */
+  | {
+      kind: "results";
+      heading?: string;
+      intro?: string;
+      items: {
+        badge: string;
+        value: string;
+        unit?: string;
+        title: string;
+        text: string;
+        /** Oldest first; bars are drawn to scale from zero. */
+        years: { label: string; value: number; shown: string }[];
+      }[];
+    }
+  /**
+   * Tuition by grade band: tabs pick the band, cards show paying monthly,
+   * each quarter or the whole year with its discount.
+   */
+  | {
+      kind: "fees";
+      heading: string;
+      eyebrow?: string;
+      bands: { label: string; monthly: number }[];
+      /** E.g. 0.03 for 3% off when the year is paid at once. */
+      yearDiscount: number;
+      /** The other charges, as a grid under the cards. */
+      extras: { title: string; text: string }[];
+      note?: string;
+    }
+  /** A stage of the school: text, quick questions and floating fact cards. */
+  | {
+      kind: "stage";
+      chip: string;
+      heading: string;
+      text: string;
+      questions: { question: string; answer: string }[];
+      link?: SiteLink;
+      /** Up to three cards, placed around the tray. */
+      cards: StageCard[];
     }
   | {
       kind: "quote";

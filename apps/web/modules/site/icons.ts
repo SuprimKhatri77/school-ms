@@ -1,0 +1,48 @@
+import {
+  BookOpenIcon,
+  BowlFoodIcon,
+  BuildingsIcon,
+  BusIcon,
+  CalendarBlankIcon,
+  ChalkboardTeacherIcon,
+  ChatsCircleIcon,
+  ClockIcon,
+  CoinsIcon,
+  CompassIcon,
+  FirstAidKitIcon,
+  FlaskIcon,
+  GraduationCapIcon,
+  HandshakeIcon,
+  HeartIcon,
+  LightbulbIcon,
+  PaletteIcon,
+  ReadCvLogoIcon,
+  TrophyIcon,
+  UsersThreeIcon,
+} from "@phosphor-icons/react/ssr";
+import type { Icon } from "@phosphor-icons/react";
+import type { IconName } from "@/content/site/types";
+
+/** The Phosphor icon for each icon name the content can use. */
+export const SITE_ICONS: Record<IconName, Icon> = {
+  users: UsersThreeIcon,
+  chalkboard: ChalkboardTeacherIcon,
+  graduation: GraduationCapIcon,
+  calendar: CalendarBlankIcon,
+  lightbulb: LightbulbIcon,
+  heart: HeartIcon,
+  report: ReadCvLogoIcon,
+  handshake: HandshakeIcon,
+  book: BookOpenIcon,
+  building: BuildingsIcon,
+  coins: CoinsIcon,
+  bus: BusIcon,
+  flask: FlaskIcon,
+  trophy: TrophyIcon,
+  palette: PaletteIcon,
+  "first-aid": FirstAidKitIcon,
+  bowl: BowlFoodIcon,
+  clock: ClockIcon,
+  chats: ChatsCircleIcon,
+  compass: CompassIcon,
+};

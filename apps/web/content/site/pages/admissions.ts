@@ -62,22 +62,32 @@ export const ADMISSIONS_PAGES: Record<string, Page> = {
         items: [
           {
             title: "How to apply",
+            href: "/admissions/how-to-apply",
+            icon: "report",
             text: "Steps, documents, key dates and age limits.",
           },
           {
             title: "Fees",
+            href: "/admissions/fees",
+            icon: "coins",
             text: "Admission, annual charge, tuition by grade, transport and lunch.",
           },
           {
             title: "Scholarships",
+            href: "/admissions/scholarships",
+            icon: "graduation",
             text: "Seats set aside by law, merit, sport and arts, and staff children.",
           },
           {
             title: "Visit the school",
+            href: "/admissions/visit",
+            icon: "compass",
             text: "Tours on Fridays at 10:00 and how to find us.",
           },
           {
             title: "Questions and answers",
+            href: "/admissions/faq",
+            icon: "chats",
             text: "What parents in Kathmandu ask us most often.",
           },
         ],
@@ -199,40 +209,37 @@ export const ADMISSIONS_PAGES: Record<string, Page> = {
     lead: "Fees for the 2084 session in Nepali rupees, what they cover, and how to pay.",
     blocks: [
       {
-        kind: "table",
-        heading: "Monthly tuition by grade",
-        intro: "Tuition is paid for twelve months.",
-        columns: ["Grades", "Monthly tuition (NPR)"],
-        rows: [
-          ["Nursery to UKG", "7,500"],
-          ["Grades 1 to 3", "8,800"],
-          ["Grades 4 and 5", "9,400"],
-          ["Grades 6 to 8", "10,600"],
-          ["Grades 9 and 10", "12,200"],
-          ["Grades 11 and 12, Science", "14,800"],
-          ["Grades 11 and 12, Management", "11,200"],
+        kind: "fees",
+        eyebrow: "Tuition for the 2084 session, in Nepali rupees",
+        heading: "Fees by grade",
+        bands: [
+          { label: "Nursery to UKG", monthly: 7500 },
+          { label: "Grades 1 to 3", monthly: 8800 },
+          { label: "Grades 4 and 5", monthly: 9400 },
+          { label: "Grades 6 to 8", monthly: 10600 },
+          { label: "Grades 9 and 10", monthly: 12200 },
+          { label: "11 and 12, Science", monthly: 14800 },
+          { label: "11 and 12, Management", monthly: 11200 },
         ],
-        numeric: [1],
-      },
-      {
-        kind: "table",
-        heading: "Other charges",
-        columns: ["Charge", "Amount (NPR)", "When"],
-        rows: [
-          ["Admission fee", "25,000", "Once, when a student joins"],
-          [
-            "Annual charge",
-            "12,000",
-            "Each year. Covers library, labs, sports and insurance",
-          ],
-          ["Exam fee", "1,500", "For each terminal exam"],
-          ["Lunch (optional)", "2,400", "Each month"],
-          ["Bus, zone 1", "2,800", "Each month"],
-          ["Bus, zone 2", "3,500", "Each month"],
-          ["Bus, zone 3", "4,200", "Each month"],
+        yearDiscount: 0.03,
+        extras: [
+          {
+            title: "Admission fee",
+            text: "NPR 25,000, once, when a student joins.",
+          },
+          {
+            title: "Annual charge",
+            text: "NPR 12,000 each year: library, labs, sports and insurance.",
+          },
+          { title: "Exam fee", text: "NPR 1,500 for each terminal exam." },
+          { title: "Second child", text: "10% off tuition." },
+          { title: "Lunch", text: "NPR 2,400 a month, optional." },
+          {
+            title: "Bus",
+            text: "NPR 2,800, 3,500 or 4,200 a month, by zone.",
+          },
         ],
-        numeric: [1],
-        note: "Uniform, books and stationery are bought separately from the school store in Baisakh.",
+        note: "Tuition is paid for twelve months. Uniform, books and stationery are bought separately from the school store in Baisakh.",
       },
       {
         kind: "prose",

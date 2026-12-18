@@ -2,25 +2,21 @@
 
 import { useState, type SubmitEvent } from "react";
 import { ResetPasswordBodySchema } from "@repo/types";
-import { Button } from "@/components/ui/button";
-import { FieldGroup } from "@/components/ui/field";
-import { TextField } from "@/components/form/text-field";
+import { LockSimpleIcon } from "@phosphor-icons/react";
 import { getApiError } from "@/lib/api/errors";
 import { mapFieldErrors, toFieldErrors } from "@/lib/forms/form-errors";
-import { AuthCard, AuthCardForm, AuthCardLink } from "./auth-card";
+import { AuthCard, AuthCardForm, AuthCardLink, AuthHeading } from "./auth-card";
+import { AuthSubmit, WellField } from "./auth-fields";
 import { useResetPassword } from "../hooks/mutations/use-reset-password";
 import { useFragmentToken } from "../hooks/use-fragment-token";
 
 function InvalidLink() {
   return (
     <AuthCard>
-      <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-        This link doesn&apos;t work
-      </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <AuthHeading title="This link doesn't work">
         It may have expired or already been used. Request a new one to reset
         your password.
-      </p>
+      </AuthHeading>
       <AuthCardLink href="/auth/forgot-password">
         Request a new link
       </AuthCardLink>
@@ -74,45 +70,37 @@ export function ResetPasswordForm() {
 
   return (
     <AuthCardForm onSubmit={handleSubmit}>
-      <div className="mb-6 space-y-1">
-        <h1 className="text-[21px] font-semibold tracking-[-0.01em]">
-          Set a new password
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          You&apos;ll be logged out on all devices, then you can sign in with
-          your new password.
-        </p>
-      </div>
+      <AuthHeading title="Set a new password">
+        You&apos;ll be logged out on all devices, then you can sign in with your
+        new password.
+      </AuthHeading>
 
-      <FieldGroup>
-        <TextField
-          id="password"
-          label="New password"
-          type="password"
-          autoComplete="new-password"
-          value={password}
-          onChange={setPassword}
-          error={fieldErrors.password}
-        />
+      <WellField
+        id="password"
+        label="New password"
+        type="password"
+        icon={LockSimpleIcon}
+        autoComplete="new-password"
+        placeholder="At least 8 characters"
+        value={password}
+        onChange={setPassword}
+        error={fieldErrors.password}
+      />
 
-        <TextField
-          id="confirmPassword"
-          label="Confirm new password"
-          type="password"
-          autoComplete="new-password"
-          value={confirmPassword}
-          onChange={setConfirmPassword}
-          error={fieldErrors.confirmPassword}
-        />
+      <WellField
+        id="confirmPassword"
+        label="Confirm new password"
+        type="password"
+        icon={LockSimpleIcon}
+        autoComplete="new-password"
+        value={confirmPassword}
+        onChange={setConfirmPassword}
+        error={fieldErrors.confirmPassword}
+      />
 
-        <Button
-          className="w-full"
-          type="submit"
-          disabled={resetPassword.isPending}
-        >
-          {resetPassword.isPending ? "Saving…" : "Reset password"}
-        </Button>
-      </FieldGroup>
+      <AuthSubmit disabled={resetPassword.isPending}>
+        {resetPassword.isPending ? "Saving…" : "Reset password"}
+      </AuthSubmit>
     </AuthCardForm>
   );
 }

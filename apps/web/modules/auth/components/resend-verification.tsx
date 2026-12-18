@@ -2,10 +2,9 @@
 
 import { useState, type SubmitEvent } from "react";
 import { ResendVerificationBodySchema } from "@repo/types";
-import { Button } from "@/components/ui/button";
-import { FieldGroup } from "@/components/ui/field";
-import { TextField } from "@/components/form/text-field";
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react";
 import { toFieldErrors } from "@/lib/forms/form-errors";
+import { AuthSubmit, WellField } from "./auth-fields";
 import { useResendVerification } from "../hooks/mutations/use-resend-verification";
 
 /**
@@ -41,28 +40,26 @@ export function ResendVerification({ email }: { email?: string | null }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <FieldGroup>
-        {!email && (
-          <TextField
-            id="email"
-            label="Email"
-            type="email"
-            autoComplete="email"
-            value={typedEmail}
-            onChange={setTypedEmail}
-            error={emailError}
-          />
-        )}
-        <Button
-          className="w-full"
-          type="submit"
-          variant={email ? "outline" : "default"}
-          disabled={resend.isPending}
-        >
-          {resend.isPending ? "Sending…" : "Send a new link"}
-        </Button>
-      </FieldGroup>
+    <form onSubmit={handleSubmit} noValidate className="grid gap-4">
+      {!email && (
+        <WellField
+          id="email"
+          label="Email"
+          type="email"
+          icon={EnvelopeSimpleIcon}
+          autoComplete="email"
+          placeholder="name@example.com"
+          value={typedEmail}
+          onChange={setTypedEmail}
+          error={emailError}
+        />
+      )}
+      <AuthSubmit
+        tone={email ? "quiet" : "primary"}
+        disabled={resend.isPending}
+      >
+        {resend.isPending ? "Sending…" : "Send a new link"}
+      </AuthSubmit>
     </form>
   );
 }

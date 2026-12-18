@@ -507,6 +507,9 @@
   .site-rise {
     animation: site-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .site-swap {
+    animation: site-swap 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
   /*
    * Rises in as it scrolls into view, driven by the scroll itself (no
@@ -559,6 +562,7 @@
 
   @media (prefers-reduced-motion: reduce), print {
     .site-rise,
+    .site-swap,
     .site-reveal,
     .site-beam::before,
     .site-live {
@@ -592,6 +596,25 @@
   70%,
   100% {
     box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+/* The fill of a button counting down its "Copied" message. */
+@keyframes site-drain {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0 1;
+  }
+}
+
+/* Content that replaces other content in place (a tab's panel). */
+@keyframes site-swap {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(3px);
   }
 }
 
@@ -636,4 +659,58 @@
   --deep: #27313b;
   --deep-foreground: #ffffff;
   --deep-muted: #bcc5cf;
+
+  /*
+   * Everything else as in light mode, so the site stays light (surfaces,
+   * shadows, status colours) when the device or the dashboard is dark.
+   */
+  color-scheme: light;
+  --card: #ffffff;
+  --card-foreground: #16191d;
+  --popover: #ffffff;
+  --popover-foreground: #16191d;
+  --secondary: #eef1f4;
+  --secondary-foreground: #16191d;
+  --muted: #f4f5f6;
+  --accent: #eef1f4;
+  --accent-foreground: #16191d;
+  --panel: #f8f9fa;
+  --destructive: #b1241c;
+  --ok: #11663a;
+  --ok-bg: #e3f4e9;
+  --ok-mark: #2f9e5f;
+  --warn: #7f4c00;
+  --warn-bg: #fcefd6;
+  --warn-mark: #d99a1e;
+  --bad: #b1241c;
+  --bad-bg: #fcebea;
+  --bad-mark: #d2453b;
+  --field: #ffffff;
+  --chart-1: #00918a;
+  --chart-2: #b8860b;
+  --chart-3: #3b6fc4;
+  --chart-4: #e0674f;
+  --sidebar: #f4f5f6;
+  --sidebar-foreground: #16191d;
+  --sidebar-muted: #5d646c;
+  --sidebar-primary: #4f667c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #16191d;
+  --sidebar-border: #e6e8ea;
+  --sidebar-ring: #46607a;
+  --skeleton: #ececee;
+  --shimmer: #f7f7f8;
+  --shadow-pillow:
+    inset 0 2px 4px 0 rgb(255 255 255 / 0.4),
+    inset 0 -2px 4px 0 rgb(0 0 0 / 0.2), 0 4px 16px -2px rgb(0 0 0 / 0.14),
+    0 2px 8px -2px rgb(0 0 0 / 0.12);
+  --shadow-raised:
+    inset 0 1px 0 0 rgb(255 255 255), 0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
+  --shadow-well:
+    inset 0 1px 2px rgb(0 0 0 / 0.07), inset 0 -1px 0 rgb(255 255 255 / 0.9);
+  --shadow-sheet:
+    0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06),
+    0 2px 6px 0 rgb(0 0 0 / 0.04);
 }
