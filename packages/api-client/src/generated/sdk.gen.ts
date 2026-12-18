@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteApiV1AdminAcademicTermsByIdData, DeleteApiV1AdminAcademicTermsByIdErrors, DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicYearsByIdData, DeleteApiV1AdminAcademicYearsByIdErrors, DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminAdmissionRoundsByIdData, DeleteApiV1AdminAdmissionRoundsByIdErrors, DeleteApiV1AdminAdmissionRoundsByIdResponses, DeleteApiV1AdminCoursesByIdData, DeleteApiV1AdminCoursesByIdErrors, DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminProgramsByIdData, DeleteApiV1AdminProgramsByIdErrors, DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminSectionsByIdData, DeleteApiV1AdminSectionsByIdErrors, DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1ApplicationsByIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdErrors, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdResponses, DeleteApiV1ApplicationsByIdErrors, DeleteApiV1ApplicationsByIdResponses, GetApiV1AdminAcademicYearsByIdData, GetApiV1AdminAcademicYearsByIdErrors, GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsData, GetApiV1AdminAcademicYearsErrors, GetApiV1AdminAcademicYearsResponses, GetApiV1AdminAdmissionRoundsByIdData, GetApiV1AdminAdmissionRoundsByIdErrors, GetApiV1AdminAdmissionRoundsByIdResponses, GetApiV1AdminAdmissionRoundsData, GetApiV1AdminAdmissionRoundsErrors, GetApiV1AdminAdmissionRoundsResponses, GetApiV1AdminApplicationsByIdData, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkData, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkErrors, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1AdminApplicationsByIdErrors, GetApiV1AdminApplicationsByIdResponses, GetApiV1AdminApplicationsData, GetApiV1AdminApplicationsErrors, GetApiV1AdminApplicationsResponses, GetApiV1AdminImpersonationsData, GetApiV1AdminImpersonationsErrors, GetApiV1AdminImpersonationsResponses, GetApiV1AdminInstitutionData, GetApiV1AdminInstitutionErrors, GetApiV1AdminInstitutionResponses, GetApiV1AdminProgramsByIdData, GetApiV1AdminProgramsByIdErrors, GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsData, GetApiV1AdminProgramsErrors, GetApiV1AdminProgramsResponses, GetApiV1AdminSectionsByIdData, GetApiV1AdminSectionsByIdEnrollmentsData, GetApiV1AdminSectionsByIdEnrollmentsErrors, GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdErrors, GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsData, GetApiV1AdminSectionsErrors, GetApiV1AdminSectionsResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AdmissionRoundsByIdData, GetApiV1AdmissionRoundsByIdErrors, GetApiV1AdmissionRoundsByIdResponses, GetApiV1AdmissionRoundsData, GetApiV1AdmissionRoundsErrors, GetApiV1AdmissionRoundsResponses, GetApiV1ApplicationsByIdData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkErrors, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1ApplicationsByIdErrors, GetApiV1ApplicationsByIdResponses, GetApiV1ApplicationsData, GetApiV1ApplicationsErrors, GetApiV1ApplicationsResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1InstitutionData, GetApiV1InstitutionErrors, GetApiV1InstitutionResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, GetApiV1StudentEnrollmentsData, GetApiV1StudentEnrollmentsErrors, GetApiV1StudentEnrollmentsResponses, GetApiV1TeacherCoursesByIdStudentsData, GetApiV1TeacherCoursesByIdStudentsErrors, GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesData, GetApiV1TeacherCoursesErrors, GetApiV1TeacherCoursesResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentData, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdTermsData, PostApiV1AdminAcademicYearsByIdTermsErrors, PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsData, PostApiV1AdminAcademicYearsErrors, PostApiV1AdminAcademicYearsResponses, PostApiV1AdminAdmissionRoundsByIdPublishData, PostApiV1AdminAdmissionRoundsByIdPublishErrors, PostApiV1AdminAdmissionRoundsByIdPublishResponses, PostApiV1AdminAdmissionRoundsByIdUnpublishData, PostApiV1AdminAdmissionRoundsByIdUnpublishErrors, PostApiV1AdminAdmissionRoundsByIdUnpublishResponses, PostApiV1AdminAdmissionRoundsData, PostApiV1AdminAdmissionRoundsErrors, PostApiV1AdminAdmissionRoundsResponses, PostApiV1AdminApplicationsByIdAcceptData, PostApiV1AdminApplicationsByIdAcceptErrors, PostApiV1AdminApplicationsByIdAcceptResponses, PostApiV1AdminApplicationsByIdDecisionData, PostApiV1AdminApplicationsByIdDecisionErrors, PostApiV1AdminApplicationsByIdDecisionResponses, PostApiV1AdminApplicationsByIdNotesData, PostApiV1AdminApplicationsByIdNotesErrors, PostApiV1AdminApplicationsByIdNotesResponses, PostApiV1AdminImpersonationsData, PostApiV1AdminImpersonationsErrors, PostApiV1AdminImpersonationsResponses, PostApiV1AdminProgramsData, PostApiV1AdminProgramsErrors, PostApiV1AdminProgramsResponses, PostApiV1AdminSectionsByIdCoursesData, PostApiV1AdminSectionsByIdCoursesErrors, PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdEnrollmentsData, PostApiV1AdminSectionsByIdEnrollmentsErrors, PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsData, PostApiV1AdminSectionsErrors, PostApiV1AdminSectionsResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AdmissionRoundsByIdApplicationsData, PostApiV1AdmissionRoundsByIdApplicationsErrors, PostApiV1AdmissionRoundsByIdApplicationsResponses, PostApiV1ApplicationsByIdSubmitData, PostApiV1ApplicationsByIdSubmitErrors, PostApiV1ApplicationsByIdSubmitResponses, PostApiV1ApplicationsByIdWithdrawData, PostApiV1ApplicationsByIdWithdrawErrors, PostApiV1ApplicationsByIdWithdrawResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PostApiV1ImpersonationStopData, PostApiV1ImpersonationStopErrors, PostApiV1ImpersonationStopResponses, PutApiV1AdminAcademicTermsByIdData, PutApiV1AdminAcademicTermsByIdErrors, PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicYearsByIdData, PutApiV1AdminAcademicYearsByIdErrors, PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminAdmissionRoundsByIdData, PutApiV1AdminAdmissionRoundsByIdErrors, PutApiV1AdminAdmissionRoundsByIdFormData, PutApiV1AdminAdmissionRoundsByIdFormErrors, PutApiV1AdminAdmissionRoundsByIdFormResponses, PutApiV1AdminAdmissionRoundsByIdResponses, PutApiV1AdminCoursesByIdTeachersData, PutApiV1AdminCoursesByIdTeachersErrors, PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminEnrollmentsByIdData, PutApiV1AdminEnrollmentsByIdErrors, PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminInstitutionData, PutApiV1AdminInstitutionErrors, PutApiV1AdminInstitutionResponses, PutApiV1AdminProgramLevelsByIdSubjectsData, PutApiV1AdminProgramLevelsByIdSubjectsErrors, PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramsByIdData, PutApiV1AdminProgramsByIdErrors, PutApiV1AdminProgramsByIdLevelsData, PutApiV1AdminProgramsByIdLevelsErrors, PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdResponses, PutApiV1AdminSectionsByIdData, PutApiV1AdminSectionsByIdErrors, PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdPermissionsData, PutApiV1AdminUsersByIdPermissionsErrors, PutApiV1AdminUsersByIdPermissionsResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses, PutApiV1ApplicationsByIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdErrors, PutApiV1ApplicationsByIdDocumentsByDocumentIdResponses, PutApiV1ApplicationsByIdErrors, PutApiV1ApplicationsByIdResponses } from './types.gen';
+import type { DeleteApiV1AdminAcademicTermsByIdData, DeleteApiV1AdminAcademicTermsByIdErrors, DeleteApiV1AdminAcademicTermsByIdResponses, DeleteApiV1AdminAcademicYearsByIdData, DeleteApiV1AdminAcademicYearsByIdErrors, DeleteApiV1AdminAcademicYearsByIdResponses, DeleteApiV1AdminAdmissionRoundsByIdData, DeleteApiV1AdminAdmissionRoundsByIdErrors, DeleteApiV1AdminAdmissionRoundsByIdResponses, DeleteApiV1AdminCoursesByIdData, DeleteApiV1AdminCoursesByIdErrors, DeleteApiV1AdminCoursesByIdResponses, DeleteApiV1AdminProgramsByIdData, DeleteApiV1AdminProgramsByIdErrors, DeleteApiV1AdminProgramsByIdResponses, DeleteApiV1AdminSectionsByIdData, DeleteApiV1AdminSectionsByIdErrors, DeleteApiV1AdminSectionsByIdResponses, DeleteApiV1AdminSubjectsByIdData, DeleteApiV1AdminSubjectsByIdErrors, DeleteApiV1AdminSubjectsByIdResponses, DeleteApiV1ApplicationsByIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdData, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdErrors, DeleteApiV1ApplicationsByIdDocumentsByDocumentIdResponses, DeleteApiV1ApplicationsByIdErrors, DeleteApiV1ApplicationsByIdResponses, DeleteApiV1TeacherAssignmentsByIdData, DeleteApiV1TeacherAssignmentsByIdErrors, DeleteApiV1TeacherAssignmentsByIdFilesByFileIdData, DeleteApiV1TeacherAssignmentsByIdFilesByFileIdErrors, DeleteApiV1TeacherAssignmentsByIdFilesByFileIdResponses, DeleteApiV1TeacherAssignmentsByIdResponses, GetApiV1AdminAcademicYearsByIdData, GetApiV1AdminAcademicYearsByIdErrors, GetApiV1AdminAcademicYearsByIdResponses, GetApiV1AdminAcademicYearsData, GetApiV1AdminAcademicYearsErrors, GetApiV1AdminAcademicYearsResponses, GetApiV1AdminAdmissionRoundsByIdData, GetApiV1AdminAdmissionRoundsByIdErrors, GetApiV1AdminAdmissionRoundsByIdResponses, GetApiV1AdminAdmissionRoundsData, GetApiV1AdminAdmissionRoundsErrors, GetApiV1AdminAdmissionRoundsResponses, GetApiV1AdminApplicationsByIdData, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkData, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkErrors, GetApiV1AdminApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1AdminApplicationsByIdErrors, GetApiV1AdminApplicationsByIdResponses, GetApiV1AdminApplicationsData, GetApiV1AdminApplicationsErrors, GetApiV1AdminApplicationsResponses, GetApiV1AdminImpersonationsData, GetApiV1AdminImpersonationsErrors, GetApiV1AdminImpersonationsResponses, GetApiV1AdminInstitutionData, GetApiV1AdminInstitutionErrors, GetApiV1AdminInstitutionResponses, GetApiV1AdminProgramsByIdData, GetApiV1AdminProgramsByIdErrors, GetApiV1AdminProgramsByIdResponses, GetApiV1AdminProgramsData, GetApiV1AdminProgramsErrors, GetApiV1AdminProgramsResponses, GetApiV1AdminSectionsByIdData, GetApiV1AdminSectionsByIdEnrollmentsData, GetApiV1AdminSectionsByIdEnrollmentsErrors, GetApiV1AdminSectionsByIdEnrollmentsResponses, GetApiV1AdminSectionsByIdErrors, GetApiV1AdminSectionsByIdResponses, GetApiV1AdminSectionsData, GetApiV1AdminSectionsErrors, GetApiV1AdminSectionsResponses, GetApiV1AdminSubjectsByIdData, GetApiV1AdminSubjectsByIdErrors, GetApiV1AdminSubjectsByIdResponses, GetApiV1AdminSubjectsData, GetApiV1AdminSubjectsErrors, GetApiV1AdminSubjectsResponses, GetApiV1AdminUsersByIdData, GetApiV1AdminUsersByIdErrors, GetApiV1AdminUsersByIdResponses, GetApiV1AdminUsersData, GetApiV1AdminUsersErrors, GetApiV1AdminUsersResponses, GetApiV1AdmissionRoundsByIdData, GetApiV1AdmissionRoundsByIdErrors, GetApiV1AdmissionRoundsByIdResponses, GetApiV1AdmissionRoundsData, GetApiV1AdmissionRoundsErrors, GetApiV1AdmissionRoundsResponses, GetApiV1ApplicationsByIdData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkData, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkErrors, GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponses, GetApiV1ApplicationsByIdErrors, GetApiV1ApplicationsByIdResponses, GetApiV1ApplicationsData, GetApiV1ApplicationsErrors, GetApiV1ApplicationsResponses, GetApiV1AuthMeData, GetApiV1AuthMeErrors, GetApiV1AuthMeResponses, GetApiV1HealthData, GetApiV1HealthResponses, GetApiV1InstitutionData, GetApiV1InstitutionErrors, GetApiV1InstitutionResponses, GetApiV1ReadyData, GetApiV1ReadyErrors, GetApiV1ReadyResponses, GetApiV1StudentEnrollmentsData, GetApiV1StudentEnrollmentsErrors, GetApiV1StudentEnrollmentsResponses, GetApiV1TeacherAssignmentsByIdData, GetApiV1TeacherAssignmentsByIdErrors, GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkData, GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkErrors, GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses, GetApiV1TeacherAssignmentsByIdResponses, GetApiV1TeacherCoursesByIdAssignmentsData, GetApiV1TeacherCoursesByIdAssignmentsErrors, GetApiV1TeacherCoursesByIdAssignmentsResponses, GetApiV1TeacherCoursesByIdData, GetApiV1TeacherCoursesByIdErrors, GetApiV1TeacherCoursesByIdResponses, GetApiV1TeacherCoursesByIdStudentsData, GetApiV1TeacherCoursesByIdStudentsErrors, GetApiV1TeacherCoursesByIdStudentsResponses, GetApiV1TeacherCoursesData, GetApiV1TeacherCoursesErrors, GetApiV1TeacherCoursesResponses, PostApiV1AdminAcademicYearsByIdMakeCurrentData, PostApiV1AdminAcademicYearsByIdMakeCurrentErrors, PostApiV1AdminAcademicYearsByIdMakeCurrentResponses, PostApiV1AdminAcademicYearsByIdTermsData, PostApiV1AdminAcademicYearsByIdTermsErrors, PostApiV1AdminAcademicYearsByIdTermsResponses, PostApiV1AdminAcademicYearsData, PostApiV1AdminAcademicYearsErrors, PostApiV1AdminAcademicYearsResponses, PostApiV1AdminAdmissionRoundsByIdPublishData, PostApiV1AdminAdmissionRoundsByIdPublishErrors, PostApiV1AdminAdmissionRoundsByIdPublishResponses, PostApiV1AdminAdmissionRoundsByIdUnpublishData, PostApiV1AdminAdmissionRoundsByIdUnpublishErrors, PostApiV1AdminAdmissionRoundsByIdUnpublishResponses, PostApiV1AdminAdmissionRoundsData, PostApiV1AdminAdmissionRoundsErrors, PostApiV1AdminAdmissionRoundsResponses, PostApiV1AdminApplicationsByIdAcceptData, PostApiV1AdminApplicationsByIdAcceptErrors, PostApiV1AdminApplicationsByIdAcceptResponses, PostApiV1AdminApplicationsByIdDecisionData, PostApiV1AdminApplicationsByIdDecisionErrors, PostApiV1AdminApplicationsByIdDecisionResponses, PostApiV1AdminApplicationsByIdNotesData, PostApiV1AdminApplicationsByIdNotesErrors, PostApiV1AdminApplicationsByIdNotesResponses, PostApiV1AdminImpersonationsData, PostApiV1AdminImpersonationsErrors, PostApiV1AdminImpersonationsResponses, PostApiV1AdminProgramsData, PostApiV1AdminProgramsErrors, PostApiV1AdminProgramsResponses, PostApiV1AdminSectionsByIdCoursesData, PostApiV1AdminSectionsByIdCoursesErrors, PostApiV1AdminSectionsByIdCoursesResponses, PostApiV1AdminSectionsByIdEnrollmentsData, PostApiV1AdminSectionsByIdEnrollmentsErrors, PostApiV1AdminSectionsByIdEnrollmentsResponses, PostApiV1AdminSectionsData, PostApiV1AdminSectionsErrors, PostApiV1AdminSectionsResponses, PostApiV1AdminSubjectsData, PostApiV1AdminSubjectsErrors, PostApiV1AdminSubjectsResponses, PostApiV1AdmissionRoundsByIdApplicationsData, PostApiV1AdmissionRoundsByIdApplicationsErrors, PostApiV1AdmissionRoundsByIdApplicationsResponses, PostApiV1ApplicationsByIdSubmitData, PostApiV1ApplicationsByIdSubmitErrors, PostApiV1ApplicationsByIdSubmitResponses, PostApiV1ApplicationsByIdWithdrawData, PostApiV1ApplicationsByIdWithdrawErrors, PostApiV1ApplicationsByIdWithdrawResponses, PostApiV1AuthForgotPasswordData, PostApiV1AuthForgotPasswordErrors, PostApiV1AuthForgotPasswordResponses, PostApiV1AuthLoginData, PostApiV1AuthLoginErrors, PostApiV1AuthLoginResponses, PostApiV1AuthLogoutAllData, PostApiV1AuthLogoutAllErrors, PostApiV1AuthLogoutAllResponses, PostApiV1AuthLogoutData, PostApiV1AuthLogoutErrors, PostApiV1AuthLogoutResponses, PostApiV1AuthRefreshData, PostApiV1AuthRefreshErrors, PostApiV1AuthRefreshResponses, PostApiV1AuthRegisterData, PostApiV1AuthRegisterErrors, PostApiV1AuthRegisterResponses, PostApiV1AuthResendVerificationData, PostApiV1AuthResendVerificationErrors, PostApiV1AuthResendVerificationResponses, PostApiV1AuthResetPasswordData, PostApiV1AuthResetPasswordErrors, PostApiV1AuthResetPasswordResponses, PostApiV1AuthVerifyEmailData, PostApiV1AuthVerifyEmailErrors, PostApiV1AuthVerifyEmailResponses, PostApiV1ImpersonationStopData, PostApiV1ImpersonationStopErrors, PostApiV1ImpersonationStopResponses, PostApiV1TeacherAssignmentsByIdFilesData, PostApiV1TeacherAssignmentsByIdFilesErrors, PostApiV1TeacherAssignmentsByIdFilesResponses, PostApiV1TeacherAssignmentsByIdPublishData, PostApiV1TeacherAssignmentsByIdPublishErrors, PostApiV1TeacherAssignmentsByIdPublishResponses, PostApiV1TeacherAssignmentsByIdUnpublishData, PostApiV1TeacherAssignmentsByIdUnpublishErrors, PostApiV1TeacherAssignmentsByIdUnpublishResponses, PostApiV1TeacherCoursesByIdAssignmentsData, PostApiV1TeacherCoursesByIdAssignmentsErrors, PostApiV1TeacherCoursesByIdAssignmentsResponses, PutApiV1AdminAcademicTermsByIdData, PutApiV1AdminAcademicTermsByIdErrors, PutApiV1AdminAcademicTermsByIdResponses, PutApiV1AdminAcademicYearsByIdData, PutApiV1AdminAcademicYearsByIdErrors, PutApiV1AdminAcademicYearsByIdResponses, PutApiV1AdminAdmissionRoundsByIdData, PutApiV1AdminAdmissionRoundsByIdErrors, PutApiV1AdminAdmissionRoundsByIdFormData, PutApiV1AdminAdmissionRoundsByIdFormErrors, PutApiV1AdminAdmissionRoundsByIdFormResponses, PutApiV1AdminAdmissionRoundsByIdResponses, PutApiV1AdminCoursesByIdTeachersData, PutApiV1AdminCoursesByIdTeachersErrors, PutApiV1AdminCoursesByIdTeachersResponses, PutApiV1AdminEnrollmentsByIdData, PutApiV1AdminEnrollmentsByIdErrors, PutApiV1AdminEnrollmentsByIdResponses, PutApiV1AdminInstitutionData, PutApiV1AdminInstitutionErrors, PutApiV1AdminInstitutionResponses, PutApiV1AdminProgramLevelsByIdSubjectsData, PutApiV1AdminProgramLevelsByIdSubjectsErrors, PutApiV1AdminProgramLevelsByIdSubjectsResponses, PutApiV1AdminProgramsByIdData, PutApiV1AdminProgramsByIdErrors, PutApiV1AdminProgramsByIdLevelsData, PutApiV1AdminProgramsByIdLevelsErrors, PutApiV1AdminProgramsByIdLevelsResponses, PutApiV1AdminProgramsByIdResponses, PutApiV1AdminSectionsByIdData, PutApiV1AdminSectionsByIdErrors, PutApiV1AdminSectionsByIdResponses, PutApiV1AdminSubjectsByIdData, PutApiV1AdminSubjectsByIdErrors, PutApiV1AdminSubjectsByIdResponses, PutApiV1AdminUsersByIdPermissionsData, PutApiV1AdminUsersByIdPermissionsErrors, PutApiV1AdminUsersByIdPermissionsResponses, PutApiV1AdminUsersByIdRolesData, PutApiV1AdminUsersByIdRolesErrors, PutApiV1AdminUsersByIdRolesResponses, PutApiV1ApplicationsByIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdData, PutApiV1ApplicationsByIdDocumentsByDocumentIdErrors, PutApiV1ApplicationsByIdDocumentsByDocumentIdResponses, PutApiV1ApplicationsByIdErrors, PutApiV1ApplicationsByIdResponses, PutApiV1TeacherAssignmentsByIdData, PutApiV1TeacherAssignmentsByIdErrors, PutApiV1TeacherAssignmentsByIdResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -1421,5 +1421,194 @@ export const getApiV1ApplicationsByIdDocumentsByDocumentIdLink = <ThrowOnError e
             type: 'apiKey'
         }],
     url: '/api/v1/applications/{id}/documents/{documentId}/link',
+    ...options
+});
+
+/**
+ * Get a course
+ *
+ * The course with its subject, section, level, program, year, term and student count, for a page heading. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const getApiV1TeacherCoursesById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1TeacherCoursesByIdData, ThrowOnError>): RequestResult<GetApiV1TeacherCoursesByIdResponses, GetApiV1TeacherCoursesByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1TeacherCoursesByIdResponses, GetApiV1TeacherCoursesByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/courses/{id}',
+    ...options
+});
+
+/**
+ * List a course's assignments
+ *
+ * The course's assignments, drafts included, with how many students submitted, were graded and had work returned. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const getApiV1TeacherCoursesByIdAssignments = <ThrowOnError extends boolean = false>(options: Options<GetApiV1TeacherCoursesByIdAssignmentsData, ThrowOnError>): RequestResult<GetApiV1TeacherCoursesByIdAssignmentsResponses, GetApiV1TeacherCoursesByIdAssignmentsErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1TeacherCoursesByIdAssignmentsResponses, GetApiV1TeacherCoursesByIdAssignmentsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/courses/{id}/assignments',
+    ...options
+});
+
+/**
+ * Create an assignment
+ *
+ * Creates a draft assignment that students don't see until it is published. points is optional (leave it out for feedback only); the penalty policy needs points and late_penalty_percent; late_until_on and late_until_time go together, after the due time, and only when late work is taken. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const postApiV1TeacherCoursesByIdAssignments = <ThrowOnError extends boolean = false>(options: Options<PostApiV1TeacherCoursesByIdAssignmentsData, ThrowOnError>): RequestResult<PostApiV1TeacherCoursesByIdAssignmentsResponses, PostApiV1TeacherCoursesByIdAssignmentsErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1TeacherCoursesByIdAssignmentsResponses, PostApiV1TeacherCoursesByIdAssignmentsErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/courses/{id}/assignments',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete an assignment
+ *
+ * Deletes the assignment and its files. Refused once any student has started work on it. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const deleteApiV1TeacherAssignmentsById = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1TeacherAssignmentsByIdData, ThrowOnError>): RequestResult<DeleteApiV1TeacherAssignmentsByIdResponses, DeleteApiV1TeacherAssignmentsByIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1TeacherAssignmentsByIdResponses, DeleteApiV1TeacherAssignmentsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}',
+    ...options
+});
+
+/**
+ * Get an assignment
+ *
+ * The assignment with its files, whether any student has started work (has_submissions) and the highest score given (max_score). Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const getApiV1TeacherAssignmentsById = <ThrowOnError extends boolean = false>(options: Options<GetApiV1TeacherAssignmentsByIdData, ThrowOnError>): RequestResult<GetApiV1TeacherAssignmentsByIdResponses, GetApiV1TeacherAssignmentsByIdErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1TeacherAssignmentsByIdResponses, GetApiV1TeacherAssignmentsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}',
+    ...options
+});
+
+/**
+ * Update an assignment
+ *
+ * Replaces the assignment's details: what is sent replaces what was saved, and what is left out (instructions, points, the late cutoff) is cleared. points can't go below the highest score already given, and can't be cleared once work is scored. Works on drafts and published assignments. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const putApiV1TeacherAssignmentsById = <ThrowOnError extends boolean = false>(options: Options<PutApiV1TeacherAssignmentsByIdData, ThrowOnError>): RequestResult<PutApiV1TeacherAssignmentsByIdResponses, PutApiV1TeacherAssignmentsByIdErrors, ThrowOnError> => (options.client ?? client).put<PutApiV1TeacherAssignmentsByIdResponses, PutApiV1TeacherAssignmentsByIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Publish an assignment
+ *
+ * Makes a draft visible to the course's students. Publishing one that is already published changes nothing. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const postApiV1TeacherAssignmentsByIdPublish = <ThrowOnError extends boolean = false>(options: Options<PostApiV1TeacherAssignmentsByIdPublishData, ThrowOnError>): RequestResult<PostApiV1TeacherAssignmentsByIdPublishResponses, PostApiV1TeacherAssignmentsByIdPublishErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1TeacherAssignmentsByIdPublishResponses, PostApiV1TeacherAssignmentsByIdPublishErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}/publish',
+    ...options
+});
+
+/**
+ * Unpublish an assignment
+ *
+ * Hides a published assignment from students again. Refused once any student has started work on it. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const postApiV1TeacherAssignmentsByIdUnpublish = <ThrowOnError extends boolean = false>(options: Options<PostApiV1TeacherAssignmentsByIdUnpublishData, ThrowOnError>): RequestResult<PostApiV1TeacherAssignmentsByIdUnpublishResponses, PostApiV1TeacherAssignmentsByIdUnpublishErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1TeacherAssignmentsByIdUnpublishResponses, PostApiV1TeacherAssignmentsByIdUnpublishErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}/unpublish',
+    ...options
+});
+
+/**
+ * Attach a file to an assignment
+ *
+ * Uploads one file as multipart/form-data in a field named file. It must be a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content whatever its name says. The file is kept privately; its name is kept for showing, made safe. At most 10 files per assignment. At most 30 uploads an hour per account. The request may take up to 2 minutes. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const postApiV1TeacherAssignmentsByIdFiles = <ThrowOnError extends boolean = false>(options: Options<PostApiV1TeacherAssignmentsByIdFilesData, ThrowOnError>): RequestResult<PostApiV1TeacherAssignmentsByIdFilesResponses, PostApiV1TeacherAssignmentsByIdFilesErrors, ThrowOnError> => (options.client ?? client).post<PostApiV1TeacherAssignmentsByIdFilesResponses, PostApiV1TeacherAssignmentsByIdFilesErrors, ThrowOnError>({
+    ...formDataBodySerializer,
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}/files',
+    ...options,
+    headers: {
+        'Content-Type': null,
+        ...options.headers
+    }
+});
+
+/**
+ * Remove a file from an assignment
+ *
+ * Removes one file attached to the assignment. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const deleteApiV1TeacherAssignmentsByIdFilesByFileId = <ThrowOnError extends boolean = false>(options: Options<DeleteApiV1TeacherAssignmentsByIdFilesByFileIdData, ThrowOnError>): RequestResult<DeleteApiV1TeacherAssignmentsByIdFilesByFileIdResponses, DeleteApiV1TeacherAssignmentsByIdFilesByFileIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiV1TeacherAssignmentsByIdFilesByFileIdResponses, DeleteApiV1TeacherAssignmentsByIdFilesByFileIdErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}/files/{fileId}',
+    ...options
+});
+
+/**
+ * Get a link to an assignment's file
+ *
+ * A signed link to the file, which works for 5 minutes. Open it right away rather than storing it. Only the course's teachers and its section's class teacher may use it; anyone else gets 404, like for one that doesn't exist. Times are in the school's time zone. Teachers only.
+ */
+export const getApiV1TeacherAssignmentsByIdFilesByFileIdLink = <ThrowOnError extends boolean = false>(options: Options<GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkData, ThrowOnError>): RequestResult<GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses, GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkErrors, ThrowOnError> => (options.client ?? client).get<GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses, GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{
+            in: 'cookie',
+            name: 'access_token',
+            type: 'apiKey'
+        }],
+    url: '/api/v1/teacher/assignments/{id}/files/{fileId}/link',
     ...options
 });

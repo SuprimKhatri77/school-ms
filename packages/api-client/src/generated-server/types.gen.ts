@@ -1350,6 +1350,144 @@ export type UploadDocumentBody = {
     file: Blob | File;
 };
 
+export type CourseOverviewResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'IMPERSONATION_READ_ONLY' | 'IMPERSONATION_NOT_ALLOWED' | 'NOT_IMPERSONATING' | 'PERMISSION_REQUIRES_ADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'ROUND_PERIOD_LOCKED' | 'FORM_LOCKED' | 'ROUND_NOT_OPEN' | 'APPLICATION_LOCKED' | 'ROUND_FULL' | 'SECTION_NOT_IN_ROUND' | 'SEATS_TAKEN' | 'STORAGE_UNAVAILABLE' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        subject: {
+            id: string;
+            code: string;
+            name: string;
+            credit_hours?: number;
+        };
+        section: {
+            id: string;
+            name: string;
+        };
+        level_name: string;
+        program: {
+            id: string;
+            name: string;
+        };
+        academic_year: {
+            id: string;
+            name: string;
+        };
+        academic_term: {
+            id: string;
+            name: string;
+        } | null;
+        student_count: number;
+    };
+};
+
+export type TeacherAssignmentListResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'IMPERSONATION_READ_ONLY' | 'IMPERSONATION_NOT_ALLOWED' | 'NOT_IMPERSONATING' | 'PERMISSION_REQUIRES_ADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'ROUND_PERIOD_LOCKED' | 'FORM_LOCKED' | 'ROUND_NOT_OPEN' | 'APPLICATION_LOCKED' | 'ROUND_FULL' | 'SECTION_NOT_IN_ROUND' | 'SEATS_TAKEN' | 'STORAGE_UNAVAILABLE' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: Array<{
+        id: string;
+        title: string;
+        due_at: string;
+        points: number | null;
+        late_policy: 'none' | 'accept' | 'penalty';
+        published_at: string | null;
+        file_count: number;
+        submitted_count: number;
+        graded_count: number;
+        returned_count: number;
+    }>;
+};
+
+export type TeacherAssignmentResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'IMPERSONATION_READ_ONLY' | 'IMPERSONATION_NOT_ALLOWED' | 'NOT_IMPERSONATING' | 'PERMISSION_REQUIRES_ADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'ROUND_PERIOD_LOCKED' | 'FORM_LOCKED' | 'ROUND_NOT_OPEN' | 'APPLICATION_LOCKED' | 'ROUND_FULL' | 'SECTION_NOT_IN_ROUND' | 'SEATS_TAKEN' | 'STORAGE_UNAVAILABLE' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        id: string;
+        course_id: string;
+        title: string;
+        instructions: string;
+        due_at: string;
+        due_on: string;
+        due_time: string;
+        points: number | null;
+        late_policy: 'none' | 'accept' | 'penalty';
+        late_penalty_percent: number | null;
+        late_until: string | null;
+        late_until_on: string | null;
+        late_until_time: string | null;
+        published_at: string | null;
+        created_by_name: string | null;
+        created_at: string;
+        updated_at: string;
+        files: Array<{
+            id: string;
+            file_name: string;
+            content_type: 'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp';
+            size_bytes: number;
+            uploaded_at: string;
+        }>;
+        has_submissions: boolean;
+        max_score: number | null;
+    };
+};
+
+export type AssignmentBody = {
+    title: string;
+    instructions?: string;
+    due_on: string;
+    due_time: string;
+    points?: number;
+    late_policy: 'none' | 'accept' | 'penalty';
+    late_penalty_percent?: number;
+    late_until_on?: string;
+    late_until_time?: string;
+};
+
+export type UploadAssignmentFileBody = {
+    /**
+     * The file: a PDF, JPEG, PNG or WebP of at most 5 MB, checked by its content
+     */
+    file: Blob | File;
+};
+
+export type FileLinkResponse = {
+    success: true;
+    message: string;
+    code?: 'INTERNAL_SERVER_ERROR' | 'VALIDATION_FAILED' | 'UNAUTHORIZED' | 'INVALID_PAGE_PARAMETER' | 'INVALID_ID_FORMAT' | 'INVALID_QUERY_PARAM' | 'PAGE_NOT_FOUND' | 'RATE_LIMITED' | 'SERVICE_UNAVAILABLE' | 'PAYLOAD_TOO_LARGE' | 'UNSUPPORTED_MEDIA_TYPE' | 'INVALID_CREDENTIALS' | 'INVALID_EMAIL' | 'INVALID_PASSWORD' | 'INVALID_TOKEN' | 'TOKEN_EXPIRED' | 'TOKEN_NOT_PROVIDED' | 'FORBIDDEN' | 'USER_NOT_FOUND' | 'USER_ALREADY_EXISTS' | 'ROLE_CHANGE_FORBIDDEN' | 'LAST_SUPERADMIN' | 'IMPERSONATION_READ_ONLY' | 'IMPERSONATION_NOT_ALLOWED' | 'NOT_IMPERSONATING' | 'PERMISSION_REQUIRES_ADMIN' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'IN_USE' | 'INVALID_REFERENCE' | 'INSTITUTION_NOT_CONFIGURED' | 'INVALID_DATES' | 'DATES_OVERLAP' | 'DATES_OUTSIDE_YEAR' | 'TERM_MISMATCH' | 'ADVANCES_BY_LOCKED' | 'NOT_A_TEACHER' | 'NOT_A_STUDENT' | 'SECTION_FULL' | 'ALREADY_ENROLLED' | 'ROUND_PERIOD_LOCKED' | 'FORM_LOCKED' | 'ROUND_NOT_OPEN' | 'APPLICATION_LOCKED' | 'ROUND_FULL' | 'SECTION_NOT_IN_ROUND' | 'SEATS_TAKEN' | 'STORAGE_UNAVAILABLE' | 'INVALID_RESET_TOKEN' | 'EMAIL_NOT_VERIFIED' | 'INVALID_VERIFICATION_TOKEN';
+    errors?: Array<{
+        code: string;
+        field?: string;
+        message: string;
+    }>;
+    meta?: unknown;
+    data: {
+        url: string;
+        expires_at: string;
+    };
+};
+
 export type GetApiV1HealthData = {
     body?: never;
     path?: never;
@@ -5083,3 +5221,557 @@ export type GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponses = {
 };
 
 export type GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponse = GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponses[keyof GetApiV1ApplicationsByIdDocumentsByDocumentIdLinkResponses];
+
+export type GetApiV1TeacherCoursesByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Course ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/courses/{id}';
+};
+
+export type GetApiV1TeacherCoursesByIdErrors = {
+    /**
+     * Invalid course ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such course, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherCoursesByIdError = GetApiV1TeacherCoursesByIdErrors[keyof GetApiV1TeacherCoursesByIdErrors];
+
+export type GetApiV1TeacherCoursesByIdResponses = {
+    /**
+     * The course
+     */
+    200: CourseOverviewResponse;
+};
+
+export type GetApiV1TeacherCoursesByIdResponse = GetApiV1TeacherCoursesByIdResponses[keyof GetApiV1TeacherCoursesByIdResponses];
+
+export type GetApiV1TeacherCoursesByIdAssignmentsData = {
+    body?: never;
+    path: {
+        /**
+         * Course ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/courses/{id}/assignments';
+};
+
+export type GetApiV1TeacherCoursesByIdAssignmentsErrors = {
+    /**
+     * Invalid course ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such course, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherCoursesByIdAssignmentsError = GetApiV1TeacherCoursesByIdAssignmentsErrors[keyof GetApiV1TeacherCoursesByIdAssignmentsErrors];
+
+export type GetApiV1TeacherCoursesByIdAssignmentsResponses = {
+    /**
+     * The assignments
+     */
+    200: TeacherAssignmentListResponse;
+};
+
+export type GetApiV1TeacherCoursesByIdAssignmentsResponse = GetApiV1TeacherCoursesByIdAssignmentsResponses[keyof GetApiV1TeacherCoursesByIdAssignmentsResponses];
+
+export type PostApiV1TeacherCoursesByIdAssignmentsData = {
+    body?: AssignmentBody;
+    path: {
+        /**
+         * Course ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/courses/{id}/assignments';
+};
+
+export type PostApiV1TeacherCoursesByIdAssignmentsErrors = {
+    /**
+     * Invalid ID, or VALIDATION_FAILED with field errors at the body's field names (e.g. late_penalty_percent, late_until_on, points)
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such course, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1TeacherCoursesByIdAssignmentsError = PostApiV1TeacherCoursesByIdAssignmentsErrors[keyof PostApiV1TeacherCoursesByIdAssignmentsErrors];
+
+export type PostApiV1TeacherCoursesByIdAssignmentsResponses = {
+    /**
+     * Assignment created
+     */
+    201: TeacherAssignmentResponse;
+};
+
+export type PostApiV1TeacherCoursesByIdAssignmentsResponse = PostApiV1TeacherCoursesByIdAssignmentsResponses[keyof PostApiV1TeacherCoursesByIdAssignmentsResponses];
+
+export type DeleteApiV1TeacherAssignmentsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}';
+};
+
+export type DeleteApiV1TeacherAssignmentsByIdErrors = {
+    /**
+     * Invalid assignment ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: a student has started work on it
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1TeacherAssignmentsByIdError = DeleteApiV1TeacherAssignmentsByIdErrors[keyof DeleteApiV1TeacherAssignmentsByIdErrors];
+
+export type DeleteApiV1TeacherAssignmentsByIdResponses = {
+    /**
+     * Assignment deleted
+     */
+    200: DeletedResponse;
+};
+
+export type DeleteApiV1TeacherAssignmentsByIdResponse = DeleteApiV1TeacherAssignmentsByIdResponses[keyof DeleteApiV1TeacherAssignmentsByIdResponses];
+
+export type GetApiV1TeacherAssignmentsByIdData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}';
+};
+
+export type GetApiV1TeacherAssignmentsByIdErrors = {
+    /**
+     * Invalid assignment ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdError = GetApiV1TeacherAssignmentsByIdErrors[keyof GetApiV1TeacherAssignmentsByIdErrors];
+
+export type GetApiV1TeacherAssignmentsByIdResponses = {
+    /**
+     * The assignment
+     */
+    200: TeacherAssignmentResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdResponse = GetApiV1TeacherAssignmentsByIdResponses[keyof GetApiV1TeacherAssignmentsByIdResponses];
+
+export type PutApiV1TeacherAssignmentsByIdData = {
+    body?: AssignmentBody;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}';
+};
+
+export type PutApiV1TeacherAssignmentsByIdErrors = {
+    /**
+     * Invalid ID, or VALIDATION_FAILED with field errors at the body's field names (e.g. late_penalty_percent, late_until_on, points)
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PutApiV1TeacherAssignmentsByIdError = PutApiV1TeacherAssignmentsByIdErrors[keyof PutApiV1TeacherAssignmentsByIdErrors];
+
+export type PutApiV1TeacherAssignmentsByIdResponses = {
+    /**
+     * Assignment updated
+     */
+    200: TeacherAssignmentResponse;
+};
+
+export type PutApiV1TeacherAssignmentsByIdResponse = PutApiV1TeacherAssignmentsByIdResponses[keyof PutApiV1TeacherAssignmentsByIdResponses];
+
+export type PostApiV1TeacherAssignmentsByIdPublishData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/publish';
+};
+
+export type PostApiV1TeacherAssignmentsByIdPublishErrors = {
+    /**
+     * Invalid assignment ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdPublishError = PostApiV1TeacherAssignmentsByIdPublishErrors[keyof PostApiV1TeacherAssignmentsByIdPublishErrors];
+
+export type PostApiV1TeacherAssignmentsByIdPublishResponses = {
+    /**
+     * Assignment published
+     */
+    200: TeacherAssignmentResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdPublishResponse = PostApiV1TeacherAssignmentsByIdPublishResponses[keyof PostApiV1TeacherAssignmentsByIdPublishResponses];
+
+export type PostApiV1TeacherAssignmentsByIdUnpublishData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/unpublish';
+};
+
+export type PostApiV1TeacherAssignmentsByIdUnpublishErrors = {
+    /**
+     * Invalid assignment ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * IN_USE: a student has started work on it
+     */
+    409: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdUnpublishError = PostApiV1TeacherAssignmentsByIdUnpublishErrors[keyof PostApiV1TeacherAssignmentsByIdUnpublishErrors];
+
+export type PostApiV1TeacherAssignmentsByIdUnpublishResponses = {
+    /**
+     * Assignment unpublished
+     */
+    200: TeacherAssignmentResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdUnpublishResponse = PostApiV1TeacherAssignmentsByIdUnpublishResponses[keyof PostApiV1TeacherAssignmentsByIdUnpublishResponses];
+
+export type PostApiV1TeacherAssignmentsByIdFilesData = {
+    body?: UploadAssignmentFileBody;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/files';
+};
+
+export type PostApiV1TeacherAssignmentsByIdFilesErrors = {
+    /**
+     * Invalid ID, or VALIDATION_FAILED at file: none sent, empty, over 5 MB, not a PDF/JPEG/PNG/WebP, unreadable, or the assignment already has 10 files
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment, or not the teacher's
+     */
+    404: ApiErrorResponse;
+    /**
+     * PAYLOAD_TOO_LARGE: the request is far over 5 MB
+     */
+    413: ApiErrorResponse;
+    /**
+     * The body isn't application/json (UNSUPPORTED_MEDIA_TYPE)
+     */
+    415: ApiErrorResponse;
+    /**
+     * RATE_LIMITED: too many uploads this hour
+     */
+    429: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+    /**
+     * STORAGE_UNAVAILABLE: the file storage failed; try again
+     */
+    502: ApiErrorResponse;
+    /**
+     * STORAGE_UNAVAILABLE: no file storage is set up on this server
+     */
+    503: ApiErrorResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdFilesError = PostApiV1TeacherAssignmentsByIdFilesErrors[keyof PostApiV1TeacherAssignmentsByIdFilesErrors];
+
+export type PostApiV1TeacherAssignmentsByIdFilesResponses = {
+    /**
+     * File attached
+     */
+    201: TeacherAssignmentResponse;
+};
+
+export type PostApiV1TeacherAssignmentsByIdFilesResponse = PostApiV1TeacherAssignmentsByIdFilesResponses[keyof PostApiV1TeacherAssignmentsByIdFilesResponses];
+
+export type DeleteApiV1TeacherAssignmentsByIdFilesByFileIdData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+        /**
+         * ID of a file on the assignment
+         */
+        fileId: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/files/{fileId}';
+};
+
+export type DeleteApiV1TeacherAssignmentsByIdFilesByFileIdErrors = {
+    /**
+     * Invalid ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment (or not the teacher's), or file
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+};
+
+export type DeleteApiV1TeacherAssignmentsByIdFilesByFileIdError = DeleteApiV1TeacherAssignmentsByIdFilesByFileIdErrors[keyof DeleteApiV1TeacherAssignmentsByIdFilesByFileIdErrors];
+
+export type DeleteApiV1TeacherAssignmentsByIdFilesByFileIdResponses = {
+    /**
+     * File removed
+     */
+    200: TeacherAssignmentResponse;
+};
+
+export type DeleteApiV1TeacherAssignmentsByIdFilesByFileIdResponse = DeleteApiV1TeacherAssignmentsByIdFilesByFileIdResponses[keyof DeleteApiV1TeacherAssignmentsByIdFilesByFileIdResponses];
+
+export type GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkData = {
+    body?: never;
+    path: {
+        /**
+         * Assignment ID
+         */
+        id: string;
+        /**
+         * ID of a file on the assignment
+         */
+        fileId: string;
+    };
+    query?: never;
+    url: '/api/v1/teacher/assignments/{id}/files/{fileId}/link';
+};
+
+export type GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkErrors = {
+    /**
+     * Invalid ID
+     */
+    400: ApiErrorResponse;
+    /**
+     * Missing or invalid access token
+     */
+    401: ApiErrorResponse;
+    /**
+     * Not a teacher
+     */
+    403: ApiErrorResponse;
+    /**
+     * NOT_FOUND: no such assignment (or not the teacher's), or file
+     */
+    404: ApiErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ApiErrorResponse;
+    /**
+     * STORAGE_UNAVAILABLE: no file storage is set up on this server
+     */
+    503: ApiErrorResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkError = GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkErrors[keyof GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkErrors];
+
+export type GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses = {
+    /**
+     * The link
+     */
+    200: FileLinkResponse;
+};
+
+export type GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponse = GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses[keyof GetApiV1TeacherAssignmentsByIdFilesByFileIdLinkResponses];

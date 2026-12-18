@@ -1,0 +1,145 @@
+-- Assignments. Due times are entered and shown in the school's time zone and
+-- stored as instants: writes take a wall-clock time (*_local) and convert it
+-- with school_instant; reads give it back with school_wall_time.
+
+-- A course with what its page heading needs.
+-- name: GetCourseOverview :one
+SELECT
+  c.id,
+  sub.id AS subject_id,
+  sub.code AS subject_code,
+  sub.name AS subject_name,
+  s.id AS section_id,
+  s.name AS section_name,
+  l.name AS level_name,
+  p.id AS program_id,
+  p.name AS program_name,
+  y.id AS academic_year_id,
+  y.name AS academic_year_name,
+  t.id AS academic_term_id,
+  t.name AS academic_term_name,
+  (SELECT COUNT(*) FROM enrollments e WHERE e.section_id = s.id AND e.status = 'active')::INT AS student_count
+FROM courses c
+JOIN subjects sub ON sub.id = c.subject_id
+JOIN sections s ON s.id = c.section_id
+JOIN program_levels l ON l.id = s.program_level_id
+JOIN programs p ON p.id = l.program_id
+JOIN academic_years y ON y.id = s.academic_year_id
+LEFT JOIN academic_terms t ON t.id = s.academic_term_id
+WHERE c.id = $1;
+
+-- The course's assignments for its teachers, drafts included, latest due
+-- first. Counts are of work handed in and of grades given and returned.
+-- name: ListCourseAssignments :many
+SELECT
+  a.id,
+  a.title,
+  a.due_at,
+  a.points,
+  a.late_policy,
+  a.published_at,
+  (SELECT COUNT(*) FROM assignment_files f WHERE f.assignment_id = a.id)::INT AS file_count,
+  (SELECT COUNT(*) FROM assignment_submissions sm WHERE sm.assignment_id = a.id AND sm.submitted_at IS NOT NULL)::INT AS submitted_count,
+  (SELECT COUNT(*) FROM assignment_submissions sm WHERE sm.assignment_id = a.id AND sm.graded_at IS NOT NULL)::INT AS graded_count,
+  (SELECT COUNT(*) FROM assignment_submissions sm WHERE sm.assignment_id = a.id AND sm.returned_at IS NOT NULL)::INT AS returned_count
+FROM assignments a
+WHERE a.course_id = $1
+ORDER BY a.due_at DESC, a.created_at DESC, a.id;
+
+-- One assignment, with its due time and late cutoff also as wall-clock times
+-- in the school's time zone, for forms.
+-- name: GetAssignment :one
+SELECT
+  a.id,
+  a.course_id,
+  a.title,
+  a.instructions,
+  a.due_at,
+  school_wall_time(a.due_at) AS due_local,
+  a.points,
+  a.late_policy,
+  a.late_penalty_percent,
+  a.late_until,
+  school_wall_time(a.late_until) AS late_until_local,
+  a.published_at,
+  a.created_at,
+  a.updated_at,
+  u.name AS created_by_name
+FROM assignments a
+LEFT JOIN users u ON u.id = a.created_by
+WHERE a.id = $1;
+
+-- Locks the assignment for a change, so a check made under the lock (no
+-- submissions yet, the scores given) holds until the change commits. A
+-- student handing work in locks it FOR SHARE.
+-- name: LockAssignment :one
+SELECT id, course_id, points, published_at, due_at, late_policy, late_until
+FROM assignments
+WHERE id = $1
+FOR UPDATE;
+
+-- name: CreateAssignment :one
+INSERT INTO assignments (
+  course_id, title, instructions, due_at, points, late_policy, late_penalty_percent, late_until, created_by
+)
+VALUES (
+  @course_id,
+  @title,
+  @instructions,
+  school_instant(@due_local::TIMESTAMP),
+  sqlc.narg('points')::INT,
+  @late_policy,
+  sqlc.narg('late_penalty_percent')::INT,
+  school_instant(sqlc.narg('late_until_local')::TIMESTAMP),
+  @created_by
+)
+RETURNING id;
+
+-- name: UpdateAssignment :execrows
+UPDATE assignments
+SET title = @title,
+    instructions = @instructions,
+    due_at = school_instant(@due_local::TIMESTAMP),
+    points = sqlc.narg('points')::INT,
+    late_policy = @late_policy,
+    late_penalty_percent = sqlc.narg('late_penalty_percent')::INT,
+    late_until = school_instant(sqlc.narg('late_until_local')::TIMESTAMP)
+WHERE id = @id;
+
+-- name: SetAssignmentPublished :exec
+UPDATE assignments
+SET published_at = CASE WHEN @published::BOOLEAN THEN COALESCE(published_at, NOW()) END
+WHERE id = @id;
+
+-- name: DeleteAssignment :execrows
+DELETE FROM assignments WHERE id = $1;
+
+-- Any student's work on the assignment, handed in or not.
+-- name: AssignmentHasSubmissions :one
+SELECT EXISTS (SELECT 1 FROM assignment_submissions WHERE assignment_id = $1);
+
+-- The highest score given on the assignment, or NULL if none.
+-- name: MaxAssignmentScore :one
+SELECT MAX(score)::NUMERIC AS max_score FROM assignment_submissions WHERE assignment_id = $1;
+
+-- name: ListAssignmentFiles :many
+SELECT id, file_name, content_type, size_bytes, uploaded_at
+FROM assignment_files
+WHERE assignment_id = $1
+ORDER BY uploaded_at, id;
+
+-- name: CountAssignmentFiles :one
+SELECT COUNT(*)::INT FROM assignment_files WHERE assignment_id = $1;
+
+-- name: InsertAssignmentFile :one
+INSERT INTO assignment_files (assignment_id, storage_key, file_name, content_type, size_bytes, uploaded_by)
+VALUES (@assignment_id, @storage_key, @file_name, @content_type, @size_bytes, @uploaded_by)
+RETURNING id;
+
+-- name: GetAssignmentFile :one
+SELECT id, storage_key, file_name, content_type, size_bytes, uploaded_at
+FROM assignment_files
+WHERE id = @id AND assignment_id = @assignment_id;
+
+-- name: DeleteAssignmentFile :execrows
+DELETE FROM assignment_files WHERE id = @id AND assignment_id = @assignment_id;

@@ -26,6 +26,11 @@ const FIELD_LABELS: Record<string, string> = {
   ends_on: "End date",
   ended_on: "End date",
   enrolled_on: "Enrollment date",
+  due_on: "Due date",
+  late_policy: "Late work",
+  late_penalty_percent: "Late penalty",
+  late_until_on: "Late work until",
+  late_until_time: "Late work until (time)",
   // The API checks each item of these lists against the allowed values, so its
   // label names one item: "Choose a valid role".
   roles: "Role",

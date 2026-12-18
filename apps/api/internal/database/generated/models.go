@@ -106,6 +106,49 @@ type ApplicationEvent struct {
 	CreatedAt     pgtype.Timestamptz `json:"created_at"`
 }
 
+type Assignment struct {
+	ID                 pgtype.UUID        `json:"id"`
+	CourseID           pgtype.UUID        `json:"course_id"`
+	Title              string             `json:"title"`
+	Instructions       string             `json:"instructions"`
+	DueAt              pgtype.Timestamptz `json:"due_at"`
+	Points             pgtype.Int4        `json:"points"`
+	LatePolicy         string             `json:"late_policy"`
+	LatePenaltyPercent pgtype.Int4        `json:"late_penalty_percent"`
+	LateUntil          pgtype.Timestamptz `json:"late_until"`
+	PublishedAt        pgtype.Timestamptz `json:"published_at"`
+	CreatedBy          pgtype.UUID        `json:"created_by"`
+	CreatedAt          pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt          pgtype.Timestamptz `json:"updated_at"`
+}
+
+type AssignmentFile struct {
+	ID           pgtype.UUID        `json:"id"`
+	AssignmentID pgtype.UUID        `json:"assignment_id"`
+	StorageKey   string             `json:"storage_key"`
+	FileName     string             `json:"file_name"`
+	ContentType  string             `json:"content_type"`
+	SizeBytes    int32              `json:"size_bytes"`
+	UploadedBy   pgtype.UUID        `json:"uploaded_by"`
+	UploadedAt   pgtype.Timestamptz `json:"uploaded_at"`
+}
+
+type AssignmentSubmission struct {
+	ID            pgtype.UUID        `json:"id"`
+	AssignmentID  pgtype.UUID        `json:"assignment_id"`
+	StudentID     pgtype.UUID        `json:"student_id"`
+	Body          string             `json:"body"`
+	SubmittedAt   pgtype.Timestamptz `json:"submitted_at"`
+	Score         pgtype.Numeric     `json:"score"`
+	Feedback      string             `json:"feedback"`
+	GradedAt      pgtype.Timestamptz `json:"graded_at"`
+	GradedBy      pgtype.UUID        `json:"graded_by"`
+	ReturnedAt    pgtype.Timestamptz `json:"returned_at"`
+	ReturnedScore pgtype.Numeric     `json:"returned_score"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt     pgtype.Timestamptz `json:"updated_at"`
+}
+
 type Course struct {
 	ID        pgtype.UUID        `json:"id"`
 	SectionID pgtype.UUID        `json:"section_id"`
@@ -244,6 +287,10 @@ type StoredFileDeletion struct {
 	CreatedAt   pgtype.Timestamptz `json:"created_at"`
 }
 
+type StoredFilesInUse struct {
+	StorageKey string `json:"storage_key"`
+}
+
 type Subject struct {
 	ID          pgtype.UUID        `json:"id"`
 	Code        string             `json:"code"`
@@ -253,6 +300,16 @@ type Subject struct {
 	IsActive    bool               `json:"is_active"`
 	CreatedAt   pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
+}
+
+type SubmissionFile struct {
+	ID           pgtype.UUID        `json:"id"`
+	SubmissionID pgtype.UUID        `json:"submission_id"`
+	StorageKey   string             `json:"storage_key"`
+	FileName     string             `json:"file_name"`
+	ContentType  string             `json:"content_type"`
+	SizeBytes    int32              `json:"size_bytes"`
+	UploadedAt   pgtype.Timestamptz `json:"uploaded_at"`
 }
 
 type User struct {

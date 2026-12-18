@@ -68,7 +68,7 @@ function applicantLink(applicationId: string) {
 }
 
 /** What went wrong with an upload, as one line for the row. */
-function uploadMessage(error: unknown): string {
+export function uploadMessage(error: unknown): string {
   const api = getApiError(error);
   const status = (error as { response?: { status?: number } }).response?.status;
   if (status === 413) return "The file is over 5 MB";
