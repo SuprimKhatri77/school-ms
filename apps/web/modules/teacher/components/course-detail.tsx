@@ -46,7 +46,7 @@ function AssignmentsTable({
   const head = "h-9 px-3 font-medium";
   const cell = "md:table-cell md:px-3 md:py-0";
   return (
-    <div className="relative rounded-lg border border-border">
+    <div className="relative overflow-clip table-frame">
       <table className="block w-full border-collapse text-sm md:table">
         <caption className="sr-only">Assignments</caption>
         <thead className="sr-only bg-tint text-left text-[12.5px] font-medium text-muted-foreground md:not-sr-only md:table-header-group">
@@ -133,7 +133,7 @@ function AssignmentsTable({
 
 function Roster({ students }: { students: CourseStudent[] }) {
   return (
-    <div className="relative max-w-xl rounded-lg border border-border">
+    <div className="relative max-w-xl overflow-x-auto table-frame">
       <table className="w-full border-collapse text-sm">
         <caption className="sr-only">Students</caption>
         <thead className="bg-tint text-left text-[12.5px] font-medium text-muted-foreground">

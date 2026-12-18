@@ -120,8 +120,7 @@ export async function MyAssignments() {
   if (groups.length === 0) {
     return (
       <EmptyState icon={<NotePencilIcon />} title="No assignments yet">
-        No assignments yet. Your teachers&apos; work shows up here once they
-        publish it.
+        Your teachers&apos; work shows up here once they publish it.
       </EmptyState>
     );
   }
@@ -140,7 +139,7 @@ export async function MyAssignments() {
               {group.items.length}
             </span>
           </h2>
-          <ul className="divide-y divide-border border border-border bg-card">
+          <ul className="divide-y divide-border overflow-clip table-frame">
             {group.items.map((assignment) => (
               <AssignmentRow
                 key={assignment.id}
@@ -161,7 +160,7 @@ export function MyAssignmentsSkeleton() {
       {[3, 2].map((rows) => (
         <div key={rows} className="space-y-2">
           <Skeleton className="h-5 w-24" />
-          <div className="divide-y divide-border border border-border bg-card">
+          <div className="divide-y divide-border overflow-clip table-frame">
             {Array.from({ length: rows }, (_, row) => (
               <div key={row} className="space-y-2 px-4 py-3 sm:px-5">
                 <SkeletonText className="h-4 w-56" />

@@ -33,7 +33,7 @@ export async function DueSoon() {
           All assignments
         </Link>
       </div>
-      <ul className="divide-y divide-border border border-border bg-card">
+      <ul className="divide-y divide-border overflow-clip table-frame">
         {todo.slice(0, 3).map((assignment) => (
           <AssignmentRow
             key={assignment.id}
