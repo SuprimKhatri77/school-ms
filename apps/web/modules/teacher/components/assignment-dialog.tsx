@@ -11,6 +11,7 @@ import {
 } from "@repo/types";
 import { useRouter } from "next/navigation";
 import { useState, type ReactElement } from "react";
+import { WriteControls } from "@/components/layout/read-only";
 import { ChoiceField } from "@/components/form/choice-field";
 import { DateField } from "@/components/form/date-field";
 import { FormAlert } from "@/components/form/form-alert";
@@ -107,7 +108,9 @@ export function AssignmentDialog(props: Props) {
         setOpen(next);
       }}
     >
-      <DialogTrigger render={trigger} />
+      <WriteControls>
+        <DialogTrigger render={trigger} />
+      </WriteControls>
       <DialogContent
         title={assignment ? "Edit assignment" : "New assignment"}
         description={

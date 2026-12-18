@@ -10,6 +10,7 @@ import {
   type PublicField,
 } from "@repo/types";
 import { type ReactNode, useRef, useState } from "react";
+import { WriteControls } from "@/components/layout/read-only";
 import { ChoiceField } from "@/components/form/choice-field";
 import { DateField } from "@/components/form/date-field";
 import { FormAlert } from "@/components/form/form-alert";
@@ -217,131 +218,132 @@ export function ApplicationForm({
   return (
     <form
       noValidate
-      className="flex max-w-3xl flex-col gap-8"
       onSubmit={(event) => {
         event.preventDefault();
         form.handleSubmit(draftToBody(draft, fields));
       }}
     >
-      <FormAlert>{alert}</FormAlert>
+      <WriteControls className="flex max-w-3xl flex-col gap-8">
+        <FormAlert>{alert}</FormAlert>
 
-      <section aria-labelledby="student-heading" className="space-y-4">
-        <h2 id="student-heading" className="text-[15px] font-semibold">
-          Student
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <TextField
-            id="student_name"
-            label={labelFor("Student name", true)}
-            value={draft.student_name}
-            onChange={(value) => setBasic("student_name", value)}
-            error={error("student_name")}
-            autoComplete="off"
-            maxLength={120}
-          />
-          <DateField
-            id="date_of_birth"
-            label={labelFor("Date of birth", true)}
-            value={draft.date_of_birth}
-            onChange={(value) => setBasic("date_of_birth", value)}
-            error={error("date_of_birth")}
-            max={todayIso(timeZone)}
-          />
-        </div>
-      </section>
-
-      <section aria-labelledby="guardian-heading" className="space-y-4">
-        <h2 id="guardian-heading" className="text-[15px] font-semibold">
-          Parent or guardian
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <TextField
-            id="guardian_name"
-            label={labelFor("Guardian name", true)}
-            value={draft.guardian_name}
-            onChange={(value) => setBasic("guardian_name", value)}
-            error={error("guardian_name")}
-            autoComplete="name"
-            maxLength={120}
-          />
-          <TextField
-            id="guardian_phone"
-            type="tel"
-            label={labelFor("Guardian phone", true)}
-            value={draft.guardian_phone}
-            onChange={(value) => setBasic("guardian_phone", value)}
-            error={error("guardian_phone")}
-            autoComplete="tel"
-            maxLength={30}
-          />
-          <div className="sm:col-span-2">
-            <TextAreaField
-              id="address"
-              label={labelFor("Address", true)}
-              value={draft.address}
-              onChange={(value) => setBasic("address", value)}
-              error={error("address")}
-              maxLength={300}
-            />
-          </div>
-        </div>
-      </section>
-
-      {fields.length > 0 ? (
-        <section aria-labelledby="questions-heading" className="space-y-4">
-          <h2 id="questions-heading" className="text-[15px] font-semibold">
-            Questions
+        <section aria-labelledby="student-heading" className="space-y-4">
+          <h2 id="student-heading" className="text-[15px] font-semibold">
+            Student
           </h2>
           <div className="grid gap-5 sm:grid-cols-2">
-            {fields.map((field) => (
-              <div
-                key={field.id}
-                className={
-                  field.kind === "long_text" ? "sm:col-span-2" : undefined
-                }
-              >
-                {renderQuestion(field)}
-              </div>
-            ))}
+            <TextField
+              id="student_name"
+              label={labelFor("Student name", true)}
+              value={draft.student_name}
+              onChange={(value) => setBasic("student_name", value)}
+              error={error("student_name")}
+              autoComplete="off"
+              maxLength={120}
+            />
+            <DateField
+              id="date_of_birth"
+              label={labelFor("Date of birth", true)}
+              value={draft.date_of_birth}
+              onChange={(value) => setBasic("date_of_birth", value)}
+              error={error("date_of_birth")}
+              max={todayIso(timeZone)}
+            />
           </div>
         </section>
-      ) : null}
 
-      {application.documents.length > 0 ? (
-        <div className="max-w-3xl">
-          <DocumentsSection
-            applicationId={application.id}
-            documents={application.documents}
-            error={(id) => form.fieldErrors[`documents.${id}`]}
-            onUploaded={(id) => form.clearFieldError(`documents.${id}`)}
-          />
-        </div>
-      ) : null}
+        <section aria-labelledby="guardian-heading" className="space-y-4">
+          <h2 id="guardian-heading" className="text-[15px] font-semibold">
+            Parent or guardian
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <TextField
+              id="guardian_name"
+              label={labelFor("Guardian name", true)}
+              value={draft.guardian_name}
+              onChange={(value) => setBasic("guardian_name", value)}
+              error={error("guardian_name")}
+              autoComplete="name"
+              maxLength={120}
+            />
+            <TextField
+              id="guardian_phone"
+              type="tel"
+              label={labelFor("Guardian phone", true)}
+              value={draft.guardian_phone}
+              onChange={(value) => setBasic("guardian_phone", value)}
+              error={error("guardian_phone")}
+              autoComplete="tel"
+              maxLength={30}
+            />
+            <div className="sm:col-span-2">
+              <TextAreaField
+                id="address"
+                label={labelFor("Address", true)}
+                value={draft.address}
+                onChange={(value) => setBasic("address", value)}
+                error={error("address")}
+                maxLength={300}
+              />
+            </div>
+          </div>
+        </section>
 
-      <div className="space-y-2">
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="submit"
-            variant="outline"
-            disabled={!dirty}
-            pending={form.pending && lastIntent === "save"}
-            onClick={() => press("save")}
-          >
-            Save draft
-          </Button>
-          <Button
-            type="submit"
-            pending={form.pending && lastIntent === "submit"}
-            disabled={form.pending && lastIntent === "save"}
-            onClick={() => press("submit")}
-          >
-            Submit application
-          </Button>
+        {fields.length > 0 ? (
+          <section aria-labelledby="questions-heading" className="space-y-4">
+            <h2 id="questions-heading" className="text-[15px] font-semibold">
+              Questions
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {fields.map((field) => (
+                <div
+                  key={field.id}
+                  className={
+                    field.kind === "long_text" ? "sm:col-span-2" : undefined
+                  }
+                >
+                  {renderQuestion(field)}
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {application.documents.length > 0 ? (
+          <div className="max-w-3xl">
+            <DocumentsSection
+              applicationId={application.id}
+              documents={application.documents}
+              error={(id) => form.fieldErrors[`documents.${id}`]}
+              onUploaded={(id) => form.clearFieldError(`documents.${id}`)}
+            />
+          </div>
+        ) : null}
+
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="submit"
+              variant="outline"
+              disabled={!dirty}
+              pending={form.pending && lastIntent === "save"}
+              onClick={() => press("save")}
+            >
+              Save draft
+            </Button>
+            <Button
+              type="submit"
+              pending={form.pending && lastIntent === "submit"}
+              disabled={form.pending && lastIntent === "save"}
+              onClick={() => press("submit")}
+            >
+              Submit application
+            </Button>
+          </div>
+          <p className="text-[13px] text-muted-foreground">
+            Submit by {closesOn}. Once submitted, it can&apos;t be changed.
+          </p>
         </div>
-        <p className="text-[13px] text-muted-foreground">
-          Submit by {closesOn}. Once submitted, it can&apos;t be changed.
-        </p>
-      </div>
+      </WriteControls>
     </form>
   );
 }

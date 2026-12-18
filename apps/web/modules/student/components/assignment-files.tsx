@@ -10,6 +10,7 @@ import type { AssignmentFile } from "@repo/types";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { useReadOnly, WriteControls } from "@/components/layout/read-only";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import { apiClient } from "@/lib/api/client";
@@ -40,6 +41,7 @@ function FileRow({
   viewer: Viewer;
   removable: boolean;
 }) {
+  const readOnly = useReadOnly();
   const settings = useDateSettings();
   const remove = useApiAction();
 
@@ -70,6 +72,7 @@ function FileRow({
             variant="outline"
             size="sm"
             pending={remove.pending}
+            disabled={readOnly}
             onClick={() =>
               remove.run(async () => {
                 const { data } =
@@ -217,7 +220,7 @@ export function SubmissionFiles({
             This is the most files you can add. Remove one to add another.
           </p>
         ) : (
-          <div className="space-y-1.5">
+          <WriteControls className="space-y-1.5">
             <input
               ref={inputRef}
               type="file"
@@ -247,7 +250,7 @@ export function SubmissionFiles({
             {uploadError ? (
               <FieldError id={errorId}>{uploadError}</FieldError>
             ) : null}
-          </div>
+          </WriteControls>
         )
       ) : null}
     </div>

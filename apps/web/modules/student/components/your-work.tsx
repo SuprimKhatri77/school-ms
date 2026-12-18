@@ -8,6 +8,7 @@ import {
 import { SaveSubmissionBodySchema, type StudentAssignment } from "@repo/types";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
+import { WriteControls } from "@/components/layout/read-only";
 import { FormAlert } from "@/components/form/form-alert";
 import { TextAreaField } from "@/components/form/text-area-field";
 import { Button } from "@/components/ui/button";
@@ -51,34 +52,35 @@ function AnswerForm({
   return (
     <form
       noValidate
-      className="max-w-3xl space-y-3"
       onSubmit={(event) => {
         event.preventDefault();
         form.handleSubmit({ body });
       }}
     >
-      <FormAlert>{form.formError}</FormAlert>
-      <TextAreaField
-        id="submission-body"
-        label="Your answer"
-        value={body}
-        onChange={(value) => {
-          setBody(value);
-          onBodyChange(value);
-          form.clearFieldError("body");
-        }}
-        error={form.fieldErrors.body}
-        maxLength={BODY_MAX}
-      />
-      <Button
-        type="submit"
-        variant="outline"
-        size="sm"
-        pending={form.pending}
-        disabled={body.trim() === savedBody.trim()}
-      >
-        Save
-      </Button>
+      <WriteControls className="max-w-3xl space-y-3">
+        <FormAlert>{form.formError}</FormAlert>
+        <TextAreaField
+          id="submission-body"
+          label="Your answer"
+          value={body}
+          onChange={(value) => {
+            setBody(value);
+            onBodyChange(value);
+            form.clearFieldError("body");
+          }}
+          error={form.fieldErrors.body}
+          maxLength={BODY_MAX}
+        />
+        <Button
+          type="submit"
+          variant="outline"
+          size="sm"
+          pending={form.pending}
+          disabled={body.trim() === savedBody.trim()}
+        >
+          Save
+        </Button>
+      </WriteControls>
     </form>
   );
 }
@@ -195,7 +197,7 @@ export function YourWork({
               files={submission.files}
               editable
             />
-            <div className="space-y-1.5">
+            <WriteControls className="space-y-1.5">
               <Button
                 type="button"
                 pending={submit.pending}
@@ -235,7 +237,7 @@ export function YourWork({
                   Write an answer or add a file first.
                 </p>
               ) : null}
-            </div>
+            </WriteControls>
           </div>
         ) : handedIn || submission.body || submission.files.length > 0 ? (
           <div className="space-y-5">
@@ -258,7 +260,7 @@ export function YourWork({
             />
             {submission.status === "submitted" ? (
               submission.can_unsubmit ? (
-                <div className="space-y-1.5">
+                <WriteControls className="space-y-1.5">
                   <Button
                     type="button"
                     variant="outline"
@@ -283,7 +285,7 @@ export function YourWork({
                     You can change your work until the due time. Hand it in
                     again after.
                   </p>
-                </div>
+                </WriteControls>
               ) : (
                 <p className="text-[13px] text-muted-foreground">
                   {unsubmitBlockedReason(window)}
