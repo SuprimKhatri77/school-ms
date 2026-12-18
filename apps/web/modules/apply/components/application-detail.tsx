@@ -19,6 +19,7 @@ import {
   EVENT_LABEL,
 } from "../rules";
 import { DeleteDraftButton, WithdrawButton } from "./application-actions";
+import { DocumentsList } from "./application-documents";
 import { ApplicationForm } from "./application-form";
 
 export function BackToApplications() {
@@ -132,41 +133,6 @@ function ReadOnlyView({
   );
 }
 
-/** The documents the round asks for; uploading comes later. */
-function Documents({ application }: { application: ApplicationDetail }) {
-  if (application.documents.length === 0) return null;
-  return (
-    <section aria-labelledby="documents-heading" className="space-y-3">
-      <div className="space-y-1">
-        <h2 id="documents-heading" className="text-[15px] font-semibold">
-          Documents
-        </h2>
-        <p className="text-[13px] text-muted-foreground">
-          You&apos;ll upload these here soon.
-        </p>
-      </div>
-      <ul className="max-w-3xl divide-y divide-border border-y border-border">
-        {application.documents.map((document) => (
-          <li key={document.id} className="py-2.5">
-            <p className="text-sm">
-              {document.name}
-              <span className="text-muted-foreground">
-                {" "}
-                · {document.required ? "Required" : "Optional"}
-              </span>
-            </p>
-            {document.help ? (
-              <p className="text-[13px] text-muted-foreground">
-                {document.help}
-              </p>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 function History({
   application,
   settings,
@@ -245,14 +211,13 @@ export function ApplicationDetailView({
       )}
 
       {application.editable ? (
-        <>
-          <ApplicationForm
-            key={application.updated_at}
-            application={application}
-            closesOn={formatDate(round.closes_on, settings.calendar)}
-          />
-          <Documents application={application} />
-        </>
+        // Keyed by the application, not by when it was saved: a refresh after
+        // an upload must keep edits that aren't saved yet.
+        <ApplicationForm
+          key={application.id}
+          application={application}
+          closesOn={formatDate(round.closes_on, settings.calendar)}
+        />
       ) : (
         <>
           {isDraft ? (
@@ -265,7 +230,12 @@ export function ApplicationDetailView({
             </p>
           ) : null}
           <ReadOnlyView application={application} settings={settings} />
-          {isDraft ? <Documents application={application} /> : null}
+          {application.documents.length > 0 ? (
+            <DocumentsList
+              applicationId={application.id}
+              documents={application.documents}
+            />
+          ) : null}
           <History application={application} settings={settings} />
         </>
       )}
