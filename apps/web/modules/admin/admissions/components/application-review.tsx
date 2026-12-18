@@ -161,7 +161,7 @@ export function ApplicationReviewView({
                 href={`/admin/sections/${detail.enrollment.section.id}`}
                 className="underline underline-offset-2"
               >
-                {detail.enrollment.section.name}
+                {round.level.name} · {detail.enrollment.section.name}
               </Link>
             </dd>
           </div>
