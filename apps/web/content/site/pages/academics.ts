@@ -99,23 +99,32 @@ export const ACADEMICS_PAGES: Record<string, Page> = {
         items: [
           {
             title: "Primary",
+            href: "/academics/primary",
             text: "Pre-primary, subjects, weekly periods and a typical day for Nursery to Grade 5.",
           },
           {
             title: "Lower secondary",
+            href: "/academics/lower-secondary",
             text: "Grades 6 to 8, with the lab and computer lessons.",
           },
-          { title: "Secondary", text: "SEE preparation for Grades 9 and 10." },
+          {
+            title: "Secondary",
+            href: "/academics/secondary",
+            text: "SEE preparation for Grades 9 and 10.",
+          },
           {
             title: "Grades 11 and 12",
+            href: "/academics/plus-two",
             text: "Compare the Science and Management streams.",
           },
           {
             title: "Assessment",
+            href: "/academics/assessment",
             text: "How exams, continuous assessment and report cards work.",
           },
           {
             title: "Results",
+            href: "/academics/results",
             text: "SEE and NEB results for the last three years.",
           },
         ],
@@ -129,6 +138,46 @@ export const ACADEMICS_PAGES: Record<string, Page> = {
     lead: "Children from Nursery to Grade 5 learn to read, write and handle numbers with a class teacher who sees them every day.",
     photo: PHOTOS.pencils,
     blocks: [
+      {
+        kind: "stage",
+        chip: "Nursery to Grade 5",
+        heading: "A class teacher who sees them every day",
+        text: "Pre-primary runs from 9:30 am to 1:30 pm. From Grade 1 the class teacher teaches most subjects, so one adult sees how a child is doing across the whole day.",
+        questions: [
+          {
+            question: "How big is a section?",
+            answer:
+              "At most 24 children in pre-primary, with a teacher and an assistant, and at most 32 from Grade 1.",
+          },
+          {
+            question: "When do written exams start?",
+            answer:
+              "Grades 1 to 3 have continuous assessment and no terminal paper. From Grade 4 there are monthly unit tests and written terminal exams.",
+          },
+        ],
+        link: { href: "/admissions/how-to-apply", label: "How to apply" },
+        cards: [
+          {
+            label: "In each pre-primary section",
+            value: "24",
+            unit: "children at most",
+            note: "With a teacher and an assistant.",
+          },
+          {
+            label: "Subjects in Grades 1 to 5",
+            tags: [
+              "Nepali",
+              "English",
+              "Mathematics",
+              "Science",
+              "Social studies",
+              "Computer",
+              "Art and music",
+            ],
+          },
+          { label: "Library periods", value: "2", unit: "each week" },
+        ],
+      },
       {
         kind: "prose",
         heading: "Before Grade 1: Nursery, LKG and UKG",
@@ -190,6 +239,43 @@ export const ACADEMICS_PAGES: Record<string, Page> = {
     lead: "Subject teachers take over, lab work begins and students start to manage their own homework and notebooks.",
     blocks: [
       {
+        kind: "stage",
+        chip: "Grades 6 to 8",
+        heading: "Subject teachers, lab work and a diary",
+        text: "Students have a different teacher for each main subject and a lab period in science every week, and they learn to plan their homework across the week.",
+        questions: [
+          {
+            question: "Who do parents call?",
+            answer:
+              "The class teacher, who still meets the section each morning and checks diaries.",
+          },
+          {
+            question: "How is a year assessed?",
+            answer:
+              "Monthly unit tests, practical work, class participation and the terminal exams. No single paper decides a year.",
+          },
+        ],
+        cards: [
+          {
+            label: "Science lab",
+            value: "1",
+            unit: "period each week",
+            note: "Simple experiments in pairs, then written up.",
+          },
+          {
+            label: "Subjects with their own teacher",
+            tags: [
+              "Nepali",
+              "English",
+              "Mathematics",
+              "Science",
+              "Social studies",
+            ],
+          },
+          { label: "In the library", value: "14,000", unit: "books" },
+        ],
+      },
+      {
         kind: "prose",
         heading: "What we teach",
         paragraphs: [
@@ -244,6 +330,47 @@ export const ACADEMICS_PAGES: Record<string, Page> = {
     lead: "Two years of preparation for the SEE, with monthly unit tests, extra classes and a pre-board exam.",
     photo: PHOTOS.blackboard,
     blocks: [
+      {
+        kind: "stage",
+        chip: "Grades 9 and 10",
+        heading: "Two years to the SEE",
+        text: "From Grade 9, teachers use past SEE questions so students get used to the paper. Grade 10 finishes the syllabus by Poush and spends the last months revising.",
+        questions: [
+          {
+            question: "How did the last SEE go?",
+            answer:
+              "All 118 students passed in 2082, and 44 got an A+ GPA (3.6 or above).",
+          },
+          {
+            question: "What if my child falls behind?",
+            answer:
+              "They join a free extra class after school on Tuesdays and Thursdays, until 4:45 pm.",
+          },
+        ],
+        link: { href: "/academics/results", label: "See the results" },
+        cards: [
+          {
+            label: "SEE, 2082 BS",
+            value: "3.24",
+            unit: "average GPA",
+            share: 44 / 118,
+            note: "44 of 118 students got an A+",
+          },
+          {
+            label: "SEE subjects",
+            tags: [
+              "Nepali",
+              "English",
+              "Mathematics",
+              "Science",
+              "Social studies",
+              "Optional maths",
+              "Computer or accounts",
+            ],
+          },
+          { label: "Each week", value: "38", unit: "periods of 40 minutes" },
+        ],
+      },
       {
         kind: "prose",
         heading: "What we teach",
@@ -312,6 +439,52 @@ export const ACADEMICS_PAGES: Record<string, Page> = {
     lead: "Science and Management streams that follow the NEB syllabus. Plus Two has been part of the school since 2072 BS.",
     photo: PHOTOS.books,
     blocks: [
+      {
+        kind: "stage",
+        chip: "Science and Management",
+        heading: "Two streams to the NEB exam",
+        text: "All students take English, Nepali, and social studies and life skills, plus four subjects of their stream. Teachers expect more independent work.",
+        questions: [
+          {
+            question: "What do I need to get in?",
+            answer:
+              "Science: an SEE GPA of 2.8 or above, with C+ in science and mathematics. Management: an SEE GPA of 2.0 or above. Entry also depends on a short test and the seats left.",
+          },
+          {
+            question: "Who helps with college choices?",
+            answer:
+              "Dipendra Karki, the Plus Two coordinator, meets each student once a term about college and scholarship applications.",
+          },
+        ],
+        link: { href: "/admissions/how-to-apply", label: "How to apply" },
+        cards: [
+          {
+            label: "NEB Grade 12, 2082 BS",
+            value: "96",
+            unit: "% passed",
+            share: 0.96,
+            note: "92 students sat the exam",
+          },
+          {
+            label: "Science stream",
+            tags: [
+              "Physics",
+              "Chemistry",
+              "Mathematics",
+              "Biology or computer",
+            ],
+          },
+          {
+            label: "Management stream",
+            tags: [
+              "Accountancy",
+              "Economics",
+              "Business studies",
+              "Hotel management or computer",
+            ],
+          },
+        ],
+      },
       {
         kind: "prose",
         heading: "What we teach",
@@ -455,13 +628,47 @@ export const ACADEMICS_PAGES: Record<string, Page> = {
     photo: PHOTOS.books,
     blocks: [
       {
-        kind: "figures",
+        kind: "results",
         heading: "The exams of 2082 BS",
+        intro:
+          "The SEE in Grade 10 and the NEB exam in Grade 12, with the two years before.",
         items: [
-          { value: "118", label: "Students sat the SEE, and all passed" },
-          { value: "44", label: "Got an A+ GPA in the SEE (3.6 or above)" },
-          { value: "3.24", label: "Average GPA in the SEE" },
-          { value: "96%", label: "Passed the NEB Grade 12 exam (92 students)" },
+          {
+            badge: "SEE · Grade 10",
+            value: "3.24",
+            unit: "/ 4.0",
+            title: "Average GPA",
+            text: "118 students sat the SEE in 2082, and all passed.",
+            years: [
+              { label: "2080", value: 3.09, shown: "3.09" },
+              { label: "2081", value: 3.17, shown: "3.17" },
+              { label: "2082", value: 3.24, shown: "3.24" },
+            ],
+          },
+          {
+            badge: "SEE · Grade 10",
+            value: "44",
+            unit: "students",
+            title: "Got an A+ GPA",
+            text: "3.6 or above, out of 118.",
+            years: [
+              { label: "2080", value: 33, shown: "33" },
+              { label: "2081", value: 39, shown: "39" },
+              { label: "2082", value: 44, shown: "44" },
+            ],
+          },
+          {
+            badge: "NEB · Grade 12",
+            value: "96",
+            unit: "%",
+            title: "Passed the NEB exam",
+            text: "92 students, Science and Management together.",
+            years: [
+              { label: "2080", value: 92, shown: "92%" },
+              { label: "2081", value: 94, shown: "94%" },
+              { label: "2082", value: 96, shown: "96%" },
+            ],
+          },
         ],
       },
       {

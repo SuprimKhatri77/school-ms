@@ -77,27 +77,50 @@ export const STUDENT_LIFE_PAGES: Record<string, Page> = {
       {
         kind: "list",
         heading: "More about student life",
-        style: "points",
+        style: "cards",
+        intro:
+          "Clubs on Friday afternoons, sports week each Mangsir, and work shown on the annual day.",
         items: [
           {
+            tag: "Ten clubs",
             title: "Clubs",
+            href: "/student-life/clubs",
+            photo: PHOTOS.lab,
             text: "Ten clubs, every Friday from 12:00 to 1:30 pm.",
           },
           {
+            tag: "Four houses",
             title: "Sports",
+            href: "/student-life/sports",
+            photo: PHOTOS.football,
             text: "Football, basketball, volleyball, table tennis, athletics, taekwondo and chess.",
           },
           {
+            tag: "Annual day",
             title: "Arts",
+            href: "/student-life/arts",
+            photo: PHOTOS.pencils,
             text: "Madal, guitar, harmonium, choir, art and craft.",
           },
           {
+            tag: "Every day",
             title: "Wellbeing",
+            href: "/student-life/wellbeing",
+            photo: PHOTOS.hillsides,
             text: "The counsellor, the nurse and the anti-bullying policy.",
           },
-          { title: "Transport", text: "Nine buses on six routes." },
           {
+            tag: "Six routes",
+            title: "Transport",
+            href: "/student-life/transport",
+            photo: PHOTOS.valley,
+            text: "Nine buses on six routes.",
+          },
+          {
+            tag: "Lunch optional",
             title: "Uniform and meals",
+            href: "/student-life/uniform-and-meals",
+            photo: PHOTOS.terraces,
             text: "What to wear and the canteen lunch.",
           },
         ],

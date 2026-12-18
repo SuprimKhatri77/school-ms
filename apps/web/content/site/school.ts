@@ -255,20 +255,28 @@ export const SCHOOL = {
     offices: [
       {
         name: "Main office",
+        text: "Leave, certificates, lost property and meeting the principal.",
         phone: "01-4372410",
         email: "office@bmcschool.edu.np",
       },
       {
         name: "Admissions",
+        text: "Forms, tests, visits and seats for the coming session.",
         phone: "01-4372412",
         email: "admissions@bmcschool.edu.np",
       },
       {
         name: "Accounts and fees",
+        text: "Tuition, receipts, discounts and refunds.",
         phone: "01-4372413",
         email: "accounts@bmcschool.edu.np",
       },
-      { name: "Transport", phone: "985-1023456", email: "" },
+      {
+        name: "Transport",
+        text: "Bus stops, routes and pick-up times.",
+        phone: "985-1023456",
+        email: "",
+      },
     ],
   },
   social: [

@@ -39,6 +39,17 @@ export function nextInSection(path: string): NavLink | null {
 }
 
 /**
+ * The page before this one in its section, for the "Previous" card at the
+ * foot of an inner page. Null on the section's first page.
+ */
+export function prevInSection(path: string): NavLink | null {
+  const section = SECTIONS.find((item) => item.pages.includes(path));
+  const index = section ? section.pages.indexOf(path) : -1;
+  const prev = index > 0 ? section?.pages[index - 1] : undefined;
+  return prev ? { href: prev, label: navLabel(prev) } : null;
+}
+
+/**
  * The link above an inner page's title, back to its section: "Admissions"
  * above Fees, "Notices" above a notice. None on a section's own overview.
  */

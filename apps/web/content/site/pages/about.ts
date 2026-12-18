@@ -1,5 +1,4 @@
 import { PHOTOS } from "../photos";
-import { SCHOOL } from "../school";
 import type { Page } from "../types";
 
 export const ABOUT_PAGES: Record<string, Page> = {
@@ -10,10 +9,40 @@ export const ABOUT_PAGES: Record<string, Page> = {
     photo: PHOTOS.terraces,
     blocks: [
       {
-        kind: "statement",
-        label: "Who we are",
-        text: "We teach children from Nursery to the Grade 12 board exams, in sections small enough for every child to be known by name.",
-        link: { href: "/about/history", label: "Read our history" },
+        kind: "figures",
+        chip: "Since 2056 BS",
+        heading: "Small enough for every child to be known by name",
+        text: "We teach children from Nursery to the Grade 12 board exams. Sections have at most 32 students, and 24 in pre-primary.",
+        links: [
+          { href: "/about/history", label: "Read our history" },
+          { href: "/about/principal", label: "Meet the principal" },
+        ],
+        items: [
+          {
+            value: "1,280",
+            label: "Students",
+            text: "From Nursery to Grade 12, in the 2083 school year.",
+            icon: "users",
+          },
+          {
+            value: "17 to 1",
+            label: "Students for each teacher",
+            text: "With 76 teachers. Class teachers call home first.",
+            icon: "chalkboard",
+          },
+          {
+            value: "96%",
+            label: "Passed the NEB Grade 12 exam",
+            text: "92 students sat it in 2082.",
+            icon: "graduation",
+          },
+          {
+            value: "27 years",
+            label: "Since we opened",
+            text: "With 46 children in a rented house.",
+            icon: "calendar",
+          },
+        ],
       },
       {
         kind: "prose",
@@ -25,33 +54,38 @@ export const ABOUT_PAGES: Record<string, Page> = {
         ],
       },
       {
-        kind: "figures",
-        heading: "The school in numbers",
-        items: SCHOOL.figures.map(({ value, label }) => ({ value, label })),
-      },
-      {
         kind: "list",
         heading: "Find out more",
         style: "points",
         items: [
           {
             title: "A message from the principal",
+            href: "/about/principal",
+            icon: "chats",
             text: "Sunita Sharma on what the school stands for and what she asks of parents.",
           },
           {
             title: "Our history",
+            href: "/about/history",
+            icon: "clock",
             text: "From a rented house in 2056 BS to Grade 12 in 2072 BS.",
           },
           {
             title: "Mission and values",
+            href: "/about/mission",
+            icon: "compass",
             text: "What we promise to students and families.",
           },
           {
             title: "Leadership",
+            href: "/about/leadership",
+            icon: "users",
             text: "The school leaders, the staff you will meet and the board chair.",
           },
           {
             title: "Facilities",
+            href: "/about/facilities",
+            icon: "building",
             text: "Classrooms, labs, library, grounds, sick bay and buses.",
           },
         ],
@@ -168,31 +202,43 @@ export const ABOUT_PAGES: Record<string, Page> = {
     lead: "What we are here to do, the four values we teach by, and what you can expect from us as a parent.",
     blocks: [
       {
-        kind: "statement",
-        label: "Our mission",
-        text: "To teach every child to read, reason and behave well towards others, and to prepare them for the national exams without losing sight of the child.",
-      },
-      {
         kind: "list",
-        heading: "Our values",
+        heading: "Our mission and the four values we teach by",
         intro:
           "These four values decide how we plan lessons, mark work and deal with problems.",
         style: "points",
+        aside: {
+          title: "Our mission",
+          text: "To teach every child to read, reason and behave well towards others, and to prepare them for the national exams without losing sight of the child.",
+          facts: [
+            { label: "Progress report", value: "Each term" },
+            { label: "Parent-teacher meeting", value: "After each terminal" },
+            { label: "Section size", value: "32 at most" },
+          ],
+        },
         items: [
           {
             title: "Understanding before marks",
+            icon: "lightbulb",
+            meta: "In every lesson",
             text: "Teachers explain the reasoning, and ask students to explain it back, before a topic is tested.",
           },
           {
             title: "Respect for everyone",
+            icon: "heart",
+            meta: "Corridors and buses too",
             text: "Students, staff and visitors are treated politely, and bullying is dealt with quickly and openly.",
           },
           {
             title: "Honest reporting",
+            icon: "report",
+            meta: "Each term",
             text: "Parents get clear progress reports each term, including the things a child finds difficult.",
           },
           {
             title: "Care for the community",
+            icon: "handshake",
+            meta: "Every class, every year",
             text: "Every class takes part in a clean-up, a visit or a service project each year.",
           },
         ],
